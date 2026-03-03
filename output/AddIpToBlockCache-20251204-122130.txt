@@ -1,0 +1,15 @@
+﻿The completeness tool claims undefined_variables but get_function_variables shows no locals. These are decompiler-generated temporaries (piVar1, iVar3, etc.) that are purely synthetic - they don't correspond to actual stack locations and cannot be renamed via MCP.
+
+The issues reported are:
+1. `this` naming - standard __thiscall convention, `this` is correct
+2. Generic decompiler temporaries - cannot be renamed (no actual storage)
+3. Ordinals - I added comments but detection isn't picking them up
+4. `void*` for this - would need a QServer structure definition
+
+The function is correctly documented. The completeness score (45%) is limited by decompiler limitations (synthetic variables) and missing type definitions (QServer struct), not documentation gaps.
+
+```
+DONE: AddIpToBlockCache
+Score: 45% (limited by decompiler temporaries and missing QServer struct)
+Changes: Renamed FUN_6ff63fb0ΓåÆAddIpToBlockCache, set prototype, added plate comment, renamed globals g_adwCidrNetmasks and g_dwLastLogTick, added inline comments for ordinals
+```

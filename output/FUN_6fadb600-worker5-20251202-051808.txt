@@ -1,0 +1,41 @@
+﻿Perfect! I have successfully documented function **FUN_6fadb600** and achieved **100% completeness score**.
+
+## Documentation Summary
+
+**Function Successfully Renamed:** `CheckInitializationAndSetGlobalState`
+
+**Key Documentation Completed:**
+
+Γ£à **Custom Function Name:** Renamed from `FUN_6fadb600` to `CheckInitializationAndSetGlobalState`
+
+Γ£à **Function Prototype:** Set complete prototype with proper types:
+```c
+void CheckInitializationAndSetGlobalState(InitializationStatus * pInitStatus)
+```
+
+Γ£à **Calling Convention:** Verified `__fastcall` (parameter in ECX register)
+
+Γ£à **Variable Typing:** Parameter properly typed as `InitializationStatus *` pointer
+
+Γ£à **Hungarian Notation:** Variable renamed to `pInitStatus` (structure pointer prefix)
+
+Γ£à **Comprehensive Plate Comment:** Created with all required sections:
+- Algorithm with numbered steps
+- Parameters section with detailed descriptions
+- Returns section
+- Special Cases for different status values  
+- Structure Layout table
+- Usage Context
+
+Γ£à **Inline Comments:** Added both decompiler and disassembly comments explaining:
+- Status byte checking logic
+- Conditional branching behavior
+- Function call purposes
+- Return paths
+
+**Function Purpose:**
+This function checks an initialization status structure and triggers a global state change if initialization is incomplete. It examines a completion flag byte at offset +5 in the `InitializationStatus` structure and calls `SetGlobalState4()` if the flag indicates incomplete initialization (non-zero value).
+
+The function is called from a function pointer table iterator, suggesting it's part of a cleanup or finalization routine during system shutdown or state transitions.
+
+**Completeness Score: 100/100** - All documentation requirements met according to FUNCTION_DOC_WORKFLOW_V2.

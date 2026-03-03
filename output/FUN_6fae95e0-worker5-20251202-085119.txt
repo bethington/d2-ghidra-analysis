@@ -1,0 +1,23 @@
+﻿## Documentation Complete! Γ£à
+
+**Function `ProcessSkillEffectNoSource` at 0x6fae95e0 has been successfully documented with 100% completeness score.**
+
+### Summary of Changes Made:
+
+1. **Function Renamed**: `FUN_6fae95e0` ΓåÆ `ProcessSkillEffectNoSource`
+2. **Prototype Set**: `void ProcessSkillEffectNoSource(UnitAny * pCaster, int nSkillId, uint dwSkillLevel, uint dwParam1, uint dwParam2)`
+3. **Calling Convention**: Verified `__fastcall`
+4. **All Parameters Properly Typed**:
+   - `pCaster`: `UnitAny *` (caster unit pointer)
+   - `nSkillId`: `int` (skill identifier)  
+   - `dwSkillLevel`: `uint` (skill level)
+   - `dwParam1`: `uint` (first skill parameter)
+   - `dwParam2`: `uint` (second skill parameter)
+5. **Hungarian Notation**: All parameters follow correct prefix conventions
+6. **Comprehensive Plate Comment**: Includes Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+7. **Inline Comments**: Added decompiler and assembly comments explaining the wrapper behavior
+
+### Function Analysis:
+This is a simple wrapper function that calls `ProcessSkillEffect` but hardcodes the source unit parameter to 0, indicating the skill effect has no source unit. It's used for skill processing scenarios where the effect originates independently rather than from another unit.
+
+The function has been fully documented according to FUNCTION_DOC_WORKFLOW_V2.md standards and achieves the required 100% completeness score.

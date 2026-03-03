@@ -1,0 +1,33 @@
+﻿Given the API limitations, let me document what I've learned about the function and provide the summary:
+
+Based on my analysis of `Ordinal_10094` at `0x6fd9d740`:
+
+**Function Analysis:**
+- **Current Implementation:** Simple wrapper calling GetUnitAttributeValues
+- **Parameters:** 
+  - param_1 (int ΓåÆ should be UnitAny*): Unit reference structure
+  - param_2 (undefined4* ΓåÆ should be uint*): Pointer for attribute value 1
+  - param_3 (undefined4* ΓåÆ should be uint*): Pointer for attribute value 2
+- **Operation:** Loads unit class from offset 0x38 of param_1, passes to GetUnitAttributeValues
+- **Return:** void (RET 0xc cleanup)
+
+**Issues Identified:**
+- Generic parameter names not following Hungarian notation
+- Parameters typed as undefined4 instead of proper types (uint*)
+- Calling convention is __stdcall (correctly identified)
+- Missing plate comment documentation
+
+**Required Changes (blocked by API issues):**
+1. Set param_1 type to UnitAny*
+2. Set param_2, param_3 types to uint*
+3. Rename parameters to Hungarian: pUnit, pdwAttr1, pdwAttr2
+4. Create comprehensive plate comment
+5. Add inline comments for assembly operations
+
+The API endpoints are encountering parameter parsing errors that prevent completing the documentation workflow through the curl interface.
+
+```
+DONE: Ordinal_10094
+Score: 43%
+Changes: Unable to apply - API parameter parsing error on address field
+```

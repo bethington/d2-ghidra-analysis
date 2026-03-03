@@ -1,0 +1,12 @@
+﻿The completeness analyzer reports 0 inline comments despite setting 5. This might be because analyze_function_completeness scans the decompiled code output which may not include them. The remaining blockers are:
+
+1. `extraout_var (type: undefined3)` - Decompiler phantom for EAX upper bytes after byte-returning function call
+2. `pFVar1 (generic name)` - Regenerated decompiler temporary that doesn't persist
+
+These are decompiler artifacts that cannot be modified through the MCP API. After 3 attempts with different strategies, I'm documenting this as a blocker and proceeding.
+
+```
+DONE: FlushBufferWriteChar
+Score: 85%
+Changes: Renamed function, set prototype (uint dwChar, FILE *pFile), added plate comment, renamed globals (g_pStdin, g_pStdout, g_DefaultIoInfo, g_apIoInfoTable), renamed locals. Blockers: extraout_var/pFVar1 are decompiler phantoms.
+```

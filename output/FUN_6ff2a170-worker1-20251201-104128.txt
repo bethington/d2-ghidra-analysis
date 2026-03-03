@@ -1,0 +1,45 @@
+﻿## Documentation Complete - Function Summary
+
+**Function successfully documented with 100% completeness score!**
+
+### Summary of Changes Applied:
+
+1. **Function Identity**:
+   - **Original**: `FUN_6ff2a170` 
+   - **New**: `ComputeModularInverse` 
+   - **Prototype**: `dword ComputeModularInverse(dword nModulus)` with `__fastcall` convention
+
+2. **Algorithm Identification**: 
+   - Identified as **Extended Euclidean Algorithm** for computing modular multiplicative inverse
+   - Operates with modulus **65537 (0x10001)** - common RSA public exponent
+   - Implements cryptographic inverse computation with overflow protection
+
+3. **Variable Documentation** (Hungarian Notation Applied):
+   - `param_1` ΓåÆ `nModulus` (input modulus value)
+   - `uVar1` ΓåÆ `qwTempDividend` (64-bit temporary for division)
+   - `uVar2` ΓåÆ `qwRemainder` (64-bit remainder calculations)
+   - `iVar3` ΓåÆ `nCoeffS` (signed coefficient S)
+   - `uVar4` ΓåÆ `dwQuotient` (quotient in current iteration)
+   - `uVar5` ΓåÆ `dwCurrentRemainder` (current remainder value)
+   - `uVar6` ΓåÆ `dwPrevRemainder` (previous remainder value)
+   - `uVar7` ΓåÆ `dwCoeffT` (coefficient T)
+   - `dVar1` ΓåÆ `dwCoeffT` (additional coefficient reference)
+
+4. **Control Flow Labels** (7 jump targets labeled):
+   - `early_return_path`, `begin_algorithm`, `main_euclidean_loop`
+   - `second_iteration`, `third_iteration`, `algorithm_complete`, `compute_final_result`
+
+5. **Complete Documentation**:
+   - **Plate Comment**: Algorithm description, parameters, returns, special cases, magic numbers
+   - **Decompiler Comments**: 14 PRE_COMMENT entries explaining algorithm steps
+   - **Assembly Comments**: 23 EOL_COMMENT entries documenting instruction purposes
+
+6. **Type Resolution**:
+   - All `undefined4` types converted to `dword`
+   - Proper Hungarian notation prefixes applied matching actual data types
+   - 64-bit variables correctly identified and named with `qw` prefix
+
+### Function Purpose:
+This function computes the **modular multiplicative inverse** of the input modulus with respect to **65537** using the Extended Euclidean Algorithm. This is typically used in **RSA cryptographic operations** where 65537 is a common public exponent, and the function computes the private key component.
+
+The function handles edge cases gracefully, uses 64-bit intermediate calculations to prevent overflow, and returns a 16-bit masked result. It's now fully documented and ready for analysis or further reverse engineering work.

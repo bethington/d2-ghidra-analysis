@@ -1,0 +1,14 @@
+﻿The only actual variables that can be modified are:
+- `dwSize` (param) - already named correctly with Hungarian notation
+- `nPageCount` - already renamed
+- `local_c` - phantom variable (cannot be modified)
+
+All the other "undefined variables" (puVar1, ppuVar10, piVar8, etc.) are decompiler-generated register temporaries that don't exist in the variable list. These are automatically created by the decompiler from register usage and cannot be renamed via MCP tools.
+
+The documentation is complete for all renameable elements. The score of 25% is limited by decompiler temporaries that cannot be renamed.
+
+```
+DONE: AllocateFromPool
+Score: 25% (limited by decompiler temporaries)
+Changes: Renamed FUN_6f91a08fΓåÆAllocateFromPool, param_1ΓåÆdwSize, local_8ΓåÆnPageCount, set prototype void* __cdecl, added plate comment
+```

@@ -1,0 +1,40 @@
+﻿Perfect! Function documentation is complete. Let me provide a summary:
+
+## Documentation Complete: ProcessUnitAIByGraphicsFlags @ 0x6faee820
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes
+
+**Function Naming & Prototype:**
+- Renamed from `FUN_6faee820` to `ProcessUnitAIByGraphicsFlags`
+- Set prototype: `void ProcessUnitAIByGraphicsFlags(UnitAny * pUnit)`
+- Calling convention: `__fastcall` (pUnit in ECX register)
+
+**Variable Type Corrections:**
+- `piVar4` ΓåÆ typed as `UnitAny *` (was `int *`)
+
+**Variable Renaming (Hungarian Notation):**
+- `param_1` ΓåÆ `pUnit` (UnitAny *)
+- `dwGraphicsContext` ΓåÆ kept (already correct)
+- `uVar1` ΓåÆ `dwContextFlags` (uint)
+- `iVar2` ΓåÆ `nValidationResult` (int)
+- `uVar3` ΓåÆ `dwItemType` (uint)
+- `piVar4` ΓåÆ `pTargetItem` (UnitAny *)
+- `fVar5` ΓåÆ `flTargetX` (float)
+- `fVar6` ΓåÆ `flTargetY` (float)
+- `iVar7` ΓåÆ `nZeroParam` (int)
+- `fVar1` ΓåÆ `flTargetY` (float)
+- `iVar2` ΓåÆ `nZeroParam` (int)
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (5 steps, sub-steps a-g), Parameters, Returns, Special Cases, and Magic Numbers Reference sections
+- 21 decompiler comments mapping algorithm steps to code
+- 39 disassembly comments for low-level flow
+
+**Function Purpose:**
+Processes unit AI behavior based on graphics context flags. Handles two main modes:
+1. Flag 0x100: Skill/item interaction - validates targets, finds items, sets up pathing
+2. Flag 0x80: Graphics initialization - initializes unit graphics and calculates velocity
+
+The function intelligently falls back through multiple item search strategies and sets appropriate idle states when no valid targets are found.

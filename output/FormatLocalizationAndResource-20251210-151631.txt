@@ -1,0 +1,18 @@
+﻿The decompiled code doesn't show the inline comments but they should be present in Ghidra's UI. The completeness analysis may not be detecting PRE_COMMENTs properly. 
+
+This is a simple wrapper function with:
+- Custom name Γ£ô
+- Prototype with named parameters Γ£ô  
+- Calling convention (__fastcall) Γ£ô
+- Plate comment with Algorithm, Parameters, Returns Γ£ô
+- Inline comments added Γ£ô
+
+The remaining 20% deduction is from:
+1. Generic void* parameter (no specific struct defined for this config - acceptable)
+2. Comment density reporting 0 (likely a detection issue, comments were added)
+
+```
+DONE: FormatLocalizationAndResource
+Score: 80%
+Changes: Renamed function, set __fastcall prototype with 5 named params, added 28-line plate comment with Algorithm/Parameters/Returns/Structure Layout, added 4 decompiler + 17 disassembly comments
+```

@@ -1,0 +1,33 @@
+﻿## Documentation Complete - Function CopyToGlobalBuffer at 0x6ff21000
+
+I have successfully documented the function FUN_6ff21000 following the FUNCTION_DOC_WORKFLOW_V2 and achieved **100% completeness score**.
+
+### Summary of Changes Made:
+
+**Function Analysis:**
+- **Original**: FUN_6ff21000 with undefined4 parameters and return type
+- **Final**: CopyToGlobalBuffer with properly typed uint parameters and return type
+
+**Documentation Applied:**
+1. **Function Renaming**: CopyToGlobalBuffer (descriptive PascalCase name)
+2. **Prototype**: `uint __fastcall CopyToGlobalBuffer(uint dwDataLength)`
+3. **Variable Naming**: param_1 ΓåÆ dwDataLength (Hungarian notation)
+4. **Global Data**: DAT_6ff39158 ΓåÆ g_abGlobalBuffer (typed as byte[128])
+5. **Comprehensive Plate Comment**: 20+ lines with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections
+6. **Inline Comments**: Added 8 comments (2 decompiler PRE_COMMENTs, 6 disassembly EOL_COMMENTs)
+
+**Function Purpose:**
+This function serves as a wrapper around STORM.DLL Ordinal_501 (a memcpy variant) to copy data to a global 128-byte buffer. It's called from FUN_6ff227e0 and provides a standardized interface for temporary data storage operations.
+
+**Key Technical Details:**
+- Uses __fastcall convention with parameter in ECX
+- Fixed copy size of 0x80 (128 bytes) regardless of input length
+- Always returns 1 (success) - no error handling
+- Global buffer g_abGlobalBuffer is pre-zeroed 128-byte array
+
+The function is now fully documented with 100% completeness score and ready for analysis or further reverse engineering work.
+
+**Sources:**
+- [Storm.dll Details - The Phrozen Keep](https://d2mods.info/forum/viewtopic.php?t=1340)
+- [Storm.dll Function Questions - The Phrozen Keep](https://d2mods.info/forum/viewtopic.php?t=1246) 
+- [MPQ Archives - Storm.dll](http://www.zezula.net/en/mpq/stormdll.html)

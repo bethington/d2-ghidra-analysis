@@ -1,0 +1,23 @@
+﻿## Documentation Complete: SetTargetingTimeout
+
+I have successfully documented function **FUN_6fadb890** following the FUNCTION_DOC_WORKFLOW_V2 with **100% completeness score**. 
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6fadb890` ΓåÆ `SetTargetingTimeout`
+2. **Prototype Set**: `void SetTargetingTimeout(uint dwTimeoutMilliseconds)` with `__fastcall` convention
+3. **Parameter Properly Typed**: `param_1` (undefined4) ΓåÆ `dwTimeoutMilliseconds` (uint) with Hungarian notation
+4. **Global Variable Typed**: Applied `uint` type to `g_dwTargetingTimeout` at address 0x6fbe9098
+5. **Comprehensive Documentation**: Added plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+6. **Inline Comments**: Added decompiler and assembly comments explaining the store operation
+
+### Function Analysis:
+
+**SetTargetingTimeout** is a simple setter function that stores a timeout value in milliseconds to the global variable `g_dwTargetingTimeout`. Analysis of all four caller sites shows a consistent pattern where they:
+1. Get the current targeting timeout value  
+2. Add 500 milliseconds (0x1f4)
+3. Set the new timeout using this function
+
+The function serves as a centralized mechanism for updating targeting timeout configuration, with the companion function `GetTargetingTimeout` providing read access to the same global variable.
+
+**Final Status**: Γ£à **100% Complete** - All workflow requirements satisfied, ready for production use.

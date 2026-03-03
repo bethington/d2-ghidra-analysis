@@ -1,0 +1,25 @@
+﻿## Γ£à DOCUMENTATION COMPLETED
+
+**CheckActiveSkillStateBits** function at **0x6fd83d40** has been successfully documented and achieved **100% completeness score**!
+
+### Changes Made:
+1. **Fixed Hungarian notation violation**: Renamed `matchResult` ΓåÆ `nMatchResult` to follow the proper `n`/`i` prefix convention for `int` type variables
+
+### Final Function Status:
+- **Γ£à Custom Name**: CheckActiveSkillStateBits
+- **Γ£à Function Prototype**: `int __d2regcall CheckActiveSkillStateBits(uint *pBitMask)`  
+- **Γ£à Calling Convention**: `__d2regcall`
+- **Γ£à Plate Comment**: Complete with Algorithm, Parameters, Returns, and Special Cases sections
+- **Γ£à Variable Types**: All properly typed (no undefined variables)
+- **Γ£à Hungarian Notation**: All variables follow correct naming conventions
+- **Γ£à Completeness Score**: **100.0/100** ≡ƒÄ»
+
+### Function Summary:
+This function is a thin wrapper around `CheckSkillStateBitsMatch` that:
+- Loads the global data table registry from address `0x6fde9e1c`
+- Accesses the skill data table at offset `0x154`
+- Compares provided bit mask against active skill state bits
+- Returns 1 if match found, 0 otherwise
+- Uses non-standard register passing (EDX) despite `__d2regcall` convention
+
+The function is now fully documented and ready for analysis or further development work!

@@ -1,0 +1,40 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function Name:** `MapPixelToColorPalette`  
+**Address:** `0x6fad5c70`  
+**Completeness Score:** **100.0/100** Γ£à
+
+### Documentation Summary:
+
+**Γ£à Function Renamed:** `FUN_6fad5c70` ΓåÆ `MapPixelToColorPalette`
+
+**Γ£à Complete Function Prototype:** 
+```c
+void __fastcall MapPixelToColorPalette(int nPixelX, int nPixelY, byte* pbRed, byte* pbGreen, byte* pbBlue, byte* pbAlpha)
+```
+
+**Γ£à All Variables Properly Typed & Renamed:**
+- `nPixelX`, `nPixelY`: Input pixel coordinates (Hungarian: `n` for int)
+- `pbRed`, `pbGreen`, `pbBlue`, `pbAlpha`: Output byte pointers (Hungarian: `pb` for byte*)  
+- `nGridX`, `nGridY`: Grid coordinates (Hungarian: `n` for int)
+- `nPaletteIndex`: Calculated palette index (Hungarian: `n` for int)
+
+**Γ£à Comprehensive Plate Comment:** Created with all required sections:
+- Algorithm with numbered steps (1-8)
+- Parameters with types and descriptions
+- Returns section explaining void with output pointers
+- Special Cases for clamping and color mode
+- Magic Numbers reference (0x03, 0x2F, 0x30)
+- Structure Layout table for ColorPaletteEntry
+
+**Γ£à Complete Inline Documentation:** Added 10 decompiler comments explaining:
+- Algorithm step references at key code points
+- Grid coordinate conversion logic
+- Palette index calculation 
+- Color component retrieval with mode checking
+- Bounds validation and clamping
+
+### Function Purpose:
+This function maps 2D pixel coordinates to RGBA color values from a 48x48 grid-based color palette. It converts pixel coordinates to grid space (divide by 8), clamps to valid ranges, calculates the palette index, and retrieves color components. The Red component is always returned, while Green/Blue/Alpha are only returned if a global color mode flag is enabled.
+
+The function successfully handles coordinate validation, array bounds checking, and conditional color component retrieval, making it suitable for efficient pixel-to-color mapping in a rendering pipeline.

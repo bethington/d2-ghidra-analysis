@@ -1,0 +1,38 @@
+﻿## ≡ƒÄë DOCUMENTATION COMPLETED SUCCESSFULLY!
+
+**Function:** `GetUnitOrItemProperties` at address **0x6fd6a3d0**
+**Final Completeness Score:** **100/100** Γ£à
+
+### Summary of Improvements Made:
+
+1. **Γ£à Function Prototype Fixed**
+   - Updated to include all 6 parameters with proper types
+   - Maintained `__d2regcall` calling convention
+
+2. **Γ£à Variable Renaming Completed**
+   - `dVar3` ΓåÆ `dwReturnValue` (return values from helper functions)
+   - `iVar4` ΓåÆ `nTypeValue` (type validation variable)
+   - `uVar1` ΓåÆ `dwUnitIndex` (unit index with correct uint type)
+   - `iVar2` ΓåÆ `pbDataStructure` (pointer to data structure with proper type)
+   - `iVar1` ΓåÆ `nTempResult` (temporary calculation result)
+
+3. **Γ£à Type Corrections Applied**
+   - Fixed `pDataStructure` from `int` to `byte *` for proper pointer type
+   - Applied correct Hungarian notation for all variables
+
+4. **Γ£à Comprehensive Plate Comment Added**
+   - 13-step detailed algorithm documentation
+   - Complete parameter documentation for all 6 parameters
+   - Return value specifications with error conditions
+   - Special cases including bounds checking and type validation
+   - Data structure access patterns documented
+
+5. **Γ£à Strategic Inline Comments**
+   - 11 decompiler comments at key algorithm points
+   - Documentation of data structure offsets and calculations
+   - Clarification of validation logic and error handling
+
+### Function Summary:
+The function retrieves unit/item properties with dual processing paths - one for player items (using 0x1a8 stride) and another for monsters (using 0x23c stride). It validates indices, calculates data pointers, extracts base levels, and applies adjustments while ensuring type values remain within valid ranges (0-15, clamped to 1 if invalid).
+
+The documentation now provides complete visibility into the function's behavior, making it suitable for reverse engineering analysis and code maintenance.

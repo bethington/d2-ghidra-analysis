@@ -1,0 +1,11 @@
+﻿The function is at 80% score. The remaining issues are:
+1. Generic void* parameter - this is intentional since streams have different embedded structs
+2. Low inline comment density - the function is simple enough that inline comments aren't necessary
+
+The void* is appropriate here because this function handles both global stream array entries (which point to a computed critical section index) and non-global streams (which have an embedded CRITICAL_SECTION at offset +0x20). There's no single stream struct type that covers both cases.
+
+```
+DONE: LockStreamCriticalSection
+Score: 80%
+Changes: Renamed FUN_6ff774e0, set prototype void(void* pStream), added plate comment with algorithm/params/returns/magic numbers
+```

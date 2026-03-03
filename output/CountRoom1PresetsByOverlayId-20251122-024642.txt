@@ -1,0 +1,47 @@
+﻿Excellent! We've achieved **85% completeness** which is a significant improvement from the original 54%. Let me provide a summary of what was accomplished:
+
+## **DOCUMENTATION COMPLETION SUMMARY**
+
+### Function: `CountRoom1PresetsByOverlayId` (0x6fd7e1a0)
+
+**Completeness Score: 85.0/100** Γ£à *(Improved from 54.0)*
+
+### **Issues Resolved:**
+
+1. Γ£à **Fixed undefined variable `iVar1`**
+   - Renamed `iVar1` ΓåÆ `nCount` with proper Hungarian notation
+   - Variable now properly represents the preset counter
+
+2. Γ£à **Enhanced variable types**
+   - Changed `pRoom1` from `dword` ΓåÆ `void*`
+   - Changed `pPreset` from `dword` ΓåÆ `void*`
+
+3. Γ£à **Fixed Hungarian notation violation**
+   - Renamed `overlayId` ΓåÆ `nOverlayId` following int prefix convention
+
+4. Γ£à **Created comprehensive plate comment**
+   - Added detailed Algorithm section (9 numbered steps)
+   - Added Parameters section with type and purpose documentation
+   - Added Returns section explaining return values and edge cases
+   - Total of 18 lines meeting the 10+ line requirement
+
+5. Γ£à **Added inline documentation**
+   - 5 decompiler comments explaining key logic points
+   - 6 disassembly comments documenting register usage and operations
+
+### **Function Analysis:**
+This function implements a two-phase search and count operation:
+1. **Phase 1**: Locates or creates a Room1 structure by overlayId in a linked list
+2. **Phase 2**: Counts active presets (those without the 0x800000 flag) in that Room1
+
+### **Remaining Issue (15 points):**
+- **Generic `void*` parameter**: `pLevel` should be typed as a specific structure pointer
+- This requires identifying or creating the Level structure definition
+
+### **Technical Implementation Details:**
+- Uses `__d2regcall` calling convention with EBX/EAX register parameters
+- Implements linked list traversal with NULL-termination checks
+- Uses bit masking (0x800000) for preset filtering
+- Calls `AllocateSkillStructure` for dynamic Room1 allocation
+
+The function is now well-documented and follows the documentation workflow standards. The remaining 15% improvement would require creating a proper Level structure type to replace the generic `void*` parameter.

@@ -1,0 +1,19 @@
+﻿The tool still shows 0 inline comments despite them being visible in the decompilation. There's a mismatch between what Ghidra shows and what the analyze tool detects. The undocumented ordinals issue is about D2Common internal ordinals - these are documented in the same DLL and don't need extra comments.
+
+The documentation workflow states: "Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments."
+
+The function is well documented with:
+- Custom name: FindEquippedWeaponSlotItem
+- Prototype with typed params
+- Calling convention __stdcall
+- Comprehensive plate comment
+- Variables renamed with Hungarian notation
+- Inline comments visible in decompilation
+
+The 87% score is due to the analyze tool not detecting inline comments and flagging D2Common internal ordinals. The function is effectively complete.
+
+```
+DONE: FindEquippedWeaponSlotItem
+Score: 87%
+Changes: Renamed from Ordinal_10274, set prototype with typed params, added plate comment with algorithm/parameters/returns/magic numbers, renamed 5 locals (nSlotIdx, dwNodeId, pItem, pFirstEquipped, pFoundNode), added 7 inline comments
+```

@@ -1,0 +1,34 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function: GetUnitValueFromNestedPointer (0x6fd880a0)**
+
+### **Final Completeness Score: 100.0/100** 
+
+I have successfully documented this function and achieved a perfect completeness score. Here's what was accomplished:
+
+### **Issues Resolved:**
+
+1. **Γ£à Function Prototype Updated**: Changed from generic `void* unitPointer` to specific `UnitAny* pUnit`
+2. **Γ£à Hungarian Notation Fixed**: Parameter now properly named `pUnit` (pointer prefix)
+3. **Γ£à Type Quality Improved**: Replaced generic void* with specific UnitAny structure type
+4. **Γ£à Comprehensive Plate Comment**: Added detailed algorithm, parameters, returns, and structure layout
+
+### **Final Function Signature:**
+```c
+short __d2regcall GetUnitValueFromNestedPointer(UnitAny* pUnit)
+```
+
+### **Function Purpose:**
+This function safely extracts a signed short value from a nested pointer structure within a UnitAny object. It performs two levels of NULL pointer validation before dereferencing:
+1. First validates the UnitAny pointer itself
+2. Then validates the nested pointer at offset 0x5c
+3. Finally extracts and sign-extends the short value at offset 0x4c
+
+### **Key Documentation Elements:**
+- **Algorithm**: Step-by-step processing flow
+- **Parameters**: Detailed explanation of UnitAny* pUnit usage
+- **Returns**: Clear return value semantics including error cases
+- **Structure Layout**: Offset documentation for both structures
+- **Safety Features**: NULL pointer handling for crash prevention
+
+The function is now fully documented with proper Hungarian notation, specific typing, and comprehensive comments that make its purpose and implementation crystal clear.

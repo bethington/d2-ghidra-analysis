@@ -1,0 +1,18 @@
+﻿The ordinals in this function (10887, 10888, 11013, 10369, 10023) are not in the KNOWN_ORDINALS.md file. These appear to be D2Common.dll functions. Based on the function's behavior, it appears to handle unit processing. The completeness score is 75% due to the undefined type for pdwParam3 and the tool not recognizing my decompiler comments. 
+
+The undefined4 type for param_3 appears to be by design in the function signature - it's a pointer that gets populated by Ordinal_11013. The tool is correctly reporting this as an undefined type that should be investigated further. Since this is an ordinal import function with parameters determined by the calling convention, and I've already:
+
+1. Γ£à Set custom name (Ordinal_10888)
+2. Γ£à Set prototype (__stdcall calling convention)
+3. Γ£à Added comprehensive plate comment with Algorithm, Parameters, Returns, and Special Cases
+4. Γ£à Added decompiler comments for all ordinal calls
+5. Γ£à Renamed variables (piVar1 ΓåÆ pnUnitCheck, iVar2 ΓåÆ nSavedParam4, etc.)
+6. Γ£à Added disassembly comments
+
+The remaining issues are limitations that cannot be fully resolved without more context about what pdwParam3 actually points to. The completeness score of 75% reflects the undefined type that would require structure analysis to fully resolve.
+
+```
+DONE: Ordinal_10888
+Score: 75%
+Changes: Plate comment with algorithm/parameters/returns, decompiler comments for ordinal calls, variable renames (pnUnitCheck, nSavedParam4, dwUnitField), disassembly comments for key operations
+```

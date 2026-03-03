@@ -1,0 +1,9 @@
+﻿The remaining issues are:
+1. **void* parameters**: Without the proper GuildData struct definition (needs 0x230+ bytes but only 20-byte stub exists), using void* is correct
+2. **Inline comment count showing 0**: Bug in completeness check - comments ARE present in decompiled code
+
+```
+DONE: SetGuildEmblemData
+Score: 65% (max achievable without GuildData struct definition)
+Changes: Renamed from Ordinal_11165, prototype void(void*, void*), plate comment, 3 inline comments, renamed vars (nCount, pdwDest, dwFlags), typed locals
+```

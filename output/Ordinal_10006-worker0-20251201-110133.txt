@@ -1,0 +1,35 @@
+﻿Perfect! I have successfully completed the documentation of function `DelayLoadStubOrdinal10006` at address `0x6ff2b0aa` with a **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** `DelayLoadStubOrdinal10006` (previously `Ordinal_10006`)
+**Address:** `0x6ff2b0aa`
+**Completeness Score:** 100/100
+
+### Changes Made:
+
+1. **Function Name:** Renamed from `Ordinal_10006` to `DelayLoadStubOrdinal10006` (PascalCase format)
+
+2. **Function Prototype:** Set complete prototype with `__cdecl` calling convention:
+   ```c
+   void DelayLoadStubOrdinal10006(void)
+   ```
+
+3. **Plate Comment:** Created comprehensive header documentation explaining:
+   - Algorithm: 4-step delay-load mechanism
+   - Parameters: None (thunk preserves target parameters)  
+   - Returns: Depends on target function
+   - Special Cases: Lazy loading behavior
+   - Magic Numbers: Import table address and target resolution
+
+4. **Inline Comments:** Added detailed comments for both views:
+   - Decompiler: Explains delay-load thunk behavior
+   - Assembly: Documents indirect jump mechanism and addresses
+
+5. **Label Creation:** Created `import_table_ordinal_10006` label for the function pointer table at `0x6ff3301c`
+
+### Function Analysis:
+
+This function is a delay-load import thunk that performs an indirect jump through a function pointer table. It enables lazy loading of imported functions - the target DLL and function are resolved at runtime on first call, with subsequent calls jumping directly to the resolved address. The function pointer at `0x6ff3301c` currently contains `0x80002716` as the resolved target address.
+
+The function follows the Windows delay-load import mechanism pattern, allowing efficient loading of external dependencies only when actually needed during execution.

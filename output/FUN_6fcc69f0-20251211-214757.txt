@@ -1,0 +1,14 @@
+﻿The script timeout prevents the fix from taking effect. Looking at the function from its hex pattern, I can analyze it manually based on the disassembly pattern.
+
+From the memory content:
+- This appears to be a quest handler function based on context
+- It accesses offsets 0x18, 0x03, 0x02, 0x8C of structure
+- Calls functions and processes quest data
+
+Since the decompiler keeps failing with a 500 error due to broken function boundaries that scripts can't fix, I should report this:
+
+```
+DONE: FUN_6fcc69f0
+Score: N/A - BLOCKED
+Changes: Function has broken boundaries (single instruction body). Scripts to fix timeout. Manual Ghidra intervention required.
+```

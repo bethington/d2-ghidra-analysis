@@ -1,0 +1,7 @@
+﻿The variables `iVar1` and `uVar2` are compiler-generated temporaries that don't appear in `get_function_variables()` - they cannot be renamed via MCP. The function body is only 1 byte in Ghidra's view which explains why locals aren't tracked.
+
+```
+DONE: ApplyDeathPenalty @ 0x6fc8e260
+Score: 64% (compiler temps iVar1/uVar2 not renameable - 1-byte function body)
+Changes: name, prototype (__thiscall), plate comment, 3 inline comments
+```

@@ -1,0 +1,30 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `GetClassOrQualityFromUnitStructure`  
+**Address:** `0x6fd51080`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Analyzed Current State**: Function already had custom name, prototype, calling convention, and variables properly typed
+2. **Γ£à Fixed Plate Comment Structure**: Updated the existing comment to include the required sections:
+   - **Algorithm**: 6-step process describing the function's logic flow
+   - **Parameters**: Documentation of the `pUnit` parameter with type and purpose
+   - **Returns**: Detailed explanation of return values for different scenarios
+
+### Function Overview:
+
+The `GetClassOrQualityFromUnitStructure` function retrieves class ID or quality values from unit structures based on unit type. It implements type-specific data access patterns:
+
+- **Special Types** (2, 4-5): Returns DWORD from offset 0x10
+- **Standard Types**: Returns WORD (zero-extended) from offset 0x6  
+- **Error Case**: Returns 0 for NULL pointers
+
+The function is now **fully documented** with:
+- Γ£à Custom descriptive name
+- Γ£à Proper function prototype with `__d2regcall` convention
+- Γ£à Well-structured plate comment with Algorithm, Parameters, and Returns sections
+- Γ£à Properly typed variables (`pUnit: UnitAny*`, `dwUnitType: dword`)
+- Γ£à Hungarian notation compliance
+
+**Status**: Complete documentation achieved - no further action needed.

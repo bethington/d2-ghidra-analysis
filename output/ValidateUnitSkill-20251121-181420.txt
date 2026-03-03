@@ -1,0 +1,30 @@
+﻿## Γ£à DOCUMENTATION COMPLETED - ValidateUnitSkill Function
+
+**Function successfully documented with 100/100 completeness score!**
+
+### Summary of Changes Made:
+
+1. **Fixed Hungarian Notation Violations:**
+   - `unitPtr` ΓåÆ `pUnitAny` (UnitAny* pointer with proper `p` prefix)
+   - `isValidSkill` ΓåÆ `dwIsValidSkill` (dword with proper `dw` prefix)  
+   - `skillId` ΓåÆ `dwSkillId` (dword with proper `dw` prefix)
+
+2. **Updated Plate Comment:**
+   - Corrected parameter name from `unitPtr` to `pUnitAny` in the documentation
+
+### Final Function State:
+
+**Function Name:** `ValidateUnitSkill`
+**Address:** `0x6fd741d0`
+**Signature:** `dword __d2regcall ValidateUnitSkill(UnitAny * pUnitAny)`
+**Completeness Score:** **100.0/100** Γ£à
+
+### Key Function Details:
+
+- **Purpose:** Validates whether a unit has a valid skill that meets all criteria
+- **Algorithm:** Checks null pointer, monster type flags, and validates skill ID through `IsSkillDataValid()`
+- **Parameters:** `pUnitAny` - Pointer to UnitAny structure containing unit data
+- **Returns:** `dword` - 1 if valid, 0 if invalid
+- **Special Logic:** Handles monster units (type 4) with special mode flag 0x1000
+
+The function is now fully documented following the FUNCTION_DOC_WORKFLOW_V2.md standards with proper Hungarian notation, complete plate comment, and 100% completeness score achieved.

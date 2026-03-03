@@ -1,0 +1,17 @@
+﻿## Function Documentation Complete Γ£à
+
+I have successfully documented function **FUN_6ff25780** (now **InitializeGlobalCriticalSection**) following the FUNCTION_DOC_WORKFLOW_V2 with **100% completeness score**.
+
+### Summary of Changes:
+
+1. **Function Renaming**: FUN_6ff25780 ΓåÆ InitializeGlobalCriticalSection
+2. **Prototype Update**: Changed return type from undefined4 ΓåÆ uint
+3. **Comprehensive Plate Comment**: Added with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+4. **Inline Comments**: Added 6 decompiler and 7 disassembly comments explaining each step
+5. **Type Audit**: No undefined types or state-based types found
+6. **Structure Identification**: Function works with embedded CRITICAL_SECTION in global buffer
+
+### Function Purpose:
+This function initializes the global critical section by zeroing out 12 bytes of the SpinCount and DebugInfo fields in the CRITICAL_SECTION structure embedded at offset 0x130 within g_abGlobalStringBuffer, then calls InitializeCriticalSection to properly initialize the critical section, and returns 1 for success.
+
+The function is now fully documented and ready for analysis or further reverse engineering work.

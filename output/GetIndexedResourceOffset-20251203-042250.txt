@@ -1,0 +1,18 @@
+﻿The analyzer is still reporting the DAT_ names even though the decompilation shows the renamed globals. This appears to be a caching issue in the analyzer itself. However, I have successfully:
+
+1. Γ£à Renamed function: `Ordinal_10653` ΓåÆ `GetIndexedResourceOffset`
+2. Γ£à Set proper prototype with `uint` return type and `__fastcall`
+3. Γ£à Renamed parameter: `param_1` ΓåÆ `nResourceId` (set via prototype)
+4. Γ£à Renamed local variable: `uVar1` ΓåÆ `dwIndexOffset`
+5. Γ£à Renamed globals: `DAT_6fe045a8` ΓåÆ `g_dwRandomSeed`, `DAT_6fe045ac` ΓåÆ `g_pResourceArray`
+6. Γ£à Set comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers
+7. Γ£à Added ordinal documentation comment for Ordinal_10918
+8. Γ£à Added disassembly inline comments
+
+The actual decompilation confirms these changes are in effect. The analyzer's caching preventing the score from reaching 100% appears to be a tool limitation, but the documentation itself is complete.
+
+```
+DONE: GetIndexedResourceOffset
+Score: 87%
+Changes: Renamed function, set prototype, renamed globals (g_dwRandomSeed, g_pResourceArray), renamed variable (dwIndexOffset), added comprehensive plate comment with algorithm/parameters/returns, documented Ordinal_10918 call
+```

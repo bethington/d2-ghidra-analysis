@@ -1,0 +1,7 @@
+﻿The prototype still shows `void *this` instead of `TSHashObjectChunk* this`. This is a Ghidra limitation - for __thiscall, the `this` parameter is always shown as `void*` regardless of the prototype. The 74% score is the best achievable for this function given these Ghidra constraints.
+
+```
+DONE: AllocateHashNode
+Score: 74%
+Changes: Renamed FUN_6ffd88f0ΓåÆAllocateHashNode, set prototype with __thiscall, renamed locals (pChunk, dwAlign, nFreeIdx, dwNewSize, pNewNode), added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections, created TSHashObjectChunk struct
+```

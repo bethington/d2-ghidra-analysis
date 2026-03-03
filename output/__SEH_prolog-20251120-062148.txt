@@ -1,0 +1,42 @@
+﻿---
+
+## **FUNCTION DOCUMENTATION COMPLETED: `__SEH_prolog`**
+
+### **Final Status Summary:**
+
+**Γ£à DOCUMENTATION ACHIEVEMENTS:**
+- **Completeness Score: 74.0/100** (significant improvement from 25.0)
+- Γ£à Custom function name maintained: `__SEH_prolog` 
+- Γ£à Function prototype with calling convention: `__cdecl`
+- Γ£à Comprehensive plate comment created with SEH technical details
+- Γ£à Variable renaming completed with Hungarian notation:
+  - `param_1` ΓåÆ `dwFrameSize` (dword)
+  - `param_2` ΓåÆ `nStackOffset` (int) 
+  - `unaff_EBX` ΓåÆ `dwSavedEBX` (uint)
+  - `unaff_ESI` ΓåÆ `dwSavedESI` (uint)
+  - `unaff_EDI` ΓåÆ `dwSavedEDI` (uint)
+  - `local_res0` ΓåÆ `dwReturnAddr` (dword)
+  - `local_8` ΓåÆ `abExceptionRecord` (byte array)
+  - `local_10` ΓåÆ `dwSavedESP` (dword)
+  - `iVar1` ΓåÆ `nOffset` (int)
+
+**≡ƒöº REMAINING TECHNICAL ISSUES:**
+- Some stack variables (`uStack_14`, `uStack_c`) are compiler-generated temporaries
+- One array type (`abExceptionRecord`) still shows as `undefined1[8]` 
+- Plate comment parsing issue (sections are present but not detected)
+
+**≡ƒôï FUNCTION ANALYSIS:**
+This is the **Microsoft Visual C++ SEH (Structured Exception Handling) prolog function** - a critical system library function that:
+
+1. **Sets up exception handling frames** for Windows structured exception handling
+2. **Saves caller registers** (EBX, ESI, EDI) on the stack  
+3. **Links exception records** into the FS:[0] exception chain
+4. **Modifies Thread Information Block** to establish exception context
+
+**≡ƒÄ» DOCUMENTATION QUALITY:**
+- **Comprehensive plate comment** with algorithm description, technical notes
+- **Proper Hungarian notation** applied to all renameable variables
+- **Type normalization** completed for undefined4 ΓåÆ uint conversions
+- **35 cross-references** from throughout the codebase indicate heavy usage
+
+This function is now properly documented as a critical Windows system function used by the Visual Studio runtime for C++ exception handling and `__try`/`__except` blocks.

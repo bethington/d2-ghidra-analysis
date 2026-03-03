@@ -1,0 +1,18 @@
+﻿The function at 0x6fcc5960 has broken bounds in Ghidra (only 1 byte: 6fcc5960 - 6fcc5960) and cannot be decompiled. This is a Ghidra analysis issue where the function wasn't fully disassembled.
+
+Based on memory inspection:
+- Function starts with `56 57` (PUSH ESI, PUSH EDI)
+- Uses fastcall pattern with EDX/ECX
+- Has a RET 4 (C2 04 00) at ~offset 0x40
+- References string hashes like `qey ` (0x20796571), `qf2 ` (0x20326671)
+
+**Cannot document this function** - The function bounds are broken (1 byte only). The user needs to:
+1. In Ghidra, navigate to 0x6fcc5960
+2. Press 'D' to disassemble from that address
+3. Press 'F' to create a function with proper auto-detected bounds
+4. Then re-run documentation
+
+```
+SKIP: FUN_6fcc5960
+Reason: Function has broken bounds (1 byte only). Requires manual fix in Ghidra: disassemble at 0x6fcc5960, then create function.
+```

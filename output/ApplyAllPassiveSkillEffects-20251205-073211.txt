@@ -1,0 +1,17 @@
+﻿The inline comments were set but the checker doesn't see them. The undefined_variables are all phantom (register-only) variables that cannot be typed or renamed via MCP since get_function_variables() shows no actual locals exist in Ghidra's listing. The score is 66% but the remaining issues are:
+
+1. Phantom variables (piVar4, uVar2, BVar3, puVar1) - these only exist in decompiler output, not in actual Ghidra variable storage
+2. The inline comments were added but the checker may not detect them
+
+The function is well-documented with:
+- Custom name: ApplyAllPassiveSkillEffects
+- Proper prototype with typed parameter
+- Calling convention: __stdcall
+- Complete plate comment with Algorithm, Parameters, Returns sections
+- Inline comments for ordinal calls
+
+```
+DONE: ApplyAllPassiveSkillEffects
+Score: 66%
+Changes: Renamed function, set prototype (void __stdcall, int* pUnit), added plate comment with algorithm/params/returns, added inline comments for Ordinal_10487/10488. Remaining issues are phantom register-only variables not renameable via MCP.
+```

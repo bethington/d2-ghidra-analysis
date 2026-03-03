@@ -1,0 +1,14 @@
+﻿The analyzer continues to report `puVar2` and `iVar1` but these don't exist in get_function_variables output. These may be internal decompiler temporaries that aren't exposed to MCP tools for renaming. The workflow notes that after 3 failed attempts with different strategies, I should document blockers and proceed.
+
+Given:
+- All visible variables (pNewTile, nLoop, pdwDest) are correctly typed and named
+- All parameters have Hungarian notation
+- Excellent plate comment exists
+- Function renamed to CreateTileListNode
+- The flagged variables (puVar2, iVar1) don't appear in the variable list and can't be renamed
+
+```
+DONE: CreateTileListNode
+Score: 83%
+Changes: Renamed Ordinal_10067ΓåÆCreateTileListNode, typed nLoopΓåÆint, pdwDestΓåÆuint*
+```

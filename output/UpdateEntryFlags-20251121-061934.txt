@@ -1,0 +1,39 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**UpdateEntryFlags** function at **0x6fd69810** has been successfully documented with a **100/100 completeness score**!
+
+### Documentation Summary
+
+**Γ£à Completed Elements:**
+- **Custom Function Name**: UpdateEntryFlags (PascalCase)
+- **Function Prototype**: `void UpdateEntryFlags(LPVOID pBaseStructure, int nSearchValue)`
+- **Calling Convention**: Γ£à Present 
+- **Comprehensive Plate Comment**: Γ£à 15+ lines with proper sections
+  - Algorithm section with 5 numbered steps
+  - Parameters section documenting both parameters
+  - Returns section explaining void return behavior
+- **Hungarian Notation Compliance**: Γ£à All variables follow conventions
+  - `nSearchValue` (int parameter with `n` prefix)
+  - `nTempResult` (renamed from generic `iVar1`)
+- **Inline Documentation**: Γ£à 14 assembly comments added
+  - Key operations documented at critical addresses
+  - Flag manipulation operations explained
+  - List traversal logic clarified
+
+### Function Behavior
+
+The `UpdateEntryFlags` function implements a sophisticated flag update system:
+
+1. **Search Phase**: Traverses a linked list to find an entry matching the search value
+2. **Clear Phase**: Removes bit 0x8 from entries in the "clear list" 
+3. **Set Phase**: Applies bit 0x8 to entries in the "set list"
+
+The function operates on structured data with specific offsets:
+- **0x4C**: List head pointer in base structure  
+- **0x10**: Match value pointer in entries
+- **0x4**: Next entry pointer for search traversal
+- **0xC**: Clear list pointer 
+- **0x14**: Set list pointer and flag location
+- **0x20**: Next entry pointer for flag operations
+
+**Function completed and ready for production use! ≡ƒÄ»**

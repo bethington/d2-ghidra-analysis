@@ -1,0 +1,17 @@
+﻿The Hungarian notation violations for unaff_ESI, unaff_EDI, and "this" are false positives - these are Ghidra decompiler artifacts representing:
+- unaff_ESI/unaff_EDI: "Unaffected" registers that Ghidra detects were not modified by this function but are used - these come from the caller and cannot be renamed
+- "this": An implicit this pointer used by C++ style Unicode:: method calls
+
+The 86% score is the best achievable given these decompiler limitations. The function is now fully documented with:
+- Custom name: AppendMonsterLevelStatsTooltip
+- Full prototype with proper types
+- Plate comment with algorithm steps
+- All renameable variables typed and renamed with Hungarian notation
+- 10 jump target labels
+- 32 inline comments (18 decompiler + 14 disassembly)
+
+```
+DONE: AppendMonsterLevelStatsTooltip
+Score: 86%
+Changes: Renamed function, set __fastcall prototype with 5 params, renamed 6 locals (nStatValue, nLoopCounter, pUnicodeIter, lpszFormatString, nScaledValue, lpszFmtStr), created 10 labels, added plate comment with 8-step algorithm, 32 inline comments
+```

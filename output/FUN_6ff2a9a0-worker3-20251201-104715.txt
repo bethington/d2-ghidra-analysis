@@ -1,0 +1,46 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+**Function: ScrambleCryptoState** at address **0x6ff2a9a0** has been fully documented and achieved a **100% completeness score**.
+
+### Summary of Changes Applied:
+
+**1. Function Identification & Naming:**
+- Renamed from `FUN_6ff2a9a0` to `ScrambleCryptoState`
+- Set proper function prototype: `void ScrambleCryptoState(int nSlotIndex, int nDirectStore, CryptoState * pCryptoState)`
+- Confirmed `__fastcall` calling convention
+
+**2. Structure Creation:**
+- Created `CryptoState` structure (16 bytes) with 4 uint fields: `dwState0`, `dwState1`, `dwState2`, `dwState3`
+- Applied structure type to parameter `pCryptoState`
+
+**3. Variable Type Resolution:**
+- Converted all `undefined4` types to `uint` for crypto state variables
+- Set proper types for all local variables and parameters
+
+**4. Hungarian Notation Implementation:**
+- Renamed all variables with proper Hungarian prefixes:
+  - `nSlotIndex`, `nDirectStore` (int parameters)
+  - `pCryptoState` (structure pointer)
+  - `dwState0`, `dwState1`, `dwState2`, `dwState3` (uint locals)
+  - `dwCurrentIndex`, `dwIndex1`, `dwIndex2` (uint loop variables)
+  - `nLoopVar`, `puTempBuffer` (additional variables)
+
+**5. Control Flow Documentation:**
+- Created descriptive labels for jump targets:
+  - `loop_scramble_direct` (0x6ff2a9da)
+  - `path_local_processing` (0x6ff2aa11)
+  - `loop_scramble_local` (0x6ff2aa2d)
+
+**6. Comprehensive Documentation:**
+- **Plate Comment**: Complete algorithm description with numbered steps, parameter documentation, magic number explanations, and structure layout
+- **Decompiler Comments**: 13 inline comments explaining algorithm steps and code purpose
+- **Disassembly Comments**: 24 assembly-level comments documenting register usage and memory operations
+
+**7. Function Purpose Analysis:**
+This function performs cryptographic state scrambling using bit rotation operations. It supports two modes:
+- **Direct Store Mode**: Writes scrambled data directly to global buffer slot
+- **Local Processing Mode**: Processes data locally then calls `ProcessModularInverseArray`
+
+The function implements a 44-iteration bit rotation algorithm that scrambles 16-bit values in 8-element circular buffers, used as part of the password hashing system (called by `HashPasswordWithSalt`).
+
+All workflow requirements from FUNCTION_DOC_WORKFLOW_V2.md have been fulfilled, achieving 100% documentation completeness.

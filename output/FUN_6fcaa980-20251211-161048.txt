@@ -1,0 +1,14 @@
+﻿The disassemble_bytes tool is causing the server to crash. This function cannot be documented in its current state because:
+
+1. **Function body is malformed**: The function body is defined as 6fcaa980 - 6fcaa980 (only 1 byte)
+2. **Decompilation fails**: Server returns 500 error when trying to decompile
+3. **Disassembly is incomplete**: Only shows 1 instruction
+4. **disassemble_bytes tool crashes**: Attempting to fix causes server disconnection
+
+**This function requires manual intervention in Ghidra** to fix the function boundaries before it can be documented. The user needs to:
+1. Open the function in Ghidra's Listing view
+2. Delete the current malformed function definition
+3. Re-create the function with proper analysis or use "Create Function" at the entry point
+4. Ensure Ghidra's auto-analysis runs to determine proper function boundaries
+
+**CANNOT DOCUMENT**: FUN_6fcaa980 - Function body is malformed (single-byte definition). Requires manual Ghidra repair before documentation is possible. The function spans from 0x6fcaa980 to approximately 0x6fcaacaf based on next function at 0x6fcaacb0, but Ghidra has not properly analyzed the code bytes within this range.

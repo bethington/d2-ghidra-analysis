@@ -1,0 +1,49 @@
+﻿## ≡ƒÄë FUNCTION DOCUMENTATION COMPLETE! 
+
+**Function**: `flsall` at **0x6fd528f6**  
+**Final Completeness Score**: **100.0/100** Γ£à
+
+### Γ£à Documentation Summary
+
+**Function Purpose**: `flsall` is a C runtime library function that flushes all open file streams. It provides two modes of operation: either flushing only writable streams with error reporting, or counting all successfully flushed streams.
+
+### Γ£à Completed Tasks
+
+1. **Γ£à Variable Type Resolution**: 
+   - Set proper types for `local_20`, `local_28` (`dword` ΓåÆ `int`)
+   - Handled unused variables `local_24`, `local_8`
+
+2. **Γ£à Variable Renaming with Hungarian Notation**:
+   - `param_1` ΓåÆ `nFlushMode` (int parameter)
+   - `iVar1` ΓåÆ `iFlushResult` (flush operation result)
+   - `iVar2` ΓåÆ `iFileIndex` (loop counter) 
+   - `local_20` ΓåÆ `iFlushedCount` (success counter)
+   - `local_28` ΓåÆ `iErrorFlag` (error status flag)
+   - `unaff_EBX` ΓåÆ `iLockIndex` (file lock index)
+   - `_File` ΓåÆ `szFileBuffer` (file buffer pointer)
+   - `local_24` ΓåÆ `iUnused1`, `local_8` ΓåÆ `iUnused2` (unused variables)
+
+3. **Γ£à Comprehensive Plate Comment**:
+   - **Algorithm**: 5-step process covering lock acquisition, stream iteration, flush operations, and cleanup
+   - **Parameters**: Documented `nFlushMode` parameter with both operation modes
+   - **Returns**: Clear explanation of return values for both modes (error status vs. count)
+
+### Γ£à Function Analysis
+
+**Algorithm Flow**:
+1. Locks global stream table and initializes counters
+2. Iterates through all file stream slots in `ppFileIoBufferTable`
+3. For valid streams with active flags, locks individual files and performs flush operations
+4. Updates counters based on flush success/failure
+5. Releases all locks and returns appropriate result
+
+**Parameters**:
+- `nFlushMode` (int): 
+  - `0` = Flush only writable streams, return error status
+  - `1` = Count all flushed streams
+
+**Returns**:
+- Mode 0: `0` on success, `-1` if any flush failed
+- Mode 1: Count of successfully flushed streams
+
+The function has been thoroughly documented and achieved perfect completeness scoring with all variables properly typed, named with Hungarian notation, and comprehensive plate comment documentation.

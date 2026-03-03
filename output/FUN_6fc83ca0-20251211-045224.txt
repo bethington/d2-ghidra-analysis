@@ -1,0 +1,18 @@
+﻿There are multiple truncated functions in this area. The function `FUN_6fc83ca0` cannot be properly documented because:
+
+1. **It's truncated** - Body spans only 1 byte (6fc83ca0 - 6fc83ca0)
+2. **No cross-references** - Nothing calls this function
+3. **Decompilation fails** - Returns 500 error
+4. **Script execution fails** - Cannot recreate the function via MCP
+
+This function requires manual intervention in Ghidra:
+1. Navigate to 0x6fc83ca0 in Ghidra
+2. Press 'D' to disassemble 
+3. Press 'F' to create a function
+4. Or run the script `FixFun6fc83ca0.java` from Ghidra's Script Manager
+
+```
+BLOCKED: FUN_6fc83ca0
+Reason: Truncated function (1 byte body), decompilation fails
+Action Required: Manually recreate function in Ghidra at 0x6fc83ca0
+```

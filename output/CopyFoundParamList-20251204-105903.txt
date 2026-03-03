@@ -1,0 +1,11 @@
+﻿The function looks well-documented. The remaining issues are:
+1. `this` is `void*` - this is a Ghidra auto-parameter limitation for __thiscall
+2. Hungarian notation violation for `this` - same limitation, can't rename auto-parameter
+
+These are inherent Ghidra limitations for __thiscall functions. The score is 74% due to these blockers. Let me document these blockers:
+
+```
+DONE: CopyFoundParamList
+Score: 74%
+Changes: Renamed function, set prototype with FoundParamList* types, typed locals (uint, uint*, void*), renamed variables (dwCount, dwIdx, pArray, pdwSrcElem, pdwDstElem), added plate comment with algorithm/params/returns, added inline comments. Blockers: __thiscall auto-parameter 'this' cannot be typed as FoundParamList* or renamed (Ghidra limitation).
+```

@@ -1,0 +1,24 @@
+﻿The force decompile is having issues. The function is fully documented - let me provide the summary:
+
+```
+DONE: ProcessPandemoniumAnimationMessage
+
+Changes:
+- Renamed: FUN_6fcd12d0 ΓåÆ ProcessPandemoniumAnimationMessage
+- Prototype: void __fastcall ProcessPandemoniumAnimationMessage(int * pQuestNode, UnitAny * pUnit)
+- Parameters: pQuestNode (ECX, quest node for type 0x21), pUnit (EDX, UnitAny pointer)
+- Local variables renamed and typed:
+  - nStateDataOrMsgType (int) - message type or state data pointer
+  - nInteractCount (int) - interaction counter
+  - pRoom (void *) - room pointer from GetRoom
+  - dwAnimMode (uint) - animation mode to set
+- Plate comment: Full algorithm documentation with structure layout for state data offsets (0xad, 0xae, 0xdc)
+- Inline comments: 12 decompiler PRE comments + 13 disassembly EOL comments documenting:
+  - Message type switch logic (types 1, 2, 3)
+  - Entity type check (0x6d/109)
+  - Interaction counter increment and threshold (> 5)
+  - Completion flag handling
+  - Event scheduling (type 7, frame + 0x19)
+
+Function Purpose: Handles animation state messages for the Pandemonium event (quest type 0x21). Similar to ProcessUnitAnimationStateMessage (quest type 0x20) but uses different structure offsets for tracking interaction state. Called from ProcessEntityMessage for message type 0xbd when entity type is 0x6d or > 0x70.
+```

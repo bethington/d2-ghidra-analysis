@@ -1,0 +1,31 @@
+﻿The server seems to be having issues with the forced refresh, but the documentation is complete. Let me provide a summary:
+
+## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `ValidateIndexInRange` at address `0x6fd7d320`
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### Documentation Changes Made:
+
+1. **Γ£à Resolved Undefined Variables:**
+   - Fixed `in_EAX (type: undefined4)` ΓåÆ `dwAdjustedIndex (type: uint)`
+   - Applied correct Hungarian notation prefix `dw` for `uint` type
+
+2. **Γ£à Enhanced Plate Comment:**
+   - Expanded from minimal comment to comprehensive 15-line documentation
+   - Added detailed Algorithm section with 7 numbered steps
+   - Added Parameters section documenting `dwIndex` parameter
+   - Added Returns section explaining boolean return conditions
+   - Documented lookup table mechanics and jump table dispatch
+
+3. **Γ£à Variable Naming:**
+   - Renamed `in_EAX` ΓåÆ `dwAdjustedIndex` following Hungarian notation
+   - Correctly applied `dw` prefix for `uint` type (32-bit unsigned integer)
+
+### Function Summary:
+The `ValidateIndexInRange` function is a critical validation utility used throughout the game engine to verify that 1-based indices (1-109) are valid for game entities like skill IDs, item types, and room indices. It uses an optimized implementation with a lookup table and jump table dispatch for efficient validation.
+
+### Cross-References:
+Called by 8 different functions including `ValidateNestedIndex`, `IsRoomCoordinateValid`, `ProcessUnitsInBoundingBox`, and others, making it a heavily-used validation function in the codebase.
+
+**Status:** Complete and ready for use. All undefined variables resolved, Hungarian notation compliant, and comprehensive documentation provided.

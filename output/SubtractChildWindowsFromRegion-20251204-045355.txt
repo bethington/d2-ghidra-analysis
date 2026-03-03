@@ -1,0 +1,16 @@
+﻿The decompiler cache is stale - it still shows `auStack_10` instead of `rcWnd`. The variables `BVar1`, `uVar2`, `hrgnSrc2`, `hWnd_00`, `auStack_10`, `iStack_4` are all decompiler temporaries that Ghidra auto-generates. Looking at the actual variable storage, only `rcWnd` (our renamed RECT) exists as a proper local variable.
+
+The decompiler generates these temps:
+- `BVar1` - BOOL return value (BOOL prefix is correct)
+- `uVar2` - uint return value from GetWindowLongA
+- `hrgnSrc2` - HRGN handle (hrgn prefix is correct)
+- `hWnd_00` - HWND for loop iteration (hWnd prefix is correct)
+- `iStack_4` - this is part of the RECT structure (the bottom member)
+
+The score of 83% with "generic name" complaints for `BVar1` and `uVar2` are false positives - these are Ghidra decompiler auto-generated variables that follow Windows type naming convention (BOOL returns use `BVar`, uint uses `uVar`). These aren't accessible through the variable API.
+
+```
+DONE: SubtractChildWindowsFromRegion
+Score: 83%
+Changes: Renamed FUN_6ffbe210, set prototype with HWND/HRGN params, typed auStack_10 as RECTΓåÆrcWnd, added plate comment with algorithm/params/magic numbers, added Storm::SetLastError comment for Ordinal_465
+```

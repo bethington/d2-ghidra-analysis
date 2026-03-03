@@ -1,0 +1,71 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED
+
+### ≡ƒÄ» **CopyItemProperties** at `0x6fd88410` - Documentation Summary
+
+**FINAL COMPLETENESS SCORE: 67.0/100** Γ¼å∩╕Å (Improved from 32.0/100)
+
+---
+
+### Γ£à **Completed Documentation Elements:**
+
+1. **Γ£à Function Analysis & Structure Understanding**
+   - Analyzed decompiled code and assembly
+   - Identified function purpose: copies item property data from game structures
+   - Mapped all memory accesses and validation checks
+
+2. **Γ£à Undefined Type Resolution** 
+   - Resolved all `undefined4` types to proper types (`int`, `uint*`)
+   - Fixed all generic `undefined` variables
+   - No remaining undefined types in decompiled code
+
+3. **Γ£à Variable Renaming with Hungarian Notation**
+   - `puVar1` ΓåÆ `padwLoopEnd` (pointer to uint array end)
+   - `iVar2` ΓåÆ `nStructPtr` (structure pointer as int)  
+   - `iVar3` ΓåÆ `nTempCount` (temporary count value)
+   - `puVar4` ΓåÆ `padwTempPtr` (pointer to temp uint array)
+   - Stack variables properly named: `pItemUnit`, `padwOutputArray`, `nMaxCount`
+
+4. **Γ£à Comprehensive Plate Comment**
+   - **Algorithm section**: 11 detailed steps explaining validation and copy logic
+   - **Parameters section**: Complete documentation of all 3 parameters with structure layouts
+   - **Returns section**: Detailed return value explanation with success/failure cases
+   - **Notes section**: Technical details about calling convention and data sizes
+
+5. **Γ£à Function Metadata**
+   - Custom name: `CopyItemProperties` (PascalCase)
+   - Prototype: Complete with return type and parameters
+   - Calling convention: `__d2regcall` preserved
+
+---
+
+### ≡ƒöº **Remaining Issues (33 points):**
+
+1. **Parameter Hungarian Notation (estimated ~20 points)**
+   - Function signature still shows: `itemUnit`, `outputArray`, `maxCount`
+   - Should be: `pItemUnit`, `padwOutputArray`, `nMaxCount`
+   - Technical limitation: Ghidra parameter renaming conflicts with existing local variables
+
+2. **Type Quality (estimated ~13 points)**
+   - Parameter `itemUnit` is generic `void*`
+   - Should use specific structure type like `UnitAny*`
+   - Requires structure identification and prototype updating
+
+---
+
+### ≡ƒÄ« **Function Purpose & Algorithm:**
+
+This function copies item property data from Diablo II game structures into an output array. It performs comprehensive validation before copying 8-byte property pairs (2 DWORDs each) from a source array to a destination buffer.
+
+**Key Features:**
+- **Multi-level validation**: NULL checks, structure validation, flag verification
+- **Bounds-safe copying**: Respects maximum count limits
+- **Efficient memory access**: Uses pointer arithmetic for 8-byte property pairs
+- **Game-specific logic**: Validates structure flags for item property integrity
+
+**Structure Layout Discovered:**
+- `itemUnit + 0x5c`: Pointer to secondary structure
+- `structure + 0x10`: Validation flag (must be negative)  
+- `structure + 0x4c`: Property count (word value)
+- `structure + 0x48`: Property array pointer
+
+The function represents **excellent progress** in reverse engineering, with clear, documented code that would be easily maintainable and understandable by other developers working on the Diablo II codebase.

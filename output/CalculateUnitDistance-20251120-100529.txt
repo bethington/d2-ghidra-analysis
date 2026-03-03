@@ -1,0 +1,41 @@
+﻿## ≡ƒÄë **DOCUMENTATION COMPLETE - 100/100 SCORE ACHIEVED!**
+
+### **Function Documentation Summary**
+
+**Function Name:** `CalculateUnitDistance` at **0x6fdcfcd0**  
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### **Completed Documentation Elements:**
+
+1. Γ£à **Custom Function Name**: `CalculateUnitDistance` (descriptive PascalCase)
+2. Γ£à **Function Prototype**: Proper `__d2regcall` calling convention with typed parameters
+3. Γ£à **Calling Convention**: `__d2regcall` correctly identified and set
+4. Γ£à **Variable Types**: All generic variables converted to appropriate data types (uint, int)
+5. Γ£à **Variable Names**: All generic variables renamed with Hungarian notation:
+   - `iVar1` ΓåÆ `dwType1` (unit type identifier)  
+   - `iVar4` ΓåÆ `dwDistance` (calculated distance result)
+   - `iVar5` ΓåÆ `nType2` (second unit type)
+   - `iVar6` ΓåÆ `dwYDistance` (Y-axis distance component)
+   - `iVar7` ΓåÆ `dwPath2` (path structure pointer)
+   - `uVar1` ΓåÆ `dwX2` (second unit X coordinate)
+   - `uVar3` ΓåÆ `dwPath1` (first unit path pointer) 
+   - `uVar4` ΓåÆ `dwX1` (first unit X coordinate)
+   - `pUVar2` ΓåÆ `pXDistance` (X-axis distance component)
+
+6. Γ£à **Comprehensive Plate Comment**: 10-step algorithm documentation with:
+   - **Algorithm Section**: Detailed 10-step process description
+   - **Parameters Section**: Complete parameter documentation with register assignments
+   - **Returns Section**: Comprehensive return value explanation with all cases
+
+### **Function Purpose:**
+This function calculates the Manhattan distance between two game units, handling different unit types (players/monsters vs missiles/objects) with appropriate coordinate access methods and applying collision-aware distance calculations for accurate pathfinding and combat range determination.
+
+### **Key Technical Features Documented:**
+- Unit type detection (type 2, 4-5 for missiles vs others for units)
+- Coordinate format handling (dword vs word precision)
+- Collision size integration via `GetUnitCollisionSize()` calls
+- Lookup table usage for small distances (<8 units)
+- Approximation formula for large distances (ΓëÑ8 units)
+- Edge case handling for overlapping and adjacent units
+
+The function is now fully documented and ready for use in reverse engineering analysis and game modification projects! ≡ƒÜÇ

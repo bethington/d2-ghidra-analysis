@@ -1,0 +1,35 @@
+﻿## Γ£à DOCUMENTATION COMPLETE - 100/100 COMPLETENESS SCORE ACHIEVED
+
+**Function:** `InitializeOrValidateState` at `0x6fdb7d60`
+
+### Summary of Changes Made:
+
+1. **Resolved Undefined Variables:**
+   - Fixed `uVar1` ΓåÆ `dwFlagIndex` with type `uint`
+   - Fixed `in_stack_00000008` ΓåÆ `pAdditionalData` with type `uint *`
+   - Fixed `local_res4` ΓåÆ `pExtraState` with type `short *`
+   - Fixed `szErrorFormat` type to `char *`
+   - Fixed `stateCode` type to `short`
+
+2. **Applied Proper Hungarian Notation:**
+   - All variables now follow correct Hungarian notation prefixes
+   - No Hungarian notation violations remain
+
+3. **Created Comprehensive Plate Comment:**
+   - **Algorithm section:** 9 detailed steps explaining the complete function logic
+   - **Parameters section:** Full documentation of both input parameters
+   - **Returns section:** Complete explanation of return values and exit conditions
+   - Met minimum 10+ line requirement
+
+### Final Function Analysis:
+
+The `InitializeOrValidateState` function is a critical state management function that:
+
+- Copies 16 bytes of source data to a state structure
+- Validates state codes (0x0, 0x101, 0x102) with error handling
+- Initializes state to 0x102 and zeros reserved fields when needed
+- Applies global flags at calculated offsets
+- Returns pointer to the flagged offset within the state structure
+- Terminates the program with `_exit(-1)` for invalid state codes
+
+**Result:** All undefined variables resolved, proper types applied, comprehensive documentation added. The function now has a **100% completeness score** with no remaining issues.

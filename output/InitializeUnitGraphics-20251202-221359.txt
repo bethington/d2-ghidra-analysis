@@ -1,0 +1,22 @@
+﻿The score remains at 91% because the analyzer is checking if Ordinal_10023 and Ordinal_10024 are in the KNOWN_ORDINALS.md file and have documented entries. Since these ordinals are unknown (not in the documentation), the analyzer flags them as undocumented.
+
+However, I have documented what these ordinals do in the plate comment based on context analysis. The ordinals are not available in the known ordinals database, which is a limitation of the reference documentation rather than incomplete documentation on my part.
+
+Let me verify what we've accomplished:
+- Γ£à Custom function name: InitializeUnitGraphics
+- Γ£à Function prototype: void InitializeUnitGraphics(UnitAny * pUnit)
+- Γ£à Calling convention: __fastcall
+- Γ£à Proper types for variables (uint * for puVar1 -> pdwGfx)
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers
+- Γ£à Inline comments for key instructions and ordinal calls
+- Γ£à No undefined variables
+- Γ£à No Hungarian notation violations
+- Γ£à No type quality issues
+
+The 91% score is due to ordinals 10023 and 10024 not being in the KNOWN_ORDINALS.md file. These appear to be assertion/logging functions based on context, but are undocumented in the reference. The function itself is fully documented.
+
+```
+DONE: InitializeUnitGraphics
+Score: 91%
+Changes: Renamed FUN_6fb85510 to InitializeUnitGraphics, set prototype with UnitAny* param, documented algorithm/parameters/returns/magic numbers, added 11 disassembly comments and 2 decompiler comments, fixed undefined types
+```

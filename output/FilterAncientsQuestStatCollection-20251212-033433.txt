@@ -1,0 +1,17 @@
+﻿The decompiler shows cached results that don't reflect my variable renames or type changes. This is expected when there's a function body issue. The underlying Ghidra database does have the correct information (as shown by get_function_variables).
+
+---
+
+```
+DONE: FilterAncientsQuestStatCollection
+Changes:
+- Renamed FUN_6fcd2180 ΓåÆ FilterAncientsQuestStatCollection
+- Set prototype: void __fastcall FilterAncientsQuestStatCollection(int *pQuestEntry, int *pQuestContext)
+- Renamed global DAT_6fd43330 ΓåÆ g_adwQuestStatTableIndexMap
+- Renamed/typed 7 local variables with Hungarian notation (pMonsterClassData, fHasBaseTrade, fHasSpecialTrade, fHasAncientsAccess, nArrayCheckResult, nQuestDataOffset, dwTableIndex)
+- Added comprehensive plate comment documenting algorithm, parameters, returns, and magic numbers
+- Added 10 inline decompiler comments for key logic points
+- Final completeness score: 95%
+
+Note: Function has a body boundary issue (shows 0-byte body) which prevents the decompiler from displaying variable renames in output, but changes are persisted in Ghidra database.
+```

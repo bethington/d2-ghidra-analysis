@@ -1,0 +1,11 @@
+﻿The Ordinal_494 call at 0x6ffb1ad3 is outside this function's body (which ends at 0x6ffb1aca). The decompiler shows it because the code flows into shared code with BigIntEnsureAndGetDigitPtr, but it's not part of BigIntResizeAndZeroFill's actual instructions. The Hungarian notation violations are for `unaff_*` variables which cannot be renamed (they represent implicit register inputs from jump-to code blocks).
+
+The 81% score is the practical maximum for this function because:
+1. `unaff_*` registers cannot be renamed - they are Ghidra's representation of preserved register state for shared code blocks
+2. Ordinal_494 call is outside this function's body (at 0x6ffb1ad3, but function ends at 0x6ffb1aca)
+
+```
+DONE: BigIntResizeAndZeroFill
+Score: 81%
+Changes: Renamed FUN_6ffb1aa7ΓåÆBigIntResizeAndZeroFill, set prototype (uint* __stdcall), added plate comment with algorithm/parameters/returns, renamed helper FUN_6ffd9fe0ΓåÆAlignToMultiple
+```

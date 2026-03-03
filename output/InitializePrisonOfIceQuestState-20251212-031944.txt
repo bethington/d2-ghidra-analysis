@@ -1,0 +1,15 @@
+﻿---
+
+```
+DONE: InitializePrisonOfIceQuestState
+Changes:
+- Renamed FUN_6fcd1530 ΓåÆ InitializePrisonOfIceQuestState (PascalCase verb-first)
+- Set prototype: void __fastcall InitializePrisonOfIceQuestState(int* pGame)
+- Renamed local nQuestPtr ΓåÆ pQuest with type QuestChain*
+- Added plate comment with Algorithm (6 steps), Parameters, Returns, Quest Structure table, Special Cases
+- Added 9 disassembly EOL comments documenting quest ID 0x21, field offsets, and control flow
+- Added 2 decompiler PRE comments for key operations
+- Completeness score: 95%
+
+Function Summary: Initializes the Prison of Ice quest (Act 5 Quest 1 - rescue Anya) state. Finds quest chain by ID 0x21, validates quest is active (offset +0x09) and state < 2 (offset +0x0B), clears helper flag at +0x14, then sets state to 2 and iterates with CheckNpcQuestTradeState callback.
+```

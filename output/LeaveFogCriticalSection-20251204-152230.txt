@@ -1,0 +1,11 @@
+﻿I see - the decompilation shows this function doesn't actually call Ordinal_10050, the analyzer incorrectly detected a mention in a comment. Looking at the actual function code, it only calls FUN_6ff6c770 (the validation helper) and LeaveCriticalSection (Windows API). There are no ordinal calls requiring inline comments.
+
+The 93% score is as high as it can get for this simple function. The recommendations about ordinal calls and comment density are false positives since:
+1. This function doesn't call any ordinals - Ordinal_10050 is only mentioned in my plate comment as the related "Enter" function
+2. The function is only 2 effective lines of code - no complex logic needs inline comments
+
+```
+DONE: LeaveFogCriticalSection
+Score: 93%
+Changes: Renamed Ordinal_10051ΓåÆLeaveFogCriticalSection, renamed param_1ΓåÆlpcs, added plate comment
+```

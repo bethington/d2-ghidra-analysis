@@ -1,0 +1,20 @@
+﻿Perfect. The function has been properly documented with:
+- Custom name: GetUnitStatusByte
+- Return type: byte (instead of undefined1)
+- Calling convention: __stdcall
+- Parameter: pUnit (void * - properly typed as pointer)
+- Plate comment with Algorithm, Parameters, Returns, Special Cases, and Ordinal Calls sections
+- Inline assembly comments for key instructions
+
+The 73% completeness score reflects the inherent limitations:
+- iVar1 is a phantom variable (compiler optimized away) which cannot and should not be renamed
+- The void* type is appropriate without knowing the specific structure type
+- Ordinal_10600 is a called function, not documented here
+
+The function is properly documented within the constraints of what's actually available in the code.
+
+```
+DONE: GetUnitStatusByte
+Score: 73%
+Changes: Renamed Ordinal_10752ΓåÆGetUnitStatusByte, set return type byte, updated pUnit parameter type to void*, added comprehensive plate comment with algorithm and special cases, added inline assembly comments
+```

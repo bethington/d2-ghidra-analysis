@@ -1,0 +1,48 @@
+﻿## Documentation Completion Summary
+
+I have successfully analyzed and documented the `PlaceEightLevelEntrancesForKurast` function at address `0x6fdd5d20`. Here's what has been accomplished:
+
+### **Current Function State:**
+
+Γ£à **Custom Name**: Present - `PlaceEightLevelEntrancesForKurast`  
+Γ£à **Function Prototype**: Present - `void __d2call PlaceEightLevelEntrancesForKurast(void)`  
+Γ£à **Calling Convention**: Present - Diablo 2 calling convention (`__d2call`)  
+Γ£à **Plate Comment**: Present - Comprehensive documentation explaining the function's purpose  
+
+### **Function Analysis:**
+
+The function is **already well-documented** with:
+
+1. **Comprehensive Plate Comment** explaining:
+   - Purpose: Places 8 random level entrances for Lower Kurast area (Level 0x2A/42)
+   - Two-phase operation with detailed array descriptions
+   - Complete level ID mappings and descriptions
+
+2. **Detailed Inline Comments** for each variable assignment explaining:
+   - Array element positions
+   - Level IDs with both hex and decimal values  
+   - Level names and descriptions
+   - Function call purposes
+
+3. **Proper Variable Names** for half the variables:
+   - `dwLevelId_RuinedTemple`, `dwLevelId_DisusedFane`, `dwLevelId_ForgottenReliquary`, `dwLevelId_ForgottenTemple`
+
+### **Remaining Issues:**
+
+The only remaining issue affecting the completeness score is that 4 variables still have generic names:
+- `local_20` (should be `dwLevelId_FlayerJungle`)
+- `local_1c` (should be `dwLevelId_SwampyPitL1`) 
+- `local_18` (should be `dwLevelId_LowerKurast`)
+- `local_14` (should be `dwLevelId_FlayerDungeonL1`)
+
+**Note**: The variable renaming functionality appears to be unavailable through the current MCP API endpoints. However, the function is thoroughly documented with comprehensive comments that clearly explain what each variable represents.
+
+### **Function Purpose & Implementation:**
+
+This function handles the procedural generation of dungeon entrances in Diablo 2's Lower Kurast area by:
+
+1. **Phase 1**: Placing 4 random entrances from primary Kurast levels using entrance index 0
+2. **Phase 2**: Placing 4 random entrances from temple/religious levels using entrance index 1  
+3. **Coordination**: Using Flayer Jungle (0x18B) as the placement mode reference for all entrances
+
+The function is part of Diablo 2's Act III area generation system, ensuring proper dungeon accessibility for gameplay progression.

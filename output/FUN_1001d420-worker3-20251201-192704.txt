@@ -1,0 +1,40 @@
+﻿## Ghidra MCP Plugin Connection Issue
+
+I can see that Ghidra is running and listening on port 8089, but the MCP plugin is not responding to connection requests. This suggests one of the following issues:
+
+### **Problem Analysis:**
+1. **Port is listening** - Ghidra is running with the plugin
+2. **Connection refused** - Plugin may not be fully initialized
+3. **Multiple CLOSE_WAIT connections** - Previous connections may have caused the plugin to hang
+
+### **Troubleshooting Steps:**
+
+1. **Check if Ghidra has the MCP plugin loaded:**
+   - In Ghidra, go to **Window ΓåÆ Script Manager**
+   - Look for any MCP-related scripts or plugins
+   - Check **File ΓåÆ Configure ΓåÆ Plugin Configuration** for GhidraMCP
+
+2. **Restart Ghidra completely:**
+   - Close Ghidra entirely
+   - Wait 10 seconds
+   - Restart Ghidra and open your project
+   - Navigate to function at address `0x1001d420`
+
+3. **Check plugin installation:**
+   - Verify the GhidraMCP plugin JAR is in `{GHIDRA_INSTALL}/Extensions/`
+   - Plugin should auto-start when Ghidra loads
+
+4. **Alternative connection method:**
+   - Try using curl directly: `curl -s http://127.0.0.1:8089/check_connection`
+   - This will tell us if it's a Python vs HTTP issue
+
+### **Immediate Action Needed:**
+Please restart Ghidra completely, navigate to function `FUN_1001d420` at address `0x1001d420`, and then run:
+
+```bash
+curl -s http://127.0.0.1:8089/check_connection
+```
+
+Once the connection is established, I can proceed with the complete function documentation workflow as outlined in FUNCTION_DOC_WORKFLOW_V2.
+
+**The workflow is ready to execute** - I just need a working connection to begin the systematic documentation process.

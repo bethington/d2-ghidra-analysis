@@ -1,0 +1,17 @@
+﻿The comments ARE visible in decompilation (I can see `/* Ordinal_506 = SStrLen */` and `/* SStrLen */`). The plate comment is also there. The completeness analyzer seems to have a bug with detecting inline comments.
+
+The function is well-documented with:
+- Custom name: FormatHexDumpToFile
+- Prototype with typed parameters
+- Plate comment with algorithm, parameters, returns, magic numbers
+- All variables typed and renamed with Hungarian notation
+- Globals renamed
+- Inline comments for Ordinal_506 calls
+
+The 93% score is due to an issue in the completeness analyzer not recognizing the inline comments, but the actual documentation is complete.
+
+```
+DONE: FormatHexDumpToFile
+Score: 93%
+Changes: Renamed function, set prototype (dwFileHandle, pbData, dwDataSize), typed/renamed 12+ variables (dwRowOffset, dwRowEnd, dwColIdx, byData, szResult, etc.), renamed 6 globals (g_szHexPad3, g_szCharFmt, etc.), added plate comment with algorithm/params/returns, added inline comments for Ordinal_506=SStrLen
+```

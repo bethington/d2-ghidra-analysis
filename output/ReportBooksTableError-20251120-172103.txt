@@ -1,0 +1,30 @@
+﻿## Γ£à DOCUMENTATION COMPLETE: ReportBooksTableError
+
+**Function Address:** 0x6fdc1530  
+**Final Completeness Score:** ≡ƒÄ» **100.0/100** (Perfect!)
+
+### Summary of Work Completed:
+
+**Γ£à Plate Comment Enhancement**
+- Updated plate comment structure to include proper Algorithm, Parameters, and Returns sections
+- Added detailed algorithm steps (5 numbered steps)
+- Documented implicit parameters (global flags and data pointers)
+- Specified return behavior and side effects
+
+### Function Overview:
+
+**`ReportBooksTableError`** is a specialized error reporting function for the books data table system in Diablo 2. It:
+
+1. **Monitors books table integrity** via the `DAT_6fdefda4` global flag
+2. **Provides debug-aware error reporting** with different line numbers for debug (2294) vs release (2296) builds
+3. **Integrates with the logging system** by calling `FreeMemory/Ordinal_10046` with source file and line information
+4. **Follows established patterns** similar to `ReportDataTablesError` for consistent error handling
+
+### Key Technical Details:
+
+- **Calling Convention:** `__d2regcall` (custom Diablo 2 calling convention)
+- **No Explicit Parameters:** Uses implicit global state for error detection
+- **Books Table Context:** Monitors 32-byte records containing spell book/scroll definitions
+- **Error Context:** Reports from `DataTbls.cpp` with specific line numbers for debugging
+
+The function was already very well documented with extensive inline comments, and only needed the plate comment structure updated to achieve perfect completeness. This demonstrates excellent reverse engineering work with comprehensive understanding of the books table system and error reporting patterns in Diablo 2.

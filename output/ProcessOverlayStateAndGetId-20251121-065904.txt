@@ -1,0 +1,33 @@
+﻿Perfect! ≡ƒÄë 
+
+## DOCUMENTATION COMPLETED
+
+**Function:** `ProcessOverlayStateAndGetId` at `0x6fd6a080`
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### Changes Made:
+
+1. **Resolved Undefined Variables:**
+   - `unaff_ESI` ΓåÆ `pLevel` (DrlgLevel *)
+   - `unaff_retaddr` ΓåÆ `pGameContext` (GameContext *)
+
+2. **Fixed Hungarian Notation:**
+   - Both variables now use correct `p` prefix for pointer types
+   - All variables follow proper type-to-prefix mapping
+
+3. **Enhanced Plate Comment:**
+   - Expanded from 3 lines to comprehensive 18-line documentation
+   - Added required Algorithm section with numbered processing steps
+   - Added Parameters section documenting input structure and offsets
+   - Added Returns section explaining return value purpose
+   - Detailed flag checking logic and function call conditions
+
+### Function Summary:
+The function implements a multi-stage overlay processing pipeline that conditionally executes three processing stages based on flag states in the overlay structure. It checks for:
+- Overlay processed flag (bit 24) ΓåÆ calls `LoadDefaultLevelTiles()`
+- Preset room flag (bit 25) + mode validation ΓåÆ calls `ProcessDrlgPresetRoom()` 
+- Position update flag (bit 20) ΓåÆ calls `InitializeRoomAndProcessTiles()`
+
+Finally returns the overlay ID from offset +0x30 for tracking purposes.
+
+The function is now **100% documented** with no remaining issues! ≡ƒÜÇ

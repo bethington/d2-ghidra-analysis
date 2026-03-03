@@ -1,0 +1,19 @@
+﻿The function body only includes 1 instruction. This is a broken function that needs to be fixed in Ghidra UI directly, as the MCP tools cannot properly recreate it.
+
+Let me report this to the user with clear guidance:
+
+**CANNOT DOCUMENT: FUN_6fc8f6c0**
+
+This function has a **broken/truncated body** in Ghidra - only 1 instruction (SUB ESP,0x14) is included in the function body, when it should extend to ~0x6fc8f83c (approximately 380 bytes).
+
+**Manual Fix Required in Ghidra UI:**
+1. Navigate to address `0x6fc8f6c0`
+2. Press `F` to delete the existing broken function
+3. Select the address range `0x6fc8f6c0` to `0x6fc8f83b`
+4. Press `D` to disassemble if needed
+5. Press `F` to create a new function at `0x6fc8f6c0`
+6. Ghidra should auto-detect the function boundaries
+
+Alternatively, run the script `FixFunction6fc8f6c0` from the Ghidra Script Manager (it may work there even though MCP times out).
+
+After fixing the function body, re-run the documentation workflow.

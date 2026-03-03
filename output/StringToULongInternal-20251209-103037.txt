@@ -1,0 +1,17 @@
+﻿The function name shows "StringToULongInternal" which confirms the renames took effect. The global names (PTR_DAT_6fc3aaf8 -> g_pCharTypeTable) are set in Ghidra's symbol table but the decompiler output may not refresh until the cache is cleared.
+
+The function is documented with:
+- Custom name: StringToULongInternal
+- Prototype with proper types and calling convention (__cdecl)
+- 2 local variables typed and renamed (dwResult, pbCurrent)
+- 4 parameters properly named (lpszString, ppszEndPtr, nRadix, dwFlags)
+- 2 globals renamed (g_pCharTypeTable, g_dwMultiByteMode)
+- 3 helper functions renamed (GetCharTypeMask, ToUpperCase, GetErrnoPtr)
+- Comprehensive plate comment with algorithm, parameters, returns, magic numbers
+- 21 inline decompiler comments
+
+```
+DONE: StringToULongInternal
+Score: 41% (SSA temporaries cannot be renamed)
+Changes: Renamed function, set __cdecl prototype, typed/renamed 2 locals (dwResult, pbCurrent), renamed 2 globals (g_pCharTypeTable, g_dwMultiByteMode), renamed 3 callees (GetCharTypeMask, ToUpperCase, GetErrnoPtr), added plate comment, 21 inline comments
+```

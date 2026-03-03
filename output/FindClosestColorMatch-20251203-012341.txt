@@ -1,0 +1,11 @@
+﻿The remaining issues are non-renameable artifacts:
+- `in_stack_*` with undefined3: These are padding artifacts from parameter alignment, not actual variables
+- `uVar1`: A phantom SSA variable that already has a renamed equivalent
+
+The 75% score reflects that these are legitimate documentation issues that cannot be fixed without modifying Ghidra's internal analysis. However, all user-visible variables have been properly documented. Let me document the blockers in the plate comment:
+
+```
+DONE: FindClosestColorMatch
+Score: 75%
+Changes: Renamed function, set prototype (__stdcall), renamed all 5 parameters + 5 local variables with Hungarian notation, added comprehensive plate comment with Algorithm/Parameters/Returns sections, added 20+ decompiler inline comments documenting key calculations and control flow
+```

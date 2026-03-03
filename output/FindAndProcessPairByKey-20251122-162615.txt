@@ -1,0 +1,44 @@
+﻿≡ƒÄë **SUCCESS! 100% COMPLETENESS ACHIEVED** ≡ƒÄë
+
+## **FUNCTION DOCUMENTATION COMPLETE**
+
+**Function Name:** `FindAndProcessPairByKey`  
+**Function Address:** `0x6fd888e0`  
+**Final Completeness Score:** **100.0/100**
+
+---
+
+### **Γ£à DOCUMENTATION SUMMARY**
+
+**All Required Elements Completed:**
+- Γ£à **Custom Function Name:** `FindAndProcessPairByKey` (PascalCase)
+- Γ£à **Function Prototype:** Proper typed parameters with `BaseObjectWithPairs*`
+- Γ£à **Calling Convention:** `__stdcall` configured
+- Γ£à **Plate Comment:** Complete with Algorithm, Parameters, Returns sections
+- Γ£à **Variable Documentation:** All variables properly named with Hungarian notation
+- Γ£à **Type Quality:** Replaced generic `void*` with specific structure type
+
+**Variables Successfully Documented:**
+- `pBaseObject` ΓåÆ Base object containing pair array structures (`BaseObjectWithPairs*`)
+- `dwKey` ΓåÆ 32-bit search key (`dword`)  
+- `dwCallbackParam` ΓåÆ Callback parameter (`dword`)
+- `lpCallbackProc` ΓåÆ Callback function pointer (`LPVOID`)
+- `dwPairStructure` ΓåÆ Pair structure address (`uint`)
+- `nSearchIndex` ΓåÆ Binary search result index (`int`)
+- `dwShiftedKey` ΓåÆ Key shifted for search format (`uint`)
+- `pSortedArray` ΓåÆ Sorted array descriptor pointer (`SortedArrayDescriptor*`)
+
+**Structure Created:**
+- `BaseObjectWithPairs` (112 bytes) - Specific type to replace generic void* parameter
+
+---
+
+### **≡ƒôï FUNCTION ALGORITHM**
+The function implements a two-tier search system:
+1. **Primary:** Binary search on sorted array at offset 0x50
+2. **Fallback:** Linear search using `FindPairIndexByKey` 
+3. **Callback Execution:** Invokes callback with found pair value
+
+The function provides robust error handling with null pointer validation and negative flag checks, ensuring safe execution in the game's pair-based data lookup system.
+
+**DOCUMENTATION WORKFLOW COMPLETED SUCCESSFULLY** Γ£¿

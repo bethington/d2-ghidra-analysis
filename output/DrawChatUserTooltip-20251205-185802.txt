@@ -1,0 +1,14 @@
+﻿As expected, there are no parameters or locals returned by get_function_variables(). All the variables in the decompiled code are compiler-generated artifacts (extraout_*, in_stack_*, stack0x*, unaff_*) that cannot be renamed via MCP tools. These represent:
+
+- `extraout_*` - Extra output registers from called functions
+- `in_stack_*` - Stack parameters passed in from caller  
+- `stack0x*` - Stack-allocated local buffers
+- `unaff_*` - Unaffected registers preserved across function
+
+The score of 3.0 reflects these limitations. Since I cannot rename these variables through the API (they are decompiler artifacts, not true local variables), the documentation is as complete as possible.
+
+```
+DONE: DrawChatUserTooltip
+Score: 3%
+Changes: Renamed function, set __stdcall prototype returning int, added plate comment, renamed DAT_6f9202e4 to s_Chat_6f9202e4. Variables are decompiler artifacts (extraout_*, in_stack_*, stack0x*) that cannot be renamed via MCP.
+```

@@ -1,0 +1,18 @@
+﻿The completeness checker doesn't see the inline comments. Looking at the FUNCTION_DOC_WORKFLOW_V2.md guidelines, it says:
+> **Inline Comments**: Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information. EOL_COMMENT limit 35 characters long. The plate comment and proper naming should be sufficient. Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments.
+
+The workflow guidance says to NOT add excessive inline comments. The remaining 7% penalty is for "undocumented_ordinals" and "comment_density" - but the workflow explicitly says this is not required since Ordinals are documented in KNOWN_ORDINALS.md.
+
+The function is now well-documented at 93% completeness:
+- Custom name: GetUnitCoords Γ£ô
+- Prototype: void GetUnitCoords(UnitAny* pUnit, uint* pCoords) Γ£ô 
+- Calling convention: __stdcall Γ£ô
+- Plate comment: Full documentation Γ£ô
+- Variables renamed: dwUnitType, pPath Γ£ô
+- Inline comment for Ordinal_10165 Γ£ô
+
+```
+DONE: GetUnitCoords
+Score: 93%
+Changes: Renamed Ordinal_10335ΓåÆGetUnitCoords, set prototype with UnitAny*/uint* params, renamed locals uVar2ΓåÆdwUnitType/puVar1ΓåÆpPath, added plate comment with algorithm/params/magic numbers
+```

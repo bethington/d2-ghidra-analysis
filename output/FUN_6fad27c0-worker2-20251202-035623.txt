@@ -1,0 +1,31 @@
+﻿## Documentation Complete Γ£ô
+
+I have successfully documented function **FUN_6fad27c0** (now `IsStateLevelFourOrHigher`) with **100% completeness score**.
+
+### Summary of Changes:
+
+**Function Identity:**
+- **Renamed:** `FUN_6fad27c0` ΓåÆ `IsStateLevelFourOrHigher`
+- **Prototype:** `bool IsStateLevelFourOrHigher(void)` with `__stdcall` convention
+- **Purpose:** Checks if global state level ΓëÑ 4 (threshold for advanced game state)
+
+**Documentation Added:**
+- **Plate Comment:** Complete header with Algorithm, Parameters, Returns, and Special Cases sections
+- **Inline Comments:** Comprehensive decompiler and assembly comments explaining each operation
+- **Cross-References:** Function is called from `FUN_6fb91fe0` at address `0x6fb923b0`
+
+**Function Behavior:**
+```c
+bool IsStateLevelFourOrHigher(void)
+{
+  return 3 < (int)g_dwStateLevel;  // Returns true if state level >= 4
+}
+```
+
+**Assembly Analysis:**
+- Loads `g_dwStateLevel` from `0x6fbae8f8`
+- Compares against threshold value 4 
+- Uses `SETGE` instruction to return boolean result
+- No local variables or parameters required
+
+The function serves as a simple state check utility, likely used to determine if the game has progressed beyond early initialization phases into more advanced operational states.

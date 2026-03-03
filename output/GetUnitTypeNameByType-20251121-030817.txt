@@ -1,0 +1,37 @@
+﻿## DOCUMENTATION COMPLETE: GetUnitTypeNameByType
+
+**Function Address:** 0x6fdaf260  
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Changes Applied:
+
+1. **Function Prototype:** Fixed calling convention to `__cdecl` with proper parameter types
+2. **Variable Renaming:** Applied Hungarian notation:
+   - `unitTypeInfo` ΓåÆ `pUnitTypeInfo` (pointer prefix)
+   - `outputBuffer` ΓåÆ `szOutputBuffer` (string buffer prefix)
+3. **Comprehensive Plate Comment:** Added structured documentation with:
+   - Algorithm section (7 detailed steps)
+   - Parameters section (both parameters documented)
+   - Returns section (return type and behavior)
+   - Special Cases section (error handling)
+   - Structure Layout section (unit type structure format)
+
+### Function Analysis:
+
+**Purpose:** This function serves as a dispatcher that retrieves human-readable names for different types of game units (players, monsters, objects, missiles, skills) based on a unit type identifier.
+
+**Key Behaviors:**
+- **Input Validation:** Checks for null pointer and handles gracefully
+- **Type Dispatch:** Uses switch statement on unit type (0-4)
+- **Name Resolution:** Calls specialized functions for each unit type
+- **Error Handling:** Provides meaningful error messages for invalid inputs
+- **Buffer Management:** Always returns the same output buffer pointer
+
+**Unit Type Mapping:**
+- Type 0: Player units ΓåÆ `GetPlayerNameById()`
+- Type 1: Monster units ΓåÆ `GetMonsterNameById()`
+- Type 2: Object units ΓåÆ `GetObjectNameById()`
+- Type 3: Missile units ΓåÆ Formatted as "missile %d"
+- Type 4: Skill units ΓåÆ `GetSkillNameById()`
+
+The function is now fully documented and follows all established naming conventions and documentation standards.

@@ -1,0 +1,14 @@
+﻿The decompilation cache shows old names. The function has been documented with:
+- Custom name: CalculateWeaponAttackSpeed
+- Prototype with typed params: `int CalculateWeaponAttackSpeed(UnitAny *pPlayer, UnitAny *pItem)`
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers sections
+- Stack variables renamed: dwLength, dwWeaponSpeed, dwStrLen, szCOFData
+- Inline comments for ordinal calls
+
+The remaining "issues" flagged (iVar3-7, uVar4, bVar2, pUVar1, extraout_var) are decompiler-generated synthetic variables for register values that cannot be renamed through the Ghidra API - they are created fresh each decompilation.
+
+```
+DONE: CalculateWeaponAttackSpeed
+Score: 46% (limited by decompiler-generated register temporaries)
+Changes: Renamed function, set UnitAny* params, renamed locals (dwLength/dwWeaponSpeed/dwStrLen/szCOFData), added plate comment with algorithm/params/returns, added inline comments for ordinal calls
+```

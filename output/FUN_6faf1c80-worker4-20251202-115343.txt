@@ -1,0 +1,42 @@
+﻿## ≡ƒôï Documentation Summary for ConfigureAudioPlayback (0x6faf1c80)
+
+**Function successfully documented with 100/100 completeness score!**
+
+### Completed Tasks:
+
+Γ£à **Function Naming**: Renamed from FUN_6faf1c80 to `ConfigureAudioPlayback`
+
+Γ£à **Function Prototype**: 
+```c
+void __fastcall ConfigureAudioPlayback(int nAudioContext, uint dwAudioParams, int nPlaybackTable, int nTableOffset)
+```
+
+Γ£à **Variable Documentation**:
+- **18 variables** renamed with proper Hungarian notation
+- **All undefined types** resolved (undefined4 ΓåÆ uint/int)
+- **0 Hungarian notation violations** remaining
+- **0 undefined variables** remaining
+
+Γ£à **Comprehensive Plate Comment**: 
+- Complete algorithm with 9 detailed steps
+- All parameters documented with purposes
+- Special cases section with 4 scenarios
+- Magic numbers reference with 8 constants explained
+
+Γ£à **Inline Comments**:
+- **21 decompiler comments** added (PRE_COMMENT)
+- **28 disassembly comments** added (EOL_COMMENT)
+- Algorithm step references in decompiler view
+- Concise assembly operation descriptions
+
+### Key Documentation Highlights:
+
+**Function Purpose**: Configures 3D positional audio playback by initializing an 88-byte configuration structure, retrieving spatial coordinates from audio context, calculating playback indices, and setting volume/pitch ratios on the audio object.
+
+**Critical Implementation Details**:
+- Handles both direct and transformed coordinate modes
+- Applies special +3 adjustment for audio type 0x167
+- Calculates dynamic volume/pitch ratio: `(data[0x58] << 8) / playback_value`
+- Manages configuration flags (0x25 base, 0x4000 for active processing)
+
+The function is now **fully documented** and ready for use in reverse engineering analysis of Diablo II's audio subsystem.

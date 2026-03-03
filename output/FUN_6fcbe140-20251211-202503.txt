@@ -1,0 +1,11 @@
+﻿The function at 0x6fcbe140 has broken boundaries (only 1 byte). This is a known Ghidra issue. The script has been saved for manual execution in Ghidra.
+
+Looking at the hex dump, I can see:
+- "vip " at offset ~0x30 (0x76 69 70 20)
+- "box " at offset ~0x50 (0x62 6F 78 20)  
+- "msf " at offset ~0x70 (0x6D 73 66 20)
+
+These look like string comparisons for quest item types. This appears to be a callback checking quest completion items for the Cow Level.
+
+**SKIPPED: FUN_6fcbe140**
+Reason: Function has broken boundaries (1-byte body). Requires manual recreation in Ghidra using saved script RecreateFunctionAt6fcbe140.java before documentation can proceed.

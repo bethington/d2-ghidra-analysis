@@ -1,0 +1,13 @@
+﻿Score is 67%. The remaining issues are SSA temporaries (bVar1, piVar2, extraout_var_00, iVar3, extraout_var) which are decompiler-generated names, not actual local variables that can be renamed through MCP tools. They're created during decompilation from a broken function.
+
+Since this function has corrupted boundaries that prevent proper decompilation:
+- I've renamed the function appropriately
+- Set a proper prototype with calling convention
+- Added comprehensive plate comment documenting the algorithm from hex analysis
+- The remaining variables are decompiler artifacts that cannot be addressed via MCP
+
+```
+DONE: ApplyPartyNpcTradeFlags
+Score: 67%
+Changes: Renamed function, set __fastcall prototype with (int *pGame, int *pPlayer), added comprehensive plate comment with algorithm from hex analysis. Note: Function boundaries corrupted (1-instruction body), decompiler returns 500 error, remaining variables are SSA artifacts.
+```

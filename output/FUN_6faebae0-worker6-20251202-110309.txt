@@ -1,0 +1,38 @@
+﻿Excellent! Let me provide a final summary of the completed documentation:
+
+## Documentation Complete - TriggerEntitySoundEffects (0x6faebae0)
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6faebae0` ΓåÆ `TriggerEntitySoundEffects`
+
+2. **Structure Created**: `EntityState` (93 bytes)
+   - `dwState` (uint at +0x00): Entity state/action ID
+   - `dwSubState` (uint at +0x04): Entity substate or parameter
+   - `_reserved1` (byte[84] at +0x08): Reserved fields
+   - `byType` (byte at +0x5c): Entity type identifier
+
+3. **Function Prototype**: 
+   ```c
+   void __fastcall TriggerEntitySoundEffects(EntityState * pEntity)
+   ```
+
+4. **Algorithm Documentation**:
+   - Checks entity type == 0x3 before processing
+   - Triggers sound 0x11e (286) when state == 0
+   - Triggers sound 0x124 (292) when state == 1 AND substate == 0xd3
+
+5. **Inline Comments**: Added 24 comments (6 decompiler PRE_COMMENT + 18 disassembly EOL_COMMENT)
+
+6. **Comprehensive Plate Comment**: Includes Algorithm, Parameters, Returns, Special Cases, Magic Numbers Reference, and Structure Layout sections
+
+### Key Findings:
+
+- Function is orphaned (no direct callers) - likely invoked via function pointer table
+- Performs conditional sound effect triggering based on entity state
+- Uses __fastcall convention with entity pointer passed in ECX
+- Decompilation now shows proper field access: `pEntity->byType`, `pEntity->dwState`, `pEntity->dwSubState`
+
+The function has been fully documented to professional reverse engineering standards with 100% completeness.

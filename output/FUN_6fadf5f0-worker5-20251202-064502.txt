@@ -1,0 +1,26 @@
+﻿## Documentation Summary
+
+I have successfully completed comprehensive documentation of function **SortLinkedListNodes** (formerly FUN_6fadf5f0) following the FUNCTION_DOC_WORKFLOW_V2 guidelines:
+
+### Key Accomplishments:
+
+1. **Function Analysis**: Identified this as a linked list sorting function that uses insertion sort algorithm
+2. **Structure Creation**: Created two new structures:
+   - `SortableNode` (12 bytes) - Individual list nodes with sortValue, data pointer, and next pointer
+   - `SortableList` (8 bytes) - List headers with firstNode and nextList pointers
+3. **Function Naming**: Renamed from `FUN_6fadf5f0` to `SortLinkedListNodes`
+4. **Variable Documentation**: Set proper types and Hungarian notation for stack variables and key SSA variables
+5. **Comprehensive Documentation**: Created detailed plate comment with algorithm steps, structure layouts, and magic number explanations
+6. **Inline Comments**: Added 10 decompiler comments explaining each major algorithm step
+
+### Function Purpose:
+The function sorts linked lists of nodes by their sort values using an insertion sort algorithm. It supports both integer-based sorting (primary criteria via sortValue at offset +0x18) and string comparison sorting (secondary criteria for byte data). The function operates on a global chain of lists and only performs sorting when enabled via `IsSortingModeEnabled()`.
+
+### Technical Details:
+- **Calling Convention**: `__stdcall` 
+- **Parameters**: None (void function)
+- **Returns**: void
+- **Key Offsets**: 0x18 (sortValue field), 0x80 (nextNode pointer)
+- **Global Data**: Uses `g_pListHead` at address 6fbee28c
+
+The function has been thoroughly documented with proper type information, meaningful variable names following Hungarian notation, and comprehensive comments explaining the sorting algorithm implementation.

@@ -1,0 +1,7 @@
+﻿The function is now documented. The decompilation shows `pSkill[1].pNextSkill` because of how Ghidra interprets the offset 0x8 against the Skill structure. The actual access is `pSkill->quantity` at offset 0x8 (the second dword of the Skill struct after pNextSkill at offset 0x0, assuming Skill struct fields). The score is 95% - the 5% deduction is for inline comment density, but this function is so simple (NULL check + single assignment) that inline comments aren't necessary.
+
+```
+DONE: SetSkillQuantity
+Score: 95%
+Changes: Renamed to SetSkillQuantity, set prototype with Skill*/uint params, added plate comment
+```

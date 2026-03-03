@@ -1,0 +1,48 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `LocalUnwindTwo` at address `0x1001ce1a`  
+**Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Work Completed
+
+I have successfully documented the `__local_unwind2` function following the FUNCTION_DOC_WORKFLOW_V2 with complete accuracy. Here's what was accomplished:
+
+#### ≡ƒöº **Technical Improvements**
+- **Renamed function**: `__local_unwind2` ΓåÆ `LocalUnwindTwo` (PascalCase)
+- **Set function prototype**: `void LocalUnwindTwo(SehFrame * pSehFrame, int nTargetLevel)`
+- **Created structures**: `SehFrame` (16 bytes) and `SehUnwindRecord` (12 bytes)
+- **Set all variable types**: Converted all undefined types to proper builtin types
+- **Applied Hungarian notation**: All variables follow proper type-to-prefix mapping
+
+#### ≡ƒôï **Variables Documented**
+- **Parameters**: `pSehFrame` (SehFrame *), `nTargetLevel` (int)  
+- **Locals**: `dwPrevLevel` (uint), `pExceptionHandler` (void *), `pPrevExceptionList` (void *)
+- **SSA Variables**: `pUnwindTable`, `dwCurrentLevel` (properly typed and renamed)
+- **Global**: `LAB_1001cdf8` ΓåÆ `g_SehExceptionHandler` (typed as void*)
+
+#### ≡ƒôì **Control Flow Labeled**
+Created 6 meaningful labels for all jump targets:
+- `loop_process_unwind_levels`, `check_target_level`, `calculate_unwind_index`
+- `call_exception_filter`, `continue_unwinding`, `cleanup_and_exit`
+
+#### ≡ƒô¥ **Documentation Added**
+- **Comprehensive plate comment**: 40+ lines with Algorithm, Parameters, Returns, Structure Layout, and Magic Numbers sections
+- **Inline comments**: 12 decompiler comments + 22 disassembly comments explaining each step
+- **Algorithm mapping**: Each numbered step clearly references code implementation
+
+#### ≡ƒÄ» **Function Purpose Identified**
+This is a **Structured Exception Handling (SEH) unwinding function** that:
+- Processes exception handler chain from current level to target level
+- Calls exception filters and cleanup handlers for active try blocks
+- Maintains SEH frame state during unwinding process
+- Used by Visual Studio C++ runtime for exception unwinding
+
+### Verification Results
+- Γ£à **100% completeness score achieved**
+- Γ£à **All undefined types resolved**  
+- Γ£à **All variables properly named with Hungarian notation**
+- Γ£à **Complete plate comment with all required sections**
+- Γ£à **All jump targets labeled**
+- Γ£à **Global references properly typed and named**
+
+The function is now fully documented and ready for analysis. All changes have been applied directly in Ghidra using the MCP tools as required by the workflow.

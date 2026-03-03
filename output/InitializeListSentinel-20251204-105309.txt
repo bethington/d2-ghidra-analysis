@@ -1,0 +1,9 @@
+﻿The actual stored variable is named `pdwNext` and is phantom (not in decompiled code). The `puVar1` the analyzer sees is coming from the decompiler's cache. This appears to be a limitation - the decompiler-generated intermediate isn't the same variable as what's stored in the database.
+
+This is a 90% score with the only issue being a phantom decompiler variable that reports as renamed but the cached decompilation shows the old name. This is a known Ghidra quirk with small functions where the decompiler generates intermediates.
+
+```
+DONE: InitializeListSentinel
+Score: 90%
+Changes: Renamed FUN_6ffd9f50ΓåÆInitializeListSentinel, set prototype with pListHead param, added plate comment documenting URGN sentinel initialization, renamed pdwNext (phantom variable limitation prevents 100%)
+```

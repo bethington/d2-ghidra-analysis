@@ -1,0 +1,34 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+Successfully documented function **ExecuteUnitSkillWithTargetValidation** at address **0x6faf32b0** with **100/100 completeness score**.
+
+### Changes Made:
+
+1. **Function Rename**: `FUN_6faf32b0` ΓåÆ `ExecuteUnitSkillWithTargetValidation`
+
+2. **Function Prototype**: 
+   ```c
+   void __fastcall ExecuteUnitSkillWithTargetValidation(UnitAny *pUnit, uint dwSkillId)
+   ```
+
+3. **Variable Types Set**:
+   - `param_1` ΓåÆ `UnitAny *` (pointer to unit structure)
+   - `param_2` ΓåÆ `uint` (skill identifier)
+   - `iVar1` ΓåÆ `int` (skill handle)
+
+4. **Variable Renames** (Hungarian notation):
+   - `iVar1` ΓåÆ `nSkillHandle`
+   - All SSA variables (`dwSkillLevel`, `nTargetY`, `nTargetX`) already had proper names from Ghidra
+
+5. **Plate Comment**: Comprehensive header with all required sections:
+   - One-line summary
+   - Algorithm (6 numbered steps)
+   - Parameters (2 documented with types and purpose)
+   - Returns (void with termination note)
+   - Special Cases (error handling behavior)
+   - Magic Numbers Reference (0xB8, 0xFFFFFFFF)
+
+6. **Inline Comments**: 7 decompiler comments mapping each algorithm step to code
+
+### Function Purpose:
+This function validates a unit's skill handle and executes the skill action with proper target coordinates. It retrieves the skill handle from the unit, validates it's non-NULL, extracts the skill level and target coordinates, then delegates to `ExecuteSkillAnimationWithSound` for visual/audio execution. If validation fails, it terminates the process with a fatal error.

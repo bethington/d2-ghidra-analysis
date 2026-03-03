@@ -1,0 +1,11 @@
+﻿Score is 85%. The remaining issues are:
+1. `pvVar1` and `iVar2` flagged as "generic names" - but these are decompiler-inferred register variables with no Ghidra locals to rename
+2. Low inline comment density - the workflow says not to add comments unless necessary for critical non-obvious info
+
+Since `get_function_variables()` returns empty locals, these are register-only temporaries that cannot be renamed through the MCP API. The function is fully documented with name, prototype, and plate comment.
+
+```
+DONE: ShutdownHeapArenas
+Score: 85%
+Changes: Renamed FUN_6ffcc180ΓåÆShutdownHeapArenas, set bool return type with __stdcall, added plate comment with algorithm/parameters/returns/magic numbers
+```

@@ -1,0 +1,25 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `PlaceSpecialLevelEntranceByUnitType` at `0x6fdd59f0`  
+**Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Work Completed
+
+Γ£à **Function Analysis**: Obtained complete function analysis including decompilation, variables, xrefs, and disassembly  
+Γ£à **Type Audit**: Verified all variables have proper types (no undefined types found)  
+Γ£à **Variable Naming**: Confirmed all variables follow proper Hungarian notation  
+Γ£à **Plate Comment**: Created comprehensive 20-line plate comment with:
+   - **Algorithm section**: 7 numbered steps detailing the unit type dispatch logic
+   - **Parameters section**: Documented both parameters including unused nLevelId
+   - **Returns section**: Explained void return behavior and failure conditions
+
+### Function Purpose
+This function implements a critical level generation component that places special entrance portals based on unit type identifiers. It uses a jump table dispatch mechanism to map specific unit types (0x29-0x2D) to their corresponding target level IDs, then attempts to place the entrance using `TryPlaceRandomLevelEntrance`. The function has a fail-safe design - any failure results in immediate process termination with error logging.
+
+### Key Technical Details
+- **Unit Type Mapping**: Maps 5 unit types to 4 distinct level IDs
+- **Error Handling**: Fatal error path with assertion logging (error code 0xAA)  
+- **Jump Table**: Efficient dispatch using normalized index calculation
+- **Calling Convention**: `__stdcall` with proper UnitAny pointer parameter
+
+The function is now fully documented and ready for production analysis! ≡ƒÜÇ

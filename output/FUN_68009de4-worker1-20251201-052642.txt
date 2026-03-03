@@ -1,0 +1,27 @@
+﻿## Function Documentation Complete - 100% Score Achieved
+
+**Function: SehFinalizerCallback @ 0x68009de4**
+
+I have successfully documented the function following the FUNCTION_DOC_WORKFLOW_V2 and achieved a **100% completeness score**. Here's a summary of what was accomplished:
+
+### Γ£à Completed Tasks:
+
+1. **Type Audit**: No state-based types found
+2. **Function Analysis**: Identified as SEH finalizer callback
+3. **Undefined Type Audit**: Resolved `unaff_EBP` register reuse case  
+4. **Structure Identification**: Uses existing SEH frame structure
+5. **Function Naming**: Renamed from `FUN_68009de4` to `SehFinalizerCallback`
+6. **Prototype Setting**: Set proper `void` return type and `__stdcall` convention
+7. **Jump Target Labels**: Created `execute_cleanup` and `exit_finalizer` labels
+8. **Variable Renaming**: Applied Hungarian notation - `unaff_EBP` ΓåÆ `nSehFramePointer`
+9. **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, and SEH Frame Layout sections
+10. **Inline Comments**: Added detailed decompiler and disassembly comments explaining each step
+
+### ≡ƒÄ» Key Technical Details:
+
+- **Purpose**: SEH finalizer that conditionally executes cleanup during exception unwinding
+- **Logic**: Checks cleanup flag at offset -0x1c; if 0, calls cleanup function with original parameters
+- **Frame Access**: Uses EBP register to access SEH frame offsets containing callback parameters
+- **Control Flow**: Simple conditional execution with proper jump target labeling
+
+The function is now fully documented with 100% completeness and ready for use in reverse engineering analysis.

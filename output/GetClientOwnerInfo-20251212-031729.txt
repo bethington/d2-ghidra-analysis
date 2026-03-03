@@ -1,0 +1,16 @@
+﻿---
+
+```
+DONE: GetClientOwnerInfo
+Changes:
+- Renamed FUN_6fcd1420 ΓåÆ GetClientOwnerInfo
+- Set prototype: int __fastcall GetClientOwnerInfo(int *pGame, UnitAny *pUnit, int *pOutOwnerInfo)
+- Renamed locals: piVar2 ΓåÆ pClient, iVar1 ΓåÆ pPlayerData (with int* type)
+- Added comprehensive plate comment with Algorithm, Parameters, Returns, and Structure Layout
+- Added 15 disassembly EOL comments explaining key instructions
+- Added 7 decompiler PRE comments for algorithm steps
+- Created 3 labels: client_found, player_valid, use_cached_info
+- Completeness score: 95%
+
+Summary: Function retrieves owner information for client ID 0x21 (33). Looks up client in game, validates player data at +0x84, then either calls GetOwnerInfo for unit-based info or copies cached coordinates from player data offsets 0xC4/0xC8.
+```

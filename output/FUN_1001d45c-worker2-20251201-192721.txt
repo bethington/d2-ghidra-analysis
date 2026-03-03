@@ -1,0 +1,54 @@
+﻿I need to deploy the plugin and start the MCP server, but the deployment script requires approval. Let me provide you with the steps needed to complete the setup:
+
+## Setup Required for Function Documentation
+
+To proceed with documenting function FUN_1001d45c following the FUNCTION_DOC_WORKFLOW_V2, you need to complete these setup steps:
+
+### 1. Deploy the GhidraMCP Plugin
+
+The build was successful. Now run the deployment script:
+```powershell
+.\deploy-to-ghidra.ps1
+```
+
+This will:
+- Install the GhidraMCP-1.9.3.zip plugin to your Ghidra Extensions directory
+- Copy the Python bridge script to your Ghidra installation
+- Auto-detect and restart Ghidra if it's running
+
+### 2. Start Ghidra and Enable the Plugin
+
+1. Open Ghidra (the script will launch it automatically)
+2. Open your binary project (looks like this might be related to Diablo II based on previous context)
+3. Navigate to the function at address **0x1001d45c**
+4. If the plugin isn't automatically enabled:
+   - Go to **File ΓåÆ Configure...**
+   - Navigate to **Miscellaneous ΓåÆ GhidraMCP**
+   - Check the checkbox to enable
+   - Click OK and restart Ghidra
+
+### 3. Launch the MCP Server
+
+Once Ghidra is running with the plugin enabled:
+- Go to **Tools ΓåÆ GhidraMCP ΓåÆ Start MCP Server**
+- The server should start on `http://127.0.0.1:8089/`
+
+### 4. Verify Connection
+
+Once the server is running, I can continue with the systematic function documentation workflow. The process will include:
+
+- **Type Audit**: Check for state-based types that need consolidation
+- **Comprehensive Analysis**: Gather decompiled code, cross-references, variables
+- **Undefined Type Audit**: Examine both decompiled code and assembly for undefined types
+- **Structure Identification**: Create or identify data structures used by the function  
+- **Function Naming & Prototype**: Apply descriptive name and accurate type signature
+- **Variable Typing & Renaming**: Set correct types and apply Hungarian notation
+- **Documentation**: Create comprehensive plate comment and inline comments
+- **Completeness Verification**: Achieve 100% completeness score through iterative improvement
+
+### Current Status
+
+Γ£à **Maven build completed successfully** (GhidraMCP-1.9.3.zip created)  
+ΓÅ│ **Waiting for plugin deployment and MCP server startup**
+
+Once you complete the setup steps above, I'll immediately proceed with the complete documentation of function FUN_1001d45c at address 0x1001d45c using the systematic workflow. Please let me know when the MCP server is running and I can verify the connection.

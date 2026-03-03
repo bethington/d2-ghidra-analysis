@@ -1,0 +1,32 @@
+﻿## Function Documentation Complete! 
+
+I have successfully documented the function **TransformScreenCoordinates** at address **0x6fae5130** according to the FUNCTION_DOC_WORKFLOW_V2 guidelines and achieved a **100% completeness score**.
+
+## Summary of Changes Made:
+
+### Γ£à **Function Identification & Renaming:**
+- Renamed from `FUN_6fae5130` to `TransformScreenCoordinates`
+- Set proper function prototype: `void TransformScreenCoordinates(int *pnX, int *pnY)`
+
+### Γ£à **Variable Type Setting & Renaming:**
+- **Parameters:** `param_1` ΓåÆ `pnX`, `param_2` ΓåÆ `pnY` (int pointers)  
+- **Locals:** `local_8` ΓåÆ `nLocalX`, `local_4` ΓåÆ `nLocalY` (int variables)
+- **SSA Variables:** `local_EDX_45` ΓåÆ `nRegisterTemp` (register temporary)
+- All undefined4 types normalized to `int`
+
+### Γ£à **Comprehensive Documentation:**
+- **Plate Comment:** Complete algorithm description with 8 numbered steps
+- **Magic Numbers:** Documented 0x66666667 (fast division) and 0x28 (perspective constant)
+- **Inline Comments:** 9 decompiler comments and 13 disassembly comments
+- **Cross-References:** Function called from FUN_6fb80950, calls Ordinal_10108 and Ordinal_10010
+
+### Γ£à **Function Purpose:**
+This function transforms screen coordinates by:
+1. Checking rendering state via Ordinal_10010
+2. Applying perspective transformation to Y coordinate using fast division
+3. Calculating viewport and scroll offsets for X coordinate  
+4. Applying global offsets to both coordinates
+5. Performing final transformation via Ordinal_10108
+6. Updating input coordinate pointers in-place
+
+**Final Status: Γ£à 100% Complete** - All workflow requirements met, ready for next function.

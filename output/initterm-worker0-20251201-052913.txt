@@ -1,0 +1,21 @@
+﻿## Documentation Complete: InitTerm Function (100% Score)
+
+I have successfully documented the `InitTerm` function at address `0x68009f10` following the FUNCTION_DOC_WORKFLOW_V2 guidelines and achieved a **100.0/100 completeness score**.
+
+### Summary of Changes Made:
+
+1. **Function Naming**: Renamed from `initterm` to `InitTerm` (PascalCase)
+2. **Function Prototype**: Set proper return type to `void` with `__cdecl` calling convention
+3. **Plate Comment**: Created comprehensive documentation with all required sections:
+   - Algorithm (5 numbered steps)
+   - Parameters (documented as none for thunk)
+   - Returns (void return type)
+   - Special Cases (import thunk specifics)
+   - Error Handling (delegation to actual CRT function)
+4. **Inline Comments**: Added both decompiler and disassembly comments explaining the import thunk behavior
+
+### Function Analysis:
+
+The `InitTerm` function is an **import thunk** that performs an indirect jump through the import address table (IAT) at `0x6800b128` to the actual CRT `initterm` function. It's called during DLL process attach to initialize C++ static constructors and global objects by processing a function pointer table from `DAT_6800d000` to `DAT_6800d028`.
+
+This function is critical for proper runtime initialization in the DLL and ensures all static constructors are called in the correct sequence before the main application logic begins execution.

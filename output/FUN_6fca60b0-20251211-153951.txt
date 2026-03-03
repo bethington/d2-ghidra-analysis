@@ -1,0 +1,11 @@
+﻿There's no direct "Game" struct. The void* for pGame is intentional since the actual Game structure isn't defined in this context. The score of 80% is good for this function.
+
+**DONE: HandleUseBeltItem**
+**Score: 80%**
+**Changes:**
+- Renamed from FUN_6fca60b0 to HandleUseBeltItem
+- Set prototype: `int HandleUseBeltItem(void *pGame, UnitAny *pPlayer, byte *pPacketData, int nPacketSize)`
+- Added plate comment documenting belt item use validation (packet size, item lookup, position check within 50 units, cheat detection)
+- Renamed variables: dwItemGUID, dwClaimedX, dwClaimedY, dwActualX, dwActualY, pfnCallback, nDistance, szHackDesc, dwLineNumber
+- Fixed undefined types (uint for dwLineNumber, void* for pfnCallback)
+- Added inline comments for key validation points

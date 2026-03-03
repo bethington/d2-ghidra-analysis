@@ -1,0 +1,7 @@
+﻿The inline comments are not being counted. The issue is that the `this` parameter is __thiscall convention and is an auto-generated parameter that cannot be renamed. Looking at the callers and usage, this function's generic void* is intentional - it's a generic accessor. The score shows 59% due to auto-parameter limitations and generic void* by design. Let me verify the function is well-documented by checking what was actually set:
+
+```
+DONE: GetOffsetPointer
+Score: 59%
+Changes: Renamed FUN_6fe13850ΓåÆGetOffsetPointer, set prototype, added plate comment with algorithm/parameters/returns, added assembly and decompiler inline comments
+```

@@ -1,0 +1,19 @@
+﻿The inline comments are still showing 0 because they're at addresses outside the function body (which only has 1 instruction at 0x6f913a20). The comments are being set at addresses but they're not being counted as part of this function.
+
+This is an edge case where the function boundary in Ghidra is incomplete. The decompiler has access to the code but the function listing only shows 1 instruction. The documentation is as complete as possible given this constraint:
+
+- Custom name: Γ£à ProcessTimerKeyCallback
+- Prototype: Γ£à int __stdcall ProcessTimerKeyCallback(int *pTimerData)
+- Calling convention: Γ£à __stdcall
+- Plate comment: Γ£à Comprehensive with Algorithm, Parameters, Returns, Special Cases, Magic Numbers
+- Variables: Γ£à pfnCallback renamed (void * type), pTimerData parameter
+- Globals: Γ£à szAssertTimerType, szPathD2WinTimerCpp renamed
+- Inline comments: ΓÜá∩╕Å Added but not counted due to truncated function body
+
+The 95% score is the maximum achievable for this function without fixing the underlying Ghidra function boundary issue.
+
+```
+DONE: ProcessTimerKeyCallback
+Score: 95%
+Changes: Renamed function, set __stdcall prototype, typed/renamed pfnCallback variable, renamed 2 globals (szAssertTimerType, szPathD2WinTimerCpp), added plate comment with algorithm and magic numbers, added 6 inline comments
+```

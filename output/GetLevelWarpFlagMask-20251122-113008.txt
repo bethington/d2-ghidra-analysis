@@ -1,0 +1,19 @@
+﻿## Documentation Complete! Γ£à
+
+**Function Name:** `GetLevelWarpFlagMask`  
+**Function Address:** `0x6fd8bc40`  
+**Final Completeness Score:** **100.0/100** 
+
+### What Was Fixed:
+1. **Hungarian Notation Violation:** Renamed parameter `levelId` ΓåÆ `nLevelId` to follow correct Hungarian notation for `int` type
+2. **Enhanced Plate Comment:** Added comprehensive algorithm documentation with proper structure
+
+### Function Summary:
+The `GetLevelWarpFlagMask` function is a level warp system utility that converts a level ID into a corresponding bit flag mask. It performs a linear search through the global warp configuration table (`pLvlWarpLevelIds`) to find the index of a given level ID, then returns `1 << index` as the bit mask. This is used for tracking which levels have warp capabilities enabled in a bitfield system.
+
+**Algorithm:**
+- Loads global warp arrays (`pLvlWarpLevelIds`, `dwLvlWarpCount`)
+- Searches for matching level ID in the array
+- Returns bit flag `(1 << index)` if found, or `0` if not found
+
+The function now meets all documentation standards with proper Hungarian notation, comprehensive plate comment, and 100% completeness score.

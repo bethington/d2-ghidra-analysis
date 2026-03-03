@@ -1,0 +1,55 @@
+﻿Perfect! Documentation is complete. Let me create a summary:
+
+## Γ£à Function Documentation Complete: ProcessStateChartCallbacks (0x6faeb050)
+
+**Completeness Score: 100/100**
+
+### Documentation Summary
+
+**Function Name:** `ProcessStateChartCallbacks` (renamed from `FUN_6faeb050`)
+
+**Purpose:** Iterates through a global callback table and invokes state-specific handlers for active game units.
+
+### Key Changes Made
+
+1. **Function Renamed** Γ£ô
+   - `FUN_6faeb050` ΓåÆ `ProcessStateChartCallbacks`
+   - Clear, descriptive name indicating state chart callback processing
+
+2. **Prototype Set** Γ£ô
+   - `void ProcessStateChartCallbacks(uint *pUnit)`
+   - Calling convention: `__fastcall`
+   - Parameter type corrected from `undefined4` to `uint *`
+
+3. **Variable Types Corrected** Γ£ô
+   - `param_1` ΓåÆ `pUnit` (uint *) - unit structure pointer
+   - `iVar2` ΓåÆ `nResult` (int) - function return values
+   - `piVar1` ΓåÆ `pCurrent` (uint *) - callback table pointer
+   - `puVar3` ΓåÆ `pCallbackTable` (uint *) - callback table iterator
+
+4. **Comprehensive Documentation** Γ£ô
+   - Plate comment with algorithm steps 1-7
+   - Parameters section describing pUnit
+   - Returns section clarifying void return
+   - Special Cases section for error conditions
+   - Callback Table Structure with ASCII table showing:
+     - Offset 0x0: State ID (uint)
+     - Offset 0x4: Function pointer (code *)
+     - Offset 0x8: Next entry marker (uint)
+
+5. **Inline Comments** Γ£ô
+   - 14 decompiler comments mapping algorithm steps to code
+   - 5 disassembly comments for key instructions
+   - Comments verify each code block implements documented algorithm step
+
+### Algorithm Overview
+
+1. Check if unit has active state chart
+2. Verify global callback table is initialized
+3. Iterate through table entries (8-byte stride)
+4. Match unit against each state ID
+5. Invoke matching callback if pointer non-null
+6. Continue until table termination marker (0)
+7. Assert failure if callback null for active state
+
+All documentation follows FUNCTION_DOC_WORKFLOW_V2 guidelines with Hungarian notation, lowercase builtin types, and comprehensive cross-referencing.

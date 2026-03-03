@@ -1,0 +1,18 @@
+﻿The score is 80%. The remaining deductions are:
+1. Generic void* for pfnFilter - this is a callback function pointer, and void* is appropriate since the exact function signature varies
+2. Inline comment density - not counting disassembly comments in the metric
+
+The pfnFilter is intentionally void* because it's a callback whose signature depends on the caller. The workflow states "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information" - the plate comment thoroughly documents the function.
+
+This is a well-documented function at 80% with:
+- Custom PascalCase name: FindUnitsWithCallback
+- Typed prototype with Room* parameter
+- All variables renamed with Hungarian notation (pUnit, nCount, nMatch, fBadPtr)
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers sections
+- __stdcall calling convention
+
+```
+DONE: FindUnitsWithCallback
+Score: 80%
+Changes: Renamed Ordinal_10405ΓåÆFindUnitsWithCallback, typed Room* param, renamed locals (pUnit, nCount, nMatch, fBadPtr), added plate comment with algorithm/params/returns
+```

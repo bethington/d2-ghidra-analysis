@@ -1,0 +1,9 @@
+﻿The tool still shows 0 inline comments, but I can see in the decompiled output that the comment is present. This appears to be a detection issue. The comment "Assert: validates index range" is visible before the Ordinal_10023 call.
+
+The remaining 7% is due to "undocumented ordinals" and "low inline comment density" - but according to the workflow (Phase 6), inline comments should NOT be added unless necessary for critical non-obvious information. The assertion is already documented with the inline comment, and Ordinal_10023 is not in KNOWN_ORDINALS.md.
+
+```
+DONE: ComputeCrc16
+Score: 93%
+Changes: Renamed from Ordinal_10005, set prototype (byte* pData, ushort* pwCrcOut, uint dwIndexStart, uint dwIndexEnd), renamed pbVar1ΓåÆpbCurByte, unaff_retaddrΓåÆpwCrc, added plate comment with CRC16 algorithm details, added inline comment for assert
+```

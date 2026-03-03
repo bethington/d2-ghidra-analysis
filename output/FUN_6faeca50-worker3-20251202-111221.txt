@@ -1,0 +1,45 @@
+﻿## Documentation Complete: RenderAreaEffectByMode @ 0x6faeca50
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6faeca50` ΓåÆ `RenderAreaEffectByMode`
+
+2. **Function Prototype Set**:
+   ```c
+   void __fastcall RenderAreaEffectByMode(
+       RenderContext *pContext,
+       int nCoordPacked, 
+       uint dwFlags,
+       int nCenterX,
+       int nCenterY,
+       int nRenderMode
+   )
+   ```
+
+3. **All Variables Renamed** with Hungarian notation:
+   - `param_1` ΓåÆ `pContext` (RenderContext *)
+   - `param_2` ΓåÆ `nCoordPacked` (int)
+   - `param_3` ΓåÆ `dwFlags` (uint)
+   - `param_4` ΓåÆ `nCenterX` (int)
+   - `param_5` ΓåÆ `nCenterY` (int)
+   - `param_6` ΓåÆ `nRenderMode` (int)
+   - `iVar1` ΓåÆ `nSkillData1` (int)
+   - `iVar2` ΓåÆ `nSkillData2` (int)
+   - `unaff_EDI` ΓåÆ `dwImplicitEDI` (uint)
+
+4. **Comprehensive Plate Comment** with:
+   - Algorithm section (6 numbered steps)
+   - Parameters section (7 parameters including IMPLICIT dwImplicitEDI)
+   - Returns section
+   - Special Cases section
+   - Magic Numbers Reference (5 constants documented)
+   - External Dependencies (5 functions referenced)
+
+5. **Inline Comments Added**:
+   - 10 decompiler comments (PRE_COMMENT)
+   - 16 disassembly comments (EOL_COMMENT)
+
+### Function Purpose:
+This function renders area-of-effect visual effects for skill ID 0x103 (259) based on a render mode selector. Mode 2 renders a single effect (ID 0x22c), while mode 3 renders dual layered effects (IDs 0x22c and 0x22d) using different skill data parameters. Coordinates can be provided explicitly or extracted from a packed coordinate value.

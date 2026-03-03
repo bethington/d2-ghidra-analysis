@@ -1,0 +1,16 @@
+﻿The scripting isn't working through the REST API properly. Given this limitation, let me document what I can based on the caller context and the memory inspection, then report the issue. 
+
+This function at 0x6f906c80 is **broken in Ghidra** - it only recognizes 1 instruction when the actual function spans from 0x6f906c80 to 0x6f906de6. The function needs to be recreated in Ghidra manually before it can be properly documented.
+
+Based on context from `CreateUnit`:
+- This is a unit event handler callback stored at unit offset 0x1c
+- Takes unit pointer in ECX (__fastcall or __thiscall)
+- The function allocates 0x20c bytes of stack space
+
+Since I cannot fix the function boundaries through MCP tools and the script approach is failing, I need to report this as a blocking issue:
+
+```
+BLOCKED: FUN_6f906c80
+Score: 0%
+Issue: Function body broken - Ghidra only recognizes 1 instruction (SUB ESP,0x20c) but actual function spans 0x6f906c80-0x6f906de6 (~358 bytes). Requires manual recreation in Ghidra via Script Manager -> RecreateFunction_6f906c80.java or manual disassembly/function creation at address range.
+```

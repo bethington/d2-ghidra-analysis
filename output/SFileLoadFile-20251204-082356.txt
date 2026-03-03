@@ -1,0 +1,13 @@
+﻿The Ordinal_290 call is shown in decompilation but the actual instruction address is in a different function (FUN_6ffc7bf0 which flows into Ordinal_290). The decompiler is showing the semantic effect, not the actual instruction flow.
+
+This is a 93% score. The remaining 7% is due to:
+1. The Ordinal_290 call shown in decompilation but not at an address within this function
+2. Low comment density - but the function is only 4 instructions
+
+This function is a thin wrapper - it's documented as well as it can be given the constraints. The Ordinal_290 comment would need to be added to the function that actually contains that call (FUN_6ffc7bf0 or the jump target).
+
+```
+DONE: SFileLoadFile
+Score: 93%
+Changes: Renamed Ordinal_279ΓåÆSFileLoadFile, set prototype with typed params, added plate comment, typed extraout_var
+```

@@ -1,0 +1,50 @@
+﻿## Γ£à **DOCUMENTATION COMPLETE: GetStatValueByType**
+
+**Function Address:** `0x6fda0c30`
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+---
+
+## **SUMMARY OF IMPROVEMENTS MADE:**
+
+### Γ£à **Variable Type Resolution:**
+- **`param_2`** ΓåÆ **`dwStatType`** (undefined4 ΓåÆ uint)
+- **`in_stack_00000008`** ΓåÆ **`ppUnit`** (undefined4 * ΓåÆ uint *)
+- **`statIndex`** ΓåÆ **`dwStatIndex`** (UnitAny * ΓåÆ uint)
+- **`unused`** ΓåÆ **`dwUnused`** (int ΓåÆ uint)
+
+### Γ£à **Variable Renaming (Hungarian Notation):**
+- **`dVar2`** ΓåÆ **`baseStatValue`**
+- **`iVar1`** ΓåÆ **`nResultValue`**
+- **`unaff_retaddr`** ΓåÆ **`pReturnAddress`**
+
+### Γ£à **Comprehensive Plate Comment Added:**
+- **Algorithm section**: 4-step process flow
+- **Parameters section**: All 4 parameters documented with types and purposes
+- **Returns section**: Return value explanation
+- **Validation section**: Input validation requirements
+- **Special Cases section**: Stat index 0x13 handling
+
+### Γ£à **Function Signature:**
+```c
+int __d2regcall GetStatValueByType(uint dwStatIndex, uint dwStatType, uint dwUnused)
+```
+
+---
+
+## **FUNCTIONAL ANALYSIS:**
+
+**GetStatValueByType** is a stat value dispatcher that:
+
+1. **Validates** input parameters (ppUnit, bounds checking)
+2. **Routes special case** stat index 0x13 to GetModifiedStatValue
+3. **Dispatches** based on dwStatType:
+   - **Type 0**: GetUnitStatValue (current/effective value)
+   - **Type 1**: GetStatValueWithBonusCheck (base value)
+   - **Type 2**: GetModifiedStatValue (modified value)
+4. **Returns** the requested stat value or 0 on failure
+
+**Cross-references:** Called from `0x6fde9e4c`
+**Function calls:** GetModifiedStatValue, GetUnitStatValue, GetStatValueWithBonusCheck
+
+The function is now **fully documented** with complete type information, descriptive variable names following Hungarian notation, and comprehensive documentation that explains its algorithm, parameters, and behavior.

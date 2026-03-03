@@ -1,0 +1,13 @@
+﻿The score is 77%. The remaining issues are:
+1. `__return_storage_ptr__` - auto-parameter for float10 return, can't be modified (Ghidra limitation)
+2. `unaff_EBP` - accessing caller's stack frame, also an artifact  
+3. `in_EAX` - input register artifact
+4. Comment density - disassembly comments were set but completeness checker counts decompiler comments
+
+These are decompiler artifacts for this special helper function that operates on caller's stack frame. The function is properly documented with plate comment and all 8 disassembly comments.
+
+```
+DONE: ReturnNegativeInfinityF64
+Score: 77%
+Changes: Renamed function, set prototype (__stdcall), added plate comment (algorithm + parameters + returns), 8 disassembly EOL comments; auto-params __return_storage_ptr__/unaff_EBP are Ghidra artifacts for float10 return + caller frame access
+```

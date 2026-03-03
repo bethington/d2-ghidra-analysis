@@ -1,0 +1,42 @@
+﻿## Function Documentation Complete! Γ£à
+
+**Function**: `GetColorComponentsByMode` at address **0x6fae8d30**
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Documentation Summary:
+
+Γ£à **Custom Function Name**: `GetColorComponentsByMode` (was FUN_6fae8d30)  
+Γ£à **Function Prototype**: Complete with proper parameter types and calling convention  
+Γ£à **Calling Convention**: `__fastcall` correctly identified  
+Γ£à **Plate Comment**: Comprehensive documentation with all required sections:
+   - Algorithm (5 numbered steps)
+   - Parameters (4 parameters with types and descriptions)  
+   - Returns (detailed return value explanations)
+   - Special Cases (mode-specific behaviors)
+   - Magic Numbers Reference (13 documented constants)
+   - Structure Layout (ConfigurationData_6fbf2240 field mapping)
+
+Γ£à **Variable Documentation**: All variables properly typed and renamed with Hungarian notation:
+   - `nColorMode` (int) - Color mode identifier
+   - `pbRedComponent`, `pbGreenComponent`, `pbBlueComponent` (byte *) - Output pointers
+   - `nValidationResult` (int) - Mode validation result
+   - `llBrightnessValue` (longlong) - Brightness calculation result
+   - `byResult` (byte) - API call result  
+   - `abExtraBytes` (byte[3]) - Extra bytes from CONCAT31
+
+Γ£à **Inline Comments**: 50 comprehensive comments added:
+   - 21 decompiler comments explaining algorithm steps and logic
+   - 29 disassembly comments documenting register usage and operations
+
+### Key Function Insights:
+
+This function retrieves RGB color components based on a color mode parameter, supporting:
+- **Special Mode 8**: Dynamic brightness calculation with validation  
+- **Range Modes 107-108**: Conditional special handling
+- **Default Modes**: Extract components from ConfigurationData structure
+- **Error Handling**: Returns 0 for invalid conditions
+
+The function demonstrates sophisticated color palette management with multiple code paths, global state validation, and mathematical brightness calculations using floating-point operations.
+
+**Function documentation is now complete and ready for production use.**

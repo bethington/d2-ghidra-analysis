@@ -1,0 +1,46 @@
+﻿## Documentation Complete - 100% Completeness Achieved
+
+I have successfully documented function **ProcessNecromancerRaiseSummonSkill** at address **0x6faf3a60** with a perfect **100.0/100** completeness score.
+
+### Summary of Changes:
+
+**Function Identification:**
+- Renamed: `FUN_6faf3a60` ΓåÆ `ProcessNecromancerRaiseSummonSkill`
+- Set prototype: `void ProcessNecromancerRaiseSummonSkill(UnitAny * pUnit, int nSkillId, uint dwParam)`
+- Calling convention: `__fastcall`
+
+**Variable Documentation:**
+- All 3 parameters properly typed and named with Hungarian notation:
+  - `param_1` ΓåÆ `pUnit` (UnitAny *)
+  - `param_2` ΓåÆ `nSkillId` (int)
+  - `param_3` ΓåÆ `dwParam` (uint)
+- All 3 local variables renamed:
+  - `iVar1` ΓåÆ `nValidationResult` (int)
+  - `iVar2` ΓåÆ `nSkillIndex` (int)
+  - `pContext` ΓåÆ `pAudioContext` (AudioContext *)
+
+**Global Data Renamed:**
+- `DAT_6fba7e8c` ΓåÆ `g_aNecromancerSkillTable`
+- `PTR_LAB_6fba7e90` ΓåÆ `g_apfnNecromancerSkillCallbacks`
+- String at 0x6fbb19f8 ΓåÆ `g_szAssertSkillIdRange`
+- String at 0x6fbb1958 ΓåÆ `g_szSourceFileSkillsNecCpp`
+
+**Code Labels Created:**
+- 8 semantic labels for key control flow points (error handlers, validation checks, callbacks, cleanup)
+
+**Documentation Added:**
+- Comprehensive plate comment with all required sections:
+  - One-line summary
+  - Algorithm (15 numbered steps)
+  - Parameters (with IMPLICIT register note)
+  - Returns (with side effects)
+  - Special Cases (5 subsections)
+  - Structure Layout (3 tables with field details)
+  - Magic Numbers Reference (8 values explained)
+  - Error Handling (2 error paths documented)
+  - Global Data References
+- 22 decompiler inline comments (PRE_COMMENT)
+- 53 disassembly inline comments (EOL_COMMENT)
+
+**Function Purpose:**
+This function handles Necromancer raise/summon skill activation (skill IDs 0x42-0x5F covering 30 skills). It validates the skill ID, looks up skill-specific parameters from parallel tables (missile targets and callback functions), invokes the callback if present, and cleans up audio contexts. Critical error path includes assertion failure with source file/line information from the original Diablo II source code.

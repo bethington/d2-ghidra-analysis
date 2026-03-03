@@ -1,0 +1,16 @@
+﻿The function body is still stuck at 1 byte. The script times out without completing.
+
+**CRITICAL ISSUE**: The function at 0x6fc815c0 is a broken 1-byte stub in Ghidra's database. The MCP API and scripts cannot fix this - **manual intervention in Ghidra is required**:
+
+1. **In Ghidra**: Navigate to 0x6fc815c0
+2. **Delete the function**: Right-click the function ΓåÆ Delete Function (or press `D` key)
+3. **Disassemble**: Press `D` at address 0x6fc815c0 to disassemble
+4. **Create function**: Press `F` to create function, or right-click ΓåÆ Create Function
+
+After this is done manually, I can document the function properly.
+
+```
+BLOCKED: FUN_6fc815c0
+Reason: Function body is 1-byte stub (truncated)
+Action Required: Manual fix in Ghidra needed - delete function, disassemble bytes, recreate function
+```

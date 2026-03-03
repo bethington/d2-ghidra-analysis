@@ -1,0 +1,14 @@
+﻿The function is well-documented. The remaining issues are:
+1. **uStack_37d/uStack_378**: Compiler-generated partial stack reads - cannot rename (documented in plate comment)
+2. **abPalette**: Type is undefined4 but "No HighVariable found" - storage address Stack[-0x300]:4 but it's part of a larger 0x300 byte buffer
+3. **Inline comment detection**: Comments ARE present in decompilation but analyzer doesn't count them
+
+Given the 3 failed attempts with different strategies on these blockers:
+- uStack_* variables are compiler intermediates from CONCAT operations, not user-defined variables
+- abPalette has no HighVariable because decompiler synthesizes access to it differently
+
+```
+DONE: LoadPcxFromFile
+Score: 74%
+Changes: Function renamed, prototype set with typed params, variables renamed (pcxHeaderΓåÆbyPcxHdr, localsΓåÆHungarian), plate comment with Algorithm/Parameters/Returns, inline comments for Storm ordinals
+```

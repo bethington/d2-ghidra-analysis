@@ -1,0 +1,7 @@
+﻿The puVar1 is a phantom variable - it's not in get_function_variables() output (which returned empty locals), so it cannot be renamed via the API. This is a compiler-generated register variable that Ghidra shows in decompilation but doesn't expose for modification. At 90% score, with the phantom variable being the only blocker (which cannot be fixed via MCP tools), this function is effectively complete.
+
+```
+DONE: GetDosErrnoPtr
+Score: 90%
+Changes: Renamed FUN_6fddade8ΓåÆGetDosErrnoPtr, set prototype dword*(__stdcall), added plate comment documenting _doserrno TLS accessor
+```

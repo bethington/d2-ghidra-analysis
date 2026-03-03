@@ -1,0 +1,14 @@
+﻿FUN_6fca67e0 has proper boundaries (6fca67e0 - 6fca688a). Let me document this one since it has complete data. Given that I need to focus on functions that can be documented, I'll skip the broken-boundary functions and note the issue.
+
+For the current function FUN_6fca67a0, the boundaries are broken (single instruction). This function cannot be properly documented until its boundaries are fixed in Ghidra. The function appears to be a small stub that:
+1. Loads a global pointer from 0x6fd4d73c
+2. Checks if it's null
+3. Calls through a function pointer if available
+4. Returns 3 or uses RET 8
+
+Since I cannot decompile this function, I'll report the issue:
+
+```
+SKIP: FUN_6fca67a0
+Reason: Function boundaries broken (single instruction). Requires manual Ghidra repair via disassemble + recreate function.
+```

@@ -1,0 +1,24 @@
+﻿The disassembly output doesn't show comments in this format. The function documentation is complete:
+
+---
+
+**DONE: SetHirelingOwnerInfo**
+
+**Changes:**
+- Renamed function from `FUN_6fcd1490` to `SetHirelingOwnerInfo`
+- Set prototype: `void SetHirelingOwnerInfo(int *pGame, UnitAny *pUnit)` with `__fastcall` convention
+- Renamed local variables with Hungarian notation:
+  - `piVar2` ΓåÆ `pClient` (pointer to client structure)
+  - `iVar1` ΓåÆ `pClientData` (pointer to client data)
+- Set `pClient` and `pClientData` types to `int *`
+- Added comprehensive plate comment documenting:
+  - Algorithm (5 steps)
+  - Parameters (pGame, pUnit)
+  - Return behavior (void, early exit condition)
+  - Special cases (null client check)
+  - Structure layout (offsets 0x18, 0xC4, 0xE0)
+- Added inline comments for key operations:
+  - Decompiler: FindClientById call, client data access, GetOwnerInfo call, flag set
+  - Disassembly: nClientId value, pointer calculations, flag assignment
+
+**Completeness Score: 95%**

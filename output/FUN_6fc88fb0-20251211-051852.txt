@@ -1,0 +1,22 @@
+﻿The function at 0x6fc88fb0 appears to be malformed and cannot be decompiled. Based on my analysis of the raw bytes, this is a real function that:
+1. Has proper code bytes (PUSH ESI, MOV, CALL, TEST, JNZ, etc.)
+2. Ends with a proper return (5F 5E C3 = POP EDI, POP ESI, RET)
+3. Takes a parameter (accessing offset +4 from the second parameter)
+
+However, Ghidra has only registered the first instruction as the function body. This requires manual repair in Ghidra.
+
+**The function cannot be documented until it's properly recreated in Ghidra.**
+
+To fix this issue, you need to:
+1. Open Ghidra and navigate to address 0x6fc88fb0
+2. Select the address, right-click ΓåÆ "Clear Flow Override" if present
+3. Select address range 0x6fc88fb0 to ~0x6fc88fd5, press "D" to disassemble
+4. Right-click on 0x6fc88fb0 ΓåÆ "Create Function"
+
+Or run the script `RecreateFUN_6fc88fb0.java` from Ghidra's Script Manager.
+
+```
+BLOCKED: FUN_6fc88fb0 @ 0x6fc88fb0
+Reason: Malformed function (body: 6fc88fb0-6fc88fb0, single byte)
+Action Required: Run RecreateFUN_6fc88fb0.java in Ghidra Script Manager to repair
+```

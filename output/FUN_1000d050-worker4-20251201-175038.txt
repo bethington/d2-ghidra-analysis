@@ -1,0 +1,37 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED - 100% SCORE ACHIEVED
+
+I have successfully documented the function **`UpdateProcessingCounterWithTiming`** at address **0x1000d050** following the FUNCTION_DOC_WORKFLOW_V2 with a perfect **100.0/100** completeness score.
+
+### Summary of Changes Made:
+
+**Γ£à Function Identity:**
+- **Renamed:** `FUN_1000d050` ΓåÆ `UpdateProcessingCounterWithTiming`
+- **Prototype:** Set to `void UpdateProcessingCounterWithTiming(void)` with `__stdcall` convention
+- **Purpose:** Updates processing counter using high-resolution timing measurements and bit field operations
+
+**Γ£à Variable Documentation:**
+- **uVar1** ΓåÆ **dwFlags** (uint): Stores processing counter flag bits
+- **uVar2** ΓåÆ **llTimestamp** (longlong): Stores RDTSC timestamp result  
+- **uVar3** ΓåÆ **dwStepIndex** (uint): Stores 5-bit step index value
+
+**Γ£à Control Flow Labels (10 created):**
+- `read_timestamp`, `check_timing_mode`, `check_step_index_zero`, `set_counter_to_3`
+- `decrement_step`, `check_max_step`, `set_counter_to_1`, `increment_step` 
+- `update_timing_flags`, `exit_function`
+
+**Γ£à Comprehensive Documentation:**
+- **Plate Comment:** Complete algorithm description with 9 numbered steps, magic numbers reference, and special cases
+- **Inline Comments:** 10 decompiler comments explaining algorithm steps, 17 assembly comments for instruction-level detail
+- **Magic Numbers:** All documented (0x04, 0x02, 0x1F, 0xF8, 0xFD, 0x100, 0x03, 0x01)
+
+**Γ£à Function Analysis:**
+This function implements a sophisticated timing-based processing counter that:
+1. Uses RDTSC for high-resolution timing measurements
+2. Manages a 5-bit step index with increment/decrement logic
+3. Applies timing thresholds for step progression
+4. Maintains 8-byte alignment through bit masking
+5. Supports both precision and standard timing modes
+
+The function is called by `ProcessYuvColorConversion` and operates on global timing state variables `g_pdwProcessingCounter` and `g_dwRdtscLowValue`.
+
+**All FUNCTION_DOC_WORKFLOW_V2 requirements have been met with 100% completeness verification.**

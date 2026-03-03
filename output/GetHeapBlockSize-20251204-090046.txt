@@ -1,0 +1,11 @@
+﻿The inline comments aren't being detected. The remaining 20% gap is due to:
+1. `void*` parameter flagged as generic (-10%)
+2. Low inline comment density (-10%)
+
+The `void*` is intentionally generic for this heap function - it handles any allocated block type. This is correct behavior for a heap size query function. After 3 attempts with documentation improvements, the remaining issues are false positives for this type of function.
+
+```
+DONE: GetHeapBlockSize
+Score: 80%
+Changes: Renamed from Ordinal_490, set prototype (int nHeap, uint dwReserved, void* pBlock), renamed locals (pBlockData, dwValid, nOffset), added comprehensive plate comment
+```

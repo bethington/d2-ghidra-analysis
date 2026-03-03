@@ -1,0 +1,27 @@
+﻿## ≡ƒÄ» FUNCTION DOCUMENTATION COMPLETE
+
+**Function Successfully Documented: ExtractDecryptionKeys @ 0x6ff2ada0**
+
+**Final Completeness Score: 100.0/100** Γ£à
+
+### Summary of Changes Applied:
+
+1. **Function Renamed**: `FUN_6ff2ada0` ΓåÆ `ExtractDecryptionKeys`
+2. **Prototype Set**: `void __fastcall ExtractDecryptionKeys(int nKeyIndex, uint * pdwDestBuffer)`
+3. **Variables Renamed with Hungarian Notation**:
+   - `param_1` ΓåÆ `nKeyIndex` (int index)
+   - `param_2` ΓåÆ `pdwDestBuffer` (pointer to DWORDs)
+   - `uVar1` ΓåÆ `dwTempValue` (DWORD temporary)
+   - `puVar1` ΓåÆ `puSourcePtr` (pointer to uint source)
+   - `iVar2` ΓåÆ `nCopyCount` (int counter)
+4. **Labels Created**:
+   - `0x6ff2adbb` ΓåÆ `loop_copy_dwords`
+   - `0x6ff2adc9` ΓåÆ `exit_function`
+5. **Comprehensive Documentation Added**:
+   - Plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers
+   - 19 inline comments (5 decompiler + 14 disassembly)
+
+### Function Purpose:
+This function extracts cryptographic key data from a global buffer structure. It takes a key index and destination buffer, calculates an offset into the global buffer using a 92-byte stride, and copies exactly 20 bytes (5 DWORDs) of key material to the destination. The function is called by `DecryptDataBlocks` as part of the decryption process.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for production use.

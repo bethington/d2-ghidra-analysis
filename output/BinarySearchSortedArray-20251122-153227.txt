@@ -1,0 +1,51 @@
+﻿## Γ£à **FUNCTION DOCUMENTATION COMPLETED**
+
+I have successfully completed the documentation of the `BinarySearchSortedArray` function at address `0x6fd88160`. Here's a summary of what was accomplished:
+
+### **≡ƒÄ» Completed Documentation Tasks:**
+
+1. **Γ£à Structure Creation**: Created `SortedArrayDescriptor` structure with proper field types:
+   - `pArray` (int*): Pointer to integer array 
+   - `wCount` (ushort): Array element count
+   - `padding` (ushort): Structure alignment
+
+2. **Γ£à Function Prototype Enhancement**: Updated from generic `void*` to specific typed parameter:
+   - **Before**: `int BinarySearchSortedArray(void* pArrayDescriptor, int searchValue)`
+   - **After**: `int BinarySearchSortedArray(SortedArrayDescriptor* pArrayDescriptor, int nSearchValue)`
+
+3. **Γ£à Hungarian Notation Corrections**: Applied proper type prefixes to all variables:
+   - `searchValue` ΓåÆ `nSearchValue` (int parameter)
+   - `midIndex` ΓåÆ `nMidIndex` (int local)
+   - `arrayValue` ΓåÆ `nArrayValue` (int local)
+
+4. **Γ£à Comprehensive Plate Comment**: Created detailed function header with:
+   - **Algorithm**: 9-step binary search process
+   - **Parameters**: Full parameter documentation with structure details
+   - **Returns**: Complete return value explanation (-1 for found, 0-count for insertion index)
+
+5. **Γ£à Code Labels**: Added descriptive labels for jump targets:
+   - `binary_search_loop`, `search_lower_half`, `check_continue`, `return_insert_index`, `return_found`
+
+6. **Γ£à Inline Comments**: Added 9 assembly comments explaining key operations:
+   - Array descriptor loading, bounds initialization, midpoint calculation, comparisons, etc.
+
+### **≡ƒôè Function Analysis Results:**
+
+- **Function Name**: `BinarySearchSortedArray` Γ£à (Custom name present)
+- **Prototype**: Γ£à (Typed parameters with specific structure)
+- **Calling Convention**: `__stdcall` Γ£à
+- **Variables**: All use proper Hungarian notation Γ£à
+- **Documentation**: Comprehensive plate comment + inline comments Γ£à
+
+### **≡ƒöº Technical Implementation:**
+
+The function implements a classic binary search algorithm that:
+- Takes a sorted array descriptor and search value
+- Returns -1 if the value is found (exact match)
+- Returns the insertion index (0 to count) to maintain sort order
+- Handles empty arrays correctly (returns 0)
+
+**Function Address**: `0x6fd88160`  
+**Callers**: `FindAndProcessPairByKey`, `InsertSortedStatValue`
+
+The function is now fully documented and ready for analysis or further development work.

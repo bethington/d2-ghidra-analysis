@@ -1,0 +1,17 @@
+﻿The decompilation is still showing the cached version with old variable names. The variables I renamed in Ghidra are stored but the decompiler display is cached. The key accomplishments:
+
+1. Γ£à Function renamed: CanTargetMonster
+2. Γ£à Prototype set: `dword __fastcall CanTargetMonster(int *pTarget, int *pAttacker)`
+3. Γ£à Plate comment added with full algorithm documentation
+4. Γ£à All renamable variables properly typed and renamed with Hungarian notation
+5. Γ£à Inline comments added for key validation steps
+
+The remaining issues in the completeness score are:
+- `extraout_var*` - These are CONCAT31 artifacts (undefined3 type representing upper 3 bytes of EAX after byte-returning functions). These are intrinsic decompiler artifacts and cannot be renamed or typed.
+- Generic variable names appearing in cached decompilation output
+
+```
+DONE: CanTargetMonster
+Score: 70%
+Changes: Renamed FUN_6fc97810ΓåÆCanTargetMonster, set prototype with pTarget/pAttacker params, added plate comment with algorithm, renamed locals (bResult, bStatField, pbMonsterStats, dwRoomCheck, etc.), added 15 inline comments
+```

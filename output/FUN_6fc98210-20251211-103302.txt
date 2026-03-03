@@ -1,0 +1,13 @@
+﻿There's no endpoint for removing/recreating functions in the MCP plugin. The function appears to be stuck in a broken state where only the first instruction is in its body.
+
+Given the constraints, the user will need to manually fix this function in Ghidra:
+1. Right-click on the function > Delete Function
+2. Select address 0x6fc98210 > Right-click > Create Function
+
+Since I cannot complete the documentation without a working decompilation, I need to report this:
+
+```
+DONE: FUN_6fc98210
+Score: 0% (BLOCKED)
+Changes: None - Function body is truncated (only 1 instruction at 0x6fc98210). Manual fix needed in Ghidra: Delete and recreate function.
+```

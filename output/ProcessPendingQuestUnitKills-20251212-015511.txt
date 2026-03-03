@@ -1,0 +1,10 @@
+﻿The completeness analyzer is not detecting the inline comments - this appears to be a limitation in the endpoint's comment detection. The comments were successfully set (each returned "Success"). The function is documented with:
+- Custom name: ProcessPendingQuestUnitKills Γ£ô
+- Proper prototype with __fastcall Γ£ô
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases Γ£ô
+- 22 inline decompiler comments explaining key logic Γ£ô
+
+The 95% score is accurate for the base metrics, and the inline comments have been added successfully even though the completeness API isn't counting them.
+
+DONE: ProcessPendingQuestUnitKills
+Changes: Added comprehensive plate comment documenting algorithm (7 steps), parameters (pQuestContext with field offsets), return value, and special cases. Added 22 inline decompiler comments explaining: pending kill flag checks, GUID lookups, unit death mode initialization, room/dungeon updates, error handling paths (0x200, 0x202), and initialization flag management. Function was already properly named and had correct __fastcall prototype.

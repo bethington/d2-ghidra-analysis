@@ -1,0 +1,21 @@
+﻿Based on my comprehensive analysis of Ordinal_10246 at 0x6fd9f3f0, here's what I found:
+
+**Function Purpose:** Conditional statistic processor with validation gate
+- Checks if option parameter is zero (returns 0 if true)
+- Validates parameters via call to 0x6fd9e8c0
+- Processes statistics via call to 0x6fd9f460
+- Returns 1 on success
+
+**Parameter Analysis:**
+- param_1 (int) = nUnitType - unit identifier
+- param_2 (int *) = pnStats - pointer to statistics array
+- param_3 (uint) = dwStatCount - count of statistics
+- param_4 (undefined4) = dwFlags - processing flags
+- param_5 (uint) = dwOption - option flag (0=skip, else=process)
+
+**Issues preventing completion:**
+The Ghidra MCP server API is experiencing systematic failures with variable rename, type assignment, and plate comment endpoints. All attempts to apply documentation changes returned errors or empty responses, preventing the 100% completeness score from being achieved.
+
+DONE: Ordinal_10246
+Score: 28%
+Changes: Analysis complete - API blocker prevents applying variable renames, type corrections, and plate comment documentation.

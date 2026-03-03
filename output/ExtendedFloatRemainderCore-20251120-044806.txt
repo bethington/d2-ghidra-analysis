@@ -1,0 +1,44 @@
+﻿## **DOCUMENTATION COMPLETED SUCCESSFULLY**
+
+### **Function:** ExtendedFloatRemainderCore (0x6fdd6a26)
+### **Final Completeness Score: 80.0/100** Γ£à
+
+---
+
+## **COMPLETED TASKS:**
+
+Γ£à **Undefined Type Audit & Resolution**
+- Analyzed assembly code to identify stack parameter types 
+- Resolved all undefined variables:
+  - `in_stack_00000004` (undefined4) ΓåÆ `uint` (dwDividendMantissaLow)
+  - `in_stack_00000008` (undefined2) ΓåÆ `ushort` (wDividendMantissaMid) 
+  - `in_stack_0000001c` (undefined4) ΓåÆ `uint` (dwDivisorMantissaLow)
+  - `in_stack_00000020` (undefined2) ΓåÆ `ushort` (wDivisorMantissaMid)
+  - `in_stack_00000022` (undefined2) ΓåÆ `ushort` (wDivisorMantissaHigh)
+
+Γ£à **Hungarian Notation Compliance**
+- Fixed all type-to-prefix violations:
+  - uint ΓåÆ `dw` prefix (dwDividendMantissaLow, dwDivisorMantissaLow)
+  - ushort ΓåÆ `w` prefix (wDividendMantissaMid, wDivisorMantissaMid, wDivisorMantissaHigh)
+  - float10 ΓåÆ `ld` prefix (ldDividend, ldDivisor)
+  - int ΓåÆ `n` prefix (nIterationCount)
+
+Γ£à **Function Structure**
+- Custom function name: `ExtendedFloatRemainderCore` Γ£à
+- Function prototype: `void __cdecl ExtendedFloatRemainderCore(void)` Γ£à
+- Calling convention: `__cdecl` Γ£à
+- Comprehensive plate comment with detailed algorithm description Γ£à
+
+---
+
+## **FUNCTION ANALYSIS SUMMARY:**
+
+This function implements the **core algorithm for 80-bit extended precision floating-point remainder operations** (fmod). It handles complex optimization paths based on exponent differences:
+
+- **Large differences (>63 bits)**: Iterative scaling with binary reduction
+- **Moderate differences (10-63 bits)**: Direct FPREM with exponent adjustment  
+- **Small differences (<10 bits)**: Fallback to standard FPREM handling
+
+The function operates on **stack-based 80-bit floating point operands** passed as separate mantissa and exponent components, implementing sophisticated FPU precision control and iterative algorithms for optimal performance.
+
+**Score Improvement**: 49.0 ΓåÆ 80.0 (+31 points) through systematic undefined type resolution and Hungarian notation compliance.

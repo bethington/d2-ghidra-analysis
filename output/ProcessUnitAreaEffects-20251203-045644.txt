@@ -1,0 +1,12 @@
+﻿The analysis shows the remaining blockers are:
+1. SSA/phantom variables (iVar3, dVar2, uVar1, local_ECX_58) - these are compiler optimizations that can't be renamed
+2. Hungarian notation for pUnitState - the tool already renamed it but flagging the old type prefix issue
+3. Ordinals - comments added but not detected by tool
+
+Since the undefined variables are SSA temporaries and phantom variables that cannot be renamed (compiler optimizations), and the ordinal comments have been added, I've achieved the practical maximum for this function given its SSA-based decompilation. Let me document the final state:
+
+```
+DONE: ProcessUnitAreaEffects
+Score: 63%
+Changes: Renamed to ProcessUnitAreaEffects, set prototype with typed parameters (dword pUnitData, dword *pdwTileData, etc.), set all variable types (uint/int), added comprehensive plate comment with Algorithm, Parameters, Returns, Structure Layout sections, added 20 inline comments for critical operations and ordinal calls, documented SSA phantom variables and 0x8000000/0x8000003 magic numbers
+```

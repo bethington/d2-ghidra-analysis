@@ -1,0 +1,33 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `GetOrCreateThreadContext` at **0x6ff2c262**
+**Final Completeness Score:** **100/100** Γ£à
+
+### Summary of Changes Applied:
+
+**Γ£à Function Renaming:**
+- `FUN_6ff2c262` ΓåÆ `GetOrCreateThreadContext`
+
+**Γ£à Variable Renaming & Typing:**
+- `BVar1` ΓåÆ `fSuccess` (type: `bool`)
+- `DVar1` ΓåÆ `dwThreadId` (Hungarian notation applied)
+
+**Γ£à Jump Target Labels:**
+- `0x6ff2c2bd` ΓåÆ `restore_error_and_return`
+- `0x6ff2c2b5` ΓåÆ `allocation_failed_exit`
+
+**Γ£à Comprehensive Documentation:**
+- **Plate Comment:** Full algorithm documentation with numbered steps, parameters, returns, special cases, magic numbers reference, and structure layout
+- **Inline Comments:** 10 decompiler comments explaining algorithm steps and 12 assembly comments for key operations
+
+**Γ£à Structure Integration:**
+- Utilized existing `ThreadContext` structure (120 bytes)
+- Documented field offsets and usage patterns
+
+**Γ£à Global Data:**
+- `g_dwTlsSlotIndex` already properly named and typed
+
+### Function Purpose:
+This function serves as a thread-safe accessor for thread-local storage, ensuring each thread has its own `ThreadContext` structure. It handles allocation, initialization, and error preservation while providing fail-safe process termination on allocation failures.
+
+The function follows a defensive programming pattern by preserving the error state and ensuring the calling code's `GetLastError()` behavior remains unchanged, which is critical for maintaining API contracts in Windows applications.

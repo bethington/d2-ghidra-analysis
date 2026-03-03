@@ -1,0 +1,13 @@
+﻿The score is 93%. It's flagging inline comments, but this is a 4-instruction function that reads a single field - it doesn't need inline comments. The decompiled code is:
+
+```c
+return *(ushort *)(pPath + 0x10);
+```
+
+This is self-explanatory with proper naming. The plate comment already explains the magic number 0x10. Adding inline comments would be over-documentation for such a trivial accessor function.
+
+```
+DONE: GetPathPosX
+Score: 93%
+Changes: Renamed function, set prototype (ushort __stdcall with pPath param), added plate comment
+```

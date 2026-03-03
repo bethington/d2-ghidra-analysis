@@ -1,0 +1,30 @@
+﻿## Γ£à Function Documentation Complete
+
+Successfully documented **FormatFunctionSignature** at **0x68007200** with **100% completeness score**.
+
+### Summary of Changes Made
+
+**Function Transformation:**
+- `FUN_68007200` ΓåÆ `FormatFunctionSignature`
+- Set complete function prototype with proper return type and parameter
+- Added comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+
+**Variable Documentation:**
+- `param_1` ΓåÆ `nRequestId` (int) with Hungarian notation
+- `iVar1` ΓåÆ `pAllocatedBuffer` (void *) with proper type and Hungarian prefix
+
+**Global Data Documentation:**
+- `PTR_DAT_680103f8` ΓåÆ `g_pDefaultErrorString` (void *)
+- `DAT_6801460c` ΓåÆ `g_pfnMemoryAllocator` (void *)  
+- `DAT_680131d8` ΓåÆ `g_abFormattedStringBuffer` (byte[256])
+
+**Label Coverage:**
+- Added `allocate_buffer` label at 0x6800720e
+- Added `format_signature` label at 0x68007225
+
+**Comments Added:**
+- 10 decompiler comments explaining algorithm steps and logic
+- 14 assembly comments documenting instruction purposes and data flow
+
+**Function Purpose:**
+The function formats function signature strings by taking a request ID, allocating a 70-byte buffer, extracting type and parameter information from specific offsets, and using sprintf to create formatted strings in the pattern "%s(*%s)". It handles error conditions by returning a default error string pointer when the request ID is invalid or memory allocation fails.

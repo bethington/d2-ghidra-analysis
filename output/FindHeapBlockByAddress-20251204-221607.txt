@@ -1,0 +1,18 @@
+﻿Score is 80%. The remaining issues are:
+1. "Generic void* parameter: pAddress" - This is appropriate since the function takes any memory address
+2. "LOW INLINE COMMENT DENSITY" - Per the workflow, inline comments are not required unless there's critical non-obvious information
+
+The `void*` type for `pAddress` is correct - this function searches for any memory address in the heap block array, not a specific struct type. The workflow states "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information."
+
+The function is well documented with:
+- Custom name: FindHeapBlockByAddress
+- Proper prototype with void* pAddress (appropriate for memory lookups)
+- Proper calling convention: __cdecl
+- Complete plate comment with Algorithm, Parameters, Returns, and Magic Numbers
+- Hungarian notation compliance (dwBlockEntry for uint local, pAddress for void* param)
+
+```
+DONE: FindHeapBlockByAddress
+Score: 80%
+Changes: Renamed function, set prototype (void* pAddress), renamed local uVar1ΓåÆdwBlockEntry, added plate comment
+```

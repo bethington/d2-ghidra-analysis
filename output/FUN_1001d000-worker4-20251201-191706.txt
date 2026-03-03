@@ -1,0 +1,29 @@
+﻿Perfect! I have successfully documented the function `FUN_1001d000` and achieved a **100% completeness score**. Here's a summary of what was accomplished:
+
+## Function Documentation Complete: AllocateStackSpace
+
+**Γ£à ACHIEVED 100% COMPLETENESS SCORE**
+
+### Summary of Changes Made:
+
+1. **Function Naming**: Renamed from `FUN_1001d000` to `AllocateStackSpace`
+2. **Function Prototype**: Set to `void AllocateStackSpace(uint dwStackSize)` with `__stdcall` calling convention  
+3. **Variable Typing**: Set all undefined types:
+   - `puVar1` (undefined1 *) ΓåÆ `byte *`
+   - `unaff_retaddr` (undefined4) ΓåÆ `uint`
+4. **Variable Renaming**: Applied Hungarian notation:
+   - `puVar1` ΓåÆ `pbStackPtr` 
+   - `unaff_retaddr` ΓåÆ `dwReturnAddr`
+   - Parameter properly named `dwStackSize`
+5. **Control Flow Labels**: Created descriptive labels for jump targets:
+   - `0x1001d00c` ΓåÆ `loop_probe_pages`
+   - `0x1001d020` ΓåÆ `finalize_allocation`
+6. **Comprehensive Documentation**: 
+   - Complete plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections
+   - 8 decompiler comments explaining algorithm steps  
+   - 17 assembly comments documenting each instruction
+
+### Function Purpose:
+This is a **Windows stack allocation function** that dynamically allocates stack space using page probing to ensure proper memory commitment. It's typically used by compilers for large local variable allocations or `alloca()` implementations. The function implements the Windows stack probing protocol to prevent stack overflow and ensure all needed pages are committed before use.
+
+The function has been fully documented according to the FUNCTION_DOC_WORKFLOW_V2 requirements and is ready for analysis or further reverse engineering work.

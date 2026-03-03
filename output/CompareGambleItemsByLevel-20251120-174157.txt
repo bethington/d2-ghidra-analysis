@@ -1,0 +1,34 @@
+﻿## Documentation Complete! 
+
+**Function: `CompareGambleItemsByLevel`** has been successfully documented with **100% completeness score**.
+
+### Summary of Improvements Made:
+
+1. Γ£à **Structure Creation**: Created `GambleItem` structure (12 bytes) with proper fields:
+   - `dwItemType` (uint) - Item type identifier
+   - `dwLevelReq` (uint) - Level requirement at offset +4
+   - `dwFlags` (uint) - Item flags
+
+2. Γ£à **Function Prototype**: Updated function signature from generic `void*` parameters to typed `GambleItem*` pointers:
+   ```c
+   int __d2regcall CompareGambleItemsByLevel(GambleItem* pGambleItem1, GambleItem* pGambleItem2)
+   ```
+
+3. Γ£à **Comprehensive Plate Comment**: Enhanced from 6 lines to 16 lines with required sections:
+   - Algorithm section with 7 detailed steps
+   - Parameters section documenting both inputs
+   - Returns section explaining output values
+   - Usage context (called by LoadGambleItemsDataTable)
+
+4. Γ£à **Inline Documentation**: Added 14 inline comments:
+   - 7 decompiler comments explaining code logic
+   - 7 disassembly comments explaining assembly instructions
+
+5. Γ£à **Type Quality**: Eliminated generic `void*` parameters by using specific structure types
+
+### Function Purpose:
+This is a **qsort comparison function** that compares two `GambleItem` structures by their level requirement field (`dwLevelReq`) for **descending sort order**. It uses efficient assembly techniques including the SBB (subtract with borrow) trick for optimal performance.
+
+The function is called by `LoadGambleItemsDataTable` at address `0x6fdc2d20` to sort gamble items by level requirement in descending order (highest level items first).
+
+**Final Completeness Score: 100.0/100** Γ£à

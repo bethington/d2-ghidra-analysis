@@ -1,0 +1,44 @@
+﻿## DOCUMENTATION COMPLETE
+
+I have successfully documented the function `FUN_6ff2b5bb` following the FUNCTION_DOC_WORKFLOW_V2. Here's a summary of what was accomplished:
+
+### **Function Documentation Summary**
+
+**Function Name**: `CleanupAndExitThread` (renamed from `FUN_6ff2b5bb`)  
+**Address**: `0x6ff2b5bb`  
+**Completeness Score**: **100.0/100** Γ£à
+
+### **Key Changes Made**:
+
+1. **Function Renaming & Prototype**:
+   - Renamed to `CleanupAndExitThread` (descriptive PascalCase name)
+   - Set proper prototype: `void CleanupAndExitThread(uint dwExitCode)`
+   - Confirmed `__cdecl` calling convention
+
+2. **Variable Type Setting & Hungarian Notation**:
+   - Parameter: `param_1` ΓåÆ `dwExitCode` (uint type)
+   - Local variable: `pDVar1` ΓåÆ `pCleanupData` (void * type)
+
+3. **Global Variable Documentation**:
+   - `DAT_6ff3b558` ΓåÆ `g_pfnCleanupCallback` (function pointer)
+   - Applied proper pointer type and Hungarian notation
+
+4. **Comprehensive Plate Comment**:
+   - Added complete function header with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+   - Documented 7-step algorithm matching code execution flow
+   - Explained error handling and edge cases
+
+5. **Inline Comments**:
+   - Added 7 decompiler comments mapping algorithm steps to code
+   - Added 14 disassembly comments explaining register operations
+   - Created descriptive labels for jump targets: `skip_cleanup_callback`, `process_cleanup_data`
+
+6. **Code Flow Analysis**:
+   - Identified as thread cleanup and exit function
+   - Documented callback mechanism, error handling (exit code 0x10)
+   - Explained non-returning behavior due to `ExitThread()` call
+
+### **Function Purpose**:
+This function performs comprehensive thread cleanup operations before terminating the current thread. It optionally invokes a registered cleanup callback, allocates/retrieves cleanup data, processes it through helper functions, and finally terminates the thread with the specified exit code.
+
+The function has been thoroughly documented with **100% completeness score** and follows all guidelines in FUNCTION_DOC_WORKFLOW_V2.

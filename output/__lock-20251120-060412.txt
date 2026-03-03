@@ -1,0 +1,34 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `__lock` at `0x6fd52ef9`
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made:
+
+1. **Γ£à Variable Renaming:**
+   - `iVar1` ΓåÆ `nInitResult` (return value from `__mtinitlocknum`)
+   - `_File` ΓåÆ `nFileIndex` (Hungarian notation compliance)
+   - `unaff_EBX` ΓåÆ `nErrorCode` (Hungarian notation compliance)
+
+2. **Γ£à Function Prototype Update:**
+   - Updated parameter name from `_File` to `nFileIndex`
+   - Maintained `__cdecl` calling convention
+
+3. **Γ£à Comprehensive Plate Comment:**
+   - Added proper algorithm documentation (6 numbered steps)
+   - Documented parameters section with type and purpose
+   - Documented returns section including error handling
+   - Followed proper plain-text formatting per Ghidra guidelines
+
+### Final Function State:
+
+**Function:** `void __cdecl __lock(int nFileIndex)`
+
+**Purpose:** Acquires a critical section lock for a specified file handle index in the global `_locktable` array. Essential for thread-safe file operations in the Microsoft Visual C++ 2003 Runtime Library.
+
+**Key Behavior:**
+- Initializes locks on first access via `__mtinitlocknum`
+- Terminates process on initialization failure via `__amsg_exit`
+- Uses Windows `EnterCriticalSection` API for synchronization
+
+The function is now fully documented with 100% completeness, following all Hungarian notation conventions and workflow requirements.

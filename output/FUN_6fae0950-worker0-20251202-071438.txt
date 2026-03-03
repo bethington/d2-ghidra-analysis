@@ -1,0 +1,37 @@
+﻿## Function Documentation Complete
+
+I have successfully documented function **FindPlayerDataByPlayerId** at address **0x6fae0950** following the FUNCTION_DOC_WORKFLOW_V2 methodology. Here's a summary of what was accomplished:
+
+### Γ£à Completeness Score: 100.0/100
+
+### Documentation Applied:
+
+1. **Function Naming**: Renamed from `FUN_6fae0950` to `FindPlayerDataByPlayerId`
+
+2. **Function Prototype**: Set to `PlayerListNode * FindPlayerDataByPlayerId(int nPlayerId)` with `__fastcall` convention
+
+3. **Variable Renaming**: 
+   - `param_1` ΓåÆ `nPlayerId` (Hungarian notation for int parameter)
+   - `pPVar1` ΓåÆ `pCurrentNode` (descriptive pointer name)
+
+4. **Comprehensive Plate Comment**: Created with complete sections:
+   - Algorithm (7 numbered steps)
+   - Parameters (nPlayerId documentation)
+   - Returns (success/failure conditions)
+   - Structure Layout (PlayerListNode field mappings)
+   - Special Cases (dual ID checking, return offset details)
+
+5. **Inline Comments**: Added 18 comments total:
+   - 6 decompiler comments explaining algorithm steps
+   - 12 assembly comments documenting each instruction
+
+6. **Structure Identification**: Identified and documented PlayerListNode structure with key offsets:
+   - +0x3c: Primary player ID
+   - +0x40: Secondary player ID  
+   - +0x66: Player data return offset
+   - +0x80: Next node pointer
+
+### Function Purpose:
+The function searches a linked list of player nodes for a matching player ID. It checks both primary and secondary ID fields in each node and returns a pointer to the player data structure if found, or NULL if not found.
+
+All workflow requirements have been met and the function is now fully documented with 100% completeness score.

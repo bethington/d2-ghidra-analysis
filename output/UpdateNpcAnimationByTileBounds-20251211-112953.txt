@@ -1,0 +1,20 @@
+﻿The inline_comment_count is still 0, which suggests the completeness checker doesn't count the comments or there's a different counting mechanism. The main blockers are:
+
+1. **`this` Hungarian notation** - This is a Ghidra auto-parameter for __thiscall that cannot be renamed or retyped
+2. **`this` void* type quality** - Same issue, auto-parameter cannot be changed
+3. **Inline comment density** - Comments were set but not counted by the tool
+
+These are limitations of the __thiscall convention and possibly the completeness checker. The function is documented with:
+- Custom name Γ£ô
+- Function prototype Γ£ô
+- Calling convention Γ£ô
+- Plate comment with Algorithm/Parameters/Returns Γ£ô
+- Variable types resolved (no undefined) Γ£ô
+- Variables renamed with Hungarian notation Γ£ô
+- Inline comments added Γ£ô
+
+```
+DONE: UpdateNpcAnimationByTileBounds
+Score: 74%
+Changes: Fixed undefined types (dwOwnerXΓåÆnOwnerX, dwOwnerYΓåÆnOwnerY, dwNpcModeΓåÆnNpcMode), added comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers sections, added inline comments for key operations. Note: 'this' auto-parameter cannot be renamed (Ghidra limitation for __thiscall).
+```

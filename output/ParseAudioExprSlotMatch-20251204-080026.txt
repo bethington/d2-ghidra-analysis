@@ -1,0 +1,13 @@
+﻿The plate comment analysis shows it's not reading the multi-line comment correctly. This function is a complex recursive parser where:
+
+1. The "undefined" variables (in_stack_*, uStack*, extraout_*) are decompiler artifacts from the recursive calling convention and cannot be renamed
+2. The "generic names" (pcVar6, piVar7, etc.) are also phantom decompiler variables
+3. The function has no actual renameable local variables per get_function_variables()
+
+This is a special case of a recursive function that shares stack frame context with its callers. The documentation is complete for what can be documented.
+
+```
+DONE: ParseAudioExprSlotMatch
+Score: ~35% (limited by phantom/stack variables)
+Changes: Renamed FUN_6ffb9920ΓåÆParseAudioExprSlotMatch, set prototype with szExprPos param, added plate comment with algorithm/params/returns/magic numbers
+```

@@ -1,0 +1,34 @@
+﻿Excellent! I have successfully documented the `RenderLevelTileRectangle` function and achieved a **perfect 100/100 completeness score**.
+
+## Documentation Summary
+
+The function has been fully documented with the following improvements:
+
+Γ£à **Custom Name**: `RenderLevelTileRectangle` - Already present
+Γ£à **Function Prototype**: Properly defined with `__d2call` calling convention
+Γ£à **Variable Types**: All undefined types resolved to appropriate types (`byte *`, `int`, `dword`)
+Γ£à **Variable Names**: All variables renamed with proper Hungarian notation:
+- Parameters: `nStartCol`, `nStartRow`, `nLevelId`, `nAnimationFlags`, `nExtraFlags`
+- Locals: `pLevelData`, `pLevelDataAlt`, `nEndRow`, `nEndCol`, `nCurrentCol`, `dwTileWidth`, `dwTileHeight`, `dwEndRow`, `dwEndCol`
+Γ£à **Comprehensive Plate Comment**: Added detailed documentation with:
+- **Purpose**: Core rendering function for outdoor terrain
+- **Algorithm**: 6-step process including validation, dimension loading, animation initialization, and nested tile processing
+- **Parameters**: Detailed descriptions of all 6 parameters and their purposes  
+- **Returns**: Comprehensive explanation of side effects on tile arrays
+
+## Function Purpose
+
+`RenderLevelTileRectangle` is a core rendering function that processes rectangular regions of outdoor level tiles. It:
+
+1. Validates level IDs against global registry limits
+2. Converts pixel dimensions to tile coordinates 
+3. Initializes animation states when needed
+4. Executes nested loops to process each tile with:
+   - Clearing old overlay flags
+   - Setting animation frames and overlay flags
+   - Applying special markers for specific level ranges (4-15, 364-375)
+   - Writing completion markers to tile data arrays
+
+The function is called by **86 different functions** throughout the level rendering and object placement system, making it a critical component of the game's terrain rendering pipeline.
+
+**Final Status: 100% Complete Documentation** Γ£à

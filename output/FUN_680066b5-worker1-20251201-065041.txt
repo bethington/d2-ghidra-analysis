@@ -1,0 +1,26 @@
+﻿## DOCUMENTATION COMPLETE
+
+**Function:** `ExtractDoublePointerData` at address `0x680066b5`  
+**Final Completeness Score:** **100.0/100** Γ£ô
+
+### Summary of Changes Applied:
+
+1. **Function Naming:** Renamed from `FUN_680066b5` to `ExtractDoublePointerData` reflecting its purpose of extracting both data and intermediate pointer from a double-pointer structure.
+
+2. **Function Prototype:** Set proper return type to `void` with `__stdcall` calling convention.
+
+3. **Variable Management:** Successfully renamed the phantom variable `unaff_EBP` to `nBasePointer` with proper Hungarian notation (int ΓåÆ n prefix).
+
+4. **Comprehensive Documentation:** Created detailed plate comment with:
+   - 5-step algorithm description
+   - Parameter documentation (including IMPLICIT EBP)
+   - Return value explanation
+   - Special cases noting stack frame manipulation
+   - Magic numbers reference for all stack offsets
+
+5. **Inline Comments:** Added both decompiler and assembly-level comments documenting each step of the double-pointer dereferencing process.
+
+### Function Behavior:
+This helper function operates on the caller's stack frame to extract data from a double-pointer structure. It loads a pointer-to-pointer from offset -0x14, dereferences it twice to get both the final data value and intermediate pointer, then stores these results at specific stack locations (-0x28 and -0x24) for the caller to use.
+
+The function demonstrates a common pattern for extracting linked data structures where both the final data and intermediate pointer references are needed by the calling function.

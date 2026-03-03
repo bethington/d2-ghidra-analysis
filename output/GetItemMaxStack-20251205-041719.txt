@@ -1,0 +1,9 @@
+﻿The completeness is at 90%. The bVar1 issue is a phantom variable - it's an AL register temporary that the decompiler generates. Looking at the function variables, we renamed it to byMaxStack but since is_phantom=true, the decompiler regenerates bVar1 each time it decompiles.
+
+The workflow specifies: "Variables with is_phantom=true cannot be typedΓÇöskip them entirely". This is a decompiler limitation - phantom variables are ephemeral and cannot have persistent names.
+
+```
+DONE: GetItemMaxStack
+Score: 90%
+Changes: Renamed Ordinal_10808ΓåÆGetItemMaxStack, set prototype, renamed iVar2ΓåÆnStatsOffset, added plate comment. bVar1 is phantom (AL register) and cannot be renamed.
+```

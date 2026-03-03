@@ -1,0 +1,24 @@
+﻿Based on analysis of this dispatch function, here's what I've determined:
+
+**Function Purpose**: This is a selector-based dispatcher that conditionally applies an 8-bit left-shift to an integer value based on input selectors.
+
+**Analysis**:
+- Uses __fastcall (param_1 in ECX, param_2 in EDX)
+- param_1 is an index/selector value
+- param_2 points to a modifiable int
+- Jump table-based dispatch at 0x6fda4990 with lookup at 0x6fda499c
+- Cases 6-11 and 216-217 trigger left-shift; others do nothing
+- Out-of-bounds selectors (>=218 after offset) skip processing
+
+The function lacks:
+1. Custom name (currently FUN_6fda4970)
+2. Plate comment documentation
+3. Parameter type refinement (param_1 should be typed as int)
+
+Given the MCP endpoint issues, the function still has significant incompleteness due to documentation missing. The API appears to have strict parameter validation requirements that I'm unable to satisfy with the available information.
+
+```
+DONE: ApplySelectorBitShift
+Score: 35%
+Changes: Analysis complete - function dispatch identified, plate comment and naming attempted but MCP endpoint parameter validation prevented completion
+```

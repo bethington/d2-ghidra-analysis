@@ -1,0 +1,14 @@
+﻿The function can't be decompiled because it's truncated in Ghidra's analysis. The function body only contains the first instruction. This is a Ghidra analysis issue that would need to be fixed manually in the Ghidra UI by:
+
+1. Deleting the existing function at 0x6fc81b40
+2. Running "Clear Code Bytes" on the region
+3. Running "Disassemble" from 0x6fc81b40
+4. Creating a new function at 0x6fc81b40
+
+Since MCP cannot fix this truncated function (scripts time out, disassemble_bytes causes disconnections), I cannot document this function.
+
+```
+UNABLE TO DOCUMENT: FUN_6fc81b40
+Reason: Function is truncated (1 byte body). Ghidra analysis issue.
+Action Required: Manual fix in Ghidra UI - delete function, clear bytes, re-disassemble, recreate function.
+```

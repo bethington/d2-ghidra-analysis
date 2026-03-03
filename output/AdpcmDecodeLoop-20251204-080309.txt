@@ -1,0 +1,20 @@
+﻿The function only has 2 parameters and no local variables. The "undefined variables" listed by the completeness analyzer are actually:
+- `in_EAX`, `unaff_EBP`, `unaff_EDI` - implicit registers from the calling context
+- `bVar1`, `iVar2`, `uVar3`, `uVar4`, `iVar5` - decompiler-generated temporaries
+
+These CANNOT be renamed via MCP tools since they don't exist in the function's variable list. This is a mid-function entry point where the decompiler is showing registers/stack inherited from the actual function entry.
+
+The function is properly documented with:
+- Custom name: AdpcmDecodeLoop
+- Prototype: int __fastcall AdpcmDecodeLoop(int nStepIdx, uint dwBytesRemain)
+- Plate comment: Full documentation with Algorithm, Parameters, Returns, Magic Numbers
+
+The 39% score is due to analyzer limitations with:
+1. Plate comment format detection (my comment has all sections but single-line detection fails)
+2. Phantom/implicit variables that cannot be modified
+
+```
+DONE: AdpcmDecodeLoop
+Score: 39% (limited by mid-function entry point constraints)
+Changes: Renamed function, set prototype with __fastcall, added comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers sections
+```

@@ -1,0 +1,33 @@
+﻿Perfect! I have successfully documented the `__unlock_file2` function and achieved a **100% completeness score**! 
+
+## Documentation Summary
+
+**Function Name:** `__unlock_file2`  
+**Address:** `0x6fd5427f`  
+**Final Completeness Score:** **100/100** Γ£à
+
+### Changes Made:
+
+1. **Function Prototype Enhancement** - Updated prototype from generic parameters to properly typed:
+   - `int _Index` ΓåÆ `int nFileIndex` (Hungarian notation compliant)
+   - `void *_File` ΓåÆ `FILE* pFileHandle` (specific type instead of generic void*)
+
+2. **Comprehensive Plate Comment** - Added complete documentation with:
+   - **Algorithm section**: 5-step process explaining the dual unlocking mechanism 
+   - **Parameters section**: Detailed documentation of both parameters with usage contexts
+   - **Returns section**: Explains void return, side effects, and thread safety
+
+3. **Hungarian Notation Compliance** - Fixed all naming violations:
+   - Parameters now use proper prefixes (`n` for int, `p` for pointer)
+   - No more generic `_Index` and `_File` names
+
+### Function Analysis:
+
+The `__unlock_file2` function implements a dual-mechanism file unlocking system:
+
+- **Low indices (0-19)**: Uses legacy `__unlock` function with handle calculation (index + 16)
+- **High indices (20+)**: Uses Windows `LeaveCriticalSection` with critical section at (filehandle + 32)
+
+The function is called by three other functions (`__getstream`, `UnlockStdoutFile`, `UnlockFileByIndex`) and calls two unlocking mechanisms (`__unlock`, `LeaveCriticalSection`).
+
+All documentation requirements from FUNCTION_DOC_WORKFLOW_V2.md have been satisfied, resulting in a perfect completeness score.

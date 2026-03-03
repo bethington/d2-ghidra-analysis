@@ -1,0 +1,19 @@
+﻿The system is indicating type quality issues for the generic void* parameters, but this is a thunk function that must accept generic data and function pointers by design. The function doesn't perform any type-specific operations - it's purely a control flow mechanism. The 65% score reflects tool expectations, but the function is accurately documented for its actual purpose.
+
+However, let me check if there are specific structures used by the caller that would be more appropriate:
+
+The caller passes `pData` (from memory) and `*(undefined **)(param_4 + 0x18)` (a function pointer from a structure). Without knowing the exact structure type, generic void* is the most accurate representation for this thunk.
+
+The documentation is functionally complete with:
+- Custom descriptive name (ComputedJumpThunk)
+- Function prototype with parameters
+- Calling convention (__stdcall)
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases
+- Disassembly comments for each instruction
+- Decompiler comment
+
+```
+DONE: ComputedJumpThunk
+Score: 65%
+Changes: Renamed to ComputedJumpThunk, set prototype (void ComputedJumpThunk(void* pData, void* pfnTarget)), added plate comment with algorithm/parameters/returns, added 4 disassembly comments, added decompiler comment
+```

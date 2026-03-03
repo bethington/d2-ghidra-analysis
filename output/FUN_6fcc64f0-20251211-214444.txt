@@ -1,0 +1,28 @@
+﻿So 0x6fcc62ff is within FUN_6fcc6230 (which also has broken boundaries). This appears to be a chain of broken functions. These are all handler functions for a game object.
+
+Looking at the hex for FUN_6fcc64f0: it's a relatively small function (ends with C2 04 00 = RET 4, which means stdcall returning with 4 bytes cleaned from stack).
+
+Based on the memory inspection, I can see the function at 0x6fcc64f0:
+- 56 57 - PUSH ESI/EDI
+- ...processing...  
+- 5F 5E - POP EDI/ESI
+- C2 04 00 - RET 4
+
+The function ends at offset ~0x66 from start = 0x6fcc6556. 
+
+Let me document what I can determine from the hex dump:
+- Uses ECX (8B F1 = MOV ESI, ECX) - so this is __fastcall or __thiscall
+- Accesses offset 0x4D of a structure (8A 4E 4D = MOV CL, [ESI+4D])
+- Calls multiple functions with pattern E8 xx xx xx xx (CALL relative)
+- Uses values like 0x13, 6, 8, 7 which are likely type or handler indices
+- References 0x20333367 = " 33g" which is likely the string comparison pattern
+
+Given that this is in the handler chain from InitGameObjectHandlers, and looking at other functions like HandleQuestNpcInteraction at 0xb0, this is likely another quest/handler function.
+
+Since I cannot fix the function boundaries through MCP tools (the script execution times out), I need to report that this function cannot be documented in its current state.
+
+```
+CANNOT DOCUMENT: FUN_6fcc64f0
+Score: 2%
+Issue: Function has broken boundaries (only 1 instruction: 6fcc64f0-6fcc64f0). Run the FixFunctionBounds script manually in Ghidra at address 0x6fcc64f0 to recreate proper function boundaries, then retry documentation.
+```

@@ -1,0 +1,11 @@
+﻿Score is 80%. The remaining issues are:
+1. `void*` parameter - but this is a generic memory validation function, the pBlock parameter IS void* by design (it takes any Storm memory block)
+2. Low inline comment density - the plate comment covers everything sufficiently
+
+The `void*` type is appropriate here since this function validates ANY Storm memory allocation, not a specific structure type. The inline comment density is a soft recommendation; the plate comment explains all magic numbers and error codes.
+
+```
+DONE: ValidateMemoryBlock
+Score: 80%
+Changes: Renamed FUN_6ffcc5f0 ΓåÆ ValidateMemoryBlock, set __fastcall prototype with typed params (pBlock, dwReportErrors, szFile, dwLine), added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections
+```

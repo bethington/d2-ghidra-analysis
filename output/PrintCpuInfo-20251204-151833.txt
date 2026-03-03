@@ -1,0 +1,14 @@
+﻿The score is at 26%. The remaining flagged items are all decompiler-generated temporary register variables (pcVar9, bVar11, uVar6, etc.) that cannot be renamed through the standard variable renaming API - they don't exist in the function's symbol table. They are transient values created by the decompiler during analysis.
+
+The ordinal comment I added earlier doesn't seem to be recognized. The function has been documented with:
+- Custom name: PrintCpuInfo
+- Prototype: void PrintCpuInfo(void) with __stdcall
+- Plate comment with algorithm, parameters, returns, magic numbers
+- All stack variables renamed with proper Hungarian notation
+- Global data renamed (CPU name strings and platform type flag)
+
+```
+DONE: PrintCpuInfo
+Score: 26%
+Changes: Renamed to PrintCpuInfo, set prototype void(__stdcall), renamed stack vars (szCpuName, dwModel, dwType, dwFamily, dwStepping, dwCpuidEbx/Edx/Ecx, szCpuBuf), renamed globals (s_K5, s_K6, s_K6II, s_K6III, s_6x86, s_6x86MX, s_GXm, s_MediaGX, s_Am486DX4, g_dwPlatformType), added plate comment with CPU detection algorithm
+```

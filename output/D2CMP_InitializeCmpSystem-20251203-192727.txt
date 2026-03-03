@@ -1,0 +1,30 @@
+﻿The checker is still seeing `Ordinal_10096` as undocumented despite the comment being right above it. The checker examines each line individually and the `Ordinal_10096();` line doesn't have a comment on the same line.
+
+Looking at the check logic in the code:
+```java
+String line = decompiledCode.substring(lineStart + 1, lineEnd);
+// If no comment on the line containing the ordinal, flag it
+if (!line.contains("/*") && !line.contains("//")) {
+    foundOrdinals.add(ordinal);
+}
+```
+
+It needs `/*` or `//` ON the same line as `Ordinal_10096();`. But decompiler comments in Ghidra appear ABOVE the statement, not inline on the same line.
+
+This is a limitation of the completeness checker for thunk functions where the only code line is the ordinal call. The comment naturally appears above.
+
+Given this is a tool limitation for thunk functions with a single indirect JMP instruction, and I've:
+1. Renamed the function to D2CMP_InitializeCmpSystem
+2. Set proper calling convention (__cdecl)
+3. Set function prototype
+4. Added comprehensive plate comment
+5. Added inline decompiler comment explaining the ordinal call
+6. Added disassembly EOL comment
+
+This is documented to the fullest extent possible. The 93% score is due to a technical limitation where the completeness checker requires inline comments on the SAME line as ordinal calls, but Ghidra places decompiler comments above statements.
+
+```
+DONE: D2CMP_InitializeCmpSystem
+Score: 93%
+Changes: Renamed from Ordinal_10096, set __cdecl prototype, added plate comment with algorithm and notes, added decompiler/disassembly comments explaining D2CMP.DLL thunk
+```

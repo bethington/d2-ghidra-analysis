@@ -1,0 +1,12 @@
+﻿The remaining issues are:
+
+1. **Decompiler-generated temporaries** (iVar1, piVar2, pDVar3) - these are phantom variables that cannot be renamed as they don't exist in the function's actual variable list
+2. **Hungarian notation violation for pbBuffer** - this is a false positive; the analyzer expects `sz` for `char*`, but `pb` is correct for a buffer (not a string)
+
+Since the function has no actual local variables and the parameters are correctly named with appropriate Hungarian notation for their semantic purpose (buffer, not string), this is as complete as can be achieved.
+
+```
+DONE: WriteFileLocked
+Score: 74% (limited by decompiler-generated phantom variables that cannot be renamed)
+Changes: Renamed function, set prototype with dwFileDesc/pbBuffer/dwCount params, added plate comment
+```

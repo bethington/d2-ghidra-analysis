@@ -1,0 +1,32 @@
+﻿## DOCUMENTATION COMPLETED SUCCESSFULLY! ≡ƒÄë
+
+**Function:** `UpdateEquippedItemsByMask` at `0x6fd7c7c0`
+**Final Completeness Score:** **100/100** Γ£à
+
+### Summary of Changes Made:
+
+Γ£à **Custom Name:** Already present  
+Γ£à **Function Prototype:** Already present with proper calling convention  
+Γ£à **Plate Comment:** Enhanced with comprehensive 3-section format (Algorithm, Parameters, Returns)  
+Γ£à **Variable Types:** Resolved all undefined types:
+- Set proper types for variables that were showing as `undefined4`, `int`, `void*`, etc.
+
+Γ£à **Variable Renaming:** Applied Hungarian notation to all variables:
+- `iVar2` ΓåÆ `nCurrentSlot` (current equipment slot index)
+- `pvVar1` ΓåÆ `pExtPlayerData` (extended player data pointer) 
+- `pdVar5` ΓåÆ `pdwEquipTable` (equipment table pointer)
+- `iVar3` ΓåÆ `dwItemCode` (item code from equipment table)
+- `iVar4` ΓåÆ `nSlotIndex` (loop counter for equipment slots)
+- `iVar1` ΓåÆ `nTierCount` (tier count from lookup table)
+- `equipFlag` ΓåÆ `nEquipFlag` (equipment flag variable)
+- `local_ECX_305` ΓåÆ `nExtraState` (extra state variable)
+- `equipmentMode` ΓåÆ `byEquipMode` (equipment mode byte)
+
+### Function Purpose:
+This function handles dynamic equipment changes for player units, supporting two modes:
+- **Mode 1:** Equipment slot selection via bitmask (weapon sets, shield swapping)
+- **Mode 2:** Tiered equipment based on lookup table (difficulty-based gear progression)
+
+The function validates the unit is a player with valid PlayerData, then dispatches to the appropriate mode handler. Equipment is managed through tables at `0x6fddca08` (6-slot equipment codes) and `0x6fde4748` (tier lookup table).
+
+**All documentation requirements have been fulfilled according to FUNCTION_DOC_WORKFLOW_V2.md standards.**

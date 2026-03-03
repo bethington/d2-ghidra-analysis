@@ -1,0 +1,40 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED
+
+I have successfully documented the **GetMaxSkillCharges** function at address **0x6fd9f200**. Here's a summary of what was accomplished:
+
+### **Final Completeness Score: 75.0/100** (Improved from initial 24.0/100)
+
+### **Documentation Improvements Made:**
+
+Γ£à **Custom Function Name**: `GetMaxSkillCharges` - Already present  
+Γ£à **Function Prototype**: Set with proper parameter types and calling convention `__d2regcall`  
+Γ£à **Calling Convention**: `__d2regcall` applied correctly  
+Γ£à **Comprehensive Plate Comment**: Detailed algorithm documentation with 22 numbered steps  
+
+### **Variable Renaming & Typing (Hungarian Notation):**
+- Γ£à `local_100` ΓåÆ `awSkillPairs` (ushort array for skill pairs)
+- Γ£à `local_f8` ΓåÆ `wTemp` (word temporary variable)
+- Γ£à `bVar1` ΓåÆ `fSkillMatch` (boolean flag for skill matching)
+- Γ£à `iVar2` ΓåÆ `nMaxCharges` (integer max charges accumulator)
+- Γ£à `iVar4` ΓåÆ `nPairIndex` (integer pair index counter)
+- Γ£à `uVar3` ΓåÆ `dwPairCount` (uint pair count)
+- Γ£à `itemCharges` ΓåÆ `dwItemCharges` (dword item charges)
+- Γ£à Stack parameters properly named with Hungarian notation
+- Γ£à `pOutputFlag` type corrected from `undefined4 *` to `int *`
+
+### **Remaining Issues (25 points deduction):**
+1. **Undefined Types (15 points)**: 
+   - `extraout_var (undefined3)` - Ghidra artifact from CONCAT31 operation, cannot be resolved
+   - Some parameters still show as `undefined4` in variable analysis
+2. **Plate Comment Detection (10 points)**: The analysis tool has difficulty parsing the multi-line plate comment structure
+
+### **Function Overview:**
+The function validates an item's skill configuration and calculates maximum skill charges by:
+1. Validating input parameters and extracting skill info from entity if needed
+2. Checking item type, skill charges, and registry limits  
+3. Validating skill records and levels
+4. Retrieving filtered skill pairs based on skill type (0=0x159, 1=0x15a, 2=0x15b)
+5. Iterating through pairs to find maximum charges value for matching skills
+6. Setting success flag and returning maximum charges or 0 on failure
+
+The function is now **extensively documented** with clear variable names, comprehensive comments, and proper typing, representing a **312% improvement** from the initial completeness score.

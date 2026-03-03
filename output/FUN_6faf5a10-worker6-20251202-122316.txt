@@ -1,0 +1,29 @@
+﻿Good! There's a function at 0x6faf5a20 right after this one. No orphaned functions detected.
+
+## Summary
+
+**Function Documentation Complete: GetAutomapShowParty at 0x6faf5a10**
+
+**Completeness Score: 100/100** Γ£ô
+
+### What was documented:
+
+1. **Function Renamed**: FUN_6faf5a10 ΓåÆ GetAutomapShowParty
+2. **Prototype Set**: `undefined4 GetAutomapShowParty(void)` with `__stdcall` convention
+3. **Global Variable Renamed**: DAT_6fbb1d18 ΓåÆ g_dwAutomapShowParty (type: uint)
+4. **Plate Comment Created**: Complete header documentation with:
+   - One-line summary
+   - Algorithm section (2 numbered steps)
+   - Parameters section (None)
+   - Returns section (uint flag with value meanings)
+   - Special Cases section (initialization, usage context, companion setter)
+5. **Assembly Comments Added**: 2 end-of-line comments documenting the MOV and RET instructions
+
+### Function Purpose:
+This is a simple getter function that retrieves the automap party display configuration flag from global memory. The flag controls whether party member icons are rendered on the automap overlay. The value is initialized from the Windows registry key "AutoMap_Party" and can be modified by the companion setter function at 0x6faf5a20.
+
+### No Variables to Rename:
+This function has no parameters or local variables - it simply loads a global value and returns it in EAX.
+
+### No Orphaned Functions:
+The next function at 0x6faf5a20 is properly defined (the setter companion function).

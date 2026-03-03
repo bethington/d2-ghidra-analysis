@@ -1,0 +1,25 @@
+﻿## Documentation Complete
+
+Function **ApplyConditionalOverlayEffect** at 0x6faef9a0 has been successfully documented with **100% completeness score**.
+
+### Summary of Changes:
+
+**Function Naming:**
+- Renamed from `FUN_6faef9a0` to `ApplyConditionalOverlayEffect`
+
+**Prototype:**
+- Set calling convention: `__fastcall`
+- Parameter: `pUnit` (int * - represents UnitAny structure)
+- Return type: int (always returns 1)
+
+**Variables:**
+- `pUnit`: Correctly named with Hungarian notation (p = pointer)
+- `nOverlayCheckResult`: Renamed from `iVar1` (n = int)
+
+**Documentation:**
+- Comprehensive plate comment with Algorithm (5 steps), Parameters, Returns, Special Cases, and Magic Numbers sections
+- 2 decompiler comments explaining algorithm steps
+- 13 disassembly comments documenting the NEG/SBB boolean conversion pattern and register operations
+
+**Function Purpose:**
+This function applies one of two overlay effects (200 or 201) to a game unit based on whether it currently has overlay 0x8c (140) active. It uses a clever NEG/SBB/NEG assembly pattern to convert a boolean check result into a 0/1 offset, which is added to base overlay ID 200 to select the appropriate effect.

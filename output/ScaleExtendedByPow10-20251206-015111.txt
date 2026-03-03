@@ -1,0 +1,11 @@
+﻿The remaining "undefined_variables" are decompiler-generated temporaries that cannot be modified through Ghidra's MCP API:
+- `iVar3`, `uVar1`, `uVar2` - Auto-generated register temps
+- `uStack_8`, `uStack_a` - Overlapping stack slots from the temp float copy
+
+These are artifacts of decompiler analysis, not actual named local variables. The score of 70% reflects these limitations. The documented locals (`wSignExp`, `dwMantissa`) and parameters are properly typed and named.
+
+```
+DONE: ScaleExtendedByPow10
+Score: 70%
+Changes: Renamed function, set prototype (byte*, int, int), typed/renamed locals (wSignExp, dwMantissa), added plate comment with algorithm/params/returns/magic numbers
+```

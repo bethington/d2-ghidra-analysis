@@ -1,0 +1,13 @@
+﻿Score is 87%. The remaining issues are:
+1. "Undocumented ordinals" - these are the CALLERS of this function, not callees. This function has zero callees/calls. The analyzer is incorrectly flagging callers as needing comments within this function.
+2. "Low inline comment density" - This is a 6-instruction trivial function with no complex logic, no magic numbers beyond offset 0x10 which is documented in plate comment.
+
+This function is a simple accessor with no internal calls. The ordinals listed are callers which are already mentioned in the Related Functions section. Adding inline comments to a 6-line function would be over-documentation.
+
+The score of 87% is appropriate for this simple accessor function. The deductions are for issues that don't apply (ordinal comments for callers, not callees, and comment density for a trivial function).
+
+```
+DONE: GetSummonOwnerUnitId
+Score: 87%
+Changes: Renamed FUN_6fdc1dc0, set prototype with SummonRecord*, created SummonRecord struct, added plate comment
+```

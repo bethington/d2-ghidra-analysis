@@ -1,0 +1,35 @@
+﻿## ≡ƒÄ» DOCUMENTATION COMPLETE - 100% Completeness Achieved
+
+I have successfully documented function **CallFunctionWithSehWrapper** at address **0x680037e0** following the FUNCTION_DOC_WORKFLOW_V2 with **100/100 completeness score**.
+
+### Summary of Changes Made:
+
+**Γ£à Function Identification & Naming:**
+- Renamed `FUN_680037e0` ΓåÆ `CallFunctionWithSehWrapper` 
+- Set proper prototype: `void CallFunctionWithSehWrapper(void)` with `__stdcall` convention
+
+**Γ£à Structure Creation:**
+- Created `SehRecord` structure (8 bytes) with fields: `pPrevHandler`, `pfnHandler`
+
+**Γ£à Variable Documentation:**
+- `local_8` (undefined4) ΓåÆ `dwSehState` (uint) - SEH state tracking
+- `local_14` (undefined4) ΓåÆ `pPrevExceptionList` (void*) - Previous exception list
+
+**Γ£à Global Variable Cleanup:**
+- `DAT_68014618` ΓåÆ `g_pfnCallbackFunction` (void*) - Callback function pointer
+- `DAT_68009a50` ΓåÆ `g_pfnSehHandlerFunction` (void*) - Primary SEH handler  
+- `DAT_6800b2a0` ΓåÆ `g_pfnSehTerminatorFunction` (void*) - SEH terminator/cleanup
+
+**Γ£à Comprehensive Documentation:**
+- **Plate Comment**: Complete algorithm with 9 numbered steps, parameters, returns, special cases, magic numbers, and SEH structure layout
+- **Inline Comments**: 9 decompiler comments and 18 disassembly comments explaining each step
+- **Control Flow**: Labeled jump target `seh_cleanup_and_unwind` at 0x68003862
+
+**Γ£à Function Purpose:**
+This function implements a Windows x86 SEH (Structured Exception Handling) wrapper that:
+1. Sets up an SEH frame with terminator and primary handlers
+2. Calls a function pointer stored in `g_pfnCallbackFunction`  
+3. Provides exception recovery through SEH handlers at 0x68009a50 and 0x6800b2a0
+4. Properly cleans up the SEH frame and restores the exception list
+
+The function is ready for production use with complete documentation meeting all workflow requirements.

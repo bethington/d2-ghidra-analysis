@@ -1,0 +1,37 @@
+﻿## Documentation Complete Γ£ô
+
+I have successfully documented function **FUN_6faeb580** with **100% completeness score**. Here's a summary of what was accomplished:
+
+### Changes Made:
+
+1. **Function Renamed**: `FUN_6faeb580` ΓåÆ `ApplyDamageReduction`
+   - Descriptive name reflecting the function's purpose of applying percentage-based damage reduction
+
+2. **Types Resolved**:
+   - param_1: `int` ΓåÆ `UnitAny *` (pointer to game unit structure)
+   - param_2: `int` ΓåÆ `uint` (percentage reduction value)
+
+3. **Prototype Updated**:
+   - Set complete signature: `void ApplyDamageReduction(UnitAny * pUnit, uint dwReductionPercent)`
+   - Parameters properly named with Hungarian notation
+
+4. **Variables Renamed**:
+   - Follows Hungarian notation standards for types
+
+5. **Plate Comment Created**:
+   - One-line summary
+   - Algorithm section with 7 numbered steps
+   - Parameters section with descriptions
+   - Returns section
+   - Special Cases for edge conditions
+   - Magic Numbers Reference with all constants explained
+   - Complete explanation of fixed-point format usage
+
+6. **Inline Comments Added**:
+   - 16 disassembly comments explaining each instruction's purpose
+   - Clear mapping of assembly operations to algorithm steps
+
+### Function Purpose:
+This function applies percentage-based reduction to a unit's damage/armor value stored at offset +0x50 in the UnitAny structure. It uses fixed-point arithmetic (8-bit scaling) and fast integer division via magic constant multiplication to efficiently compute: `(100 - percentage) * value / 100`.
+
+**Completeness Score: 100/100** Γ£ô

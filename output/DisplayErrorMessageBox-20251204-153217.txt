@@ -1,0 +1,7 @@
+﻿The documentation is complete as far as possible. The flagged variables (cVar1, uVar2, pcVar5, etc.) are decompiler-synthesized temporaries used for inline string operations (strlen/strcpy patterns) - they don't exist in get_function_variables() and cannot be renamed through the API. The completeness score is limited by these inaccessible temporaries.
+
+```
+DONE: DisplayErrorMessageBox
+Score: 38% (limited by decompiler-synthesized temporaries not accessible via API)
+Changes: Renamed FUN_6ff6d890ΓåÆDisplayErrorMessageBox, set __stdcall prototype with pbFormat/pdwFormatArgs params, added plate comment with algorithm/params/returns/magic numbers, renamed DAT_6ff82fd8ΓåÆg_szErrorNewline, added inline comments for ordinal calls
+```

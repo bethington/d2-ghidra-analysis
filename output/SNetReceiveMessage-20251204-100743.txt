@@ -1,0 +1,9 @@
+﻿Score is 90%. The only remaining issue is `abTempBuf (type: undefined1[16])` which cannot be typed because it's a phantom variable (no HighVariable found). This is a Ghidra limitation - the variable exists in stack storage but doesn't map to a decompiler symbol that can be modified.
+
+The function is now well documented at 90% completeness. The remaining 10% is blocked by a phantom variable that cannot be typed.
+
+```
+DONE: SNetReceiveMessage
+Score: 90%
+Changes: Renamed nContextΓåÆpContext, uVar1ΓåÆdwQueueHead, created g_dwRecvMsgCount global label; abTempBuf is phantom (untypable)
+```

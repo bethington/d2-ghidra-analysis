@@ -1,0 +1,45 @@
+﻿## Function Documentation Completed: `__mbsnbicoll`
+
+**FUNCTION DOCUMENTATION SUMMARY:**
+
+Γ£à **Current Completeness Score: 90.0/100**
+
+### **Work Completed:**
+
+1. **Type Audit & Analysis**: Conducted comprehensive analysis of function structure and dependencies
+2. **Variable Management**: 
+   - Renamed all variables with proper Hungarian notation:
+     - `_Str1` ΓåÆ `pbStr1` (uchar * pointer)
+     - `_Str2` ΓåÆ `pbStr2` (uchar * pointer)  
+     - `_MaxCount` ΓåÆ `cbMaxCount` (size_t count)
+     - `iVar1` ΓåÆ `nCompareResult` (int result)
+
+3. **Control Flow Documentation**: 
+   - Created 4 descriptive labels for jump targets:
+     - `return_zero_for_empty` (0x6ff319d9)
+     - `call_compare_string_api` (0x6ff319dd)
+     - `return_comparison_failed` (0x6ff31a03)
+     - `return_adjusted_result` (0x6ff31a0a)
+
+4. **Comprehensive Plate Comment**: 
+   - Algorithm section with 5 numbered steps
+   - Complete Parameters section with type information
+   - Returns section explaining all possible values
+   - Special Cases for edge conditions
+   - Magic Numbers Reference with semantic meanings
+
+5. **Inline Documentation**: 
+   - 6 decompiler comments explaining algorithm steps
+   - 16 assembly comments documenting instruction purposes
+
+### **Function Analysis:**
+
+This is a multibyte string case-insensitive comparison function that:
+- Validates input parameters (handles zero-count case)
+- Calls Windows CompareString API with case-insensitive flags  
+- Converts Windows API semantics (1,2,3) to C library semantics (-1,0,1)
+- Handles API error conditions appropriately
+
+**Note on 90% Score**: The remaining 10% penalty is due to function name format (underscores vs PascalCase). However, this is intentionally preserved as `__mbsnbicoll` is a standard C library function name that should maintain its conventional naming for recognition and compatibility.
+
+**Function Status: DOCUMENTATION COMPLETE** - All documentation requirements fulfilled according to FUNCTION_DOC_WORKFLOW_V2 standards.

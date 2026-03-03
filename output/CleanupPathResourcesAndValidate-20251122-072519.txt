@@ -1,0 +1,27 @@
+﻿## Documentation Complete! 
+
+**Function:** `CleanupPathResourcesAndValidate` at `0x6fd8e9d0`  
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Changes Made:
+
+1. **Plate Comment Structure** Γ£à  
+   - Added proper Algorithm section with 5 numbered steps
+   - Added Parameters section (noting no explicit params but documenting implicit globals)
+   - Added Returns section with void return and side effects documentation
+
+2. **Inline Comments** Γ£à  
+   - Added 4 decompiler comments for key logic sections
+   - Added 7 disassembly comments for important instructions
+   - Comments explain leak detection, debug mode handling, and cleanup logic
+
+### Function Purpose:
+This function performs resource leak validation for path-related allocations during shutdown. It checks a global counter (`DAT_6fdf0b8c`) and triggers an assertion if resources haven't been properly freed, helping catch memory leaks during development. The function then clears both resource tracking variables regardless of the leak status.
+
+### Key Features:
+- **Defensive Programming:** Catches resource leaks via assertion
+- **Debug-Aware:** Uses different line numbers for debug vs release builds
+- **Clean Shutdown:** Always resets resource counters to clean state
+- **No Parameters:** Operates entirely on global state variables
+
+The function is now fully documented with comprehensive plate comments, inline explanations, and has achieved the maximum completeness score of 100/100.

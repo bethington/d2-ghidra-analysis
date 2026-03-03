@@ -1,0 +1,11 @@
+﻿The function at 0x6fa0d7c0 has a corrupted/single-instruction body that cannot be decompiled. The script `RecreateFunction_6fa0d7c0.java` has been saved and needs to be run manually in Ghidra's Script Manager to fix the function boundaries.
+
+Based on the memory analysis:
+- Function starts at 0x6fa0d7c0 with `MOV EAX, [ESP+0x8]`
+- Has standard prologue with `PUSH EBP, ESI, EDI` (55 56 57)
+- Has RET at around 0x6fa0d8c1 (`C2 08 00` = RET 0x8)
+- Function body spans approximately 0x6fa0d7c0 to 0x6fa0d8c4
+
+**ACTION REQUIRED:** Please run the script `RecreateFunction_6fa0d7c0` in Ghidra's Script Manager (Window ΓåÆ Script Manager ΓåÆ Search for "RecreateFunction_6fa0d7c0" ΓåÆ Run) to fix the function boundaries. After running it, I can continue with the documentation.
+
+Would you like me to wait for you to run the script, or should I attempt a different approach?

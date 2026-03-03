@@ -1,0 +1,36 @@
+﻿## Function Documentation Complete
+
+**Function: SetGlobalProcessIdForced (0x6ff25a60)**
+
+Γ£à **Completeness Score: 100.0/100**
+
+### Summary
+
+Successfully documented the function `SetGlobalProcessIdForced` following FUNCTION_DOC_WORKFLOW_V2. This function provides thread-safe global process ID storage with forced overwrite capability.
+
+### Changes Made
+
+1. **Function Naming & Prototype**:
+   - Renamed from `FUN_6ff25a60` to `SetGlobalProcessIdForced`
+   - Set proper prototype: `DWORD SetGlobalProcessIdForced(DWORD dwProcessId)`
+   - Maintains `__fastcall` convention with parameter in ECX
+
+2. **Variable Documentation**:
+   - Parameter `dwProcessId` already properly typed and named with Hungarian notation
+   - No local variables requiring renaming
+
+3. **Comprehensive Documentation**:
+   - **Plate Comment**: Complete header with Algorithm (4 steps), Parameters, Returns, Special Cases, and Magic Numbers sections
+   - **Inline Comments**: 4 decompiler comments mapping to algorithm steps, 9 disassembly comments explaining each instruction
+   - **Cross-Reference Analysis**: Function called by 11 locations including process initialization and system buffer functions
+
+4. **Type Resolution**:
+   - Resolved undefined4 return type to DWORD
+   - Resolved undefined4 parameter to DWORD
+   - All types properly normalized
+
+### Function Purpose
+
+This function provides thread-safe storage of a process ID value to global memory. Unlike `SetGlobalProcessIdSafe` which only sets the value when it's zero, this function unconditionally overwrites the stored process ID, making it suitable for forced updates during process state changes.
+
+The function is documented according to the complete workflow requirements with 100% completeness verification.

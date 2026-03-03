@@ -1,0 +1,48 @@
+﻿## ≡ƒÄë DOCUMENTATION COMPLETE!
+
+**Function:** SetOrClearFlags  
+**Address:** 0x6fd71fb0  
+**Final Completeness Score:** ≡ƒÆ» **100.0/100**
+
+---
+
+### Γ£à COMPLETED ACTIONS
+
+1. **Fixed Hungarian Notation Violations:** 
+   - `flagsPointer` ΓåÆ `pFlags` (uint * ΓåÆ p prefix)
+   - `bitMask` ΓåÆ `dwMask` (uint ΓåÆ dw prefix)  
+   - `setFlags` ΓåÆ `nSetFlags` (int ΓåÆ n prefix)
+
+2. **Updated Function Prototype:**
+   ```c
+   void SetOrClearFlags(uint *pFlags, uint dwMask, int nSetFlags)
+   ```
+
+3. **Enhanced Plate Comment:**
+   - Updated all parameter references to use correct Hungarian notation
+   - Maintained comprehensive algorithm documentation
+   - Corrected calling convention reference to `__d2regcall`
+
+4. **Verified All Requirements:**
+   - Γ£à Custom Name: Present
+   - Γ£à Function Prototype: Present  
+   - Γ£à Calling Convention: Present (`__d2regcall`)
+   - Γ£à Plate Comment: Present & Structured
+   - Γ£à Undefined Variables: None
+   - Γ£à Hungarian Notation: Compliant
+
+---
+
+### ≡ƒôï FUNCTION SUMMARY
+
+**SetOrClearFlags** is a utility function for bitwise flag manipulation that:
+
+- **Purpose:** Sets or clears specific bits in a flag DWORD based on a control parameter
+- **Algorithm:** Conditional bit operations using OR (set) or AND with inverted mask (clear)
+- **Parameters:**
+  - `pFlags` - Pointer to flag DWORD to modify
+  - `dwMask` - Bitmask specifying which bits to operate on  
+  - `nSetFlags` - Operation mode (non-zero = set, zero = clear)
+- **Calling Convention:** `__d2regcall` (register-based parameter passing)
+
+The function is now **fully documented** and **100% compliant** with all documentation standards!

@@ -1,0 +1,21 @@
+﻿The calling address 0x6fcbbec5 isn't in a recognized function either. Both FUN_6fcbbf60 and FUN_6fcbc120 have broken function bounds (only 1 byte each).
+
+**Issue Summary:**
+- FUN_6fcbc120 has function body of only 1 byte (6fcbc120 - 6fcbc120)
+- The decompiler returns 500 errors because the function bounds are invalid
+- The actual code extends to around 0x6fcbc164 (RET 4 instruction)
+- This is likely a callback/handler function registered as a pointer
+
+**Required Manual Fix:**
+The function needs to be recreated in Ghidra with proper bounds:
+1. Delete the existing function at 0x6fcbc120
+2. Disassemble bytes from 0x6fcbc120 to 0x6fcbc167
+3. Create new function starting at 0x6fcbc120
+
+This cannot be done via MCP tools as the `disassemble_bytes` endpoint is timing out and the script execution requires Ghidra script paths to be in Ghidra's script directories.
+
+```
+DONE: FUN_6fcbc120
+Score: BLOCKED
+Changes: Function has broken bounds (1 byte). Requires manual fix in Ghidra: delete function, disassemble 0x6fcbc120-0x6fcbc167, recreate function.
+```

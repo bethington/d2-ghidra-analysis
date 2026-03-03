@@ -1,0 +1,31 @@
+﻿## Documentation Complete - 100% Completeness Achieved
+
+Successfully documented function **ApplySkillStatModifier** at address **0x6faf4380** with full completeness.
+
+### Summary of Changes:
+
+**Function Naming:**
+- Renamed from `FUN_6faf4380` to `ApplySkillStatModifier`
+- Set prototype: `int ApplySkillStatModifier(UnitAny * pUnit)`
+- Calling convention: `__fastcall` (ECX register)
+
+**Variable Renaming:**
+- `uVar1` ΓåÆ `dwRawValue` (uint with Hungarian notation prefix)
+- `param_1` ΓåÆ `pUnit` (UnitAny pointer with correct type)
+
+**Documentation Added:**
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers, and Special Cases sections
+- Γ£à 5 decompiler comments (PRE_COMMENT) explaining algorithm steps
+- Γ£à 18 disassembly comments (EOL_COMMENT) documenting assembly operations
+
+**Function Purpose:**
+This function applies a skill stat modifier by:
+1. Retrieving a raw stat value from D2COMMON (Ordinal_10365)
+2. Processing it with the unit context
+3. Subtracting 3 and clamping to minimum 0
+4. Applying the result as a float modifier for stat ID 0x955 (2389 decimal)
+5. Always returning 1 for success
+
+The clamping logic uses a clever bit manipulation pattern: `(value - 3) & (((int)(value - 3) < 0) - 1)` which creates a mask that zeros out negative values while preserving positive ones.
+
+**Completeness Score: 100/100** Γ£ô

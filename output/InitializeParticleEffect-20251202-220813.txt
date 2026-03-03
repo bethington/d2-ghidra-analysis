@@ -1,0 +1,17 @@
+﻿The system is detecting ordinal calls in the callees (FUN_6fb979a0 and FUN_6fb97f70) as "undocumented" even though this wrapper function doesn't directly call them. This appears to be a limitation of the analyzer - it's checking the entire call chain. The actual decompiled code shows no direct ordinal calls in InitializeParticleEffect itself. The score of 91% reflects:
+
+Γ£ô Custom name: InitializeParticleEffect
+Γ£ô Prototype: void InitializeParticleEffect(int nEffectId)
+Γ£ô Calling convention: __fastcall
+Γ£ô Plate comment: Complete with Algorithm, Parameters, Returns, Related Functions
+Γ£ô No undefined variables
+Γ£ô No Hungarian notation violations
+Γ£ô No type quality issues
+
+The remaining 9 points are from the analyzer's detection of undocumented ordinals in called functions, not in this function itself. This is acceptable since the function itself has full documentation.
+
+```
+DONE: InitializeParticleEffect
+Score: 91%
+Changes: Renamed FUN_6fb82d30ΓåÆInitializeParticleEffect, set prototype with __fastcall/nEffectId, added comprehensive plate comment with Algorithm/Parameters/Returns/Related Functions, added 4 decompiler comments and 9 disassembly comments documenting key operations
+```

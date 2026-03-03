@@ -1,0 +1,32 @@
+﻿## Documentation Complete
+
+**Function: NhMalloc (0x6ff2c918) - Documentation Summary**
+
+Γ£à **ACHIEVED 100.0% COMPLETENESS SCORE**
+
+**Completed Tasks:**
+1. Γ£à **Type Audit**: No state-based types detected
+2. Γ£à **Function Analysis**: Gathered complete decompiled code, assembly, variables, and call relationships  
+3. Γ£à **Undefined Type Audit**: All variables properly typed (void*, int, size_t)
+4. Γ£à **Structure Identification**: No structures required for this straightforward allocation wrapper
+5. Γ£à **Variable Type Setting**: All variables already had correct types
+6. Γ£à **Function Renaming**: `__nh_malloc` ΓåÆ `NhMalloc` (PascalCase)
+7. Γ£à **Variable Renaming**: Applied Hungarian notation:
+   - `pvVar1` ΓåÆ `pMemory` (void* pointer)
+   - `iVar2` ΓåÆ `nHandlerResult` (int)  
+   - `_Size` ΓåÆ `nSize` (size_t)
+   - `_NhFlag` ΓåÆ `nNhFlag` (int)
+8. Γ£à **Control Flow Labels**: Created 3 descriptive labels for jump targets
+9. Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+10. Γ£à **Inline Comments**: 8 decompiler comments and 16 assembly comments covering all operations
+
+**Function Purpose:** 
+NhMalloc is a no-throw heap memory allocator that provides custom new handler support. It validates allocation size limits, attempts allocation through an internal heap allocator, and can optionally call a recovery handler on failure before retrying or returning NULL.
+
+**Key Features Documented:**
+- Size validation with overflow protection (max 0xFFFFFFE1 bytes)
+- Retry loop with configurable new handler callback
+- No-throw semantics with NULL return on failure
+- Complete algorithm traceability with numbered steps mapped to code
+
+The function is now **fully documented** and ready for production analysis. All variables are properly named with Hungarian notation, comprehensive documentation explains the allocation strategy, and inline comments provide complete code traceability.

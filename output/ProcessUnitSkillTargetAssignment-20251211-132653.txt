@@ -1,0 +1,9 @@
+﻿The `extraout_EAX_hi` is a Ghidra decompiler artifact that represents the upper 3 bytes of EAX after `GetUnitQueuedSkillData` returns a byte. The decompiler uses CONCAT31 to reconstruct the full 32-bit comparison. This type (`undefined3`) cannot be changed to a standard type because there is no 3-byte type in C. It's documented in the plate comment under "Phantom Variables".
+
+The score is 90%, with the only remaining issue being this decompiler artifact which cannot be resolved through normal means. The inline comments I set via batch_set_comments may not be counted by the completeness analysis.
+
+```
+DONE: ProcessUnitSkillTargetAssignment
+Score: 90%
+Changes: renamed function, set prototype with __fastcall, typed/renamed locals (nTargetUnitType, dwTargetUnitGuid), renamed SSA vars (bHasQueuedSkill, pTargetUnit, nClientData, dwResultGuid), added plate comment, added inline comments
+```

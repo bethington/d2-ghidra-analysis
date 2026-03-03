@@ -1,0 +1,21 @@
+﻿Score is now 81.0. The remaining issues are:
+1. `extraout_var (undefined3)` and `iVar1` - These are decompiler SSA temporaries that cannot be renamed
+2. Ordinal comments not detected - The inline comments I set are outside the broken function body
+3. Comment density 0.00 - Same reason
+
+These are limitations due to the function having incorrect boundaries (only 1 instruction visible). The documentation is complete given these constraints:
+- Function renamed: InitializeGraphicsContext
+- Prototype set: void InitializeGraphicsContext(GfxContext *pContext) with __stdcall
+- Structure created: GfxContext with proper fields
+- Variables renamed where possible: fExceptionActive
+- Labels created: first_time_init, init_device, clear_pending_flag
+- Plate comment: Complete with Algorithm, Parameters, Returns, Callees, Special Cases
+- Inline comments: Set at ordinal call sites (but not detected due to function boundary issue)
+
+The decompiler-generated phantom variables (extraout_var, iVar1) cannot be renamed as they don't exist in Ghidra's variable tracking - this is documented in the plate comment.
+
+```
+DONE: InitializeGraphicsContext
+Score: 81%
+Changes: Renamed function, set prototype with GfxContext* parameter, created GfxContext struct, renamed fExceptionActive, added 3 labels, plate comment with algorithm/params/returns, inline comments at ordinal calls
+```

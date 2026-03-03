@@ -1,0 +1,7 @@
+﻿This function also has corrupt bounds (1 byte body). All these functions in the 0x6fcc5xxx range appear to have corrupt function boundaries. The decompiler cannot process them because the function bodies are all set to only 1 byte.
+
+The completeness analysis mentions variables like `param_3`, `pcVar1`, `bVar2`, `pUVar3` and many `extraout_var` temporaries, which suggests the workflow engine can see a full decompilation somewhere - but the MCP tools are returning server 500 errors and showing only 1-byte function bodies.
+
+This is a systematic issue with function boundary corruption in this address range. To document these functions, the boundaries need to be fixed first in Ghidra - either manually or via script.
+
+**Cannot complete documentation** - Function FUN_6fcc5ad0 has corrupt boundaries (body: 6fcc5ad0 - 6fcc5ad0, only 1 byte) preventing decompilation. The MCP server returns 500 errors. These functions in the 0x6fcc5xxx range all need their boundaries recreated before documentation can proceed.

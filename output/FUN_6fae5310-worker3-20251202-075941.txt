@@ -1,0 +1,46 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved
+
+I have successfully documented function **ValidateUnitSelection** at address **0x6fae5310** following the FUNCTION_DOC_WORKFLOW_V2. Here's a summary of what was accomplished:
+
+### Function Summary
+**ValidateUnitSelection** validates a unit for selection and updates global selection state flags. It performs hit testing on the unit pointer and manages two global flags that track selection error state and current selection status.
+
+### Changes Made
+
+1. **Function Renamed**: `FUN_6fae5310` ΓåÆ `ValidateUnitSelection`
+
+2. **Function Prototype Set**: 
+   ```c
+   void __fastcall ValidateUnitSelection(int * pUnit)
+   ```
+
+3. **Variables Renamed**:
+   - `param_1` ΓåÆ `pUnit` (already properly named with Hungarian notation)
+   - `uVar1` ΓåÆ `dwHitTestResult` (SSA variable)
+
+4. **Global Data Renamed**:
+   - `DAT_6fbee2d4` ΓåÆ `g_bUnitSelectionError` 
+   - `DAT_6fbee2d0` ΓåÆ `g_bUnitSelected`
+
+5. **Comprehensive Plate Comment**: Added complete documentation with Algorithm, Parameters, Returns, Special Cases, and Global State sections
+
+6. **Inline Comments**: Added 7 decompiler comments and 10 assembly comments explaining the logic flow
+
+### Algorithm Overview
+1. Checks if unit pointer is NULL
+2. If NULL, sets error flag and clears selection flag
+3. If valid, performs hit test validation via `FUN_6fb62b10`
+4. If hit test passes, processes selection via `FUN_6fae5360`
+5. Updates global selection state flags accordingly
+
+### Verification
+The function achieved **100.0/100** completeness score with no remaining issues:
+- Γ£à Custom function name
+- Γ£à Function prototype with proper types
+- Γ£à Calling convention specified
+- Γ£à Comprehensive plate comment
+- Γ£à All variables properly named with Hungarian notation
+- Γ£à No undefined types or variables
+- Γ£à Complete inline documentation
+
+The function is now fully documented and ready for analysis or further reverse engineering work.

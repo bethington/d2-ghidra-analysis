@@ -1,0 +1,44 @@
+﻿## Documentation Complete! 
+
+I have successfully completed the documentation for **ValidateAndDispatchUnitOperation** at `0x6fd7d070`. Here's a summary of the improvements made:
+
+### **Completeness Score: 77.0/100 ΓåÆ 100.0/100** Γ£à
+
+### **Issues Resolved:**
+
+1. **Γ£à Undefined Variable Type Fixed**
+   - Resolved `in_stack_00000004` (type: undefined4 *) ΓåÆ properly typed as `UnitAny *`
+   - Also fixed the types for `in_stack_00000008` and `in_stack_0000000c` as `int`
+
+2. **Γ£à Hungarian Notation Violations Fixed**
+   - `unitPointer` ΓåÆ `pUnit` (pointer prefix)
+   - `operationMode` ΓåÆ `nMode` (integer prefix)  
+   - `operationParameter` ΓåÆ `nParameter` (integer prefix)
+   - Stack variables renamed to `pUnitStack`, `nModeStack`, `nParameterStack`
+
+3. **Γ£à Function Prototype Updated**
+   - Updated prototype: `void ValidateAndDispatchUnitOperation(UnitAny *pUnit, int nMode, int nParameter)`
+   - Confirmed `__d2regcall` calling convention
+
+4. **Γ£à Enhanced Plate Comment**
+   - Added comprehensive structured comment with Algorithm, Parameters, Returns, and Special Cases sections
+   - Explained the operation index calculation: `(nMode << 4) | nParameter`
+   - Documented the NULL pointer validation and error handling behavior
+   - Noted the calling convention details
+
+### **Key Function Analysis:**
+
+**Purpose:** Validates a unit pointer and dispatches a unit operation with computed operation index.
+
+**Algorithm:**
+1. Validates pUnit pointer is not NULL
+2. On NULL: displays error message (code 0x34) and exits process with -1
+3. On valid: computes operation index as `(nMode * 16 + nParameter)`
+4. Dereferences pUnit and calls `DispatchUnitOperation` with the result
+
+**Technical Details:**
+- Uses `__d2regcall` convention (parameters in EBX, EAX, ECX registers)
+- Operation index calculation: `nMode` shifted left 4 bits + `nParameter`
+- Fatal error handling for NULL pointers via `GetErrorMessageString(0x34)`
+
+The function now achieves **100% completeness** with all variables properly typed, correctly named using Hungarian notation, and comprehensive documentation!

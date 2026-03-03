@@ -1,0 +1,19 @@
+﻿The function at 0x6fcd1db0 has incorrect boundaries in Ghidra (only covers a single byte). I need to ask you to fix this in Ghidra before I can document it properly.
+
+**Issue:** The function `FUN_6fcd1db0` has a body of only `6fcd1db0 - 6fcd1db0` (1 byte), but the actual function code extends to approximately `0x6fcd1e53` (where I see `RET` followed by NOP padding before the next function at `0x6fcd1e60`).
+
+**To fix in Ghidra:**
+1. Right-click on the function `FUN_6fcd1db0` and select "Delete Function"
+2. Navigate to address `0x6fcd1db0`
+3. Press `D` to disassemble if needed
+4. Press `F` to create a new function at that address - Ghidra should auto-detect the correct boundaries
+
+**Context I've discovered:**
+- This function is a **quest callback** for the **Ancients Quest (Act 5 Quest 4 - Rite of Passage)**
+- It's registered at vtable offset `0xA8` in `InitializeAncientsQuestCallbacks`
+- The raw bytes show a standard function prologue: `PUSH EBP; MOV EBP, ESP; PUSH ESI; PUSH EDI...`
+- The function appears to check unit type (`66 81 78 04 00 02` = `CMP WORD PTR [EAX+4], 0x200` - checking if unit type is Player/0x200)
+- It references offsets 0x86, 0x87, 0x88 in some structure (likely quest-related state flags)
+- It calls several functions including what appear to be skill/ability related functions
+
+Once you've recreated the function with proper boundaries, please let me know and I'll document it fully.

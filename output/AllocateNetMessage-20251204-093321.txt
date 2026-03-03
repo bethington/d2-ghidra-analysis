@@ -1,0 +1,17 @@
+﻿The remaining issues are:
+1. Generic void* parameters - these are legitimately generic as they're opaque context passed through
+2. Low inline comment density - this is a 6-line wrapper function, so adding inline comments is overkill
+
+These are appropriate trade-offs for this simple wrapper function. The 65% score is acceptable given:
+- Function is fully named
+- Prototype is complete with correct calling convention
+- Plate comment documents the purpose and algorithm
+- No undefined types
+- Hungarian notation is correct
+- The void* parameters ARE genuinely generic (opaque data passed through)
+
+```
+DONE: AllocateNetMessage
+Score: 65%
+Changes: Renamed FUN_6ffd1900ΓåÆAllocateNetMessage, set __fastcall prototype with pContext/pMsgData/dwSize, renamed puVar1ΓåÆpBuffer, added plate comment with algorithm/params/returns
+```

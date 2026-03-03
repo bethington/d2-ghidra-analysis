@@ -1,0 +1,15 @@
+﻿The function is documented. The remaining "generic name" items in the completeness check are SSA temporaries (iVar2, iVar5, iVar7, uVar3, uVar4, puVar6, pvVar1) which are compiler-generated and cannot be renamed through the API. These represent:
+- iVar2: skill damage value
+- iVar5: Y offset from center  
+- iVar7: X offset from center / skill level
+- uVar3/uVar4: random values
+- puVar6: zeroing pointer for struct
+- pvVar1: room/projectile result
+
+These are explained in the plate comment algorithm. The ordinals (10326/10329) were documented in my inline comments as GetUnitX/GetUnitY.
+
+```
+DONE: ExecuteMonsterSkill119Nova
+Score: 56% (limited by SSA temporaries that cannot be renamed)
+Changes: Renamed function, set prototype with UnitAny*, typed/renamed 7 stack locals, added plate comment with 9-step algorithm, 18 decompiler comments, 10 disassembly comments
+```

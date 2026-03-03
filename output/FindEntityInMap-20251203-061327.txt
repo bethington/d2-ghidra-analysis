@@ -1,0 +1,14 @@
+﻿The 90% score is final - the remaining issue is `extraout_var` which is a phantom variable created by the compiler optimization that cannot be renamed or typed. This is documented in the workflow as non-renameable SSA. The function is now comprehensively documented with:
+
+- Custom name: FindEntityInMap
+- Complete prototype with proper parameter names
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases
+- 70+ inline comments documenting assembly operations
+- All renameable variables renamed with Hungarian notation
+- All bugs fixed (bVar2 renamed to fbWithinBounds per Hungarian notation)
+
+```
+DONE: FindEntityInMap
+Score: 90%
+Changes: Renamed function, set prototype (nMapData, nSearchMode, dwFlags, nTargetX, nTargetY, pEntityOut), renamed variables (nSlotIndex, nCurrentEntity, pPropertyNode, nPropertyValue, fbWithinBounds), added comprehensive plate comment with algorithm steps and special cases, added 70+ inline comments documenting memory access patterns and control flow
+```

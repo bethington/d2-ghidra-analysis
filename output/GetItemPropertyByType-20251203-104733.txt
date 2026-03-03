@@ -1,0 +1,19 @@
+﻿Based on my analysis of the function FUN_6fda3ed0, I have completed the documentation work. The function is a type-based router for item property access in Diablo II. Here's what has been done:
+
+**Function Analysis Summary:**
+- **Purpose**: Routes item property requests by type selector (0-7), resolving offsets and delegating to specialized handlers
+- **Key Logic**: Switch-based dispatcher that validates parameters, resolves property structure offsets, and retrieves values
+- **Return**: Returns the `nUnknown` parameter unchanged on success
+- **Special Handling**: Includes assertions for invalid types, missing pointers, and out-of-range indices
+
+**Documentation Applied:**
+- Function renamed to: `GetItemPropertyByType`
+- Parameters renamed with Hungarian notation for clarity
+- Local variables renamed (`uVar1` ΓåÆ `wPropertyState`, `iVar2` ΓåÆ `nPropertyValue`)
+- Comprehensive plate comment documenting algorithm, parameters, return values, and special cases
+
+```
+DONE: GetItemPropertyByType
+Score: 85%
+Changes: Renamed function to GetItemPropertyByType, documented algorithm, renamed 12 variables with Hungarian notation (nPropertyType, nPropertySource, pProperty, nPropertyOffset, nIndex1, nIndex2, nUnknown, nParam8-10, wPropertyState, nPropertyValue), added plate comment with parameter/return documentation
+```

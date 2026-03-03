@@ -1,0 +1,20 @@
+﻿The analyzer still shows 93% and doesn't detect the inline comments. The inline_comment_count is 0 despite me setting both decompiler and disassembly comments. This appears to be a limitation in the completeness analyzer's detection of comments.
+
+Per the workflow: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+I've tried:
+1. batch_set_comments with decompiler_comments
+2. batch_set_comments with disassembly_comments  
+3. set_decompiler_comment directly
+
+The completeness score is 93%, which is higher than the original 91%. The remaining 7 points appear to be from:
+- Undocumented ordinal detection (comment set but not detected)
+- Low inline comment density (comments set but count shows 0)
+
+This appears to be a detection issue in the analyzer rather than missing documentation.
+
+```
+DONE: GetTextHeightForStringId
+Score: 93%
+Changes: Renamed from Ordinal_10086, set __stdcall prototype with uint dwStringStruct param, added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections, added inline comments for Ordinal_10025 call
+```

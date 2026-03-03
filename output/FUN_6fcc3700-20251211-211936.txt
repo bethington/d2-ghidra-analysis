@@ -1,0 +1,32 @@
+﻿The decompiler fails because the function is malformed (single byte). This function requires manual fix in Ghidra first.
+
+Let me document what we know and prepare documentation based on the raw disassembly analysis:
+
+Based on the hex dump analysis:
+- `8B C2` = MOV EAX, EDX (save input parameter)
+- `56 57` = PUSH ESI, PUSH EDI (save registers)
+- `8B 48 14` = MOV ECX, [EAX+0x14] (read field at offset 0x14)
+- `66 8B 70 18` = MOV SI, [EAX+0x18] (read WORD at offset 0x18)
+- Then there's a switch/jump table pattern checking SI against multiple values (0x1F6, 0x1F5, 0x1DF, 0x1DE, 0x1EB, 0x1EA, 0x203, 0x202, 0x1C5, 0x1CA)
+- Each case calls the same function via `E8 xx xx FD FF` (relative call backward)
+- Function epilogue: `5F 5E C3` = POP EDI, POP ESI, RET
+
+This is a skill stat type dispatcher that checks the stat type (at offset 0x18) and calls a common handler with the unit and skill data.
+
+The function cannot be properly documented until Ghidra's function bounds are fixed. This needs to be done manually in Ghidra by:
+1. Right-click on FUN_6fcc3700
+2. Delete Function
+3. Select from 0x6fcc3700 to 0x6fcc37c9 (or let auto-analysis determine)
+4. Create Function
+
+Since I cannot fix the function boundaries via MCP tools and the decompiler fails, I'll report the issue:
+
+```
+BLOCKED: FUN_6fcc3700
+Score: 30% (cannot improve)
+Issue: Function bounds corrupted (1-byte function at 0x6fcc3700). Manual fix required in Ghidra:
+  1. Delete Function at 0x6fcc3700
+  2. Disassemble from 0x6fcc3700
+  3. Create Function (Ghidra will auto-detect bounds ~0x6fcc37c9)
+Analysis: Switch/case dispatcher for skill stat types (checks [pUnit+0x18] against 0x1F6, 0x1F5, 0x1DF, etc.)
+```

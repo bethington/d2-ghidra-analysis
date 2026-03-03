@@ -1,0 +1,33 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+The function **BinkFileGetSize** at `0x10001660` has been successfully documented following FUNCTION_DOC_WORKFLOW_V2 with a **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Γ£à Type Audit**: No state-based types detected
+2. **Γ£à Function Prototype**: Fixed return type from `undefined` to `void` and set calling convention to `__stdcall`
+3. **Γ£à Variable Types**: 
+   - Set `pbRefCounter` to `byte *` type  
+   - Parameter properly typed as `int`
+4. **Γ£à Hungarian Notation**: All variables renamed correctly:
+   - `param_1` ΓåÆ `nBinkFile` (int parameter)
+   - `pcVar1` ΓåÆ `pbRefCounter` (byte pointer) 
+   - `iVar1` ΓåÆ `nStatus` (int local variable)
+5. **Γ£à Labels**: Created descriptive labels for jump targets:
+   - `loop_wait_for_completion`
+   - `check_cleanup_flag` 
+   - `decrement_ref_counter`
+6. **Γ£à Plate Comment**: Comprehensive documentation including:
+   - Algorithm with 6 numbered steps
+   - Parameter documentation
+   - Return value specification
+   - Special cases and threading notes
+   - Structure layout table with offsets, types, and descriptions
+7. **Γ£à Inline Comments**: Added 32 comments total:
+   - 9 decompiler comments explaining algorithm steps
+   - 23 assembly comments for instruction-level details
+
+### Function Purpose:
+This function implements thread-safe reference counting and cleanup for Bink file handles. It increments a reference counter, waits for pending operations to complete via polling and BinkService calls, conditionally closes the file handle, then decrements the reference counter using atomic LOCK/UNLOCK operations.
+
+The function is now fully documented and ready for analysis or further reverse engineering work.

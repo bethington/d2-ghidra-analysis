@@ -1,0 +1,42 @@
+﻿Perfect! I have successfully completed the documentation of the **RenderRandomizedLevelTileRectangles** function at address **0x6fdd5930**. 
+
+## Documentation Summary
+
+**Final Completeness Score: 100.0/100** Γ£à
+
+### Completed Tasks:
+
+1. **Function Prototype Enhancement**: Updated the function prototype to use `RenderContext*` instead of generic `void*` for better type safety
+
+2. **Variable Type Resolution**: Fixed all variable types using proper Ghidra builtin types:
+   - `pTablePtr` ΓåÆ `uint` (table pointer register)
+   - `entryCount` ΓåÆ `uint` (loop counter)
+   - `pTableEntry` ΓåÆ `uint` (current entry pointer)
+   - `pRenderContext_edi` ΓåÆ `uint` (render context pointer)
+   - `qwRandomSeed` ΓåÆ `ulonglong` (64-bit random seed)
+
+3. **Hungarian Notation Application**: Applied correct Hungarian notation prefixes:
+   - `unaff_ESI` ΓåÆ `dwTablePtr`
+   - `entryCount` ΓåÆ `dwEntryCount`
+   - `pTableEntry` ΓåÆ `dwTableEntry`
+   - `pRenderContext_edi` ΓåÆ `dwRenderContextPtr`
+   - `qwRandomSeed` ΓåÆ `qwRandomSeed` (kept correct qw prefix)
+
+4. **Comprehensive Plate Comment**: Created a detailed plate comment following the workflow format with:
+   - Clear function summary
+   - **Algorithm section** with 8 numbered steps explaining the LCG randomization process
+   - **Parameters section** documenting the render context parameter and RNG seed offsets
+   - **Returns section** explaining void return and side effects
+   - **Special Cases section** with table details and randomization notes
+
+### Function Analysis:
+
+The function implements a **Linear Congruential Generator (LCG)** based randomization system to select and render tile rectangle variations. Key insights:
+
+- **RNG State**: Maintains 64-bit seed state in render context at offsets +0x1C4 (low) and +0x1C8 (high)
+- **LCG Formula**: `next_seed = (current_seed_low * 0x6AC690C5) + current_seed_high`
+- **Table System**: Uses 8 predefined variations at `RandomTileRectangleVariations` table (0x6FDE5C04)
+- **Entry Structure**: Each variation has 5 entries with 4 DWORDs each: [dwLevelId, dwAnimationFlags, dwStartCol, dwStartRow]
+- **Deterministic**: Provides consistent randomization across frames for stable rendering
+
+The function is now **fully documented** and achieves **100% completeness score** with no remaining issues or recommendations.

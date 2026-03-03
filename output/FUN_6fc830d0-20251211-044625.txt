@@ -1,0 +1,14 @@
+﻿The function is fundamentally broken. The 500 error on decompilation indicates Ghidra can't decompile it because the function body is only 1 byte long.
+
+This is a known issue with orphaned/truncated functions in D2Game.dll. The user will need to manually fix this in Ghidra by:
+1. Opening the function in Ghidra
+2. Using "Edit" -> "Tool Options" to fix the function boundary  
+3. Or running the CreateFunctionAt6fc830d0 script directly from Script Manager
+
+Let me report this clearly:
+
+```
+SKIP: FUN_6fc830d0
+Reason: Truncated function (1-byte body), cannot decompile
+Action Required: Manual Ghidra repair needed - run CreateFunctionAt6fc830d0.java script from Script Manager
+```

@@ -1,0 +1,33 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£ô
+
+**Success! 100% completeness score achieved.**
+
+### Summary of Documentation Applied:
+
+**Function: GetGlobalStateValue at 0x6ff21050**
+
+Γ£ô **Custom Function Name**: Changed from `FUN_6ff21050` to `GetGlobalStateValue`
+Γ£ô **Function Prototype**: Set to `uint __stdcall GetGlobalStateValue(void)`
+Γ£ô **Global Variable Fixed**: 
+  - Renamed `DAT_6ff39bd4` ΓåÆ `g_pdwGlobalState`
+  - Applied proper type: `uint*`
+Γ£ô **Plate Comment**: Complete documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers Reference
+Γ£ô **Inline Comments**: Added comprehensive decompiler and assembly comments
+Γ£ô **Variables**: No variables to rename (simple function with no parameters/locals)
+
+### Function Purpose:
+This is a simple accessor function that retrieves a global state value by:
+1. Loading a pointer from the global variable `g_pdwGlobalState` 
+2. Dereferencing that pointer to get the actual state value
+3. Returning the state value as a uint
+
+The function is called from 11 different locations throughout the codebase, indicating it's an important status/state checker used by various systems for runtime state validation.
+
+### Technical Details:
+- **Assembly**: 3 instructions (MOV, MOV, RET)
+- **No local variables or parameters**
+- **Uses `__stdcall` calling convention**
+- **Returns via EAX register**
+- **Handles null pointer through potential access violation (documented in Special Cases)**
+
+The documentation follows FUNCTION_DOC_WORKFLOW_V2.md requirements and achieves the mandatory 100% completeness score before moving to the next function.

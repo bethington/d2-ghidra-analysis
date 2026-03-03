@@ -1,0 +1,21 @@
+﻿That endpoint also has parameter issues. The function already has a custom name (Ordinal_10065 is treated as custom based on the analysis). Let me check if there's a better approach. The current status shows the function is well-documented with:
+- Custom name: Γ£ô
+- Prototype: Γ£ô  
+- Calling convention: Γ£ô
+- Plate comment: Γ£ô
+- Variables renamed with Hungarian notation: Γ£ô
+- Disassembly comments: Γ£ô
+
+The remaining 22% to reach 100% comes from:
+1. Type quality issue (generic void* instead of specific structure)
+2. Undocumented ordinal designation
+
+Without knowing the actual data structure that pObject points to, I cannot change it to a more specific type. The "undocumented_ordinals" issue appears to be about documenting unknown D2Common ordinals in the KNOWN_ORDINALS.md file, which is beyond the scope of documenting this single function.
+
+Let me verify the current state one more time and then provide the summary:
+
+```
+DONE: Ordinal_10065
+Score: 78%
+Changes: Renamed params (pObject/nIndex/nValue), set pObject type (void*), added plate comment with algorithm/parameters/returns/magic numbers, added 5 disassembly comments
+```

@@ -1,0 +1,44 @@
+﻿The RET (C3) is at offset 0x54 (84 bytes). Let me manually decode the assembly:
+
+```
+6fcb62b0: 8B 42 08       MOV EAX,[EDX+8]      ; Get pPlayer->data[8]?
+6fcb62b3: 56             PUSH ESI
+6fcb62b4: 57             PUSH EDI
+6fcb62b5: 8B F1          MOV ESI,ECX          ; ESI = pQuest
+6fcb62b7: 66 81 78 04 96 00  CMP WORD [EAX+4],0x96  ; Compare with 150 (0x96)
+6fcb62bd: 75 3D          JNZ +0x3D            ; Jump to 6fcb62fc if not equal
+6fcb62bf: 8B 7E 18       MOV EDI,[ESI+0x18]   ; EDI = pQuest->allocData
+6fcb62c2: BA 01 00 00 00 MOV EDX,1
+6fcb62c7: 38 57 03       CMP [EDI+3],DL       ; Compare byte at allocData+3 with 1
+6fcb62ca: 75 30          JNZ +0x30            ; Jump to 6fcb62fc if not equal
+6fcb62cc: 52             PUSH EDX             ; Push 1
+6fcb62cd: 68 00 63 CB 6F PUSH 0x6fcb6300      ; Push CheckAndSendQuestTradeState
+6fcb62d2: 6A 00          PUSH 0
+6fcb62d4: C6 46 14 00    MOV BYTE [ESI+0x14],0
+6fcb62d8: E8 73 CA FF FF CALL -0x358D         ; Call SetQuestStateAndIterate
+6fcb62dd: C6 47 03 00    MOV BYTE [EDI+3],0
+6fcb62e1: 8B 4E 04       MOV ECX,[ESI+4]
+6fcb62e4: 68 70 63 CB 6F PUSH 0x6fcb6370      ; Push FUN_6fcb6370
+6fcb62e9: 6A 00          PUSH 0
+6fcb62eb: 33 D2          XOR EDX,EDX
+6fcb62ed: C7 86 A8 00 00 00 00 00 00 00  MOV DWORD [ESI+0xA8],0
+6fcb62f7: E8 44 22 02 00 CALL +0x22244        ; Call another function
+6fcb62fc: 5F             POP EDI
+6fcb62fd: 5E             POP ESI
+6fcb62fe: C3             RET
+```
+
+This is a quest callback that checks if something equals 150 (0x96), and if a flag is set, it updates quest state. Let me create the script to fix it and wait for the user to run it manually, then continue:
+
+The function is broken (single-instruction body). I've created script `RecreateFunctionAt6fcb62b0` to fix it. Please run this script in Ghidra's Script Manager, then I can document the function.
+
+Based on the raw bytes, this function:
+1. Takes pQuest (ECX) and pPlayer (EDX) as __fastcall parameters
+2. Checks if `[pPlayer+8]->word[4]` equals 150 (0x96 = quest ID check)
+3. Checks if `pQuest->allocData[3]` equals 1
+4. If both true: clears flag, calls SetQuestStateAndIterate with CheckAndSendQuestTradeState callback
+5. Then calls another state update function
+
+This appears to be a quest state update handler for a specific quest (ID 150). Looking at the context (Ancients quest area), this is likely related to Nihlathak's Temple or similar Act 5 quest.
+
+**CANNOT DOCUMENT**: Function FUN_6fcb62b0 has a broken body (single instruction). Run script `RecreateFunctionAt6fcb62b0` in Ghidra Script Manager to fix it, then I can complete documentation.

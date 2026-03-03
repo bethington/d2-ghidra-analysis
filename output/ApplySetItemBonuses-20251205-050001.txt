@@ -1,0 +1,16 @@
+﻿The score is capped at 55% because:
+1. Local variables (iVar6, bVar7, etc.) are decompiler-generated - not user-defined, so they can't be renamed via MCP
+2. These are phantom/auto variables without HighVariable backing
+
+Since the function has no user-defined locals (get_function_variables returned empty locals), I cannot rename these decompiler-generated variables. The function is fully documented for what is controllable:
+- Custom name: ApplySetItemBonuses Γ£ô
+- Prototype with typed params: bool __fastcall ApplySetItemBonuses(UnitAny* pItem, uint dwEquipMask) Γ£ô
+- Plate comment with full documentation Γ£ô
+- Globals renamed: g_adSetStatIds, g_adSetBonusLookup Γ£ô
+- Ordinal comments added Γ£ô
+
+```
+DONE: ApplySetItemBonuses
+Score: 55% (max achievable - locals are decompiler-generated phantoms)
+Changes: Renamed function, set prototype (bool __fastcall, UnitAny* pItem, uint dwEquipMask), renamed DAT_6fde25e8ΓåÆg_adSetStatIds, DAT_6fde2600ΓåÆg_adSetBonusLookup, added plate comment, added Ordinal_10574 inline comments
+```

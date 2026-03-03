@@ -1,0 +1,16 @@
+﻿Looking at the existing structures, the context accesses offsets 0x0, 0x4, 0x480, and 0x120 (mentioned in plate comment). GameResourceContext is 260 bytes (0x104) which is too small for offset 0x480 (1152). GameState is only 68 bytes.
+
+The context structure would need to be at least 0x484 bytes (1156 bytes) to accommodate the 0x480 offset. None of the existing structures match. Creating a new structure just for this function would be over-engineering since void* with the plate comment documenting the offsets is sufficient.
+
+The function is properly documented with:
+- Descriptive name (CleanupEntityLists)
+- Proper prototype with __fastcall
+- Plate comment with algorithm, parameters, magic numbers
+- All variables renamed with Hungarian notation
+- No undefined types
+
+```
+DONE: CleanupEntityLists
+Score: 74%
+Changes: Renamed iVar1ΓåÆpSecondNode, typed as void*, renamed function Ordinal_10012ΓåÆCleanupEntityLists
+```

@@ -1,0 +1,23 @@
+﻿---
+
+```
+DONE: ValidateAncientsQuestTradeEvent
+Changes:
+- Renamed function from FUN_6fcd1b20 to ValidateAncientsQuestTradeEvent
+- Set prototype: BOOL __fastcall ValidateAncientsQuestTradeEvent(int nEventId, dword* pTradeFlags)
+- Added comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Structure Layout sections
+- Added 12 PRE_COMMENTs for decompiler explaining logic flow
+- Added 11 EOL_COMMENTs for disassembly at key instructions
+- Created 2 labels: path2_alternate_validation, return_false
+- Completeness score: 90%
+
+ΓÜá∩╕Å MANUAL ACTION REQUIRED:
+The function body is truncated (shows only PUSH ESI). In Ghidra:
+1. Go to address 0x6fcd1b21
+2. Select range 0x6fcd1b20 to 0x6fcd1baf
+3. Press 'F' to recreate the function with proper boundaries
+4. The function ends at RET 0xC (0x6fcd1baf), followed by NOP padding before FUN_6fcd1bc0 at 0x6fcd1bc0
+
+Once fixed, the variable BVar1 can be renamed using:
+rename_variables("0x6fcd1b20", {"BVar1": "bIsValidTrade"})
+```

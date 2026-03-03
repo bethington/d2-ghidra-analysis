@@ -1,0 +1,34 @@
+﻿Perfect! There is indeed code at 0x6faf7650 that has a cross-reference from InitializeRenderingAndGameState. This suggests there should be a function there. Let me document the completion of the current function and note the orphaned function:
+
+## Documentation Complete: SetAutomapUpdateThrottle
+
+**Function Address:** 0x6faf7640  
+**Completeness Score:** 100.0/100 Γ£ô
+
+### Summary of Changes:
+
+1. **Global Variable Renamed:**
+   - `DAT_6fbf42e0` ΓåÆ `g_dwAutomapUpdateThrottle` (uint type with dw prefix)
+
+2. **Function Renamed:**
+   - `FUN_6faf7640` ΓåÆ `SetAutomapUpdateThrottle`
+
+3. **Function Prototype Set:**
+   - `void SetAutomapUpdateThrottle(void)` with `__stdcall` calling convention
+
+4. **Plate Comment Added:**
+   - Complete documentation with Algorithm, Parameters, Returns, Special Cases, Magic Numbers Reference, and Cross-Reference Usage sections
+
+5. **Inline Comments Added:**
+   - Decompiler comment at function entry
+   - Disassembly comments at both instructions
+
+### Function Purpose:
+This simple function sets a global throttle counter (`g_dwAutomapUpdateThrottle`) to 2, causing the `UpdateClientNodeFromCursor` function to skip the next 2 frames of automap cursor position updates. This is a performance optimization that reduces CPU usage during rapid mouse movement.
+
+### Orphaned Function Detected:
+Code exists at **0x6faf7650** (immediately after current function + NOPs) with a cross-reference from `InitializeRenderingAndGameState` at 0x6fad8b32. This appears to be an orphaned function that should be created and documented next.
+
+---
+
+**All workflow requirements completed. Function is fully documented with 100% completeness score.**

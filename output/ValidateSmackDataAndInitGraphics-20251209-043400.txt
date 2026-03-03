@@ -1,0 +1,17 @@
+﻿The score remains at 76% due to:
+1. Undefined variables that can't be typed/renamed (function boundary issue)
+2. Undocumented ordinals (need inline comments at call sites)
+3. No inline comments (can't add without valid addresses in function body)
+
+The fundamental issue is that the function only has 1 byte defined as its body. Without fixing the function boundaries in Ghidra (which requires manual intervention or a working script), I cannot:
+- Set variable types
+- Rename variables
+- Add inline comments at specific addresses
+
+This is the maximum documentation possible given the broken function boundaries.
+
+```
+DONE: ValidateSmackDataAndInitGraphics
+Score: 76%
+Changes: Renamed function, set __fastcall prototype with pSmackData parameter, added comprehensive plate comment documenting algorithm, parameters, ordinal calls, globals, and memory model. Function boundaries broken (1 byte body) - prevents variable renaming and inline comments.
+```

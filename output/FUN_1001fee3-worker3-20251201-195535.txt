@@ -1,0 +1,36 @@
+﻿I need to provide you with instructions on how to set up Ghidra to work with this workflow, since the Ghidra MCP server is not currently running. Here's what needs to be done:
+
+## Prerequisites Setup Required
+
+To document function **FUN_1001fee3** at address **0x1001fee3**, you need to:
+
+### 1. Start Ghidra with GhidraMCP Plugin
+1. Launch Ghidra
+2. Open the project containing the binary with function FUN_1001fee3
+3. Ensure the GhidraMCP plugin is installed and loaded
+   - Check `Window > Extensions Manager` to verify GhidraMCP is installed
+   - If not installed, copy `target/GhidraMCP-1.9.3.zip` to Ghidra's Extensions directory
+
+### 2. Navigate to Target Function
+1. In Ghidra's CodeBrowser, navigate to address **0x1001fee3**
+2. Verify this is indeed function FUN_1001fee3
+3. Ensure your cursor is positioned within the function
+
+### 3. Start MCP Server
+1. In Ghidra, start the GhidraMCP plugin server (usually through Tools menu or plugin interface)
+2. Verify the server is listening on port 8089
+
+### 4. Test Connection
+Once Ghidra and the plugin are running, I can test the connection with:
+```
+curl -s http://127.0.0.1:8089/check_connection
+```
+
+### Current Status
+The workflow is ready to proceed once you have:
+- Γ£à Ghidra running with a project loaded
+- Γ£à GhidraMCP plugin active and server started  
+- Γ£à Function FUN_1001fee3 accessible at 0x1001fee3
+- Γ£à MCP server responding on port 8089
+
+Would you like me to proceed once you have Ghidra set up, or would you prefer instructions for a different function address that's currently accessible in your Ghidra instance?

@@ -1,0 +1,11 @@
+﻿Score is at 80%. The remaining issues are:
+1. Generic void* parameter - This is intentional since this is a public API that works with any memory block
+2. Low inline comment density - The workflow says to NOT add inline comments unless critical information
+
+The `void*` is appropriate for a memory management API function - it accepts any allocated memory pointer. This is the correct design. The score of 80% is acceptable given the nature of the function.
+
+```
+DONE: SMemGetSize
+Score: 80%
+Changes: Renamed function Ordinal_404ΓåÆSMemGetSize, set prototype with pMemBlock/szFile/nLine params, typed uVar1ΓåÆfValid (bool), added plate comment
+```

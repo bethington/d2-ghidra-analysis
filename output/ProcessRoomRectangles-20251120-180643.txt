@@ -1,0 +1,44 @@
+﻿## Documentation Complete! ≡ƒÄë
+
+**ProcessRoomRectangles** function at address **0x6fd59c60** has been successfully documented with a **100/100 completeness score**.
+
+## Summary of Changes Made:
+
+### Γ£à Variable Renaming & Typing
+- Renamed all generic variables:
+  - `dVar6` ΓåÆ `dwX1` (uint) - X1 coordinate
+  - `dVar2` ΓåÆ `dwX2` (uint) - X2 coordinate  
+  - `dVar5` ΓåÆ `dwY1` (uint) - Y1 coordinate
+  - `dVar3` ΓåÆ `dwY2` (uint) - Y2 coordinate
+  - `iVar4` ΓåÆ `nScaleValue` (int) - Scale value for division
+  - `piVar1` ΓåÆ `pnScaleArray` (int*) - Pointer to scale array
+
+### Γ£à Structure Creation
+- Created **RoomContext** structure (72 bytes) with fields:
+  - `dwXOffset` (+0x10) - X transformation offset
+  - `dwYOffset` (+0x14) - Y transformation offset
+  - `nRoomCount` (+0x40) - Room count storage
+  - `pnScaleArray` (+0x44) - Scale array pointer
+  - `pRectangles` (+0x50) - Rectangle array pointer
+
+- Created **RoomRect** structure (16 bytes) with fields:
+  - `dwX`, `dwY`, `dwWidth`, `dwHeight`
+
+### Γ£à Function Prototype Enhancement
+Updated from: `void ProcessRoomRectangles(void* pContext, int nRoomCount)`
+To: `void ProcessRoomRectangles(RoomContext* pContext, int nRoomCount)`
+
+### Γ£à Comprehensive Plate Comment
+Added detailed documentation with:
+- **Algorithm**: 8-step process for rectangle transformation
+- **Parameters**: Context pointer and room count descriptions
+- **Returns**: In-place modification details and scale transformation formula
+
+### ≡ƒöì Function Purpose
+The function performs coordinate normalization and world-space transformation on room rectangles. It:
+1. Computes bounding boxes from coordinate pairs
+2. Transforms coordinates using context offsets
+3. Stores normalized rectangles as (x, y, width, height)
+4. Applies scaling operations with proper rounding
+
+The function is essential for game room/tile processing, transforming local coordinates to world space for rendering or collision detection.

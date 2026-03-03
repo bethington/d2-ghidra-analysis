@@ -1,0 +1,9 @@
+﻿The decompilation looks good with proper documentation. Note that the offsets in the decompilation have shifted (0x86, 0x81, 0x88 instead of 0x218, 0x204, 0x220). This is because pTextItem is typed as `int *` and the offsets are now word-based (0x86*4 = 0x218, 0x81*4 = 0x204, 0x88*4 = 0x220).
+
+The function is well documented. The 95% score is as high as we can get with the broken function body - inline comments require valid addresses within the function range, and the function range is only one instruction due to Ghidra's corrupted listing.
+
+```
+DONE: DispatchTextListCallback
+Score: 95%
+Changes: Renamed function, set __stdcall prototype, typed/renamed 2 locals (pTextItem, dwCallbackResult), added plate comment with algorithm/params/returns/magic numbers/structure layout
+```

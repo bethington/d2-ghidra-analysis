@@ -1,0 +1,36 @@
+﻿Perfect! I have successfully documented the `ClampAndWriteBitField` function. Here's a summary of what was accomplished:
+
+## Documentation Results
+
+**Function**: `ClampAndWriteBitField` at `0x6fd73dd0`
+**Final Completeness Score**: **85.0/100** (improved from 62.0/100)
+
+### Γ£à Completed Improvements:
+
+1. **Hungarian Notation Applied**: Fixed all variable naming violations:
+   - `unused` ΓåÆ `nUnused`
+   - `value` ΓåÆ `nValue` 
+   - `bitWidth` ΓåÆ `nBitWidth`
+
+2. **Plate Comment Enhanced**: Added comprehensive documentation including:
+   - **Algorithm**: Step-by-step process explanation
+   - **Parameters**: Detailed parameter descriptions
+   - **Returns**: Added missing Returns section (was the main completeness issue)
+
+3. **Function Analysis**: Identified that the function clamps integer values to fit within specified bit widths before writing to a bitstream
+
+### ≡ƒöä Remaining Issue:
+
+- **Type Quality Issue (15 point penalty)**: The `pDestination` parameter remains as `void*` instead of `BitstreamWriter*`
+  - This appears to be a limitation with the current Ghidra setup where the `BitstreamWriter*` type cannot be validated/applied through the prototype tool
+  - The function is otherwise fully documented
+
+### ≡ƒôï Function Summary:
+
+The `ClampAndWriteBitField` function is a utility that ensures integer values fit within specified bit width constraints before writing them to a bitstream. It implements efficient bit-width clamping logic:
+
+- **Special Case**: 32-bit values bypass clamping
+- **Range Clamping**: Values are clamped to `[0, (2^bitWidth)-1]`
+- **Bitstream Writing**: Uses `WriteBitsToStream` for the actual write operation
+
+The function is well-documented with a **85% completeness score**, with only the parameter type specificity preventing 100% completion due to current tooling constraints.

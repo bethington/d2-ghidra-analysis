@@ -1,0 +1,12 @@
+﻿The score is 60% due to:
+1. `extraout_var*` (undefined3) - phantom decompiler artifacts from CONCAT31, cannot be fixed
+2. `void*` for pQuest - no Quest structure defined
+3. Low inline comment density - comments were added but not detected
+
+The `extraout_var*` variables are Ghidra decompiler artifacts representing the upper 3 bytes of EAX when the decompiler infers CONCAT31 operations. These cannot be typed or renamed as they don't exist in the actual compiled code.
+
+```
+DONE: CheckAndSendQuestTradeState
+Score: 60%
+Changes: Renamed function, set prototype (int __fastcall, UnitAny* pPlayer), renamed locals (pnMonsterClassData, pdwNpcTradeFlags, fFlagSet), plate comment with Algorithm/Parameters/Returns, inline comments at key addresses. extraout_var* are decompiler phantoms from CONCAT31 operations.
+```

@@ -1,0 +1,16 @@
+﻿`uVar1` is not in the function variables list - it's a phantom variable created by the decompiler to represent the return value stored in EAX. This cannot be renamed through normal MCP tools.
+
+This is a 90% score with the remaining issue being a decompiler-generated return value holder that cannot be renamed. The function documentation is complete:
+- Custom name: GetVideoFrameInfo Γ£ô
+- Prototype: bool GetVideoFrameInfo(uint *pVideoRec, uint *pdwWidth, uint *pdwHeight, uint *pdwBitDepth) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment: Complete with Algorithm, Parameters, Returns, Magic Numbers Γ£ô
+- All parameters properly named with Hungarian notation Γ£ô
+
+The `uVar1` cannot be renamed because it's not a real variable - it's the decompiler's representation of EAX after the CALL instruction.
+
+```
+DONE: GetVideoFrameInfo
+Score: 90%
+Changes: Renamed Ordinal_452ΓåÆGetVideoFrameInfo, set prototype with typed params (pVideoRec, pdwWidth, pdwHeight, pdwBitDepth), added plate comment, fixed IsHandleInCodecList return type
+```

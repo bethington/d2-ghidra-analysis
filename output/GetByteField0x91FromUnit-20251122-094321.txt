@@ -1,0 +1,39 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function: GetByteField0x91FromUnit**  
+**Address: 0x6fd84860**  
+**Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made
+
+1. **Γ£à Function Prototype Updated**: Changed parameter type from `void*` to `UnitAny*` to use the specific structure type
+2. **Γ£à Plate Comment Updated**: Corrected the parameter documentation to reflect `UnitAny*` type and updated calling convention details
+
+### Final Function Documentation
+
+**Signature:** `byte __d2regcall GetByteField0x91FromUnit(UnitAny* pUnit)`
+
+**Algorithm:**
+1. Load pointer parameter from stack
+2. Access byte at offset 0x91 relative to structure base  
+3. Return byte value in EAX
+
+**Parameters:**
+- `pUnit (UnitAny*)` - Pointer to unit structure
+
+**Returns:**
+- `byte` - Value from offset 0x91 of the unit structure
+
+**Special Cases:**
+- Uses `__d2regcall` calling convention with callee cleanup
+- Direct memory accessor with no validation
+- Offset 0x91 (145 decimal) may correspond to unit state or flags field
+
+### Technical Details
+
+- **Assembly Instructions:** Only 3 instructions - extremely efficient direct memory access
+- **Memory Access Pattern:** `[pUnit + 0x91]` - accesses byte at offset 145 in the UnitAny structure
+- **No Validation:** Function assumes valid pointer input
+- **Structure Field:** Offset 0x91 likely represents a unit state, flags, or status byte
+
+The function is now **100% complete** with proper type safety, comprehensive documentation, and follows all workflow requirements from FUNCTION_DOC_WORKFLOW_V2.md.

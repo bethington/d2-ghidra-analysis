@@ -1,0 +1,14 @@
+﻿The function is now comprehensively documented with:
+
+1. Γ£à **Function Name**: `CheckAndSetNpcTradeFlags` (PascalCase, verb-first)
+2. Γ£à **Prototype**: `int __fastcall CheckAndSetNpcTradeFlags(int *pGame, UnitAny *pUnit)` with proper calling convention
+3. Γ£à **Plate Comment**: Complete with Algorithm (7 steps), Parameters, Returns, and Magic Numbers sections
+4. Γ£à **Decompiler Comments**: 6 inline PRE_COMMENTs explaining each major operation
+5. Γ£à **Disassembly Comments**: 4 EOL_COMMENTs on key assembly instructions
+6. Γ£à **Local Variables**: Properly named with Hungarian notation (`pClassData`, `bFlagSet`, `ppNpcTradeBits`)
+7. Γ£à **Parameter Typing**: `UnitAny *pUnit` uses specific struct type
+
+---
+
+**DONE: CheckAndSetNpcTradeFlags**
+**Changes:** Verified function already had excellent documentation. Refreshed plate comment with proper formatting (Algorithm/Parameters/Returns/Magic Numbers sections). Added batch inline comments (6 decompiler + 4 disassembly). Updated prototype to confirm `__fastcall` calling convention. Function checks NPC trade flags for a unit based on client state, using flag type 0x25 and client ID 0x21.

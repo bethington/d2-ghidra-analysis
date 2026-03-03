@@ -1,0 +1,21 @@
+﻿## Documentation Complete: GetEntityNameString Γ£à
+
+**Function successfully documented with 100% completeness score!**
+
+### Summary of Changes Applied:
+
+1. **Function Renamed**: `FUN_68007250` ΓåÆ `GetEntityNameString`
+2. **Prototype Updated**: `char * __cdecl GetEntityNameString(int nEntityId)` 
+3. **Global Variable Fixed**: `PTR_DAT_680103f8` ΓåÆ `g_lpszDefaultEntityName` with proper `char *` type
+4. **Labels Created**: Added descriptive labels for jump targets:
+   - `return_default_name` at 0x68007258
+   - `calculate_table_offset` at 0x6800725e
+5. **Comprehensive Plate Comment**: Added detailed algorithm, parameters, returns, and magic numbers documentation
+6. **Inline Comments**: Added both decompiler and disassembly comments explaining each step
+
+### Function Purpose:
+`GetEntityNameString` converts entity IDs to corresponding string names for logging purposes. It returns a default entity name pointer for ID 0, or calculates a pointer into an entity name table using a 42-byte stride for non-zero IDs.
+
+The function is called by `WriteFormattedLogEntry` to convert entity identifiers into readable string representations for D2GS hack log entries.
+
+**Status: READY FOR NEXT FUNCTION** ≡ƒÄ»

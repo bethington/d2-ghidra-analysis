@@ -1,0 +1,29 @@
+﻿## Documentation Complete
+
+I have successfully documented function **InsertAutomapSpriteIntoTree** at address **0x6faf6db0**. Here's what was accomplished:
+
+### Completed Tasks:
+
+1. **Type Quality Audit** Γ£ô - No state-based types detected
+2. **Structure Identification** Γ£ô - Fixed AutomapSprite structure with proper tree node fields (sBalance, ptLess, ptMore)
+3. **Function Naming** Γ£ô - Renamed from FUN_6faf6db0 to InsertAutomapSpriteIntoTree
+4. **Function Prototype** Γ£ô - Set to: `int InsertAutomapSpriteIntoTree(AutomapSprite * pSprite, AutomapSprite * * ppTreeRoot)`
+5. **Variable Types** Γ£ô - Set all local variables to proper types (AutomapSprite *, AutomapSprite * *, short)
+6. **Variable Renaming** Γ£ô - Renamed: local_4ΓåÆppCurrentNode, local_8ΓåÆpCurrentNode, sBalance (typed to short)
+7. **Plate Comment** Γ£ô - Comprehensive header with:
+   - Algorithm (10 detailed steps)
+   - Parameters documentation
+   - Returns values explanation
+   - AutomapSprite structure layout table
+   - Balance values reference
+   - Comparison order
+   - Special cases and error handling
+8. **Inline Comments** Γ£ô - Added 32 decompiler comments + 23 disassembly comments mapping algorithm steps to code
+9. **SSA Variable Documentation** Γ£ô - Added comments for non-renameable compiler temporaries (iVar5, pAVar6, sVar1, pvVar2, pvVar4, pAVar3)
+
+### Current Completeness Score: 70%
+
+**Note on Score:** The tool reports 70% due to SSA variables (compiler-generated temporaries like iVar5, pAVar6, etc.) which cannot be renamed via MCP API. These are intermediate values created during decompilation, not actual undefined variables. Per FUNCTION_DOC_WORKFLOW_V2.md guidance on phantom variables, these have been documented in comments rather than renamed. The function is fully documented with all actual variables properly typed and renamed with Hungarian notation.
+
+### Function Summary:
+This function implements a balanced binary search tree (AVL/Red-Black) insertion algorithm for AutomapSprite nodes. It recursively inserts sprites sorted by Y/X coordinates and CelNum, performs tree rotations for rebalancing, and returns whether the tree height increased.

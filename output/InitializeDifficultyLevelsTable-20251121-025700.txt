@@ -1,0 +1,39 @@
+﻿## ≡ƒÄë DOCUMENTATION COMPLETE! 
+
+**Function: `InitializeDifficultyLevelsTable` at 0x6fdb03f0**
+
+**Final Completeness Score: 100.0/100** Γ£à
+
+### Summary of Documentation Work Completed:
+
+Γ£à **Custom Function Name**: Already had `InitializeDifficultyLevelsTable`
+Γ£à **Function Prototype**: `void __d2call InitializeDifficultyLevelsTable(LPVOID hModule)`
+Γ£à **Calling Convention**: `__d2call` properly set
+Γ£à **Variable Renaming**: Renamed all 115 local variables with proper Hungarian notation:
+   - `local_1cc` ΓåÆ `dwResistPenaltyNamePtr`
+   - `local_1c8` ΓåÆ `dwResistPenaltyType`
+   - And so on for all 22 difficulty properties, each with 5 descriptor fields
+
+Γ£à **Comprehensive Plate Comment**: Added structured comment with:
+   - **Algorithm**: 6-step process description
+   - **Parameters**: `hModule` documentation
+   - **Returns**: Side effects and error conditions
+   - **Context**: Complete list of 22 difficulty properties
+
+Γ£à **Inline Comments**: Added strategic comments for:
+   - Stack frame allocation
+   - Critical validation logic
+   - Parse table call
+   - Error handling path
+
+### Key Function Insights:
+
+This function initializes Diablo II's difficulty scaling system by:
+1. **Building a TableFieldDescriptor array** for 22 difficulty properties (ResistPenalty, DeathExpPenalty, various odds and bonuses)
+2. **Loading data from DifficultyLevels.txt** via `ParseTextDataTable()`
+3. **Critical validation** ensuring exactly 3 difficulty levels exist (Normal, Nightmare, Hell)
+4. **Fatal error handling** with `_exit(-1)` if validation fails
+
+The function uses a massive 0x1CC byte stack frame to hold the structured table descriptors, demonstrating the complexity of Diablo II's difficulty scaling system.
+
+**Status**: Function is now fully documented and ready for analysis! ≡ƒÅå

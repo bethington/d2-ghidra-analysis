@@ -1,0 +1,11 @@
+﻿The remaining issues are:
+1. `void*` parameter instead of specific structure type (UnitAny doesn't exist in this binary)
+2. Low inline comment density (but the workflow says NOT to add PRE/POST comments unless necessary)
+
+The void* is acceptable because UnitAny structure doesn't exist in this binary's type system. The score is 80% which is reasonable. Let me verify the final state:
+
+```
+DONE: SetOrAddInventoryStat
+Score: 80%
+Changes: Renamed Ordinal_10518ΓåÆSetOrAddInventoryStat, set __stdcall prototype with typed params (pUnit, nStatId, nValue), renamed iVar1ΓåÆpStatList with void* type, added plate comment with algorithm/parameters/magic numbers
+```

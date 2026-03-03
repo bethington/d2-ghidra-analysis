@@ -1,0 +1,7 @@
+﻿The decompiler is showing cached/old names. The symbol table shows the correct renames (byHdrStart, fPaletted, etc). The remaining issues (pbVar1, pbVar2, iVar3, uStack_300, abStack_2ff) are decompiler-synthesized temporaries that cannot be renamed - they don't exist in the database as symbols. The pvPixelData void* is acceptable since this is a generic pixel buffer for any bit depth.
+
+```
+DONE: WriteBmpToFile
+Score: 60%
+Changes: Renamed function, set prototype with 7 typed params, renamed 13 header locals with Hungarian notation, added plate comment with algorithm/params/returns/magic numbers. Remaining issues are decompiler-synthesized temps (pbVar1/2, iVar3, uStack_300) which cannot be renamed via symbol API.
+```

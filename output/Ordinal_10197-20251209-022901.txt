@@ -1,0 +1,15 @@
+﻿The documentation is complete. The function has:
+- Full plate comment with Algorithm, Parameters, Returns, Structure Layout, Caller Context, and Notes sections
+- Proper prototype: `void Ordinal_10197(void *pStruct, dword dwValue)` with __stdcall
+- Inline decompiler comment explaining the store operation
+- Disassembly comments on all 4 instructions
+
+The completeness score of 78% is due to:
+1. The void* parameter - This is intentional as we don't have caller context to determine the specific structure type
+2. False positive detection of "Ordinal_10197" as an undocumented ordinal call - This IS the function being documented
+
+```
+DONE: Ordinal_10197
+Score: 78%
+Changes: Set prototype (void*, dword, __stdcall), added plate comment with Algorithm/Parameters/Returns/Structure Layout sections, added 1 decompiler comment, added 4 disassembly comments
+```

@@ -1,0 +1,13 @@
+﻿The void* type warning is about using a specific structure. Looking at the caller context, the object being passed is from an array (DAT_6fabdde8) where each entry has flags at offset +0xc and a critical section at +0x20. Without an existing matching structure and since this is a generic sync function that could be called with different object types, the void* is acceptable here.
+
+The function is properly documented with:
+- Custom name: LeaveCriticalSectionConditional
+- Proper prototype with descriptive parameter names
+- Comprehensive plate comment with algorithm, parameters, returns, special cases
+- Inline comments in both decompiler and disassembly views
+
+```
+DONE: LeaveCriticalSectionConditional
+Score: 80%
+Changes: Renamed function, set prototype (int nSectionIndex, void* pObjectData), added plate comment with 3-step algorithm, 5 decompiler comments, 8 disassembly comments
+```

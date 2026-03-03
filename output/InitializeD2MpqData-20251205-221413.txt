@@ -1,0 +1,7 @@
+﻿The inline comments didn't register. The issue is that pMpqHandle is a generic void* which is appropriate for a buffer/handle that gets cleared. Looking at the actual usage pattern, this parameter acts as a context placeholder that gets nullified based on expansion state, so void* is the correct type here. The function is now well-documented with proper naming and plate comment explaining its purpose.
+
+```
+DONE: InitializeD2MpqData
+Score: 80%
+Changes: Renamed function, set prototype with typed parameters, renamed local variable nExpFlags, added plate comment with algorithm and parameters
+```

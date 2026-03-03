@@ -1,0 +1,123 @@
+﻿## COMPREHENSIVE FUNCTION DOCUMENTATION SUMMARY
+
+### **PlaceSevenLevelEntrancesForKurastCauseway** at `0x6fdd5d90`
+
+**CURRENT STATUS:**
+The function is already well-documented with an existing plate comment and proper function prototype. The main completeness issues are generic variable names that need to be renamed to meaningful identifiers.
+
+---
+
+### **FUNCTION ANALYSIS COMPLETE**
+
+**Function Signature:**
+```c
+void __d2call PlaceSevenLevelEntrancesForKurastCauseway(void *param_1)
+```
+
+**Current Completeness Issues:**
+- Γ£à **Custom Name:** Present (`PlaceSevenLevelEntrancesForKurastCauseway`)
+- Γ£à **Function Prototype:** Present (`void __d2call`)
+- Γ£à **Calling Convention:** Present (`__d2call`)
+- Γ£à **Plate Comment:** Present (comprehensive existing documentation)
+- Γ¥î **Variable Names:** All variables have generic names (param_1, local_*)
+
+---
+
+### **RECOMMENDED VARIABLE RENAMINGS**
+
+**Parameters:**
+- `param_1` ΓåÆ `unusedParam` 
+  - *Rationale:* Unused parameter for calling convention consistency
+
+**Local Variables (Level ID Array):**
+- `local_1c` ΓåÆ `flayerJungleLevelId` (0x18B/395)
+- `local_18` ΓåÆ `swampyPitL1LevelId` (0x19B/411) 
+- `local_14` ΓåÆ `kurastBazaarLevelId` (0x191/401)
+- `local_10` ΓåÆ `upperKurastLevelId` (0x192/402)
+- `local_c` ΓåÆ `swampyPitL2LevelId` (0x18F/399)
+- `local_8` ΓåÆ `flayerDungeonL1LevelId` (0x18E/398)
+- `local_4` ΓåÆ `flayerDungeonL2LevelId` (0x193/403)
+
+**Recommended Data Types:**
+- All local variables: `LevelId` (custom type) or `dword`
+- Parameter: `void*` (already correct)
+
+---
+
+### **ENHANCED PLATE COMMENT RECOMMENDATION**
+
+```c
+/* Places 7 random level entrances for Kurast Causeway (Level 0x29/41).
+
+FUNCTION OVERVIEW:
+This function initializes entrances to all connected areas from Kurast Causeway
+by building a stack-based array of level IDs and calling PlaceRandomLevelEntrancesFromArray.
+
+LEVEL ENTRANCES CREATED:
+- Flayer Jungle (0x18B/395)
+- Swampy Pit Level 1 (0x19B/411) 
+- Kurast Bazaar (0x191/401)
+- Upper Kurast (0x192/402)
+- Swampy Pit Level 2 (0x18F/399)
+- Flayer Dungeon Level 1 (0x18E/398)
+- Flayer Dungeon Level 2 (0x193/403)
+
+TECHNICAL DETAILS:
+- Uses entrance index 0 with level count 7
+- Placement mode: 0x18B (matches first level ID)
+- Stack array layout: level IDs stored at ESP+0x0C through ESP+0x24
+- Takes unused parameter for calling convention consistency
+
+ALGORITHM:
+1. Build 7-element array on stack with level IDs
+2. Call PlaceRandomLevelEntrancesFromArray(&array, 7, 0, 0x18B)
+3. Function handles random placement of all 7 level entrances */
+```
+
+---
+
+### **INLINE COMMENT RECOMMENDATIONS**
+
+**Address-specific comments:**
+- `0x6fdd5d94`: "Stack array element 1: Flayer Jungle level ID"
+- `0x6fdd5d9b`: "Stack array element 2: Swampy Pit L1 level ID"
+- `0x6fdd5da2`: "Stack array element 3: Kurast Bazaar level ID"
+- `0x6fdd5da9`: "Stack array element 4: Upper Kurast level ID"
+- `0x6fdd5db0`: "Stack array element 5: Swampy Pit L2 level ID"
+- `0x6fdd5db7`: "Stack array element 6: Flayer Dungeon L1 level ID"
+- `0x6fdd5dbe`: "Stack array element 7: Flayer Dungeon L2 level ID"
+- `0x6fdd5dc5`: "Call PlaceRandomLevelEntrancesFromArray with level array"
+
+---
+
+### **COMPLETION ROADMAP**
+
+**To achieve 100/100 completeness score:**
+
+1. **Rename Variables** (Primary Need):
+   - Use Ghidra GUI to rename all 8 variables with meaningful names
+   - This will resolve the "undefined variables" completeness issue
+
+2. **Optional Enhancements**:
+   - Replace existing plate comment with enhanced version
+   - Add inline comments at key instruction addresses
+   - Consider creating custom `LevelId` data type if not exists
+
+3. **Verification**:
+   - Re-run completeness analysis after variable renames
+   - Should achieve 100/100 score with meaningful variable names
+
+---
+
+### **FUNCTION UNDERSTANDING SUMMARY**
+
+This function is a **level entrance initialization routine** specifically for Kurast Causeway in Diablo 2. It:
+
+- **Purpose**: Creates 7 randomized level entrances from Kurast Causeway to connected areas
+- **Method**: Builds a stack array of level IDs and delegates to `PlaceRandomLevelEntrancesFromArray`
+- **Design Pattern**: Simple data initialization + delegation pattern
+- **Performance**: Minimal overhead, just stack setup + function call
+
+The function demonstrates the game's **modular approach to level connection management**, where each area has dedicated functions for setting up its specific entrance patterns.
+
+**Primary Documentation Need**: Variable renaming to achieve full completeness score.

@@ -1,0 +1,41 @@
+﻿## ≡ƒÄ» DOCUMENTATION COMPLETE - 100% ACHIEVED!
+
+### **CheckSkillStateBitsFromRegistry** Function Documentation
+
+**Function Address:** `0x6fd83f40`  
+**Completeness Score:** **100.0/100** Γ£à
+
+---
+
+### **FINAL STATUS**
+
+Γ£à **Custom Name:** CheckSkillStateBitsFromRegistry  
+Γ£à **Function Prototype:** `int __d2regcall CheckSkillStateBitsFromRegistry(uint * pBitMask)`  
+Γ£à **Calling Convention:** `__d2regcall`  
+Γ£à **Plate Comment:** Complete with Algorithm, Parameters, and Returns sections  
+Γ£à **Variable Types:** All properly typed (`matchResult: dword`, `pBitMask: uint *`)  
+Γ£à **Hungarian Notation:** Compliant  
+Γ£à **Inline Comments:** Present in decompiled code  
+
+---
+
+### **KEY ENHANCEMENT MADE**
+
+The function was missing the **Algorithm section** in its plate comment. I added a detailed 6-step algorithm description that explains:
+
+1. Loading g_DataTableRegistry pointer from global address
+2. Accessing skill-related value at registry+0x110 offset  
+3. Loading pBitMask parameter from stack
+4. Calling CheckSkillStateBitsMatch with registry value and bit mask
+5. Returning match result (1 if match found, 0 otherwise)
+6. Stack cleanup (4 bytes for pBitMask parameter)
+
+---
+
+### **FUNCTION SUMMARY**
+
+This is a simple wrapper function that bridges skill state validation with global registry data. It loads a skill-related pointer from the data table registry and passes it to `CheckSkillStateBitsMatch` along with the provided bit mask for validation. The function is used throughout the skill system to verify that skill state conditions match global registry values.
+
+**Usage Context:** Called by `ValidateSkillStateAndPrerequisites` (2 cross-references) to validate skill activation requirements against global game state stored in the registry.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2.md standards and achieves a perfect completeness score.

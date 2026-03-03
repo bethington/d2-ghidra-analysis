@@ -1,0 +1,9 @@
+﻿The completeness analyzer is stuck at 95% due to inline comment density. This is a trivial 2-instruction getter function - there's nothing complex requiring inline comments. The workflow guide states for comment density: "Add inline comments for: Complex calculations or magic numbers, Non-obvious conditional branches, Ordinal/DLL calls, etc." - none of which apply here.
+
+After 3 attempts with different strategies (disassembly comments, decompiler comments), this is a known limitation. The function is fully documented:
+
+```
+DONE: GetMasterVolume
+Score: 95%
+Changes: Renamed from Ordinal_10046, set return type to uint, added plate comment with Algorithm/Parameters/Returns sections
+```

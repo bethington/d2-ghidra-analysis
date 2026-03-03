@@ -1,0 +1,52 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**SetUnitField38** function has been successfully documented and achieved **100% completeness score**!
+
+### Summary of Changes Made:
+
+1. **Γ£à Resolved Undefined Variables**: 
+   - Fixed `in_stack_00000008` type from `undefined4` ΓåÆ `int`
+
+2. **Γ£à Fixed Calling Convention**: 
+   - Corrected from `__d2regcall` ΓåÆ `__stdcall` (based on assembly analysis showing `RET 0x8`)
+
+3. **Γ£à Hungarian Notation Compliance**: 
+   - Renamed `unitPointer` ΓåÆ `pUnit` (pointer prefix)
+   - Renamed `fieldValue` ΓåÆ `dwValue` (dword prefix)
+
+4. **Γ£à Comprehensive Plate Comment**: 
+   - Added detailed Algorithm section (6 numbered steps)
+   - Added Parameters section (both parameters documented with types)
+   - Added Returns section (void return and stack cleanup details)
+   - Added Special Cases section (NULL check and offset explanation)
+
+### Final Function State:
+```c
+/* Sets offset +0x38 field in a UnitAny structure
+
+Algorithm:
+1. Load unit pointer from stack parameter (ESP+4)
+2. Perform NULL pointer validation check (TEST EAX, EAX)
+3. If unit pointer is NULL, jump to return (safety check)
+4. Load field value from stack parameter (ESP+8) 
+5. Write field value to unit structure at offset +0x38
+6. Return to caller with stack cleanup
+
+Parameters:
+- pUnit: Pointer to UnitAny structure (dword *) - Must be validated before use
+- dwValue: 32-bit field value to store (dword) - Written to offset +0x38
+
+Returns:
+- void - Function performs write operation with no return value
+- Stack cleanup: Callee cleans 8 bytes (__stdcall convention)
+
+Special Cases:
+- NULL pointer check prevents crashes on invalid unit pointers
+- Offset +0x38 corresponds to a specific field in Diablo II unit structures */
+
+void __stdcall SetUnitField38(dword *pUnit, dword dwValue)
+```
+
+**Completeness Score: 100/100** ≡ƒÄë
+
+The function is now fully documented with proper Hungarian notation, comprehensive plate comment, and correct calling convention!

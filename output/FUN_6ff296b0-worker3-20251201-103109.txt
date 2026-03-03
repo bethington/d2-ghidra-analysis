@@ -1,0 +1,31 @@
+﻿## Documentation Complete! 
+
+Γ£à **Function FUN_6ff296b0 (now DecryptDataBlocks) has been successfully documented with 100% completeness score.**
+
+### Summary of Changes Made:
+
+**Function Analysis & Naming:**
+- Renamed `FUN_6ff296b0` ΓåÆ `DecryptDataBlocks`
+- Set proper function prototype with meaningful parameter names
+- Identified this as a proprietary D2 block cipher decryption routine
+
+**Variable Documentation:**
+- Set correct data types for all undefined variables (undefined4 ΓåÆ uint, etc.)
+- Applied Hungarian notation to all 22 variables:
+  - Parameters: `pDataBuffer` (int*), `dwDataSize` (uint), `nKeyLength` (int)
+  - Local variables: `dwKeyBuffer`, `dwBlockIndex`, `nLoopCounter`, etc.
+  - Arrays: `adInputBuffer[16]`, `adWorkBuffer[16]` (corrected from aw/as to ad prefix)
+  - SSA temps: `dwCountdown`, `nKeyOffset`, `pSourceData`, etc.
+
+**Code Structure Documentation:**
+- Created 16 descriptive labels for jump targets (check_key_length, loop_process_blocks, etc.)
+- Added comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers, and Error Handling sections
+- Added 18 decompiler comments and 12 assembly comments explaining each algorithm step
+
+**Technical Analysis:**
+- Identified this as a block cipher that processes data in 64-byte chunks
+- Documented the modular arithmetic key indexing (mod 0x14)
+- Explained the cipher mode selection based on block count modulo 8
+- Detailed the checksum validation and padding extraction logic
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for reverse engineering analysis.

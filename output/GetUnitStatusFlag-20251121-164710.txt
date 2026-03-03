@@ -1,0 +1,49 @@
+﻿## ≡ƒôï **FUNCTION DOCUMENTATION COMPLETE**
+
+## **GetUnitStatusFlag** - **100/100 COMPLETENESS ACHIEVED** Γ£à
+
+**Function Address:** `0x6fd736b0`  
+**Signature:** `dword __d2regcall GetUnitStatusFlag(UnitAny *pUnit)`
+
+---
+
+## **≡ƒôè Final Completeness Analysis**
+
+| Element | Status | Details |
+|---------|---------|---------|
+| **Custom Name** | Γ£à Complete | `GetUnitStatusFlag` (PascalCase) |
+| **Function Prototype** | Γ£à Complete | Properly typed with UnitAny pointer parameter |
+| **Calling Convention** | Γ£à Complete | `__d2regcall` with stack cleanup |
+| **Plate Comment** | Γ£à Complete | Full Algorithm, Parameters, and Returns sections |
+| **Variable Types** | Γ£à Complete | No undefined variables detected |
+| **Hungarian Notation** | Γ£à Complete | Parameter properly named (`pUnit`) |
+
+**Final Score: 100.0/100** ≡ƒÄ»
+
+---
+
+## **≡ƒöì Function Summary**
+
+**GetUnitStatusFlag** retrieves a status flag byte from a game unit's status structure. It performs comprehensive validation of the unit pointer, verifies the unit type is valid (type 4), accesses the unit's status structure, and returns the status flag byte from offset 0x48.
+
+**Key Validation Steps:**
+1. Null pointer validation for unit parameter
+2. Unit type verification (must equal 4)
+3. Status structure pointer validation  
+4. Status flag byte extraction
+
+**Return Values:**
+- **Status Flag Byte**: Actual status from unit's status structure (offset 0x48)
+- **1**: Default error value for any validation failure
+
+---
+
+## **≡ƒô¥ Documentation Added**
+
+- **Comprehensive Plate Comment**: 15+ lines with Algorithm, Parameters, and Returns sections
+- **Inline Comments**: 11 targeted comments in decompiler and disassembly views
+- **Assembly Documentation**: Full instruction-level documentation of validation logic
+
+**Cross-References:** Used by `CalculateSkillDamageByType` and 2 other functions
+
+The function is now **fully documented** with complete validation logic, error handling, and usage context clearly explained for future analysis and maintenance.

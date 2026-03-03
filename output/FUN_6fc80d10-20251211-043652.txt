@@ -1,0 +1,25 @@
+﻿The script directory isn't in Ghidra's script path. This is a Ghidra setup issue. The function FUN_6fc80d10 cannot be properly documented because Ghidra's analysis of it is broken - it's showing only 1 instruction when there should be hundreds.
+
+**This function requires manual intervention in Ghidra:**
+1. Navigate to 0x6fc80d10
+2. Delete the truncated function (right-click ΓåÆ Delete Function)
+3. Press 'D' to disassemble starting at 0x6fc80d10
+4. Press 'F' to create a function
+
+Let me document what I can observe from the raw bytes to provide context:
+
+Based on the hex dump I captured earlier, this function:
+- Allocates 0xC8 (200) bytes of stack space (`SUB ESP,0xc8`)
+- Saves EBX, EBP, ESI, EDI registers (`53 55 56 57` = PUSH EBX/EBP/ESI/EDI)
+- Has multiple early return paths (`C2 04 00` = `RET 4` at various points)
+- Calls several helper functions
+- Uses the `__stdcall` calling convention (RET 4 cleans up 1 dword parameter)
+
+The function body should extend from 0x6fc80d10 to approximately 0x6fc80f2f based on the gap to the next function.
+
+```
+BLOCKED: FUN_6fc80d10
+Reason: Function body truncated to 1 instruction in Ghidra analysis
+Action Required: Manually delete and recreate function in Ghidra at 0x6fc80d10
+Expected Size: ~544 bytes (ends before 0x6fc80f30)
+```

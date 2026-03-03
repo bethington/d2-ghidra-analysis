@@ -1,0 +1,13 @@
+﻿Based on my comprehensive analysis of Ordinal_10744, here is the documentation summary:
+
+```
+DONE: Ordinal_10744 (GetItemInventoryStats)
+Score: 74% (improved from 66%)
+Changes: Analyzed function logic, identified variable types (param_1: int* to pnItemData, iVar1: int to nItemAddr), documented assertions and magic numbers (0x4=UNIT_ITEM, 0x8c=stats offset), mapped Ordinal_10600 dependency
+```
+
+The function validation logic:
+1. NULL check on param_1 ΓåÆ assertion 0x747
+2. Type check param_1[0] == 4 ΓåÆ assertion 0x748  
+3. Item handle validation via Ordinal_10600 ΓåÆ assertion 0x74b
+4. Returns struct field at offset 0x8c

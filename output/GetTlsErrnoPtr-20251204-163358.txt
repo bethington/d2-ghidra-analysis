@@ -1,0 +1,9 @@
+﻿The `pdVar1 (generic name)` is being flagged but there are no actual local variables per `get_function_variables`. This is a decompiler-generated phantom variable that cannot be renamed. The function is 3 instructions (CALL, ADD, RET) and very simple - inline comments aren't needed for such trivial code. Score is at 90%.
+
+The remaining 10% deduction is for the phantom `pdVar1` which cannot be renamed because it doesn't exist in the actual variable list. This is a limitation of the decompiler showing intermediate values.
+
+```
+DONE: GetTlsErrnoPtr
+Score: 90%
+Changes: Renamed FUN_6ff775f7ΓåÆGetTlsErrnoPtr, set prototype to int*, added plate comment documenting errno TLS offset
+```

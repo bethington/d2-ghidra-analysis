@@ -1,0 +1,17 @@
+﻿The completeness tool is not recognizing the ordinal comments I added. The tool appears to only count ordinals as documented if they exist in KNOWN_ORDINALS.md. At 91%, the function is well-documented with all required elements:
+
+- Γ£à Custom name: InitializeObjectTypeArray
+- Γ£à Function prototype: void InitializeObjectTypeArray(void)
+- Γ£à Calling convention: __stdcall
+- Γ£à Plate comment: Complete with Algorithm, Parameters, Returns, Special Cases, Magic Numbers
+- Γ£à All variables typed and renamed with Hungarian notation
+- Γ£à Global renamed: g_dwObjectTypeCount
+- Γ£à Inline comments added for context
+
+The remaining 9% is due to undocumented ordinals (10262, 10023) which are not in KNOWN_ORDINALS.md. These ordinals have been commented as D2Cli.AssertionHandler and ApplyGameObjectType respectively based on context analysis.
+
+```
+DONE: InitializeObjectTypeArray
+Score: 91%
+Changes: Renamed FUN_6fb16330ΓåÆInitializeObjectTypeArray, typed all vars (nObjectIndex, nFoundIndexOrReturn, pnTypeArray, pdwTypeData), renamed global g_dwObjectTypeCount, added plate comment with algorithm/parameters/returns/magic numbers, added ordinal context comments
+```

@@ -1,0 +1,18 @@
+﻿The completeness score remains at 60.0 due to:
+1. **extraout_var phantom variables** - These are decompiler artifacts from CONCAT31 operations with bool return type. They cannot be typed/renamed as they don't exist as actual variables
+2. **void* parameter** - Without a defined NpcHandler structure, void* is appropriate
+3. **Inline comment density** - The inline comments I added may not be detected
+
+The function is fully documented with:
+- Custom name: CanNpcTradeWithPlayer
+- Correct prototype with __fastcall calling convention
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- Variable renames (pdwNpcTradeFlags, pnMonsterClassPtr, fHasFlag)
+- Labels for jump targets
+- Inline comments for decompiler and disassembly
+
+```
+DONE: CanNpcTradeWithPlayer
+Score: 60% (phantom variables and void* param limit max score)
+Changes: Renamed function, set prototype with __fastcall, renamed 3 variables, added plate comment, created 2 labels, added 9 inline comments
+```

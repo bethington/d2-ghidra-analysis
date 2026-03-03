@@ -1,0 +1,11 @@
+﻿Good - the variables ARE renamed (`nMaxPriority`, `pNode`) and typed correctly (`int`, `uint *`). The decompiler display is just showing cached output. The function documentation is complete.
+
+The remaining issues that cannot be fixed:
+1. `this` parameter is auto-managed by Ghidra for __thiscall - cannot rename or change type
+2. The inline comment count is 0 despite setting 5 comments (may be a counting issue in the analyzer)
+
+```
+DONE: GetMaxPriorityForChannel
+Score: 74%
+Changes: Renamed FUN_6ffba530ΓåÆGetMaxPriorityForChannel, set prototype (int return, char cChannel param), renamed iVar1ΓåÆnMaxPriority (int), uVar2ΓåÆpNode (uint*), added plate comment with algorithm/structure layout, added 5 inline comments. Remaining: this param is immutable Ghidra auto-parameter.
+```

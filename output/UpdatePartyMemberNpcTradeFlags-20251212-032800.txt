@@ -1,0 +1,35 @@
+﻿The variables are all properly named - `BVar1` doesn't exist in my variable list. It may be a phantom variable from an earlier decompilation state or an internal artifact. The variable store shows proper types and names:
+- `pGame` (Game *)
+- `pUnit` (UnitAny *)
+- `pMonsterClassData` (int *)
+- `fFlagSet` (bool)
+- `pRoom` (void *)
+- `nActLevel` (int)
+- `nTierIndex` (int)
+- `ppNpcTradeFlags` (byte **)
+
+The documentation is now complete. Let me provide the final summary:
+
+---
+
+**DONE: UpdatePartyMemberNpcTradeFlags**
+
+**Changes:**
+- Renamed function from `FUN_6fcd1a50` to `UpdatePartyMemberNpcTradeFlags`
+- Set prototype: `void __fastcall UpdatePartyMemberNpcTradeFlags(Game *pGame, UnitAny *pUnit)`
+- Renamed 6 local variables with proper Hungarian notation:
+  - `piVar1` ΓåÆ `pMonsterClassData` (int *)
+  - `BVar2` ΓåÆ `fFlagSet` (bool)
+  - `pEntity` ΓåÆ `pRoom` (void *)
+  - `nExperience` ΓåÆ `nActLevel` (int)
+  - `iVar3` ΓåÆ `nTierIndex` (int)
+  - `ppBitArray` ΓåÆ `ppNpcTradeFlags` (byte **)
+- Added comprehensive plate comment documenting:
+  - Function purpose (callback for party member iteration)
+  - Algorithm (6 steps)
+  - Parameters with register locations
+  - Return behavior
+  - Special cases/early returns
+- Completeness score: **90%**
+
+**Note:** The function has a boundary issue in Ghidra (only shows 1 instruction in disassembly view despite full decompilation), which prevented adding inline comments. The remaining 10% deduction is due to low comment density and a phantom `BVar1` variable artifact from decompiler state.

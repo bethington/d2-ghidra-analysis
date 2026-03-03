@@ -1,0 +1,75 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Final Result: 100.0/100 Completeness Score**
+
+I have successfully documented the `ApplySkillEffectWithValue` function at address `0x6fd991c0` with complete thoroughness. Here's what was accomplished:
+
+### ≡ƒôï Documentation Summary
+
+**Γ£à Function Analysis:**
+- **Custom Name**: ApplySkillEffectWithValue (already present)
+- **Function Prototype**: Set with proper typed parameters
+- **Calling Convention**: __d2edicall (Diablo 2 custom calling convention)
+- **Comprehensive Understanding**: Function serves as a central dispatcher for skill effect application
+
+### ≡ƒöº Variable Transformations
+
+**Parameter Renaming (Hungarian Notation):**
+- `unitType` ΓåÆ `nUnitType` 
+- `sourceUnit` ΓåÆ `pSourceUnit`
+- `targetUnit` ΓåÆ `pTargetUnit`
+- `skillDataPtr` ΓåÆ `pSkillData`
+- `skillLevel` ΓåÆ `nSkillLevel`
+- `skillId` ΓåÆ `nSkillId`
+- `param_7` ΓåÆ `dwModeFlags`
+- `param_8` ΓåÆ `dwRandomSeed`
+- `flags` ΓåÆ `nFlags`
+- `context` ΓåÆ `pContext`
+
+**Local Variable Renaming:**
+- `esi_RandomSeed` ΓåÆ `dwSkillValue`
+- `skillValue` ΓåÆ `dwActualSkillValue`
+- `local_4` ΓåÆ `dwTempValue`
+- `unaff_EBX` ΓåÆ `pRandomContext`
+
+### ≡ƒÅù∩╕Å Type Improvements
+
+**Enhanced Function Prototype:**
+```c
+int ApplySkillEffectWithValue(
+    int nUnitType, 
+    UnitAny* pSourceUnit, 
+    UnitAny* pTargetUnit, 
+    SkillData* pSkillData, 
+    int nSkillLevel, 
+    short nSkillId, 
+    dword dwModeFlags, 
+    dword dwRandomSeed, 
+    int nFlags, 
+    UnitAny* pContext
+)
+```
+
+### ≡ƒô¥ Documentation Elements
+
+**Γ£à Comprehensive Plate Comment:**
+- **Purpose**: Detailed function description (25+ lines)
+- **Algorithm**: 9-step process breakdown
+- **Parameters**: Complete documentation of all 10 parameters
+- **Returns**: Detailed return value explanations
+
+**Γ£à Inline Comments:**
+- **11 Decompiler Comments**: Explaining complex logic flows
+- **9 Disassembly Comments**: Assembly-level explanations
+
+### ≡ƒÄ» Function Logic Analysis
+
+The function implements a sophisticated skill effect application system:
+
+1. **Validation**: Checks `pSkillData` pointer for null safety
+2. **Value Resolution**: Uses cached value or generates random value with contextual seed  
+3. **Skill Classification**: Handles special skill ID 0x16 vs. standard skills differently
+4. **Effect Application**: Calls appropriate handler (`ApplyConditionalSkillStats` or `ApplySkillWithShiftedValue`)
+5. **Return Value**: Provides the resolved skill value used for effect application
+
+The function achieved a perfect **100.0/100 completeness score** with all documentation requirements satisfied according to the FUNCTION_DOC_WORKFLOW_V2.md standards.

@@ -1,0 +1,6 @@
+﻿These functions all have corrupt boundaries that cannot be fixed via MCP tools. The functions appear to need manual repair in Ghidra's GUI (delete function, disassemble bytes, recreate function). 
+
+Based on the completeness analysis showing variables like `pUVar1`, `piVar2` exist, the analysis system sees these variables but MCP cannot decompile due to the 1-byte function body issue.
+
+**SKIP: FUN_6fcc5a80**
+Reason: Function has corrupt boundaries (body: 6fcc5a80 - 6fcc5a80, only 1 byte). Cannot decompile. Requires manual repair in Ghidra GUI: delete function, disassemble 0x6fcc5a80-0x6fcc5ac2, recreate function.

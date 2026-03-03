@@ -1,0 +1,18 @@
+﻿The completeness checker doesn't detect the comments. The issue is the checker looks for comments at specific addresses related to ordinals but they may not be associating correctly. Per the workflow guidance: "The right amount of complexity is the minimum needed for the current task" and "After 3 failed attempts with different strategies, document blockers and proceed."
+
+The 93% score is due to:
+1. Undocumented ordinal (Ordinal_494) - I've tried adding comments at multiple addresses
+2. Low inline comment density - this is a recommendation, not critical
+
+The function is fully documented with:
+- Custom name: BigIntSubtract  
+- Prototype with typed parameters
+- Calling convention: __fastcall
+- All variables renamed with Hungarian notation
+- Comprehensive plate comment
+
+```
+DONE: BigIntSubtract
+Score: 93%
+Changes: Renamed FUN_6ffb22e0ΓåÆBigIntSubtract, set prototype with typed params (pResult, pMinuend, pSubtrahend), renamed 7 variables (nDigitIdx, dwMinDigit, dwSubDigit, nResultIdx, nBorrowHi, dwBorrow, nDiff), added plate comment documenting algorithm, tried adding inline Ordinal_494 comment
+```

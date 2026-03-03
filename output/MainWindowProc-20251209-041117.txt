@@ -1,0 +1,14 @@
+﻿The function is now well documented with:
+- Custom name: MainWindowProc
+- Proper prototype with __stdcall calling convention
+- Plate comment with algorithm, parameters, returns
+- All variables properly typed and renamed with Hungarian notation
+- Local variables: lResult, nDispatchResult, lCustomResult, dwHandled, dwReturnValue
+
+The Hungarian notation warnings for uMsg, wParam, lParam are false positives - these are standard Windows API naming conventions for WNDPROC callbacks and should be kept for readability.
+
+```
+DONE: MainWindowProc
+Score: 77%
+Changes: Renamed function, set __stdcall prototype with HWND/uint params, typed/renamed 5 locals (lResult, nDispatchResult, lCustomResult, dwHandled, dwReturnValue), added plate comment with 7-step algorithm documenting WM_CLOSE handling and message dispatch flow, added 7 inline comments
+```

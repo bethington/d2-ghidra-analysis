@@ -1,0 +1,15 @@
+﻿The `uVar1` is a register-based variable (EAX throughout the function) that doesn't appear in the locals list - it's a phantom/decompiler-generated variable. Since there are no actual stack locals, this cannot be renamed via standard MCP tools.
+
+The function is at 90% with:
+- Γ£ô Custom name (UNITS_CheckStateFlags)
+- Γ£ô Prototype (UnitAny* pUnit)
+- Γ£ô Calling convention (__stdcall)
+- Γ£ô Plate comment
+
+The remaining 10% is due to `uVar1` being flagged as generic, but it's a phantom register variable not in the locals list.
+
+```
+DONE: UNITS_CheckStateFlags
+Score: 90%
+Changes: Renamed function, set prototype with UnitAny* pUnit, added plate comment documenting flag checks at StatsList offsets 0xec and 0xfc
+```

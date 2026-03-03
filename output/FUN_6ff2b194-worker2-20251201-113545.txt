@@ -1,0 +1,55 @@
+﻿## Function Documentation Complete
+
+I have successfully documented function `FUN_6ff2b194` achieving **100% completeness score**. Here's a summary of what was accomplished:
+
+### **Function Documentation Summary:**
+
+**Function Name:** `TokenizeStringWithDelimiters` (renamed from `FUN_6ff2b194`)
+**Address:** `0x6ff2b194`
+**Final Completeness Score:** `100.0/100`
+
+### **Key Accomplishments:**
+
+1. **Function Analysis & Identification**
+   - Identified this as a string tokenization function that uses bit vectors for efficient delimiter checking
+   - Discovered it integrates with thread context for stateful tokenization
+
+2. **Function & Prototype Improvements**
+   - Renamed function from `FUN_6ff2b194` ΓåÆ `TokenizeStringWithDelimiters`
+   - Set proper function prototype with `__cdecl` calling convention
+   - Identified return type as `byte *` for token pointer
+
+3. **Variable Documentation**
+   - Renamed all 7 variables using proper Hungarian notation:
+     - `param_1` ΓåÆ `pbInput` (byte pointer)
+     - `param_2` ΓåÆ `pbDelimiters` (byte pointer) 
+     - `bVar1` ΓåÆ `bCurrentChar` (byte)
+     - `pDVar2` ΓåÆ `pThreadContext` (ThreadContext pointer)
+     - `iVar3` ΓåÆ `nLoopCounter` (int counter)
+     - `pbVar4` ΓåÆ `pbTokenStart` (byte pointer)
+     - `local_24` ΓåÆ `abDelimiterBits` (byte array for bit vector)
+
+4. **Control Flow Documentation**
+   - Created 12 descriptive labels for all jump targets:
+     - `build_delimiter_bitvector_loop`
+     - `skip_delimiters_loop`
+     - `process_token_loop`
+     - `update_context_and_return`
+     - And 8 other control flow labels
+
+5. **Comprehensive Documentation**
+   - **Plate Comment:** Complete algorithm description with Parameters and Returns sections
+   - **Decompiler Comments:** 16 algorithm step comments explaining high-level logic
+   - **Assembly Comments:** 54 detailed assembly instruction explanations
+
+### **Technical Insights Discovered:**
+
+- **Bit Vector Algorithm**: Uses 32-byte bit array for O(1) delimiter lookup using `byte >> 3` for index and `byte & 7` for bit position
+- **Thread Context Integration**: Stores/retrieves current tokenization position at offset 0x18 in ThreadContext structure  
+- **Efficient Processing**: Combines delimiter skipping and token processing in optimized loops
+- **Robust Handling**: Supports both new string input and continuation from saved position
+
+### **Function Purpose:**
+This function implements a `strtok`-style string tokenizer that builds a bit vector from delimiter characters for efficient lookup, skips leading delimiters to find token boundaries, null-terminates tokens in-place, and maintains state in thread context for subsequent calls.
+
+The function has been fully documented following FUNCTION_DOC_WORKFLOW_V2 standards and is now ready for use in reverse engineering analysis.

@@ -1,0 +1,29 @@
+﻿## Documentation Complete! ≡ƒÄë
+
+**Function: RenderConditionalTilesBasedOnGridFlags**  
+**Address: 0x6fdd6000**  
+**Final Completeness Score: 100.0/100** Γ£à
+
+### Summary of Improvements Made:
+
+1. **Γ£à Variable Type Resolution**: Fixed `undefined4` types and properly typed all variables
+2. **Γ£à Hungarian Notation**: Applied proper Hungarian notation to all variables:
+   - `unaff_ESI` ΓåÆ `nDrlgLevelPtr` (int)
+   - `unaff_EBX` ΓåÆ `pRenderContext` (pointer)
+   - `unaff_retaddr` ΓåÆ `nReturnAddr` (int)
+3. **Γ£à Function Prototype**: Updated from generic `void*` to specific `DrlgLevel*` parameter type
+4. **Γ£à Plate Comment**: Enhanced to meet all format requirements:
+   - Minimum 10 lines Γ£à
+   - Algorithm section with numbered steps Γ£à
+   - Parameters section with detailed documentation Γ£à
+   - Returns section with comprehensive coverage Γ£à
+
+### Key Function Details:
+- **Purpose**: Conditionally renders special boundary tiles (0x31E) for Act 5 levels based on grid flags
+- **Parameters**: `DrlgLevel* pDrlgLevel` - Level generation structure
+- **Key Flags**: 
+  - `0x400000` (bit 22) - Controls tile at Y=1
+  - `0x800000` (bit 23) - Controls tile at Y=4
+- **Behavior**: Can render 0, 1, or 2 tiles depending on flag combinations
+
+The function is now fully documented according to the FUNCTION_DOC_WORKFLOW_V2.md standards with perfect completeness score!

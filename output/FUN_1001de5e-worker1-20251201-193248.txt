@@ -1,0 +1,35 @@
+﻿## Setup Required
+
+I've built the Ghidra MCP plugin successfully, but I need Ghidra to be running with the target binary loaded to document function **FUN_1001de5e** at address **0x1001de5e**.
+
+**To proceed, please:**
+
+1. **Start Ghidra** and open your project containing the binary with function `FUN_1001de5e`
+
+2. **Install the MCP Plugin:**
+   - Copy `target/ghidra-mcp-*-jar-with-dependencies.jar` to your Ghidra extensions directory
+   - Or use the deployment script: `deploy-to-ghidra.ps1`
+
+3. **Enable the Plugin:**
+   - In Ghidra: `File > Configure > Miscellaneous > GhidraMCPPlugin` (check to enable)
+   - Restart Ghidra if needed
+
+4. **Navigate to the Target Function:**
+   - Go to address `0x1001de5e` in the CodeBrowser
+   - Ensure the function `FUN_1001de5e` is visible in the decompiler
+
+5. **Start the MCP Server:**
+   - In Ghidra: `Window > GhidraMCP` 
+   - Click "Start Server" (should show "Server running on port 8089")
+
+Once Ghidra is running with the function loaded and the MCP server is active, I'll proceed with the complete documentation workflow following FUNCTION_DOC_WORKFLOW_V2.
+
+**The function documentation will include:**
+- Type audit and undefined type resolution
+- Structure identification and creation
+- Complete function renaming with Hungarian notation
+- Comprehensive plate comment with algorithm steps
+- Inline decompiler and disassembly comments  
+- 100% completeness verification
+
+Please let me know when Ghidra is ready and I can access function `FUN_1001de5e` at `0x1001de5e`.

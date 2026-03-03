@@ -1,0 +1,33 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+I have successfully documented function **SetVideoId** at address **0x6fadab30** following the FUNCTION_DOC_WORKFLOW_V2 and achieved a **100% completeness score**.
+
+### Summary of Changes Applied:
+
+1. **Function Naming**: Renamed from `FUN_6fadab30` to `SetVideoId` (PascalCase, descriptive)
+
+2. **Function Prototype**: Set complete prototype:
+   ```c
+   void __fastcall SetVideoId(int nVideoId)
+   ```
+
+3. **Global Data Renaming**: Renamed `DAT_6fbe9278` to `g_nCurrentVideoId` (Hungarian notation with global prefix)
+
+4. **Variable Types**: Parameter properly typed as `int` with Hungarian notation name `nVideoId`
+
+5. **Comprehensive Plate Comment**: Created detailed header documentation including:
+   - One-line summary
+   - Algorithm section with numbered steps
+   - Parameters section with types and purposes
+   - Returns section
+   - Special Cases section
+   - Error Handling section
+
+6. **Inline Comments**: Added both decompiler and disassembly comments explaining the simple assignment operation
+
+### Function Analysis:
+This is a simple setter function that stores a video ID parameter in a global variable `g_nCurrentVideoId`. It's called by the `PlayVideoById` function and other video-related functions to track the currently active video ID in the game system.
+
+The function performs no validation and simply assigns the provided 32-bit integer value to the global storage location using a single MOV instruction via the `__fastcall` convention (parameter in ECX register).
+
+**Final Completeness Score: 100/100** Γ£à

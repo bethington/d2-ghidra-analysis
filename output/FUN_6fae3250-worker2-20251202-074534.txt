@@ -1,0 +1,29 @@
+﻿## Documentation Complete: ConfigureUnitGraphics
+
+**Function Address:** `0x6fae3250`
+**Completeness Score:** `100/100` Γ£à
+
+### Summary of Documentation Completed:
+
+1. **Γ£à Function Renaming:** `FUN_6fae3250` ΓåÆ `ConfigureUnitGraphics`
+2. **Γ£à Prototype Definition:** `void __fastcall ConfigureUnitGraphics(int *pUnit)`
+3. **Γ£à Variable Type Resolution:**
+   - `undefined2 uVar1` ΓåÆ `ushort wMode`
+   - `piVar1` ΓåÆ `pGraphicsData` (int *)
+4. **Γ£à Hungarian Notation Applied:**
+   - `pUnit` (int * parameter)
+   - `wMode` (ushort local)
+   - `pGraphicsData` (int * local)
+5. **Γ£à Comprehensive Plate Comment:** Includes Algorithm, Parameters, Returns, Special Cases, and Structure Layout
+6. **Γ£à Inline Comments:** 16 comments added (5 decompiler + 11 disassembly)
+
+### Function Purpose:
+The function configures graphics rendering parameters for a game unit in the Diablo II engine. It extracts display mode and parameters from a unit structure, retrieves graphics data via `FUN_6fb60e10`, then calls two D2COMMON.DLL ordinals (10953 and 11030) to configure primary and secondary graphics settings before finalizing with `FUN_6fb4ea70`.
+
+### Key Technical Details:
+- Uses `__fastcall` convention with unit pointer in ECX register
+- Accesses unit structure at offsets +0x2, +0x3, +0x7, +0x9, +0xa
+- Implements tail call optimization for final graphics finalization
+- Integrates with Diablo II game engine via D2COMMON.DLL ordinals
+
+The function is now **completely documented** and ready for analysis or further reverse engineering work. All undefined types have been resolved, all variables properly named with Hungarian notation, and comprehensive documentation has been added following the FUNCTION_DOC_WORKFLOW_V2 methodology.

@@ -1,0 +1,33 @@
+﻿## Documentation Complete Γ£à
+
+I have successfully documented function **FUN_1001f12e** (now **ProcessTerminationHandler**) following the FUNCTION_DOC_WORKFLOW_V2 and achieved **100% completeness score**.
+
+### Summary of Work Completed:
+
+**Function Analysis:**
+- Function renamed from `FUN_1001f12e` to `ProcessTerminationHandler`
+- Identified as a process termination handler with cleanup functionality
+- Supports immediate termination, optional cleanup, and deferred exit
+
+**Type Audit & Resolution:**
+- Resolved `undefined4 *` type ΓåÆ `void **` for function pointer
+- Normalized all variable types to lowercase builtins
+
+**Variable Documentation:**
+- **Parameters:** `dwExitCode` (uint), `nCleanupMode` (int), `nDeferExit` (int)
+- **Local Variables:** `hCurrentProcess` (HANDLE), `ppfnCleanupFunction` (void **), `dwTempExitCode` (uint)
+- All variables follow Hungarian notation standards
+
+**Complete Documentation:**
+- **Plate Comment:** 15+ line comprehensive header with Algorithm, Parameters, Returns sections
+- **Inline Comments:** 16 decompiler comments + 21 assembly comments mapping algorithm steps to code
+- **Function Prototype:** Proper calling convention (`__cdecl`) and typed parameters
+
+**Key Function Behavior:**
+1. Checks immediate termination flag - terminates immediately if set
+2. Sets termination state flags  
+3. Optionally runs cleanup function array (LIFO order)
+4. Calls constructor/destructor arrays
+5. Either exits process or returns based on defer flag
+
+The function is now fully reverse engineered and documented with 100% completeness, ready for analysis or further reverse engineering work.

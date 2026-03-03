@@ -1,0 +1,27 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `GetPresetObjectIdFromLookupTable` at address `0x6fd5a090`
+**Final Completeness Score:** **100/100** ≡ƒÄ»
+
+### Changes Made:
+
+1. **Γ£à Hungarian Notation Applied**:
+   - `actLevelIndex` ΓåÆ `byActLevelIndex` (byte parameter)
+   - `objectIndex` ΓåÆ `nObjectIndex` (int parameter)
+
+2. **Γ£à Comprehensive Plate Comment Created** with all required sections:
+   - **Algorithm**: 5-step process description
+   - **Parameters**: Both parameters documented with types and purposes  
+   - **Returns**: DWORD return value explanation
+   - **Context**: Table structure, indexing formula, usage context
+
+### Function Summary:
+
+`GetPresetObjectIdFromLookupTable` is a simple but critical lookup function that translates DS1 preset object indices into actual object IDs using a global 2D lookup table. The function:
+
+- Takes an act level index (0-4) and object index (0-149)
+- Calculates a linear table position using formula: `(byActLevelIndex * 150) + nObjectIndex`
+- Returns the DWORD object ID from the lookup table at address `0x6fdee2c8`
+- Is called during DS1 file parsing to remap preset object indices to runtime identifiers
+
+The function is now completely documented with proper Hungarian notation, comprehensive plate comment, and achieves perfect 100% completeness score.

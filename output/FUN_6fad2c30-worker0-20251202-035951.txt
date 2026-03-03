@@ -1,0 +1,32 @@
+﻿Perfect! I have successfully documented the function **InitializePerformanceCounters** at address **0x6fad2c30** with a **100% completeness score**.
+
+## Summary of Documentation Completed:
+
+### Γ£à Function Analysis & Renaming
+- **Original**: FUN_6fad2c30 ΓåÆ **New**: InitializePerformanceCounters
+- **Purpose**: Initializes the performance tracking system and allocates/zeroes a performance counter structure
+
+### Γ£à Structure Creation
+- Created **PerformanceCounters** structure with 18 fields mapping to the specific offsets accessed
+- Structure covers 72 bytes with detailed field layout from 0x4 to 0x68
+
+### Γ£à Variable Documentation
+- **iVar1** ΓåÆ **pPerformanceCounters** (typed as PerformanceCounters *)
+- Applied Hungarian notation correctly for pointer to structure
+
+### Γ£à Global Data Documentation  
+- **DAT_6fbdc288** ΓåÆ **g_fPerformanceTrackingEnabled** (tracking enable flag)
+- **DAT_6fbdc290** ΓåÆ **g_fPerformanceInitialized** (initialization status flag)
+
+### Γ£à Complete Documentation
+- **Plate Comment**: Comprehensive 6-section header with algorithm steps, structure layout table, magic number references
+- **Inline Comments**: 7 decompiler comments explaining algorithm steps + 17 disassembly comments for key instructions
+- **Function Prototype**: Properly typed void return with __stdcall convention
+
+### Γ£à External Function Context
+- **Ordinal_10021**: D2COMMON memory allocation function
+- **Ordinal_10093**: D2COMMON performance subsystem initialization
+
+The function implements a one-time initialization pattern - it checks if performance tracking is already enabled and exits early if so. Otherwise, it enables tracking, allocates a PerformanceCounters structure, zeros all the performance counter fields systematically, and then calls the D2COMMON performance subsystem initialization routine.
+
+**Completeness Score: 100/100** Γ£à

@@ -1,0 +1,31 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function: CleanupStreamDescriptors (0x6ff2ddf8)**
+**Final Completeness Score: 100.0/100**
+
+### Documentation Summary
+
+I have successfully documented the function following FUNCTION_DOC_WORKFLOW_V2 with complete accuracy:
+
+#### Γ£à Completed Tasks:
+1. **Type Audit** - No state-based types detected
+2. **Function Analysis** - Identified as cleanup routine for StreamIO descriptor arrays
+3. **Undefined Type Audit** - Fixed lpCriticalSection type to `_RTL_CRITICAL_SECTION *`
+4. **Structure Identification** - Confirmed existing StreamIO structure (36 bytes)
+5. **Function Naming** - Renamed from `FUN_6ff2ddf8` to `CleanupStreamDescriptors`
+6. **Prototype Setting** - Set as `void CleanupStreamDescriptors(void)` with `__stdcall`
+7. **Variable Typing** - Set correct types for critical section pointer
+8. **Variable Renaming** - Applied Hungarian notation:
+   - `pSVar1` ΓåÆ `pStreamCurrent`
+   - `pSVar3` ΓåÆ `pStreamEnd` 
+   - `ppSVar2` ΓåÆ `ppStreamDescriptor`
+   - `lpCriticalSection` ΓåÆ `pCriticalSection`
+9. **Plate Comment** - Comprehensive header with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout
+10. **Jump Target Labels** - Created 6 descriptive labels for control flow
+11. **Inline Comments** - Added 11 decompiler comments and 17 disassembly comments
+12. **Verification** - Achieved 100% completeness score
+
+#### Function Purpose:
+This function performs cleanup during DLL shutdown by iterating through a global array of StreamIO descriptor pointers, deleting critical sections within each StreamIO structure, deallocating descriptor memory, and nulling pointers to prevent double-free errors.
+
+The function is called from `DllMain` and handles cleanup for up to 64 descriptor pointers, with each descriptor containing 32 StreamIO structures of 36 bytes each.

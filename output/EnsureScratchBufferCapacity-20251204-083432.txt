@@ -1,0 +1,11 @@
+﻿The completeness is at 88%. The remaining issues are:
+- `puVar1` is a phantom/decompiler-synthesized variable (not in locals list) - cannot be renamed
+- `Ordinal_387` is listed as an undocumented ordinal but it's actually a CALLER of this function, not a callee
+
+The function is properly documented. The 88% score reflects limitations of phantom variables that cannot be renamed.
+
+```
+DONE: EnsureScratchBufferCapacity
+Score: 88%
+Changes: Renamed function, set prototype (void* __fastcall, uint dwSize), renamed globals (g_pScratchBuffer, g_dwScratchBufferSize), added plate comment
+```

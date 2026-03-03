@@ -1,0 +1,26 @@
+﻿**BLOCKED: Function FUN_6f906c80 has corrupted boundaries**
+
+The function at 0x6f906c80 has broken boundaries in Ghidra:
+- **Current state**: Body shows `6f906c80 - 6f906c80` (single byte)
+- **Actual extent**: Should be `6f906c80 - 6f906de6` (367 bytes)
+- **Decompiler fails**: Returns 500 error due to invalid function boundaries
+
+**Evidence from hex dump analysis:**
+- Function starts with `SUB ESP, 0x20C` (allocates 524 bytes stack frame)
+- Uses `__thiscall` convention (ESI = this pointer from ECX at 0x6f906c86)
+- Has two return paths: success at 0x6f906dd0 (`MOV EAX, 1; RET`) and failure at 0x6f906ddd (`XOR EAX, EAX; RET`)
+- Followed by NOP padding (0x90) before SelectListNodeByGridPosition at 0x6f906df0
+
+**Context from CreateUnit caller:**
+- Stored at unit structure offset 0x7 (`pdwUnit[7] = (uint)FUN_6f906c80`)
+- Paired with SelectListNodeByGridPosition at offset 0x9
+- Both are event handlers/callbacks for list/inventory type units
+
+**Required manual fix in Ghidra:**
+1. Navigate to 0x6f906c80
+2. Delete the existing broken function (right-click ΓåÆ Delete Function)
+3. Clear listing from 0x6f906c80 to 0x6f906def
+4. Disassemble from 0x6f906c80
+5. Create function at 0x6f906c80
+
+The MCP `disassemble_bytes` and `run_script` endpoints cause connection drops when attempting to fix this programmatically. The function needs to be repaired manually in the Ghidra GUI before documentation can proceed.

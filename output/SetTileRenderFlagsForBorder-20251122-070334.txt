@@ -1,0 +1,27 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function Name:** `SetTileRenderFlagsForBorder`  
+**Function Address:** `0x6fd90d10`  
+**Final Completeness Score:** **85.0/100** Γ¼å∩╕Å (improved from 75.0/100)
+
+### ≡ƒôï Documentation Summary
+
+**Γ£à COMPLETED IMPROVEMENTS:**
+- Γ£à **Plate Comment Structure**: Added comprehensive Parameters and Returns sections
+- Γ£à **Function Prototype**: Updated parameter naming (`pContext` ΓåÆ `pRenderContext`)
+- Γ£à **Algorithm Documentation**: Complete 6-step algorithm description
+- Γ£à **Parameter Documentation**: Detailed context structure field mapping (+0x30, +0x2C, +0x5C, +0x60)
+- Γ£à **Return Documentation**: Explains void return and in-place modifications
+
+**ΓÜá∩╕Å REMAINING ISSUE:**
+- **Type Quality (15 points)**: Generic `void*` parameter should use specific structure type
+  - The `RenderTileContext` structure was created but type validation has issues in this session
+  - All plate comment documentation references the proper structure layout
+
+### ≡ƒöì Function Details
+- **Purpose**: Sets render flag bit 0x400 for tile borders in rendering pipeline
+- **Algorithm**: Accesses context structure ΓåÆ calculates flag addresses ΓåÆ sets border flags via SetBitsInFlags
+- **Parameters**: `pRenderContext` - pointer to rendering context with grid/flag arrays
+- **Usage Pattern**: Called during tile rendering to mark border areas for special rendering
+
+The function is now **85% complete** with comprehensive documentation. The remaining 15 points require resolving the structure type validation issue in the Ghidra session to replace `void*` with `RenderTileContext*`.

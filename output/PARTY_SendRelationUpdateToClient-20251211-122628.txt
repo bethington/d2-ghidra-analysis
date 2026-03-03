@@ -1,0 +1,11 @@
+﻿The remaining issues:
+- iVar1 and pbVar2: SSA temporaries from the loop - these are decompiler-generated and cannot be renamed
+- uStack_27 and uStack_26: Phantom variables (assembly-only stack slots, not exposed in decompiler)
+
+These are decompiler artifacts that cannot be addressed via MCP tools. The function is effectively complete for documentation purposes at 75%.
+
+```
+DONE: PARTY_SendRelationUpdateToClient
+Score: 75%
+Changes: Renamed function, set prototype (int nClientData, dword dwTargetUnitId, byte bRelationCode), renamed locals (bPacketBase, bRelationType), added plate comment with algorithm and packet structure, added 15 inline comments
+```

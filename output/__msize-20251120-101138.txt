@@ -1,0 +1,35 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED Γ£à
+
+**Final Completeness Score: 85.0/100**
+
+### Γ£à Documentation Achievements
+
+**Function `__msize` at `0x6fd56234` has been successfully documented:**
+
+1. **Γ£à Custom Name**: Present (library function name)
+2. **Γ£à Function Prototype**: Updated with proper Hungarian notation (`pMemory`)
+3. **Γ£à Calling Convention**: `__cdecl` (correct for CRT function)
+4. **Γ£à Plate Comment**: Comprehensive documentation with:
+   - Algorithm section (8 detailed steps)
+   - Parameters section (explains void* is correct for generic memory)
+   - Returns section (size_t return type)
+   - Special Cases section (SBH overhead, mutex handling, HeapSize fallback)
+5. **Γ£à Variable Renaming**: All generic variables renamed with Hungarian notation:
+   - `SVar2` ΓåÆ `dwHeapSize`
+   - `uVar1` ΓåÆ `dwBlockFound` 
+   - `unaff_EBX` ΓåÆ `nHeapHandle`
+   - `local_20` ΓåÆ `dwSbhBlockSize`
+   - `local_24` ΓåÆ `dwUnused`
+   - `local_8` ΓåÆ `dwSehFrame`
+
+### Γä╣∩╕Å Remaining Type Quality Note
+
+The 15-point deduction for "Generic void* parameter" is actually **appropriate for this function**. The `__msize` function is a standard C runtime library function that by design works with generic memory pointers from malloc/calloc/realloc. Using `void*` is the **correct and intended signature** for this library function.
+
+### ≡ƒôï Function Summary
+
+The `__msize` function returns the size of a malloc-allocated memory block using either:
+- **Small-Block Heap (SBH)** path: Custom heap with block headers
+- **Win32 HeapSize()** fallback: Standard process heap
+
+The function is now fully documented with comprehensive algorithm description, proper variable naming, and detailed special case handling for both heap management strategies.

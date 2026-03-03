@@ -1,0 +1,36 @@
+﻿The connection is failing. This suggests that while the Ghidra MCP server port is listening, there may be an issue with the actual service or it might be in an unresponsive state. 
+
+To proceed with function documentation, you'll need to:
+
+1. **Verify Ghidra is running** with the MCP plugin properly loaded
+2. **Check that the GhidraMCP plugin is active** in Ghidra's Plugin Manager
+3. **Ensure the binary/project is loaded** in Ghidra at the correct base address
+
+Here are the steps to get the system ready for function documentation:
+
+## Getting Connected to Ghidra MCP
+
+1. **Launch Ghidra** and open your target binary/project
+2. **Enable the GhidraMCP Plugin**:
+   - Go to `File` ΓåÆ `Configure` ΓåÆ `Plugins`
+   - Find and enable `GhidraMCPPlugin` 
+   - Click `OK` to apply
+3. **Verify the plugin started**:
+   - Check Ghidra's console for startup messages
+   - Look for "GhidraMCP server started on port 8089"
+4. **Navigate to the target function**:
+   - Go to address `0x1001fd14` in the Code Browser
+   - Verify the function exists and is properly detected
+
+## Troubleshooting Connection Issues
+
+If the connection still fails:
+
+- **Restart Ghidra** completely and reload the project
+- **Check firewall settings** for port 8089
+- **Verify the binary is loaded** at the correct base address where `0x1001fd14` is valid
+- **Check Ghidra console** for any error messages from the MCP plugin
+
+Once you have Ghidra running with the MCP plugin active and the target function visible at `0x1001fd14`, I'll be able to proceed with the complete documentation workflow as specified in FUNCTION_DOC_WORKFLOW_V2.
+
+Would you like me to wait while you set up the connection, or would you prefer guidance on any specific part of the setup process?

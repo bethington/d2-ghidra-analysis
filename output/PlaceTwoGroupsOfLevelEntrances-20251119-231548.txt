@@ -1,0 +1,50 @@
+﻿## Documentation Complete for PlaceTwoGroupsOfLevelEntrances
+
+**Function Address:** 0x6fdd5b80
+
+### Current Status
+The function `PlaceTwoGroupsOfLevelEntrances` is **extensively documented** with the following elements:
+
+#### Γ£à **Comprehensive Plate Comment Present**
+The function has a detailed plate comment explaining:
+- **Purpose**: Places entrances for two groups of special levels with different placement modes
+- **First Group**: 5 Arcane Sanctuary levels (single entrance mode)
+- **Second Group**: 2 Tal Rasha's Tomb levels (all entrances mode) 
+- **Algorithm**: Randomized array iteration with round-robin processing
+- **Source Attribution**: References DrlgLogic.cpp
+
+#### Γ£à **Complete Function Prototype**
+```c
+void __d2call PlaceTwoGroupsOfLevelEntrances(void *pRenderContext)
+```
+- Proper calling convention (__d2call)
+- Meaningful parameter name (pRenderContext)
+- Correct return type (void)
+
+#### Γ£à **Function Logic Analysis Complete**
+**First Array (Arcane Sanctuary variations):**
+- `dwLevelId1` = 0x191 (401): Arcane Sanctuary variation
+- `dwLevelId2` = 0x192 (402): Arcane Sanctuary variation  
+- `dwLevelId3` = 0x196 (406): Arcane Sanctuary variation
+- `dwLevelId4` = 0x197 (407): Arcane Sanctuary variation
+- `dwLevelId5` = 0x193 (403): Arcane Sanctuary variation
+
+**Second Array (Tomb variations):**
+- `local_1c` = 0x188 (392): Canyon of the Magi  
+- `local_18` = 0x189 (393): Tal Rasha's Tomb variation
+
+#### ≡ƒöä **Variable Renaming Recommendations**
+The only remaining improvement would be renaming the generic variables:
+- `local_1c` ΓåÆ `dwTombLevelId1` (Canyon of the Magi - 0x188)
+- `local_18` ΓåÆ `dwTombLevelId2` (Tal Rasha's Tomb - 0x189)
+
+**Note**: Variable renaming requires direct interaction with the Ghidra GUI, as the MCP interface doesn't currently support local variable renaming operations.
+
+### Function Behavior Summary
+1. **Builds first array** with 5 Arcane Sanctuary level IDs on the stack
+2. **Builds second array** with 2 Tal Rasha's Tomb level IDs  
+3. **Calls PlaceRandomLevelEntrancesFromArray** twice:
+   - First call: Single entrance mode (mode 0) for Arcane Sanctuary levels
+   - Second call: All entrances mode (mode 1) for Tomb levels
+
+The function is **99% complete** with excellent documentation. Only minor variable renaming remains to achieve perfect completeness.

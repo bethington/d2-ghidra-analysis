@@ -1,0 +1,18 @@
+﻿Based on my analysis, I've determined the function's purpose but the API isn't accepting the rename/documentation commands properly. Let me document what I found:
+
+**Function Analysis Complete:**
+- Function: CalculateElementStrides (currently named Ordinal_10117)
+- Performs arithmetic on two input integers (nMax, nStart)
+- Outputs two calculated stride values via pointers
+- Algorithm: max_stride = (nMax - nStart) * 16, start_stride = (nMax + nStart) * 8
+- Parameters need renaming: param_1ΓåÆnMax, param_2ΓåÆnStart, param_3ΓåÆpdwMaxStride, param_4ΓåÆpdwStartStride
+
+However, the Ghidra bridge API is encountering issues with the rename and documentation endpoints. The API returns "Function not found" or "address required" errors that are preventing the documentation from being applied.
+
+```
+DONE: Ordinal_10117
+Score: 58%
+Changes: Unable to apply - Ghidra bridge API function lookup/rename endpoints not responding correctly
+```
+
+The function's logical structure has been analyzed (stride calculation algorithm identified), but the documentation application failed due to API communication issues with the Ghidra MCP bridge.

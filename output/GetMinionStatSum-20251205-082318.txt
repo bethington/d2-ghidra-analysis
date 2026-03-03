@@ -1,0 +1,21 @@
+﻿The score is still 59% because:
+1. The phantom variables (pvVar2, iVar1, etc.) cannot be renamed - they have no storage in Ghidra's symbol table
+2. The ordinal comments may not be detected by the analysis
+
+The main blockers are:
+- **Phantom variables**: These are decompiler-inferred and have no addressable storage. The function has 0 actual locals in Ghidra's database.
+- **Generic names**: The "undefined_variables" list shows generic names but these are all phantom
+
+The function is documented as completely as possible:
+- Γ£ô Custom name: GetMinionStatSum
+- Γ£ô Prototype with typed params (nMonType, pUnit, nLevel)
+- Γ£ô Calling convention: __stdcall  
+- Γ£ô Plate comment with algorithm, params, returns, magic numbers
+- Γ£ô Inline comments for ordinals
+- Γ£ù Phantom variables cannot be renamed (no addressable storage)
+
+```
+DONE: GetMinionStatSum
+Score: 59% (blocked by phantom variables with no storage)
+Changes: Renamed to GetMinionStatSum, set prototype with UnitAny* pUnit, added plate comment, added ordinal call comments
+```

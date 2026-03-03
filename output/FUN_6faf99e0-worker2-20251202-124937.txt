@@ -1,0 +1,31 @@
+﻿Good! There's already a function defined at 0x6faf9a40, so no orphaned functions to create. 
+
+## Summary
+
+I have successfully documented function **FUN_6faf99e0** (now **ResourceWrapperDestructor**) at address **0x6faf99e0** with **100% completeness score**.
+
+### Documentation completed:
+
+1. **Function renamed**: `ResourceWrapperDestructor` - accurately describes C++ destructor pattern
+2. **Structure created**: `ResourceWrapper` (12 bytes) with fields:
+   - +0x0: vtable (void *)
+   - +0x4: dwUnknown (uint)
+   - +0x8: pResource (void *)
+3. **Prototype set**: `void ResourceWrapperDestructor(ResourceWrapper *pThis)` with `__fastcall` convention
+4. **Variables renamed** with Hungarian notation:
+   - `pThis` (ResourceWrapper *) - object instance
+   - `dwSehState` (uint) - SEH state variable
+   - `pPrevExceptionHandler` (void *) - previous exception handler
+   - `pbSehHandler` (byte *) - SEH handler address
+5. **Comprehensive plate comment** with Algorithm (8 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, and Structure Layout sections
+6. **Inline comments**: 8 decompiler comments + 25 disassembly comments documenting each step
+
+### Key findings:
+
+- C++ destructor with SEH (Structured Exception Handling) protection
+- Manages a resource at offset +0x8, calling virtual Release function if non-NULL
+- Installs destructor vtable (0x6fba8654), then calls base destructor to finalize vtable (0x6fba90fc)
+- Uses SEH states 0 (construction complete) and 0xFFFFFFFF (destruction phase)
+- No orphaned functions detected after this function
+
+Function documentation at `C:\Users\benam\source\mcp\ghidra-mcp:6faf99e0` is complete.

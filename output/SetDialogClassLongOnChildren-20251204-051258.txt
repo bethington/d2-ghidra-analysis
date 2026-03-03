@@ -1,0 +1,15 @@
+﻿The decompiler cache still shows old variable names. The DVar2, puVar1, puVar3 are decompiler-generated intermediaries - they're created by the decompiler engine and cannot be renamed directly. They represent register values and intermediate calculation results.
+
+The score of 74% reflects:
+- All user-defined variables are properly named and typed
+- Function named and prototype set correctly
+- Plate comment complete with Algorithm, Parameters, Returns, Magic Numbers sections
+- Global renamed (s_Edit_6ffe4d8c)
+
+The remaining 26% deduction is due to decompiler-generated synthetic variables (DVar2, ppcVar1/puVar1, ppcVar3/puVar3) which cannot be renamed via API. These are known limitations of Ghidra's decompiler.
+
+```
+DONE: SetDialogClassLongOnChildren
+Score: 74%
+Changes: Renamed function, set prototype (HWND, long, int, uint*), typed/renamed 8 locals to char*, added plate comment, renamed global DAT_6ffe4d8c to s_Edit_6ffe4d8c
+```

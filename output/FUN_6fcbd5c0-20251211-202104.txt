@@ -1,0 +1,22 @@
+﻿This function at **0x6fcbd5c0** has malformed boundaries in Ghidra (only 1 byte instead of ~68 bytes). The decompiler fails with a 500 error due to this. 
+
+Based on the hex dump analysis:
+- Starts at 0x6fcbd5c0 with `PUSH ESI`
+- Contains `CMP EDX, 0xF4` check 
+- Uses __fastcall (ECX, EDX)
+- Has multiple return paths with `RET 0xC`
+- Ends around 0x6fcbd604 (NOP padding at ~0x44 offset)
+
+**This function cannot be documented via MCP tools because Ghidra has incorrect function boundaries.**
+
+To fix this manually in Ghidra:
+1. Go to 0x6fcbd5c0
+2. Press 'U' to undefine the malformed function  
+3. Press 'D' to disassemble
+4. Press 'F' to create a new function
+
+```
+DONE: FUN_6fcbd5c0
+Score: 0% (BLOCKED)
+Changes: Function has malformed boundaries (1 byte). Requires manual fix in Ghidra: Undefine function, disassemble, recreate.
+```

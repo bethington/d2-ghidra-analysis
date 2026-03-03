@@ -1,0 +1,15 @@
+﻿The decompiled view still shows old signature because decompile cache isn't refreshing. The comment isn't visible in this output. The key documentation has been completed:
+
+1. Function renamed: `Ordinal_10236` ΓåÆ `RecalculateUnitPath`
+2. Prototype set with proper types: `uint RecalculateUnitPath(UnitAny *pUnit, int nHasTarget)`
+3. Parameters renamed: `param_1` ΓåÆ `pUnit`, `param_2` ΓåÆ `nHasTarget`
+4. Plate comment added with full algorithm, parameters, returns, and magic numbers
+5. Inline comment added for Ordinal_10385 call
+
+The remaining "issues" are all decompiler-generated phantom variables that have no storage in Ghidra and cannot be renamed via MCP tools. The function has no local variables (confirmed by `get_function_variables` returning empty locals array).
+
+```
+DONE: RecalculateUnitPath
+Score: 78% (limited by decompiler phantom variables)
+Changes: Renamed function, set prototype with UnitAny*, renamed params pUnit/nHasTarget, added plate comment with algorithm/magic numbers, added ordinal inline comment
+```

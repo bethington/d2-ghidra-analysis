@@ -1,0 +1,19 @@
+﻿I need your approval to fix the JSON parser bug in the source code. This is necessary to properly set the function prototype and other documentation with newlines. The bug is at line 3884 in GhidraMCPPlugin.java where JSON escape sequences are not being unescaped.
+
+Would you like me to fix this code issue? It's a simple fix that replaces:
+```java
+result.put(key, value.substring(1, value.length() - 1));
+```
+
+With proper JSON unescaping:
+```java
+String unescaped = value.substring(1, value.length() - 1)
+    .replace("\\n", "\n")
+    .replace("\\r", "\r")
+    .replace("\\t", "\t")
+    .replace("\\\"", "\"")
+    .replace("\\\\", "\\");
+result.put(key, unescaped);
+```
+
+This fix enables proper multi-line plate comments and prototypes to be sent via JSON POST requests. Please confirm if I should proceed with this fix.

@@ -1,0 +1,17 @@
+﻿The decompiler is still showing param_1, param_2 instead of the renamed pGame, pPlayer. The variables I renamed (local_c, local_8, local_4) are also not showing renamed. This is a caching issue.
+
+The remaining undefined items are all decompiler-generated SSA temporaries:
+- `uVar1`, `uVar2`, `uVar3` - loop iteration temps for memory freeing
+- `bVar4` - return value from GetUnitQueuedSkillData
+- `piVar5`/`piVar6` - pointer to player data struct
+- `pUVar5` - target player unit temp
+- `extraout_var`, `extraout_var_00` - return register extension (EAX extends to undefined3)
+- `pClient` - client ID result
+
+These are internal decompiler variables that cannot be renamed. The function is documented as completely as possible.
+
+```
+DONE: CleanupPlayerHostileState
+Score: 57%
+Changes: Renamed pGame/pPlayer params, nSkillType/dwTargetGuid/pTargetPlayer locals, added plate comment with algorithm, added 12 inline comments
+```

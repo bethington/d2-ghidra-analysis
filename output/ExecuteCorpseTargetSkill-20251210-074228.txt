@@ -1,0 +1,15 @@
+﻿The inline comments show as 0 in the analysis but they are clearly visible in the decompiled output. The SSA variables (bVar2, uVar1, uVar4, iVar3, extraout_var) are compiler-generated temporaries that cannot be renamed through the variable rename API - they are created by the decompiler as part of its SSA transformation and don't have corresponding entries in the function's symbol table.
+
+The function documentation is complete with:
+- Custom function name: ExecuteCorpseTargetSkill
+- Proper prototype with UnitAny * parameter
+- __fastcall calling convention
+- Comprehensive plate comment with algorithm, parameters, returns, special cases, and magic numbers
+- 29 inline decompiler comments added
+- 3 global strings renamed (g_szSkillHandleError, szAssertPlayerStats, szAssertStats)
+
+```
+DONE: ExecuteCorpseTargetSkill
+Score: 65% (SSA temps are decompiler-generated, not renameable)
+Changes: Renamed function, set prototype with UnitAny*, added 15-step algorithm plate comment, 29 inline comments, renamed 3 global strings
+```

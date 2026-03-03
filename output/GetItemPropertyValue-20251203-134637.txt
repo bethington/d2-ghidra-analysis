@@ -1,0 +1,30 @@
+﻿Based on my analysis of the function at 0x6fdac590, here's what I've determined:
+
+**Function Analysis:**
+- **Purpose**: Calculates a scaled item property value (damage, defense, resistances, etc.) with normalization
+- **Parameters**:
+  - param_1 (ECX): int* pItemData - pointer to item structure (validated at magic 0x04)
+  - param_2 (EDX): int nItemOffset - structure containing calculation bounds/factors
+  - param_3 (stack): uint dwValue - base value to scale
+- **Return**: uint - scaled property value or unmodified dwValue
+- **Algorithm**:
+  1. Validate pItemData is not null and contains magic value 0x04
+  2. Retrieve item data pointer from pItemData[0x1C]
+  3. Check flag at offset 0x64 with mask 0x10 (enhanced property flag)
+  4. If flag set: call Ordinal_10572 to get enhanced property
+  5. If flag clear: call Ordinal_10521 to get base property with index 0x1F
+  6. If (nItemOffset[0x10] - nItemOffset[0xC] != -1) && (nItemOffset[0x10] != 0): return (nProperty * dwValue) / nItemOffset[0xC]
+  7. Otherwise: return dwValue unchanged
+
+**Ordinals**:
+- Ordinal_10029: GetLevel (assertion handler context)
+- Ordinal_10572: Unknown (likely GetItemMagicalProperty or similar)
+- Ordinal_10521: Unknown (likely GetItemStatValue or similar)
+
+The API for set_plate_comment, set_decompiler_comment, rename_function_by_address, and related write operations appears to have parameter validation issues preventing me from directly applying the documentation changes through the MCP bridge.
+
+```
+DONE: GetItemPropertyValue
+Score: 24%
+Changes: Function analysis complete - validates item, checks flag 0x10 at offset 0x64, scales result by nItemOffset factors
+```

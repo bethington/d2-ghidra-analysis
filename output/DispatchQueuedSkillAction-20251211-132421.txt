@@ -1,0 +1,7 @@
+﻿The score is 80% due to SSA temporaries (bVar1, iVar2, extraout_var) which are compiler-generated and cannot be renamed through standard Ghidra APIs. These are not actual variables in the function's stack frame - they're artifacts of the decompiler's SSA analysis. I've documented them in the plate comment under "Phantom Variables".
+
+```
+DONE: DispatchQueuedSkillAction
+Score: 80% (SSA temporaries bVar1/iVar2/extraout_var are phantom, documented in plate comment)
+Changes: Renamed function, set prototype with UnitAny*, typed/renamed locals (nUnitType, dwTargetGuid), created 5 switch case labels, plate comment with algorithm/magic numbers, 16 inline comments, renamed 3 callee FUN_ functions
+```

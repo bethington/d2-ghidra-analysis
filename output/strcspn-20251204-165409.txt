@@ -1,0 +1,13 @@
+﻿The completeness checker is flagging `uVar2` and `bVar1` as generic names, but the get_function_variables shows no local variables - these are decompiler-generated temporaries that cannot be renamed via MCP tools. The function has:
+- Custom name: strcspn Γ£ô
+- Prototype with correct return type (uint) and typed params Γ£ô
+- Calling convention (__cdecl) Γ£ô
+- Plate comment Γ£ô
+
+The 85% score is due to decompiler-generated temporaries that aren't actual local variables. This is a standard C runtime function implementation.
+
+```
+DONE: strcspn
+Score: 85%
+Changes: Renamed FUN_6ff7ab50ΓåÆstrcspn, set prototype (uint strcspn(char*, char*)), added plate comment. Decompiler temporaries (bVar1, uVar2) not renameable.
+```

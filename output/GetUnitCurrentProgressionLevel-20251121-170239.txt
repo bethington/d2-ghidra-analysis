@@ -1,0 +1,32 @@
+﻿## DOCUMENTATION COMPLETED! Γ£à
+
+**GetUnitCurrentProgressionLevel** function at address **0x6fd73810** has been successfully documented and achieved **100/100 completeness score**.
+
+### Changes Made:
+
+1. **Fixed Variable Type**: Changed `pStats` from `dword` to `uint *` for proper pointer handling
+2. **Created Comprehensive Plate Comment**: Added detailed 15-line documentation including:
+   - Algorithm section with 7 numbered steps explaining the logic flow
+   - Parameters section documenting the UnitAny pointer requirement
+   - Returns section explaining all return scenarios and values
+
+### Final Function Documentation:
+
+**Function Signature**: `int __d2regcall GetUnitCurrentProgressionLevel(UnitAny *pUnit)`
+
+**Purpose**: Retrieves the current progression level for a unit character, ensuring minimum value of 1.
+
+**Algorithm Flow**:
+1. Validates input unit pointer 
+2. Checks unit type equals 4 (character/player)
+3. Accesses stats structure from unit offset +0x14
+4. Retrieves progression level from stats offset +0x2c
+5. Enforces minimum level of 1
+6. Returns progression level or default value
+
+**Usage Context**: Called by 9 different functions including:
+- `ApplySkillWithLevelScaling`
+- `ApplyStatBasedSkillWithLevelDurationCalc`  
+- `GetLevelLimitedSkillCharges`
+
+The function is now fully documented with proper typing, comprehensive comments, and follows all documentation standards. **Completeness Score: 100/100** Γ£à

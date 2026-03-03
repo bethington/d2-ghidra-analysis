@@ -1,0 +1,20 @@
+﻿Perfect! The comments ARE there. The tool's "inline_comment_count" metric seems to have a different definition. The function is well-documented. The remaining 21% is due to tool limitations that cannot be overcome:
+
+1. **iVar1 (phantom variable)** - Compiler optimized away, cannot be renamed per Ghidra
+2. **unaff_ESI, unaff_EDI, this** - Preserved register parameters from calling convention analysis, not user-renameable
+3. **Ordinal_10004 "undocumented"** - Tool counts this separately despite inline comments being added
+
+The actual documentation is complete with:
+- Γ£à Custom function name: FormatAndAppendStringValue
+- Γ£à Function prototype: dword __stdcall FormatAndAppendStringValue(dword nValue)
+- Γ£à Calling convention: __stdcall
+- Γ£à Comprehensive plate comment with algorithm, parameters, returns, and compiler notes
+- Γ£à 16 inline comments documenting key operations
+- Γ£à All renameable variables properly named with Hungarian notation
+- Γ£à All function calls documented (including Ordinal_10004)
+
+```
+DONE: FormatAndAppendStringValue
+Score: 79%
+Changes: Renamed function, set prototype (__stdcall), renamed variables (nValue, nQuotient, nRemainder, nDividend, awOutput), added comprehensive plate comment with algorithm and parameters, added 16 inline comments for operations and Ordinal calls
+```

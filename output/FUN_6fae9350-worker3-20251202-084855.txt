@@ -1,0 +1,29 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+I have successfully documented function **FUN_6fae9350** following the FUNCTION_DOC_WORKFLOW_V2 guidelines and achieved a **100% completeness score**.
+
+### Summary of Changes Made:
+
+**Function Renaming:**
+- `FUN_6fae9350` ΓåÆ `ThrottledProcessWithFrameDelay`
+
+**Function Prototype:**
+- Updated to: `void ThrottledProcessWithFrameDelay(UnitAny* pUnit)`
+- Calling convention: `__fastcall`
+
+**Variable Documentation:**
+- `param_1` ΓåÆ `pUnit` (UnitAny* - game object structure)
+- `DVar1` ΓåÆ `dwCurrentFrame` (uint - normalized from DWORD)
+
+**Global Data:**
+- `DAT_6fbf2284` ΓåÆ `g_dwThrottleTimestamp` (global throttle timestamp)
+
+**Comprehensive Documentation:**
+- **Plate Comment**: Complete header with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections
+- **Inline Comments**: 4 decompiler comments and 7 disassembly comments explaining each step
+- **Type Quality**: Replaced generic `void*` with specific `UnitAny*` structure type
+
+### Function Purpose:
+This function implements a frame-based throttling mechanism that prevents a processing function from being called too frequently. It uses a 5-frame delay system where the processing only occurs if at least 5 frames have passed since the last execution, making it suitable for periodic game object updates that don't need to run every frame.
+
+The function is now fully documented with 100% completeness and ready for use in the codebase.

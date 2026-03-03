@@ -1,0 +1,10 @@
+﻿The function is documented. The 80% score is due to the void* being flagged as generic, but in this case void* is appropriate since:
+1. The function only uses the buffer pointer to calculate an offset (+0x20) to access the embedded CRITICAL_SECTION
+2. No stream buffer structure is defined in this codebase
+3. The caller (FlushAllStreamBuffers) passes stream buffer pointers that are only partially understood
+
+```
+DONE: EnterCriticalSectionConditional
+Score: 80%
+Changes: Renamed function, set prototype with typed params (nStreamIndex, pStreamBuffer), added plate comment with algorithm/params/magic numbers, added 6 decompiler + 8 disassembly comments
+```

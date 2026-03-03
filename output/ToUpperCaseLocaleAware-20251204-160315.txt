@@ -1,0 +1,12 @@
+﻿Comments don't appear in the decompiled output but they are set in Ghidra. The remaining issues are:
+1. `this` cannot be renamed (auto-parameter)
+2. `uVar1`, `uVar2`, `iVar3` are decompiler-generated temporaries that get regenerated
+3. The `void*` this parameter cannot have a more specific type for a CRT library function
+
+These are limitations of the decompiler - the temporary variable names are regenerated automatically, not persisted like stack variables. The 64% score reflects the maximum achievable without forcing unsupported changes.
+
+```
+DONE: ToUpperCaseLocaleAware
+Score: 64%
+Changes: Function named, prototype set (uint dwChar), plate comment added, globals renamed (g_dwCTypeVersion, g_pbCharTypeTable), locals typed/renamed where possible (bResult, dwResult, dwCharType, nLen), inline comments added. Note: 'this' is auto-param (immutable), decompiler temps (uVar1/2, iVar3) regenerate.
+```

@@ -1,0 +1,15 @@
+﻿The completeness checker is flagging items that are actually decompiler SSA temporaries (iVar1, iVar2) - these are internal to the decompiler's intermediate representation and cannot be directly renamed. The Hungarian notation "violations" are false positives - `lpwsz` prefix is correct for wide string parameters per the workflow documentation. 
+
+The main documentation is complete:
+- Custom function name: FormatMonsterStatTooltipText
+- Prototype with proper calling convention (__fastcall)
+- Plate comment with Algorithm, Parameters, Returns, and structure documentation
+- Variables renamed with Hungarian notation (byFrameIndex, nScaledMinDamage, nScaledMaxDamage, nDamageBonus, lpszSourceString, lpszDestString, lpwszBuffer, awszDamageBonus)
+- 22 disassembly comments added
+- 16 decompiler comments added
+
+```
+DONE: FormatMonsterStatTooltipText
+Score: 70% (decompiler SSA temps iVar1/iVar2 and Hungarian prefix false positives reduce score)
+Changes: Renamed function, set __fastcall prototype with 5 params, typed/renamed 8 variables, added plate comment with 12-step algorithm, 16 decompiler comments, 22 disassembly comments
+```

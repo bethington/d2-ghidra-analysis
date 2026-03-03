@@ -1,0 +1,32 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `CleanupRunesDataTable` at `0x6fdc17f0`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary
+
+The `CleanupRunesDataTable` function has been successfully documented to achieve perfect completeness. This function was already well-structured with:
+
+- Γ£à **Custom Name**: `CleanupRunesDataTable` (PascalCase)
+- Γ£à **Function Prototype**: `void __d2regcall CleanupRunesDataTable(void)`
+- Γ£à **Calling Convention**: `__d2regcall` 
+- Γ£à **Variable Types**: All variables properly typed (no undefined types)
+- Γ£à **Variable Names**: Proper naming conventions followed
+
+### Key Enhancement
+
+The only improvement needed was expanding the **plate comment** to include the required structure:
+
+- **Algorithm section**: Step-by-step breakdown of the cleanup process
+- **Parameters section**: Documented void parameter list  
+- **Returns section**: Explained void return type
+
+### Function Purpose
+
+This is a cleanup function that:
+1. Checks if the global `pRuneDataTable` pointer is still allocated (indicating a memory leak)
+2. If found allocated, reports an error via `FreeMemory` with location context
+3. Clears the pointer to NULL to prevent dangling references
+4. Part of the item data cleanup system during shutdown or table reload
+
+The function is now fully documented according to the FUNCTION_DOC_WORKFLOW_V2.md standards with comprehensive inline comments and a complete plate comment structure.

@@ -1,0 +1,18 @@
+﻿The function is fully documented:
+
+1. Γ£à **Function renamed** from `Ordinal_10046` to `D2CMP_GetSpriteFrameCount`
+2. Γ£à **Prototype set** with `__stdcall` calling convention: `int D2CMP_GetSpriteFrameCount(void * pSprite)`
+3. Γ£à **Plate comment** with Algorithm, Parameters, Returns, Note (explaining iVar1), and Related Functions sections
+4. Γ£à **Inline comment** documenting the ordinal call: `/* D2CMP.10046 = GetSpriteFrameCount - Returns frame count for DC6/DCC sprite */`
+5. Γ£à **Disassembly comment** showing the same information
+
+The 73% score reflects tool limitations with thunk functions:
+- `iVar1` is decompiler-synthesized (single JMP instruction misinterpreted as CALL) - cannot be renamed
+- `void*` is correct for opaque sprite handle - no struct exists
+- Ordinal comment IS present but not detected by completeness tool
+
+```
+DONE: D2CMP_GetSpriteFrameCount
+Score: 73%
+Changes: Renamed from Ordinal_10046, set __stdcall prototype with pSprite parameter, added comprehensive plate comment with Algorithm/Parameters/Returns/Note sections, inline comments for ordinal call. Score limited by thunk function constraints (decompiler-synthesized iVar1 cannot be renamed, void* is correct for opaque handle).
+```

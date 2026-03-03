@@ -1,0 +1,33 @@
+﻿## Documentation Complete: ProcessSkillParametersWithArea (0x6faec5e0)
+
+**Completeness Score: 100/100** Γ£ô
+
+**Summary of Changes:**
+
+1. **Function Renamed:** `FUN_6faec5e0` ΓåÆ `ProcessSkillParametersWithArea`
+
+2. **Prototype Set:**
+   - Calling Convention: `__fastcall` (ECX, EDX parameters)
+   - Return Type: `void`
+   - Parameters: `int * pSkillEntity`, `int nParam2`
+
+3. **Variables Renamed:**
+   - `param_1` ΓåÆ `pSkillEntity` (skill entity structure pointer)
+   - `param_2` ΓåÆ `nParam2` (skill parameter for iteration calculation)
+   - `iVar1` ΓåÆ `nIterations` (calculated iteration count)
+
+4. **Documentation Added:**
+   - Comprehensive plate comment with Algorithm (8 steps), Parameters (including IMPLICIT registers), Returns, Special Cases, Magic Numbers Reference (12 constants explained), Error Handling, and Structure Layout sections
+   - 13 decompiler comments explaining algorithm steps and validations
+   - 31 disassembly comments documenting register usage, memory operations, and control flow
+
+**Function Purpose:** Processes skill parameters by setting area-based processing flags, allocating and validating skill parameter buffers, calculating iteration counts based on nParam2 field division, and triggering area position processing with calculated spread values.
+
+**Key Technical Details:**
+- Sets flag bit 0x40 at entity offset +0xe8 to mark area-based skill
+- Validates allocated buffer and nParam2 divisor field (+0xf4) with assertion errors
+- Uses magic constant 0x55555556 for division by 3 optimization
+- Calls ProcessSkillAreaPositions with effect type 0x184 and calculated stride
+- Triggers skill event 0x103 through FUN_6fb8d210
+
+All documentation requirements met. Function is production-ready.

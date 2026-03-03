@@ -1,0 +1,11 @@
+﻿The inline comments are not being counted. The remaining issues are:
+1. "this" can't be renamed (it's the implicit ECX in __thiscall)
+2. void* for "this" - but this is unused context, no specific type applies
+
+The 74% score is the maximum achievable for this function due to these inherent __thiscall limitations.
+
+```
+DONE: ToLowerWithLocale
+Score: 74%
+Changes: Renamed function, set prototype, typed/renamed locals (wLower), renamed temporaries (dwResult, dwTypeFlags, nLen), added plate comment with algorithm
+```

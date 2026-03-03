@@ -1,0 +1,39 @@
+﻿## Documentation Complete Γ£ô
+
+**Function:** `CreateMissileAtTargetWithDamage` at `0x6faf5190`
+
+**Final Completeness Score: 100/100**
+
+### Summary of Changes
+
+**Function Naming & Prototype:**
+- Renamed from `FUN_6faf5190` ΓåÆ `CreateMissileAtTargetWithDamage`
+- Set prototype: `void CreateMissileAtTargetWithDamage(UnitAny * pMissile, uint dwTargetY)`
+- Calling convention: `__fastcall` (ECX=pMissile, EDX=dwTargetY)
+
+**Variables Renamed (Hungarian Notation):**
+- `param_1` (int *) ΓåÆ `pMissile` (UnitAny *)
+- `param_2` (undefined4) ΓåÆ `dwTargetY` (uint)
+- `iVar1` (int) ΓåÆ `nDamage` (int)
+- `piVar2` (int *) ΓåÆ `pnTargetCoords` (int *)
+- `piVar1` ΓåÆ `pnCoords` (additional variable detected)
+
+**Documentation Added:**
+- **Plate Comment**: Complete header with Algorithm (4 steps), Parameters (2 + 1 IMPLICIT), Returns, Special Cases, Magic Numbers Reference (5 constants), and Structure Layout table
+- **Decompiler Comments**: 9 PRE_COMMENT entries mapping algorithm steps to code blocks
+- **Disassembly Comments**: 19 EOL_COMMENT entries documenting register operations, flag manipulation, and control flow
+
+**Function Purpose:**
+Creates a missile at calculated target coordinates with damage scaling. The function:
+1. Calculates base damage using skill ID 0x35 (53) and target Y coordinate
+2. Sets missile state flag 0x40 at offset 0xe8 in the UnitAny structure
+3. Calculates target coordinates with offset 0x5d (93)
+4. Applies scaled damage (1/5 of base damage) if coordinates were successfully calculated
+
+**Key Technical Details:**
+- Uses compiler-optimized division by 5 with magic constant 0x66666667
+- Modifies missile flags at offset 0xe8 (field index 58 in UnitAny)
+- Bit 0x40 enables active targeting mode
+- NULL check prevents crash if coordinate calculation fails
+
+All requirements from FUNCTION_DOC_WORKFLOW_V2.md have been satisfied.

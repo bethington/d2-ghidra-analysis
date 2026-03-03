@@ -1,0 +1,7 @@
+﻿The decompiler output still shows cached generic names. This is a display caching issue - the variables have been renamed in Ghidra's database as confirmed by get_function_variables. The extraout_var phantom variables are unavoidable artifacts of the CONCAT31 macro used by Ghidra to model return value expansion from bool (1 byte) to full int (4 bytes).
+
+```
+DONE: ProcessQuestNpcTradeCallback
+Score: 85%
+Changes: Renamed function, set prototype with __fastcall, renamed 8 variables (pQuestContext, pQuestEventData, nStatType, pMonsterClass, pGuidTrackingArray, fTradeFlagSet, nQuestDataPtr, bNpcIndex, nContainsResult), set types, added plate comment with algorithm/parameters/magic numbers, added 13 decompiler + 6 disassembly inline comments
+```

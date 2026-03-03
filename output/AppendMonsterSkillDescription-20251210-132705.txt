@@ -1,0 +1,16 @@
+﻿The function is now documented with:
+- Custom name: `AppendMonsterSkillDescription`
+- Prototype with typed parameters
+- Comprehensive plate comment with algorithm, parameters, returns, string IDs, special cases, and stack frame
+- Inline decompiler comments explaining each step
+- Disassembly comments (22 total)
+- Variable names with Hungarian notation where applicable
+- Variable types properly set
+
+The decompiler still shows some artifacts (`nIterCount`, `pfnStrcat` used incorrectly in strcat calls) - this is a Ghidra decompiler limitation where it loses track of register usage. The actual assembly correctly shows EBX (pDestString) and the return value from ValidateStringId being used.
+
+```
+DONE: AppendMonsterSkillDescription
+Score: 80%
+Changes: Renamed function, set prototype with 4 params, typed 6 variables, renamed 7 variables, added plate comment with 11-step algorithm, 13 decompiler comments, 22 disassembly comments, renamed 1 global
+```

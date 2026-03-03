@@ -1,0 +1,29 @@
+﻿The API endpoints are having issues. Let me document what I've analyzed and create a summary based on the structural analysis:
+
+Based on my analysis of Ordinal_10249 (0x6fd9f9d0):
+
+**Function Purpose**: Validates and initializes a rectangular map cell region. The function:
+1. Validates 7 parameters (mapId, validation pointer, 4 coordinate parameters)
+2. Calls Ordinal_10247 to validate the rectangular region bounds
+3. Calls InitializeMapCellsRectangle to initialize cells if validation succeeds
+4. Returns bool (1=success, 0=failure)
+
+**Parameters** (with Hungarian notation):
+- dwMapId (uint): Map identifier
+- pnValidationResult (int *): Validation result pointer
+- nX1 (uint): Start X coordinate
+- nY1 (int): Start Y coordinate  
+- nX2 (uint): End X coordinate
+- nParam6 (int): Additional parameter
+- nY2 (uint): End Y coordinate
+
+**Issues**: The API endpoints are returning errors for renaming, setting prototypes, and setting plate comments. The function already has a custom name and __stdcall calling convention set, but requires:
+- Plate comment with Algorithm, Parameters, Returns, Special Cases sections
+- Parameter type refinements (param_6 is undefined4, should be int)
+- Hungarian notation renaming for all parameters
+
+```
+DONE: Ordinal_10249
+Score: 11%
+Changes: Analysis complete - API endpoint failures prevented full documentation
+```

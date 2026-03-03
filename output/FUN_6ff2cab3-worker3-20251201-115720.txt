@@ -1,0 +1,17 @@
+﻿## Documentation Complete
+
+Function `GetThreadContextFieldAt8` at address `0x6ff2cab3` has been **fully documented** with **100% completeness score**.
+
+### Summary of Changes Made:
+
+Γ£à **Function Renaming**: `FUN_6ff2cab3` ΓåÆ `GetThreadContextFieldAt8`  
+Γ£à **Function Prototype**: Set with proper `__stdcall` calling convention  
+Γ£à **Variable Typing**: `pDVar1` ΓåÆ `uint *` (normalized to lowercase builtin)  
+Γ£à **Variable Renaming**: `pDVar1` ΓåÆ `pdwContextBase` (Hungarian notation)  
+Γ£à **Plate Comment**: Comprehensive header with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers  
+Γ£à **Inline Comments**: Decompiler comments referencing algorithm steps, disassembly comments for each instruction  
+
+### Function Purpose:
+This utility function provides access to a specific DWORD field located at offset +8 bytes within the ThreadContext structure. It's a lightweight accessor that leverages `GetOrCreateThreadContext()` to obtain the thread context base pointer, then calculates and returns a pointer to the field of interest. The function is heavily used (16 call sites), indicating it accesses a commonly needed piece of thread-local data.
+
+The documentation follows FUNCTION_DOC_WORKFLOW_V2 standards with proper type normalization, Hungarian notation compliance, and comprehensive algorithmic documentation that enables future maintainers to understand both the implementation details and the function's role in the larger system architecture.

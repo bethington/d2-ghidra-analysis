@@ -1,0 +1,12 @@
+﻿The decompiler shows "dVar1" which is phantom/SSA-only. The function's core limitation is:
+1. It's a 1-instruction trampoline (JMP)
+2. No real variables to document 
+3. Appears to call itself recursively in decompiled view (artifact of trampoline analysis)
+
+This is a structural limitation. The 88% score is the max achievable for this function type. Let me verify the current state:
+
+```
+DONE: StormReadSpriteData
+Score: 88%
+Changes: Renamed Ordinal_10104 to StormReadSpriteData, set prototype (dword __d2call), added calling convention, comprehensive plate comment, added inline comments
+```

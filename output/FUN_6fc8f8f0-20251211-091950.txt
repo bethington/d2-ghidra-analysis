@@ -1,0 +1,11 @@
+﻿The function at 0x6fc8f8f0 is broken (single-instruction body) and the MCP scripts keep timing out when trying to fix it. This is a Ghidra analysis issue that requires manual intervention in the Ghidra UI.
+
+Let me document what I've found:
+
+```
+SKIPPED: FUN_6fc8f8f0 @ 0x6fc8f8f0
+Reason: Broken function - body is only 1 instruction (6fc8f8f0-6fc8f8f0)
+Action Required: Manual repair in Ghidra UI needed
+Steps: 1) Delete function at 0x6fc8f8f0, 2) Clear listing, 3) Disassemble, 4) Create function
+Scripts Created: FixFunc6fc8f8f0.java, RecreateFunc6fc8f8f0.java (run manually in Ghidra)
+```

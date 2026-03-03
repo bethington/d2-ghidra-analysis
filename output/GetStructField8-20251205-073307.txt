@@ -1,0 +1,13 @@
+﻿The score stays at 65% because of type_quality_issues (void* parameters) and comment density. For this simple function:
+
+1. **void* parameters are appropriate** - we don't know what structure type this operates on. The first parameter is completely unused (dead code), and the second could be any structure with a field at offset 0x8.
+
+2. **Comment density** - The plate comment covers everything. Adding inline comments to a 4-line function would be redundant.
+
+This is an ordinal export function that's a simple structure field accessor. The documentation is complete for what can reasonably be known. The 65% score reflects inherent limitations (unknown structure type) rather than missing documentation.
+
+```
+DONE: GetStructField8
+Score: 65%
+Changes: Renamed function, set prototype (uint return, void* params), added plate comment documenting algorithm/params/returns/magic numbers
+```

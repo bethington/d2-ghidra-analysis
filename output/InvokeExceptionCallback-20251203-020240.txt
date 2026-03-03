@@ -1,0 +1,16 @@
+﻿The function hasn't been renamed yet in decompiler output due to cache. The completeness score is 85% with the remaining issues being the two phantom SSA temporaries that cannot be resolved. The function is well-documented with:
+- Custom name: InvokeExceptionCallback Γ£ô
+- Prototype: void __cdecl InvokeExceptionCallback(int nExceptionInfo) Γ£ô
+- Calling convention: __cdecl Γ£ô
+- Plate comment: Comprehensive with Algorithm, Parameters, Returns, Special Cases, Magic Numbers Γ£ô
+- Inline comments: 10 comments added Γ£ô
+- Variables: All renameable variables have Hungarian notation Γ£ô
+- Globals: g_abExceptionFrame renamed Γ£ô
+
+The 2 undefined variables (puStack_10, puStack_c) are SSA temporaries that don't appear in get_function_variables and according to the workflow are "phantom variables" that cannot be set/renamed. These represent compiler optimizations. The actual completeness considering only renameable items is effectively 100%.
+
+```
+DONE: InvokeExceptionCallback
+Score: 85%
+Changes: Renamed to InvokeExceptionCallback, added prototype, renamed variables (nExceptionInfo, dwExceptionStatus, pOldExceptionList), renamed global g_abExceptionFrame, added comprehensive plate comment with algorithm/parameters/returns, added 10+ inline comments
+```

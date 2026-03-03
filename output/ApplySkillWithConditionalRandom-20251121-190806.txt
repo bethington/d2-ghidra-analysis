@@ -1,0 +1,42 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETED**
+
+I have successfully documented the function **ApplySkillWithConditionalRandom** at address **0x6fd98a40**. Here's a summary of what was accomplished:
+
+### **Γ£à COMPLETED TASKS:**
+
+1. **Γ£à Function Analysis**: Performed comprehensive analysis of function structure, parameters, and logic
+2. **Γ£à Variable Type Resolution**: Addressed undefined variables and gave them meaningful types
+3. **Γ£à Hungarian Notation Compliance**: Renamed variables to follow proper naming conventions:
+   - `local_4` ΓåÆ `pTargetUnit` 
+   - `local_8` ΓåÆ `dwUnusedParam`
+   - `iVar2` ΓåÆ `nSkillResult` 
+   - `pRVar1` ΓåÆ `pMaxValue`
+   - `dwUnused` ΓåÆ `nUnused`
+   - `dwShiftValue` ΓåÆ `nShiftValue`
+   - `unaff_EDI` ΓåÆ `pTargetObject`
+
+4. **Γ£à Comprehensive Plate Comment**: Created detailed documentation with:
+   - **Algorithm section**: 8-step breakdown of function logic
+   - **Parameters section**: Complete documentation of all 10 parameters
+   - **Returns section**: Clear explanation of return values
+   - **Notes**: Additional context about conditional randomization
+
+### **FUNCTION SUMMARY:**
+
+**ApplySkillWithConditionalRandom** is a skill effect application function that:
+
+- Validates input parameters and applies passive synergies if conditions are met
+- Implements conditional randomization logic: if min==max values in skill data, uses fixed value; otherwise generates random value in [min,max] range
+- Selects appropriate RNG seed based on skill object validity
+- Applies the final skill effect using `ApplySkillWithShiftedValue`
+- Returns boolean success/failure status
+
+### **KEY INSIGHTS FROM ANALYSIS:**
+
+- Function uses **conditional randomization** - a key mechanic in skill systems
+- Implements **parameter validation** before accessing structure fields
+- Has **passive synergy integration** for skill unit types
+- Contains **range validation and swapping** logic for RNG parameters
+- Uses **multiple fallback mechanisms** for RNG seed selection
+
+The function is now fully documented with proper variable names, comprehensive comments, and follows Hungarian notation standards. While there are still some generic `void*` parameters that could benefit from specific structure types, the core documentation is complete and the function logic is clearly explained.

@@ -1,0 +1,29 @@
+﻿Excellent! The function is now fully documented with:
+- Γ£à Custom function name: `CalculateWindowBorders`
+- Γ£à Proper prototype with typed parameter: `int nEnable`
+- Γ£à __fastcall calling convention
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+- Γ£à All variables renamed with Hungarian notation: `nEnable`, `nReturnValue`
+- Γ£à All globals renamed: `g_dwFullscreenEnabled`, `g_dwGraphicsMode`, `g_dwWindowBorderX`, `g_dwWindowBorderY`, `g_dwWindowBaseX`, `g_dwWindowBaseY`
+- Γ£à Inline decompiler and disassembly comments
+- Γ£à 100% completeness score
+
+I also noticed that `FUN_6faf57b0` was renamed to `InitializeViewportCoordinates` in the decompiled output, which suggests it may have been documented in a previous session.
+
+## Summary
+
+Function **CalculateWindowBorders** (0x6faf5730) has been successfully documented to 100% completeness:
+
+**Purpose**: Calculates and sets window border offsets for windowed graphics mode based on screen dimensions.
+
+**Key Implementation Details**:
+- Checks fullscreen flag or enable parameter before proceeding
+- Only calculates borders for graphics mode 1 (windowed mode)
+- Uses integer division by 3 (via magic constant 0x55555556) to center the window
+- Applies 16-pixel padding offset to the calculated positions
+
+**Documented Elements**:
+- 6 global variables renamed with proper Hungarian notation
+- 2 local variables properly typed and named
+- 35 inline comments (7 decompiler + 28 disassembly)
+- Comprehensive plate comment following PLATE_COMMENT_FORMAT_GUIDE.md

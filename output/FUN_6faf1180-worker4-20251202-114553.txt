@@ -1,0 +1,36 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved
+
+Function **ProcessUnitListFlags** at address **0x6faf1180** has been fully documented with a perfect 100/100 completeness score.
+
+### Summary of Changes:
+
+**1. Type Resolution:**
+- Resolved all undefined4 variables to `uint` type
+- Set proper parameter type to `UnitAny *`
+
+**2. Function Prototype:**
+- Set return type: `dword`
+- Set calling convention: `__fastcall`
+- Named parameter: `pUnit` (UnitAny pointer)
+
+**3. Variable Renaming (Hungarian Notation):**
+- `uVar1` ΓåÆ `dwResult1` (uint return value)
+- `uVar2` ΓåÆ `dwResult2` (uint return value)
+- `uVar3` ΓåÆ `dwResult3` (uint return value)
+- `uVar4` ΓåÆ `dwParam1` (uint constant = 5)
+- `uVar5` ΓåÆ `dwParam2` (uint constant = 0x1000)
+
+**4. Comprehensive Plate Comment:**
+- Algorithm with 7 numbered steps
+- Parameters section with type and description
+- Returns section
+- Special Cases explaining flag operations
+- Magic Numbers Reference with hex/decimal values and meanings
+- Structure Layout table for offset 0xe8
+
+**5. Inline Comments:**
+- 7 decompiler comments mapping to algorithm steps
+- 20 disassembly comments documenting each instruction
+
+**Function Purpose:**
+This function processes UnitAny list state flags by clearing bits 1-3 at offset 0xe8, then invokes D2COMMON setup routines with parameters retrieved from the unit and two constants (5 and 0x1000). It always returns success (1).

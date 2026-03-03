@@ -1,0 +1,38 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function: CreateAndMonitorWorkerThread @ 0x6ff21890**
+**Completeness Score: 100/100**
+
+### Summary of Changes Made:
+
+1. **Γ£à Type Audit**: No state-based types detected
+2. **Γ£à Function Analysis**: Analyzed decompiled code, assembly, variables, and call relationships
+3. **Γ£à Undefined Type Audit**: Resolved all undefined types in both decompiled and assembly views
+4. **Γ£à Structure Identification**: No structures required (simple thread management function)
+5. **Γ£à Function Naming & Prototype**: 
+   - Renamed to `CreateAndMonitorWorkerThread` (later auto-updated by Ghidra)
+   - Set proper prototype: `void CreateAndMonitorWorkerThread(byte * pbBuffer, uint dwBufferFlags)`
+   - Calling convention: `__fastcall`
+6. **Γ£à Variable Management**: All variables properly typed and renamed with Hungarian notation
+7. **Γ£à Global Data Renaming**: 
+   - `DAT_6ff392dc` ΓåÆ `g_dwThreadActive` (uint)
+   - `DAT_6ff392f8` ΓåÆ `g_pbThreadBuffer` (byte *)
+   - `DAT_6ff392fc` ΓåÆ `g_dwThreadBufferFlags` (uint)  
+   - `DAT_6ff3950c` ΓåÆ `g_dwThreadTerminate` (uint)
+   - `LAB_6ff21650` ΓåÆ `WorkerThreadEntry` (void *)
+8. **Γ£à Control Flow Labels**:
+   - `cleanup_and_exit` @ 0x6ff21905
+   - `poll_thread_status` @ 0x6ff218ef
+9. **Γ£à Comprehensive Documentation**:
+   - Algorithm with 7 numbered steps
+   - Parameters section with Hungarian notation
+   - Returns documentation
+   - Special Cases coverage
+   - Global State documentation
+   - 9 decompiler comments (PRE_COMMENT)
+   - 18 disassembly comments (EOL_COMMENT)
+
+### Function Purpose:
+This function creates a worker thread with specified buffer parameters, stores the parameters in global variables for thread access, and polls until the thread completes or receives a termination signal. It uses a 10ms sleep interval for both initialization delay and polling loop timing.
+
+**Γ£à All FUNCTION_DOC_WORKFLOW_V2.md requirements met with 100% completeness score achieved.**

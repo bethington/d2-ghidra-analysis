@@ -1,0 +1,13 @@
+﻿The function looks good. The `lVar1` is an internal return variable Ghidra creates - it cannot be renamed. The `in_ECX` shows the callee uses `__thiscall` but this function doesn't actually use it (just passes through). The `ppszEnd` name is correct - it's a pointer to a string pointer (output parameter).
+
+The 84% score is due to:
+1. Generic `lVar1` - internal Ghidra variable, cannot change
+2. Hungarian violation for `ppszEnd` - false positive (ppsz or pp prefix for char** is correct)
+
+This is as complete as this function can be. The remaining issues are tool validation quirks.
+
+```
+DONE: strtol
+Score: 84%
+Changes: Renamed FUN_6fc4997cΓåÆstrtol, set __cdecl prototype with params szInput/ppszEnd/nBase, added plate comment
+```

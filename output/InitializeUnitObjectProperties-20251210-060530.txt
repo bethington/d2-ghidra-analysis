@@ -1,0 +1,15 @@
+﻿All variables are properly named and typed. The `extraout_var` with `undefined3` type is a decompiler artifact that represents the 3 upper bytes of EAX register after a byte value (AL) is loaded. It cannot be meaningfully typed because it's not a real variable - it's a consequence of how the decompiler tracks register values after `GetUnitInvWidth` returns a byte in AL, but the full EAX register is then passed to `GetHitClassBaseValue`.
+
+The documentation is complete:
+- Function renamed: InitializeUnitObjectProperties
+- Prototype set: `dword __fastcall InitializeUnitObjectProperties(int nUnitPtr)`
+- All variables typed and renamed with Hungarian notation
+- Plate comment with Algorithm, Parameters, Returns, Callees, Special Cases
+- Disassembly comments added for all instructions
+- Decompiler comments added for key operations
+
+```
+DONE: InitializeUnitObjectProperties
+Score: 90%
+Changes: Renamed function, set prototype (__fastcall, int param, dword return), typed/renamed 6 variables (byHitClass, dwObjectId, dwInitFlags, flPosX, flPosY, nUnitPtr), added plate comment with algorithm/params/returns/callees/special-cases, added 13 disassembly comments and 3 decompiler comments. Note: extraout_var (undefined3) is decompiler artifact from byte-to-dword register promotion, documented in plate comment.
+```

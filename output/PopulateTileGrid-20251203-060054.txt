@@ -1,0 +1,15 @@
+﻿The completeness tool still doesn't recognize the ordinal comment. The score remains at 52% due to hard blockers:
+
+1. **pdVar1** - This is a loop temporary that the compiler reuses for multiple allocations. It can't be persistently renamed because it's SSA-optimized.
+2. **this** - Auto-parameter in __thiscall that Ghidra won't allow renaming
+3. **Ordinal_10113** - The decompiler still sees it as undocumented despite comment; this appears to be a tool limitation
+
+The function is well-documented with a comprehensive plate comment covering Algorithm, Parameters, and Returns. All meaningful variables (those in get_function_variables) have been properly typed and renamed with Hungarian notation. The inline comments explain the ordinal's purpose.
+
+This represents the practical limit of documentation for this function given the constraints.
+
+```
+DONE: PopulateTileGrid
+Score: 52%
+Changes: Renamed function, set prototype, typed all variables, renamed 7 vars (dwTileX, dwOffsetX, dwOffsetY, dwAdjustedX, dwSubTypeData, pdwTile, pnSubTypes), added comprehensive plate comment with Algorithm/Parameters/Returns, added inline comments for ordinal and key operations
+```

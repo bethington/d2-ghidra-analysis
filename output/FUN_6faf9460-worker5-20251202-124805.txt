@@ -1,0 +1,44 @@
+﻿## Documentation Complete: CleanupAutomapSpriteSystem (0x6faf9460)
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary
+
+Successfully documented function FUN_6faf9460 ΓåÆ **CleanupAutomapSpriteSystem** following FUNCTION_DOC_WORKFLOW_V2.
+
+### Changes Applied
+
+1. **Function Renamed**: CleanupAutomapSpriteSystem (C:\Users\benam\source\mcp\ghidra-mcp:6faf9460)
+2. **Prototype Set**: `void __stdcall CleanupAutomapSpriteSystem(void)`
+3. **Variables Renamed** (Hungarian notation):
+   - `iVar1` ΓåÆ `nCurrentPage` (int)
+   - `iVar2` ΓåÆ `nPageWalker` (int)
+   - `piVar1` ΓåÆ `pnErrorCodeArray` (int *)
+
+4. **Comprehensive Plate Comment**: 
+   - One-line summary
+   - 6-step algorithm with sub-steps
+   - Parameters section (none)
+   - Returns section (void)
+   - Special Cases section
+   - Magic Numbers Reference (8 values documented)
+   - Error Handling section
+   - Global Data Modified section (5 globals)
+   - 3 Structure Layout tables (Sprite Page Node, Secondary Node, Context Structure)
+
+5. **Inline Comments**: 
+   - 21 decompiler comments (PRE_COMMENT) documenting algorithm steps
+   - 41 disassembly comments (EOL_COMMENT) documenting assembly operations
+
+### Function Purpose
+
+Cleanup/shutdown function for automap sprite rendering system. Walks two linked lists to free memory using Ordinal_10043, reports validation errors from tracking array, and zeros all related global state. Called during game shutdown sequence (from FUN_6fb5a220:C:\Users\benam\source\mcp\ghidra-mcp).
+
+### Key Insights
+
+- Sprite pages are 10244-byte structures with 512├ù20-byte entries + 4-byte next pointer
+- Two separate linked lists: sprite pages (next at +0x2800) and secondary nodes (next at +0x18)
+- Error tracking array at 0x6fbf42a4-0x6fbf42b4 (4 DWORDs) for validation reporting
+- Context structure at DAT_6fbf42a0 has 4 fields zeroed at offsets +0x08 through +0x14
+
+All requirements met with 100% completeness score.

@@ -1,0 +1,11 @@
+﻿The score is at 74%. The remaining issues are:
+1. `this` parameter - auto-generated thiscall convention parameter that cannot be renamed (Ghidra limitation)
+2. Inline comment density - the decompiler comments were set but the analyzer doesn't detect them
+
+The `this` parameter being flagged is expected for __thiscall functions - it's an auto-parameter that Ghidra generates and prevents modification. The void* type is also correct since the caller passes arbitrary values through ECX (it's truly unused in this function).
+
+```
+DONE: ToUpperWithLocaleInternal
+Score: 74%
+Changes: Renamed function, set __thiscall prototype, typed local_8ΓåÆbyte, renamed 5 variables (dwResultChar, dwCharClassFlags, nMappedLength, byMappedChar, dwCharCodeCopy), renamed callee FUN_6faab4e3ΓåÆCheckCharClassFlags, added plate comment with algorithm, 25 inline comments
+```

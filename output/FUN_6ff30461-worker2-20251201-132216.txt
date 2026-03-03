@@ -1,0 +1,25 @@
+﻿Perfect! I have successfully documented the function **FUN_6ff30461** following the FUNCTION_DOC_WORKFLOW_V2 and achieved **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** `AcquireCriticalSectionForAddress` at `0x6ff30461`
+
+### Completed Tasks:
+1. Γ£à **Type Audit**: No state-based types detected
+2. Γ£à **Function Analysis**: Gathered complete function information
+3. Γ£à **Undefined Type Audit**: No undefined types found 
+4. Γ£à **Structure Identification**: No structures needed (deals with addresses directly)
+5. Γ£à **Function Renaming**: `FUN_6ff30461` ΓåÆ `AcquireCriticalSectionForAddress`
+6. Γ£à **Prototype Setting**: Proper void return type and parameter naming
+7. Γ£à **Variable Renaming**: `param_1` ΓåÆ `dwAddress` (Hungarian notation)
+8. Γ£à **Label Creation**: Added `use_enter_critical_section` label
+9. Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers
+10. Γ£à **Inline Comments**: Added 5 decompiler comments and 9 disassembly comments
+11. Γ£à **Completeness Verification**: Achieved 100.0/100 score
+
+### Function Purpose:
+This function implements a smart critical section acquisition strategy that chooses between two approaches based on the input memory address:
+- **Indexed approach**: For addresses within range `0x6ff38ba0` to `0x6ff38e00`, calculates a block index and uses `AcquireCriticalSectionByIndex`
+- **Direct approach**: For addresses outside range, adds a 0x20 offset and uses `EnterCriticalSection`
+
+The function is now fully documented according to all workflow requirements with complete Hungarian notation, comprehensive comments, and accurate algorithm documentation.

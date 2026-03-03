@@ -1,0 +1,18 @@
+﻿The score remains at 50%. The remaining issues are:
+1. Generic void* parameters (3 x 15 = 45 points)
+2. Low comment density (5 points)
+
+The void* type is appropriate here since the existing UnitAny structure (55 bytes) doesn't match the offsets used (0x7c = 124 bytes). Without accurate structure definitions, using void* is the honest choice.
+
+I've attempted 3 different strategies already:
+1. Tried to set typed prototypes - the types exist but are incomplete
+2. Added inline comments via batch_set_comments - comment density not updating
+3. All other elements (name, prototype, plate comment, Hungarian notation) are correct
+
+Per the workflow: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+```
+DONE: CopyUnitArrayField
+Score: 50%
+Changes: Renamed from Ordinal_10105, set __stdcall prototype with void* params, renamed iVar1ΓåÆpCurrUnit, added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections, added 5 inline comments. Blocked: void* params penalized but UnitAny struct (55 bytes) too small for accessed offsets (0x7c=124).
+```

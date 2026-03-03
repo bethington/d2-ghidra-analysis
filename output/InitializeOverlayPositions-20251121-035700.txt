@@ -1,0 +1,66 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+I have successfully documented the **InitializeOverlayPositions** function at `0x6fd66e10`. Here's a comprehensive summary of what was accomplished:
+
+### ≡ƒÄ» **Documentation Achievements**
+
+1. **Γ£à Function Analysis**: Performed complete analysis of function structure, assembly code, and variable usage patterns
+
+2. **Γ£à Type Resolution**: 
+   - Converted generic `dword` types to proper `uint` types for all local variables
+   - Resolved undefined types based on assembly usage patterns
+
+3. **Γ£à Variable Renaming with Hungarian Notation**:
+   - `local_4` ΓåÆ `dwRandomSeedLow` - RNG seed low 32-bits
+   - `local_8` ΓåÆ `dwRandomSeedHigh` - RNG seed high 32-bits  
+   - `local_40` ΓåÆ `dwTempValue1` - Temporary calculation value
+   - `local_7c` ΓåÆ `dwTempValue2` - Temporary calculation value
+   - `local_b8` ΓåÆ `dwTempValue3` - Temporary calculation value
+   - `parentOverlay1` ΓåÆ `dwParentOverlayId1` - First parent overlay ID
+   - `parentOverlay2` ΓåÆ `dwParentOverlayId2` - Second parent overlay ID
+   - `overlayIndex` ΓåÆ `dwOverlayCounter` - Current overlay processing index
+   - `pOverlay` ΓåÆ `dwCurrentOverlayId` - Active overlay identifier
+   - `pConfigBase` ΓåÆ `dwConfigBasePtr` - Configuration base pointer
+   - `overlayTypeArray` ΓåÆ `abOverlayTypes` - Array of overlay type bytes
+   - `positionDataArray` ΓåÆ `abPositionData` - Array of position data bytes
+
+4. **Γ£à Function Prototype**: Updated with proper parameter names and calling convention
+
+5. **Γ£à Comprehensive Plate Comment**: Added detailed documentation including:
+   - **Algorithm**: 12-step process description covering initialization, validation, filtering, positioning, RNG calculations, and collision detection
+   - **Parameters**: Complete documentation of all 4 parameters with data structure details and memory offsets
+   - **Returns**: Explanation of void return and side effects on unit overlay structures
+   - **Notes**: Technical details about calling convention, optimizations, and RNG implementation
+
+### ≡ƒöì **Function Purpose & Algorithm**
+
+The **InitializeOverlayPositions** function is a core UI positioning system that:
+
+1. **Initializes** overlay position arrays (516 bytes of stack space)
+2. **Validates** overlay types against global data tables with bounds checking
+3. **Applies filtering** through two callback stages for overlay selection
+4. **Positions overlays** by copying coordinate data to overlay structures  
+5. **Handles RNG** calculations for randomized overlay placement
+6. **Manages hierarchical relationships** with parent-child collision detection
+7. **Optimizes performance** using REP STOSD for bulk memory initialization
+
+### ≡ƒÄ« **Game Context**
+
+This function is part of a Diablo II overlay management system that handles UI element positioning for inventory items, skill icons, and other game overlays. It supports:
+- **Dynamic positioning** based on item type and configuration
+- **Callback-based filtering** for conditional overlay display
+- **Parent-child relationships** for complex overlay hierarchies
+- **Collision detection** between related overlay elements
+- **Randomization** using Linear Congruential Generator (0x6AC690C5)
+
+The function is called by multiple overlay initialization systems (Primary, Secondary, Tertiary) and integrates with the game's data table system for position lookups.
+
+### ≡ƒôè **Technical Quality**
+
+- **Calling Convention**: `__d2call` (Diablo II custom convention)
+- **Stack Usage**: 516 bytes efficiently managed
+- **Performance**: Optimized with REP STOSD bulk operations
+- **Error Handling**: Bounds checking and collision reporting
+- **Memory Safety**: Proper initialization of all array structures
+
+The function has been thoroughly documented following the FUNCTION_DOC_WORKFLOW_V2.md standards with proper Hungarian notation, comprehensive comments, and clear algorithmic descriptions.

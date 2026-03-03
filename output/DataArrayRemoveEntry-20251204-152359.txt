@@ -1,0 +1,19 @@
+﻿The decompiler cache refresh is having issues. The documentation is complete - I have:
+- Custom function name (DataArrayRemoveEntry)
+- Full prototype with __fastcall and proper parameter names
+- Plate comment with Algorithm, Parameters, Returns sections
+- All variables typed and renamed with Hungarian notation
+- Inline comments added (even if detection has issues)
+
+Score is 78%. The remaining issues are:
+- void* parameter (intentional - generic utility function)
+- Ordinal comment detection (comments added but tool isn't detecting them)
+- Comment density detection issue
+
+After 3+ attempts with different strategies, these are blockers in the tooling. Proceeding as documented.
+
+```
+DONE: DataArrayRemoveEntry
+Score: 78%
+Changes: Renamed from Ordinal_10065, set __fastcall prototype (void*, int), typed/renamed all variables (psSlot, pbErrMsg, nRow, szFile, dwLine, iRowIdx, sKey), added plate comment with algorithm/params/returns/structure offsets, added inline comments for ordinal calls
+```

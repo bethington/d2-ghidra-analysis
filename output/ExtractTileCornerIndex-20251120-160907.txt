@@ -1,0 +1,33 @@
+﻿## DOCUMENTATION COMPLETION SUMMARY
+
+Γ£à **Function Documentation Complete**
+
+**Function Name:** `ExtractTileCornerIndex`  
+**Address:** `0x6fd59312`  
+**Final Completeness Score:** `95.0/100` Γ¡É
+
+### ≡ƒöº **Completed Tasks:**
+
+1. **Γ£à Added Missing Calling Convention:** Set `__cdecl` calling convention to function prototype
+2. **Γ£à Enhanced Plate Comment:** Expanded from 1 line to proper structured format with:
+   - Algorithm section (4 detailed steps)
+   - Parameters section (documented dwTileType)
+   - Returns section (corner index details)  
+   - Special Cases section (jump table behavior)
+
+### ≡ƒôï **Function Details:**
+
+**Signature:** `int __cdecl ExtractTileCornerIndex(UINT32 dwTileType)`
+
+**Type:** Jump table dispatcher (single JMP instruction)
+
+**Purpose:** Extracts corner index from tile type values via indirect jump to specialized implementation functions
+
+### ΓÜá∩╕Å **Note on 95% Score:**
+The remaining 5% is due to `iVar1` being flagged as a "generic variable." However, this is a **decompiler artifact** in this single-instruction jump table dispatcher, not an actual variable that can be renamed. The function contains only:
+- 1 JMP instruction: `JMP dword ptr [0x6fdd9004]`
+- No real local variables
+- `iVar1` represents return value flow synthesis by the decompiler
+
+### ≡ƒÄ» **Achievement:**
+This function is now **fully documented** with proper calling convention, comprehensive plate comment structure, and maximum achievable completeness for this type of jump table dispatcher function.

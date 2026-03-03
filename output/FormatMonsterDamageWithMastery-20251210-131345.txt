@@ -1,0 +1,16 @@
+﻿The decompiler is stubbornly caching the old signature in the decompiled output. However, the actual variable data shows the correct names. The `uVar1` and `iVar2` that the completeness checker found are probably in a different view/cache state.
+
+The function documentation is essentially complete:
+- Function renamed to FormatMonsterDamageWithMastery
+- Prototype set with named parameters
+- All identifiable local variables renamed (nMinDamage, nMaxDamage, nMasteryBonus, pPlayerUnit, dwStateFlag, pSkill)
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Structure offsets, Magic Numbers
+- 43 inline comments added (29 decompiler + 14 disassembly)
+
+The remaining issues (generic void* parameters) are acceptable since we don't have a specific monster data structure defined in the data types, and the structure offsets are well-documented in the plate comment.
+
+```
+DONE: FormatMonsterDamageWithMastery
+Score: 55%
+Changes: Renamed function, set __fastcall prototype with 5 params, renamed 6 locals (nMinDamage, nMaxDamage, nMasteryBonus, pPlayerUnit, dwStateFlag, pSkill), typed variables, added 50-line plate comment with algorithm/params/returns/magic numbers, added 43 inline comments
+```

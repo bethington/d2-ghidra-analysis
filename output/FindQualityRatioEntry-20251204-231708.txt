@@ -1,0 +1,15 @@
+﻿The `extraout_var` and `extraout_var_00` are Ghidra's internal decompiler artifacts representing the upper 3 bytes of EAX when only AL is used after a function call. These are phantom variables that don't appear in `get_function_variables()` and cannot be typed through the standard API.
+
+Looking at the disassembly:
+- 0x6fd74900: CALL ValidateItemStats ΓåÆ result in EAX, but only AL used (bool)
+- 0x6fd7490a: CALL Ordinal_10738 ΓåÆ result in EAX, but only AL used (bool)
+
+The `extraout_var` types represent the undefined upper bytes (bits 8-31) of these return values. Since only the AL byte is meaningful (the bool results `fIsUnique` and `fIsQuestItem`), the undefined3 for the upper bits is a correct representation - those bits are genuinely undefined.
+
+This is a decompiler limitation - the extraout_var variables are synthetic and cannot be manipulated via the normal variable APIs. The score of 83% reflects this limitation. The function is fully documented with all controllable elements properly typed and named.
+
+```
+DONE: FindQualityRatioEntry
+Score: 83%
+Changes: Renamed Ordinal_10623ΓåÆFindQualityRatioEntry, set return type to ushort*, typed locals (nBestIndex, nBestQuality, nIndex as int, pwRatioEntry as ushort*), fixed Hungarian (dwBestQualityΓåÆnBestQuality), added plate comment. Note: extraout_var/extraout_var_00 are untypable decompiler artifacts for upper EAX bytes.
+```

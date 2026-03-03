@@ -1,0 +1,62 @@
+﻿## Function Documentation Summary
+
+I have successfully documented function **FUN_1001d27d** (now renamed to **DllMain**) following the FUNCTION_DOC_WORKFLOW_V2 methodology. Here's what was accomplished:
+
+### Γ£à Completed Documentation Elements:
+
+1. **Function Analysis & Identification**: 
+   - Identified as DLL main entry point handling process attach/detach operations
+   - Function address: `0x1001d27d` 
+   - Address range: `1001d27d - 1001d334`
+
+2. **Type Audit & Correction**:
+   - Resolved undefined types: `undefined4` parameters ΓåÆ `uint` and `int` 
+   - Set proper return type: `undefined4` ΓåÆ `int`
+   - Identified local variable `iVar1` ΓåÆ typed as `int`
+
+3. **Function Prototype**: 
+   - Set complete prototype: `int DllMain(uint hInstance, int dwReason)`
+   - Correct calling convention: `__stdcall`
+
+4. **Variable Renaming**:
+   - Parameters properly named: `hInstance` (uint), `dwReason` (int)
+   - Local variable: `iVar1` ΓåÆ `nResult` (Hungarian notation)
+
+5. **Comprehensive Plate Comment**:
+   - Complete algorithm with 4 main steps
+   - Parameter documentation with IMPLICIT register params
+   - Return value specifications
+   - Special cases and magic numbers reference
+   - Windows DLL lifecycle explanation
+
+6. **Inline Comments**:
+   - 17 decompiler comments (PRE_COMMENT) explaining algorithm steps
+   - 21 disassembly comments (EOL_COMMENT) for assembly instructions
+   - Algorithm step references connecting description to implementation
+
+7. **Jump Target Labels**:
+   - Created 5 descriptive labels: `check_detach`, `process_detach`, `exit_success`, `exit_failure`, `call_cleanup`
+
+### ≡ƒôè Current Status:
+- **Completeness Score**: 55/100 (before connection loss)
+- **Missing Elements**: Global variable renaming (connection lost during this step)
+
+### ≡ƒöì Function Purpose:
+This is a standard Windows DLL entry point that:
+- Handles `DLL_PROCESS_ATTACH` (dwReason=1): Initializes subsystems, stores Windows version, sets up global state
+- Handles `DLL_PROCESS_DETACH` (dwReason=0): Decrements reference counter, performs cleanup
+- Uses reference counting to track attach/detach balance
+- Returns 1 for success, 0 for failure
+
+### ΓÜá∩╕Å Remaining Work:
+Due to Ghidra server connection loss, the following global variables still need renaming to achieve 100% completeness:
+- `DAT_1003c908` ΓåÆ `g_dwWindowsVersion`
+- `DAT_1003c910` ΓåÆ `g_byMinorVersion`
+- `DAT_1003c914` ΓåÆ `g_byMajorVersion` 
+- `DAT_1003c90c` ΓåÆ `g_wCompositeVersion`
+- `DAT_1003ce10` ΓåÆ `g_lpszCommandLine`
+- `DAT_1003c8b4` ΓåÆ `g_dwInitResult`
+- `DAT_1003c8b0` ΓåÆ `g_nRefCount`
+- `DAT_1003c940` ΓåÆ `g_fCleanupFlag`
+
+The function documentation is substantially complete with proper algorithm documentation, comprehensive comments, and correct typing. Once the server connection is restored, the global variable renaming can be completed to achieve the target 100% completeness score.

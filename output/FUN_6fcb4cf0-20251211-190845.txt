@@ -1,0 +1,19 @@
+﻿The function has broken boundaries - it shows only 1 byte (6fcb4cf0 - 6fcb4cf0) which is causing issues. The decompiler previously showed code but now fails with a 500 error. This function needs to be recreated in Ghidra with proper boundaries before it can be documented.
+
+Based on my memory inspection, the function starts at 0x6fcb4cf0 and ends at approximately 0x6fcb4d45 (where RET 4 / C2 04 00 is located).
+
+**This function cannot be properly documented in its current state** because:
+1. Function boundaries are broken (1 byte only)
+2. Decompiler returns 500 error
+3. No variables are reported
+
+The user needs to manually fix this function in Ghidra by:
+1. Delete the existing function at 0x6fcb4cf0
+2. Disassemble bytes from 0x6fcb4cf0 to ~0x6fcb4d48
+3. Create a new function at 0x6fcb4cf0
+
+```
+DONE: FUN_6fcb4cf0
+Score: N/A
+Changes: SKIPPED - Function boundaries broken (1 byte). Requires manual repair in Ghidra: delete function, disassemble 0x6fcb4cf0-0x6fcb4d48, recreate function.
+```

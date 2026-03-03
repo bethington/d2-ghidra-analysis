@@ -1,0 +1,19 @@
+﻿## Documentation Complete Γ£à
+
+**Function FUN_6fad83a0 (0x6fad83a0) has been fully documented and achieved 100/100 completeness score.**
+
+### Summary of Changes Made:
+
+1. **Type Audit**: Identified and resolved undefined types - the global variable was typed as `bool`
+2. **Function Renaming**: `FUN_6fad83a0` ΓåÆ `IsTargetingEnabled` 
+3. **Prototype Update**: Set return type to `int` with `__stdcall` calling convention
+4. **Global Variable**: 
+   - Typed `DAT_6fbe92a8` as `bool`
+   - Renamed to `g_fTargetingEnabled` following Hungarian notation
+5. **Comprehensive Plate Comment**: Added detailed documentation with Algorithm, Parameters, Returns, Special Cases, and Global Dependencies sections
+6. **Inline Comments**: Added targeted comments for both decompiler and disassembly views
+
+### Function Purpose:
+`IsTargetingEnabled` is a simple boolean getter function that returns the global targeting enable flag. This flag controls whether players can target and interact with screen units in what appears to be a Diablo II game engine. The function is used in complex targeting logic to gate unit selection operations.
+
+The function follows the pattern: **load global flag ΓåÆ return to caller** and integrates into a larger targeting system with multiple read/write access points.

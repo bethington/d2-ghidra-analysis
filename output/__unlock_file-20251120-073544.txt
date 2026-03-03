@@ -1,0 +1,33 @@
+﻿## **DOCUMENTATION COMPLETED SUCCESSFULLY** Γ£à
+
+Function **`__unlock_file`** at address **0x6fd54250** has been fully documented and achieved **100/100 completeness score**.
+
+### **Summary of Changes Made:**
+
+#### 1. **Hungarian Notation Compliance** Γ£à
+- **Fixed**: Renamed parameter `_File` ΓåÆ `pFile` (FILE * requires `p` prefix for pointer)
+
+#### 2. **Comprehensive Plate Comment** Γ£à
+- **Added**: Complete Algorithm section with 5 numbered steps
+- **Added**: Parameters section documenting `pFile` parameter
+- **Added**: Returns section explaining void return
+- **Added**: Notes explaining dual unlock mechanisms
+- **Result**: 15-line comprehensive plate comment meeting all requirements
+
+### **Final Status:**
+- Γ£à **Custom Name**: Present (`__unlock_file`)
+- Γ£à **Function Prototype**: Present (`void __d2regcall __unlock_file(FILE * pFile)`)
+- Γ£à **Calling Convention**: Present (`__d2regcall`)
+- Γ£à **Plate Comment**: Present (comprehensive 15-line comment)
+- Γ£à **Hungarian Notation**: Fully compliant
+- Γ£à **Undefined Variables**: None detected
+- Γ£à **Type Quality**: Excellent
+
+### **Function Analysis:**
+The `__unlock_file` function implements a dual unlocking mechanism:
+1. **Handle-based unlocking** for FILE pointers in special range (0x6fde9308-0x6fde9568)
+2. **Critical section unlocking** for standard FILE structures (offset +0x20)
+
+This function is called by 4 different unlock operations: `UnlockFileStream`, `UnlockFileAfterClose`, `UnlockFileAfterFlush`, and `UnlockFileAfterWrite`.
+
+**Completeness Score: 100/100** ≡ƒÄ»

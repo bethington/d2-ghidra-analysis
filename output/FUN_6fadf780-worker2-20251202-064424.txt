@@ -1,0 +1,27 @@
+﻿## DOCUMENTATION COMPLETE
+
+**Function: MergePlayerNodeLists @ 0x6fadf780**
+
+Γ£à **Completeness Score: 100/100**
+
+### Summary of Documentation Applied:
+
+1. **Function Renaming**: `FUN_6fadf780` ΓåÆ `MergePlayerNodeLists` 
+2. **Prototype**: `void MergePlayerNodeLists(void)` with `__stdcall` convention
+3. **Variable Types & Renaming**:
+   - `iVar1` ΓåÆ `pPlayerTemp` (PlayerNode *)
+   - `iVar2` ΓåÆ `pPlayerNext` (PlayerNode *)  
+   - `iVar3` ΓåÆ `pPlayerTail` (PlayerNode *)
+   - `iVar4` ΓåÆ `pSourceNode` (PlayerNode *)
+4. **Global Variables**: 
+   - `DAT_6fbee28c` ΓåÆ `g_pSourcePlayerList`
+   - `g_pPlayerListHead` (0x6fbee284) maintained
+5. **Comprehensive Plate Comment**: Full algorithm description, parameters, returns, structure layout, and special cases
+6. **Inline Comments**: 21 comments total (8 decompiler PRE_COMMENT, 13 disassembly EOL_COMMENT)
+
+### Algorithm Summary:
+This function merges nodes from a source player list (`g_pSourcePlayerList`) into the main destination list (`g_pPlayerListHead`), maintaining proper linked list structure. It handles empty lists correctly, efficiently traverses to find the tail of the destination list, and properly clears source node pointers to prevent dangling references.
+
+The function operates on PlayerNode structures (18 bytes) with next pointers at offset +0x04, and references another structure with next pointers at offset +0x80 (likely PlayerSlotNode for queue management).
+
+**Status: FULLY DOCUMENTED** - Ready for next function in sequence.

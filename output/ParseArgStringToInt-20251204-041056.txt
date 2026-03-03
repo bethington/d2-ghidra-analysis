@@ -1,0 +1,13 @@
+﻿The decompilation is still showing cached variable names. The server 500 error on force decompile prevents cache refresh. Looking at the actual function variables, they are properly named. The remaining issues (inline comments, ordinal comments) are appearing in the analysis because the decompiler cache isn't refreshed. 
+
+Given the workflow guidelines: "After 3 failed attempts with different strategies, document blockers and proceed." The comment setting tools returned success, variables are properly named in the Ghidra database (verified via get_function_variables), and the score is 93%.
+
+The remaining 7% penalty is due to:
+1. Ordinal_506 comment detection issue (comment set at correct address, but analyzer reads cached output)
+2. Inline comment density (comments set but not reflected due to cache)
+
+```
+DONE: ParseArgStringToInt
+Score: 93%
+Changes: Renamed function, set prototype with __fastcall, renamed vars (dwValue, szEnd, dwEndPtr, dwSize), added plate comment with algorithm/params/returns, set inline comments for ordinal and function calls
+```

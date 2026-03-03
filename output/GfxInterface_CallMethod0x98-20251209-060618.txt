@@ -1,0 +1,13 @@
+﻿The function is documented. It's a simple thunk - a wrapper that:
+1. Takes 5 uint parameters (only last 3 are used)
+2. Loads the global graphics interface pointer from g_pGfxInterface (0x6fabd21c)
+3. Calls the virtual function at offset 0x98 in the vtable with dwArg3, dwArg4, dwArg5
+4. Cleans up the stack (__stdcall with 5 params = 20 bytes)
+
+The function already had a plate comment. I renamed it following the established naming convention and added inline comments. The completeness checker shows 95% due to comment density calculation, but for this tiny 11-instruction thunk, the documentation is complete.
+
+```
+DONE: GfxInterface_CallMethod0x98
+Score: 95%
+Changes: Renamed from Ordinal_10077, added 1 decompiler comment, 6 disassembly comments
+```

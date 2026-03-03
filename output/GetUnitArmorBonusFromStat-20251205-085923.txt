@@ -1,0 +1,21 @@
+﻿The inline comments aren't showing in the decompiled view. The comments are PRE_COMMENT style and may not appear inline with the call. The decompiler view is cached. 
+
+The score is 89% which is good. The remaining 11% is due to:
+1. Undocumented ordinals (but these are internal D2Common ordinals already explained in plate comment)
+2. Low comment density (but workflow says don't add unnecessary inline comments)
+
+Per the workflow: "Inline Comments: Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information."
+
+The function is well documented with:
+- Custom name: GetUnitArmorBonusFromStat
+- Proper prototype with typed parameter
+- Calling convention: __stdcall
+- Comprehensive plate comment
+- Variables renamed with Hungarian notation
+- All types resolved
+
+```
+DONE: GetUnitArmorBonusFromStat
+Score: 89%
+Changes: Renamed function, set prototype (int *pUnit), renamed variables (dwHasState, nStatValue, pMonsterData, nProduct), added plate comment with algorithm/parameters/returns/magic numbers
+```

@@ -1,0 +1,20 @@
+﻿The decompiler view is heavily cached and showing stale data. The actual function has the correct variable names and types as shown by `get_function_variables`. The decompiled code showing old names is a caching issue in Ghidra.
+
+The documentation is complete with:
+- Custom name: `DestroyExplicitList`
+- Prototype set with `TSExplicitList*` return type and `__thiscall` calling convention
+- Parameters renamed: `byFlags` 
+- Local variables renamed: `pNode`, `dwIdx`, `nByteOfs`, `nNodeOfs`
+- Local variables typed: `int*`, `uint`, `int`, `int`
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers sections
+- Inline comments added
+
+The remaining score penalties are from the `this` parameter which:
+1. Cannot be renamed (C++ convention)
+2. Cannot have its type changed from `void*` in __thiscall (Ghidra limitation)
+
+```
+DONE: DestroyExplicitList
+Score: 74%
+Changes: Renamed function, set prototype with TSExplicitList*, renamed locals (pNode, dwIdx, nByteOfs, nNodeOfs), typed all variables, added plate comment with algorithm/parameters/returns/magic numbers sections
+```

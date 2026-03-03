@@ -1,0 +1,14 @@
+﻿No implode context exists. Creating one would require knowing the full structure layout. The function works with offsets 0xdc8, 0x1fc8, and 0x49d0 which means the structure is at least 0x49d0 + some array size bytes. This is a complex structure that would need more analysis.
+
+Given the limitations (no local variables to rename, no existing implode context structure), the function is reasonably well documented. The completeness score is lower due to:
+1. Decompiler auto-generated variables (can't be renamed via API)
+2. void* parameter (no suitable structure type exists)
+3. Comment density (workflow says not to add unnecessary inline comments)
+
+The core documentation is complete: meaningful function name, correct prototype with Hungarian-notation parameters, comprehensive plate comment with algorithm, parameters, returns, and magic numbers.
+
+```
+DONE: ImplodeBuildSortTable
+Score: 35% (limited by decompiler temp variables and missing context struct)
+Changes: Renamed FUN_6ffdfcb0ΓåÆImplodeBuildSortTable, set prototype with void* pCtx/byte* pbSrcStart/byte* pbSrcEnd, added plate comment with algorithm and structure offsets
+```

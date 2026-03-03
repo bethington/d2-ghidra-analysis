@@ -1,0 +1,19 @@
+﻿The score remains at 75%. The blockers are:
+1. Two temp buffer arrays (abTempBuffer1, abTempBuffer2) that cannot be typed due to server 500 errors when setting byte[4] or array types
+2. Undocumented ordinals - the inline comments I set aren't registering in the analyzer (likely a caching issue where the comment detection doesn't work on already-analyzed code)
+
+The function has been substantially documented with:
+- Custom name: GetSkillTableRecord Γ£ô
+- Prototype: void * GetSkillTableRecord(dword skillType) Γ£ô
+- Calling convention: __fastcall Γ£ô
+- Plate comment: Comprehensive with Algorithm, Parameters, Returns, Magic Numbers Γ£ô
+- Variable renaming: All major variables renamed with Hungarian notation Γ£ô
+- Inline comments added for ordinal calls Γ£ô
+
+Given 3 attempted strategies and server limitations, I'm at the maximum achievable score of 75%.
+
+```
+DONE: GetSkillTableRecord
+Score: 75%
+Changes: Renamed function, set prototype (void* param: dword), set all major variable types and Hungarian names (dwUnit, dwSkillId, nSkillIndex, ppSkillTable, pResult, dwParam1, dwParam2), added comprehensive plate comment with algorithm and magic numbers, added inline ordinal comments
+```

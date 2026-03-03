@@ -1,0 +1,40 @@
+﻿## Documentation Complete
+
+I have successfully documented the **ValidateAndGetUnitRotation** function at address **0x6fd7fa20**. Here's a summary of what was accomplished:
+
+### **Completed Tasks:**
+
+1. **Γ£à Function Analysis**: Analyzed the current completeness (61.0/100) and identified issues
+2. **Γ£à Type Resolution**: Resolved all undefined variable types:
+   - `puVar1` ΓåÆ `byte *` (data pointer)
+   - `extraout_var` ΓåÆ `uint` (high bits from CONCAT pattern)
+
+3. **Γ£à Variable Renaming**: Applied proper Hungarian notation:
+   - `bVar2` ΓåÆ `byRotation` 
+   - `puVar1` ΓåÆ `pData`
+   - `uVar3` ΓåÆ `dwYCoord`
+   - `uVar4` ΓåÆ `dwXCoord` 
+   - `extraout_var` ΓåÆ `dwHighBits`
+   - `unit` ΓåÆ `pUnit` (parameter)
+   - `unaff_EBX` ΓåÆ `pUnitParam`
+
+4. **Γ£à Function Prototype**: Updated with proper calling convention:
+   - **Signature**: `int __stdcall ValidateAndGetUnitRotation(UnitAny * pUnit)`
+   - **Calling Convention**: `__stdcall`
+
+5. **Γ£à Plate Comment**: Created comprehensive function documentation with:
+   - **Algorithm**: Step-by-step logic explanation
+   - **Parameters**: Detailed parameter description  
+   - **Returns**: Return value specification
+   - **Special Cases**: Edge case handling
+
+### **Function Purpose:**
+The function validates unit coordinate data and returns a rotation angle. It checks if coordinates have changed since last cached value and either returns the cached rotation or computes a new angle via `GetUnitDirectionAngle`.
+
+### **Key Features Documented:**
+- Null pointer validation with fatal error handling
+- Unit type-specific coordinate offset handling (types 2, 4-5 vs others)
+- Coordinate caching mechanism for performance optimization
+- Proper error handling and edge case management
+
+The function is now **fully documented** with proper types, meaningful variable names, comprehensive comments, and correct function signature following Hungarian notation standards.

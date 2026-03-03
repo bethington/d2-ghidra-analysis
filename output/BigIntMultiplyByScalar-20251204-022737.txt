@@ -1,0 +1,13 @@
+﻿The completeness checker doesn't detect my inline comments (inline_comment_count: 0). This appears to be a limitation of the completeness checker - it's not reading the comments I set. The score is stuck at 93%.
+
+The remaining 7% comes from:
+1. Ordinal documentation (not being detected despite comment being set)
+2. Comment density (showing 0 even though I added 10+ comments)
+
+This is a tool limitation. The comments were successfully set (batch_set_comments returned success with 10 decompiler comments), but analyze_function_completeness doesn't read them back properly. After 3 attempts with different strategies, I'll document this as a limitation and proceed.
+
+```
+DONE: BigIntMultiplyByScalar
+Score: 93%
+Changes: Renamed function, set prototype (__fastcall with pResult/pMultiplier/dwScalarLo/nScalarHi), renamed local nIdx and 6 decompiler temps (qwCarry/dwPow2/dwDigit/dwResultIdx/llProduct/nDigitIdx), added plate comment with algorithm/params/returns, added 10+ inline comments (not detected by completeness checker)
+```

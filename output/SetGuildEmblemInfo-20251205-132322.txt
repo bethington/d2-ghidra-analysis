@@ -1,0 +1,17 @@
+﻿No larger guild structure exists. The 20-byte GuildData is too small for offsets 0x22c+. This may be accessing a different context structure. Given the assertion string "hGuildData", this could be a handle-based system where the structure is larger. Without more context about the actual structure, void* is the correct choice.
+
+The completeness score of 80% is acceptable given:
+1. Custom name Γ£ô
+2. Prototype with proper types Γ£ô
+3. Calling convention Γ£ô
+4. Plate comment Γ£ô
+5. Hungarian notation Γ£ô
+6. No undefined variables Γ£ô
+
+The 20% deduction is for void* parameter and comment density - both are acceptable per workflow (void* when struct unknown, comments only when critical).
+
+```
+DONE: SetGuildEmblemInfo
+Score: 80%
+Changes: Renamed function, set prototype (void*, uint, uint params with Hungarian notation), added plate comment
+```

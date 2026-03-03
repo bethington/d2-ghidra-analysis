@@ -1,0 +1,26 @@
+﻿## Documentation Complete!
+
+I have successfully completed the documentation of function **ResolveCodePageIdentifier** at address **0x10021596** with a **100% completeness score**.
+
+### Summary of Work Completed:
+
+1. **Function Analysis**: Analyzed the code page resolution logic that handles Windows CP_OEMCP (-2), CP_ACP (-3), and CP_THREAD_ACP (-4) constants
+
+2. **Global Variable Naming**: Renamed global data items with proper Hungarian notation:
+   - `0x1003ca88` ΓåÆ `g_dwCodePageInitialized`  
+   - `0x1003c8e4` ΓåÆ `g_dwThreadLocaleCodePage`
+
+3. **Function Naming & Prototype**: 
+   - Renamed from `FUN_10021596` ΓåÆ `ResolveCodePageIdentifier`
+   - Set proper prototype: `uint ResolveCodePageIdentifier(int nCodePageSelector)`
+
+4. **Variable Renaming**: Applied Hungarian notation to all variables:
+   - `param_1` ΓåÆ `nCodePageSelector` (already renamed in prototype)
+   - `iVar1` ΓåÆ `nCodePage` 
+   - `uVar1` ΓåÆ `dwCodePageResult`
+
+5. **Comprehensive Documentation**: Created detailed plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+
+6. **Inline Comments**: Added 10 decompiler comments and 15 assembly comments explaining each step of the algorithm
+
+The function now has complete documentation explaining how it resolves Windows code page constants to actual code page numbers through API calls (GetOEMCP, GetACP) or stored values, with proper error handling and state tracking.

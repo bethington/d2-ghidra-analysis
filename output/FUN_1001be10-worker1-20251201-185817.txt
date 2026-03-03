@@ -1,0 +1,36 @@
+﻿Perfect! I have successfully completed the documentation of function FUN_1001be10 (now FindAndCacheMainWindow) and achieved a **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** FindAndCacheMainWindow (0x1001be10)
+**Final Completeness Score:** 100.0/100
+
+### Completed Actions:
+
+1. **Type Audit:** Γ£à Verified no state-based types present
+2. **Function Analysis:** Γ£à Analyzed decompiled code, assembly, xrefs, and variables  
+3. **Structure Identification:** Γ£à No custom structures needed (uses Windows API types only)
+4. **Function Renaming:** Γ£à Renamed from FUN_1001be10 to FindAndCacheMainWindow
+5. **Prototype Setting:** Γ£à Set void __stdcall calling convention  
+6. **Variable Typing:** Γ£à Normalized all variables to lowercase builtin types
+7. **Variable Renaming:** Γ£à Applied Hungarian notation to all variables:
+   - DVar1 ΓåÆ dwProcessId (uint)
+   - pHVar2 ΓåÆ pModuleHandle (void*)
+   - hWnd ΓåÆ pCurrentWindow (void*)
+   - And additional variables found during renaming
+8. **Global Renaming:** Γ£à DAT_1003c884 ΓåÆ g_pMainWindow (void*)
+9. **Label Creation:** Γ£à Created 9 descriptive labels for jump targets
+10. **Plate Comment:** Γ£à Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections
+11. **Inline Comments:** Γ£à Added 11 decompiler comments and 17 disassembly comments
+12. **Verification:** Γ£à Achieved 100% completeness score
+
+### Function Purpose:
+This function searches for and caches the main window handle for the current process by:
+- Enumerating all top-level windows
+- Checking window ownership by process ID  
+- Verifying module handle matches
+- Ensuring window is not a child window (WS_CHILD flag check)
+- Storing result in global g_pMainWindow for future use
+- Providing fallback mechanisms for edge cases
+
+The function follows a sophisticated algorithm to find the most appropriate window, preferring windows that belong to the current process and module, with fallbacks to any process window or the active window if needed.

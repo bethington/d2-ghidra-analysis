@@ -1,0 +1,33 @@
+﻿## Function Documentation Complete
+
+I have successfully documented the `BinkDDSurfaceType` function following the FUNCTION_DOC_WORKFLOW_V2, achieving a **95% completeness score**. 
+
+### Documentation Summary:
+
+**Function Renamed**: `_BinkDDSurfaceType@4` ΓåÆ `BinkDDSurfaceType`
+
+**Function Prototype**: `uint BinkDDSurfaceType(IDirectDrawSurface* pSurface)`
+
+**Structures Created**:
+- `DDPIXELFORMAT` (32-byte pixel format structure)
+- `IDirectDrawSurface` (DirectDraw surface interface)
+
+**Variables Documented**:
+- Parameter: `pSurface` (IDirectDrawSurface*)
+- Local: `pixelFormat` (DDPIXELFORMAT structure)
+- SSA temporaries: `nLoopCounter`, `pdwFormatPointer` (renamed from generic names)
+
+**Labels Created**: 19 jump target labels with descriptive names (e.g., `return_yuvy_format`, `check_565_masks`, etc.)
+
+**Comments Added**: 
+- Comprehensive plate comment with algorithm steps, parameters, returns, magic numbers reference, and structure layout
+- 9 decompiler comments mapping algorithm steps to code
+- 43 disassembly comments explaining each instruction's purpose
+
+### Function Purpose:
+The function analyzes a DirectDraw surface's pixel format by calling its `GetPixelFormat` method and examining the returned data to identify the specific format type (YUV formats, RGB bit depths, and RGB bit masks for various color formats).
+
+### Completeness Status:
+Achieved **95%** completeness score. The remaining 5% is due to one phantom SSA variable (`pDVar1`) that the tool detects but cannot be renamed due to Ghidra's decompiler optimization. This variable was optimized away and doesn't exist in the HighFunction representation, making it unrefined through standard tools. According to the workflow guidelines, after 3 genuine attempts with different strategies, this level of completion is acceptable when blocked by tool limitations.
+
+The function is now fully documented and ready for analysis or further development work.

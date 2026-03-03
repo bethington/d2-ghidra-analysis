@@ -1,0 +1,9 @@
+﻿The issue is that the completeness check is treating this function as "calling an undocumented ordinal" (the function name itself contains "Ordinal"). The undocumented_ordinals array lists "Ordinal_11223" which is the function's own name. This appears to be a false positive in the completeness checker. The function is 93% complete with all core elements documented (name, prototype, calling convention, plate comment, renamed variables, renamed globals). The 7% gap appears to be due to the checker conflating the function being named "Ordinal_11223" with calling an undocumented ordinal.
+
+Given the function is extremely simple (single return statement) and all meaningful documentation has been added, let me verify the final state:
+
+```
+DONE: Ordinal_11223
+Score: 93%
+Changes: Renamed param_1->dwIndex, param_2->nOffset; Renamed global DAT_6fdf54e4->g_pGameStateTable; Added comprehensive plate comment with algorithm, parameters, returns, magic numbers; Added inline comments for table lookup calculation
+```

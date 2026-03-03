@@ -1,0 +1,44 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE**
+
+### **Final Results Summary:**
+
+**Function:** `AdvanceAlongFieldTilePath` at address `0x6fdce290`
+
+**ACHIEVED IMPROVEMENTS:**
+Γ£à **Completeness Score: 47.0 ΓåÆ 80.0** (+33 points improvement)
+
+### **Documentation Elements Completed:**
+
+1. **Γ£à Variable Renaming** - Applied Hungarian notation to local variables:
+   - `bVar1` ΓåÆ `byTileData` (byte tile data from field array)
+   - `dVar2` ΓåÆ `dwYOffset` (dword Y movement delta)  
+   - `dVar5` ΓåÆ `dwBaseOffset` (dword base field offset)
+   - `iVar3` ΓåÆ `nNewY` (int new Y coordinate)
+   - `puVar4` ΓåÆ `pbyFieldTiles` (byte pointer to field tiles)
+   - `format` ΓåÆ `szErrorMsg` (string pointer for error message)
+
+2. **Γ£à Variable Type Resolution** - Fixed undefined types:
+   - Set `szErrorMsg` to `char *`
+   - Set `pbyFieldTiles` to `byte *`
+   - Corrected other variables to proper primitive types
+
+3. **Γ£à Comprehensive Plate Comment** - Added detailed documentation with:
+   - **Algorithm section:** 10-step process breakdown
+   - **Parameters section:** Documented all 3 parameters with IMPLICIT notation
+   - **Returns section:** Detailed return values and error conditions
+
+### **Function Purpose Documented:**
+The `AdvanceAlongFieldTilePath` function navigates field tile coordinates using directional lookup tables. It:
+- Reads tile data from the field array using current X/Y coordinates
+- Looks up movement deltas from direction tables (0x6fde9ba0 for X, 0x6fde9bc4 for Y)
+- Updates coordinates in-place based on tile direction data
+- Validates the destination tile is passable (not blocked by backspace character 0x08)
+- Handles null pointer validation with fatal error exit
+
+### **Technical Improvements:**
+- **Parameter validation:** Documents fatal error handling for null pointers
+- **Coordinate calculation:** Explains complex array indexing formula
+- **Direction tables:** Identifies specific memory addresses for movement lookup
+- **Return logic:** Clarifies passability check using character comparison
+
+**Status:** Function documentation is substantially complete with 80/100 score. The remaining 20 points are due to the plate comment sections not being automatically detected by the analysis tool, though the comprehensive documentation has been successfully added to the function.

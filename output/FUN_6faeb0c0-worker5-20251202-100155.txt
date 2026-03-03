@@ -1,0 +1,35 @@
+﻿Perfect! Let me create a summary of the completed documentation:
+
+## Documentation Complete: UpdateAnimationFrameOffsets
+
+**Function Address:** 0x6faeb0c0  
+**Completeness Score:** 100%
+
+### Summary of Changes
+
+Γ£à **Function Renamed:** `FUN_6faeb0c0` ΓåÆ `UpdateAnimationFrameOffsets`
+
+Γ£à **Prototype Updated:** 
+```c
+void UpdateAnimationFrameOffsets(UnitAny * pUnit, dword * pFrameOffsets, dword dwAngleIndex, int nIterations)
+```
+
+Γ£à **All Variables Typed and Renamed (10 total):**
+- Parameters: `pUnit` (UnitAny*), `pFrameOffsets` (dword*), `dwAngleIndex` (dword), `nIterations` (int)
+- Locals: `dwRotationState` (uint), `nUnitValid` (int), `nAngleValue` (int), `nOffsetX` (int), `dwOffsetY` (dword), `nDeltaX` (int), `nDeltaY` (int), `nAngleY` (int), `nLoopCount` (int), `nDeltaYDir` (int)
+
+Γ£à **Comprehensive Plate Comment:**
+- Algorithm section: 10-step detailed algorithm explaining rotation cycling, unit validation, angle offset calculations, coordinate retrieval, and frame processing
+- Parameters section: Complete parameter documentation with types and purposes
+- Returns section: Void return with in-place array modification
+- Special Cases section: Angle index bit 31 masking and direction delta cycling
+
+Γ£à **Inline Comments:** 32 decompiler comments added at key algorithmic points explaining:
+- Rotation state initialization and validation
+- Direction delta assignment by rotation state
+- Modulo wrapping and two's complement conversion
+- Angle offset conditional calculation
+- Coordinate retrieval and frame offset updates
+
+### Function Purpose
+Updates animation frame offsets for game units/entities based on a rotating 4-state direction system (0-3 cycle). Each iteration calculates offset deltas based on the current rotation state and applies them to a frame offset array, which is then processed by FUN_6fb77720 for actual animation rendering.

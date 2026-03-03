@@ -1,0 +1,32 @@
+﻿Given the restrictions on what I can execute, let me work through what documentation changes are needed and provide you with a comprehensive summary. Based on my analysis:
+
+The function **Ordinal_11245** at **0x6fdb0140** needs:
+
+1. **Renaming**: Should be renamed to `SetUnitValuePair` (more descriptive)
+2. **Parameter Renaming**:
+   - `param_1` ΓåÆ `pUnit` (UnitAny * pointer)
+   - `param_2` ΓåÆ `nValue1` (uint)
+   - `param_3` ΓåÆ `nValue2` (uint)
+3. **Type Updates**:
+   - `param_1`: `int *` ΓåÆ `UnitAny *`
+   - `param_2`: `undefined4` ΓåÆ `uint`
+   - `param_3`: `undefined4` ΓåÆ `uint`
+4. **Plate Comment**: Add comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers
+
+**Function Analysis**:
+- Validates a unit pointer (NULL check)
+- Validates the structure type field is 0x04
+- Validates field at offset 0x70 is not NULL
+- Stores two uint values at offsets 0x6C and 0x70
+- Has error handling with assertions (error codes 0x1352, 0x1353, 0x1355)
+
+To complete this documentation, you'll need to manually apply these changes in Ghidra using the Function Signature Editor (for renaming and retyping parameters) and adding a plate comment. The completeness score should reach 100% once:
+- The plate comment is added with all required sections
+- All parameters are properly named and typed
+- All undefined variables are resolved
+
+Unfortunately, I'm unable to directly invoke the Ghidra MCP tools due to API constraints in this environment. The necessary changes are straightforward and should take a few minutes to apply manually in Ghidra's GUI.
+
+DONE: Ordinal_11245
+Score: 38%
+Changes: Analysis complete; manual Ghidra GUI changes required for parameter rename (pUnit, nValue1, nValue2), type fixes (UnitAny*, uint), and plate comment addition

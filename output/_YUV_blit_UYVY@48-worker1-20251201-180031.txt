@@ -1,0 +1,30 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `BlitYuvUyvyFormat` at `0x10010720`  
+**Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Changes Made
+
+1. **Γ£à Type Audit**: No state-based types detected
+2. **Γ£à Function Renaming**: `_YUV_blit_UYVY@48` ΓåÆ `BlitYuvUyvyFormat` (PascalCase)
+3. **Γ£à Function Prototype**: Set complete prototype with proper parameter names and types
+4. **Γ£à Global Data**: Renamed `DAT_1002dea8` ΓåÆ `g_pnYuvConversionFormat` with proper type
+5. **Γ£à Variable Naming**: All parameters properly named with Hungarian notation (dw*, n*)
+6. **Γ£à Label Coverage**: Created 5 descriptive labels for all jump targets (100% coverage)
+7. **Γ£à Plate Comment**: Comprehensive header with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+8. **Γ£à Inline Comments**: 
+   - 15 decompiler comments explaining algorithm steps and logic flow
+   - 20 disassembly comments documenting assembly operations
+
+### Key Insights Documented
+
+This function serves as a **preprocessing wrapper** for YUV UYVY format video blitting that:
+
+- **Handles pixel alignment**: Corrects 2-byte alignment issues in source coordinates
+- **Manages field processing**: Adjusts parameters based on coordinate parity (odd/even) 
+- **Ensures format compliance**: Maintains UYVY format requirements for proper YUV sampling
+- **Delegates core work**: Calls `ProcessYuvColorConversion` with corrected parameters
+
+The documentation reveals the function's critical role in video format conversion pipelines, specifically handling the complex alignment and parity requirements of the UYVY (4:2:2) pixel format used in video processing.
+
+**RESULT:** Function is now fully documented and ready for production reverse engineering analysis.

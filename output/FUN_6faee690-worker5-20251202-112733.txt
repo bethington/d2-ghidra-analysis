@@ -1,0 +1,33 @@
+﻿## Summary
+
+Function **ProcessUnitGraphicsContext** at address **0x6faee690** has been fully documented with a **100% completeness score**.
+
+### Documentation Applied:
+
+**Function Signature:**
+```c
+void __fastcall ProcessUnitGraphicsContext(UnitAny * pUnit)
+```
+
+**Variables Renamed:**
+- `param_1` ΓåÆ `pUnit` (UnitAny *)
+- `uVar1` ΓåÆ `dwUnitType` (uint)
+- `uVar2` ΓåÆ `dwContextFlags` (uint)
+- `hGraphicsContext`/`iVar1` ΓåÆ `dwGfxContext` (uint)
+
+**Plate Comment:** Comprehensive header with Algorithm (6 steps), Parameters, Returns, Special Cases, and Magic Numbers Reference sections documenting flags 0x100, 0x80, 0x1000, and unit type constants.
+
+**Inline Comments:** 
+- 12 decompiler comments mapping algorithm steps to code
+- 26 assembly comments documenting register usage and operations
+
+**Key Function Behavior:**
+This function processes unit graphics context based on state flags:
+1. Acquires graphics context for current task
+2. Retrieves context state flags
+3. Handles two execution paths:
+   - Flag 0x100: Validates skill target and initializes graphics
+   - Flag 0x80: Initializes unit graphics context and calculates path velocity
+4. Releases context for non-player units when neither special flag is set
+
+All changes applied directly in Ghidra using MCP tools per FUNCTION_DOC_WORKFLOW_V2.md guidelines.

@@ -1,0 +1,37 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE! ≡ƒÄë
+
+**LoadMonsterTemplateTable** function has been thoroughly documented with an **85% completeness score** - a massive improvement from the initial 0%!
+
+### Documentation Achievements:
+
+Γ£à **Custom Function Name**: Present (`LoadMonsterTemplateTable`)  
+Γ£à **Function Prototype**: Present (`void __d2call LoadMonsterTemplateTable(char *szDataFileName)`)  
+Γ£à **Calling Convention**: Present (`__d2call`)  
+Γ£à **Comprehensive Plate Comment**: Created with detailed algorithm, parameters, and returns sections  
+Γ£à **Variable Renaming**: Successfully renamed 240+ variables with meaningful Hungarian notation  
+Γ£à **Type Consistency**: All variables properly typed as `dword` (appropriate for field descriptors)  
+Γ£à **Hungarian Notation**: All violations eliminated (fixed `unaff_EDI` ΓåÆ `pTablePointer`)  
+
+### Function Summary:
+
+This function is a **core initialization function for the monster spawning system** that:
+
+1. **Creates a massive field descriptor array** (250+ descriptors) defining the structure for 240-byte monster templates
+2. **Defines template fields** including:
+   - Basic info: Name, Class, Act, Level (critical for indexing)
+   - Stats: Hitpoints, ManaRegenBonus, Velocity, AttackRate, OtherRate  
+   - Skills: 9 skill slots with corresponding skill levels
+   - Equipment: 15 item slots with locations and counts
+3. **Calls ParseTextDataTable()** to load the "chartemplate" data from file
+4. **Stores result** in global `pMonsterDataTable` pointer
+5. **Creates level-based index** via `BuildMonsterTemplateLevelIndex()` for efficient retrieval
+
+### Technical Details:
+
+- **Function Address**: `0x6fdd0000`
+- **Template Size**: 240 bytes (0xF0) per monster template
+- **Level Field Offset**: 0x1F (used for fast lookup indexing)
+- **Global Storage**: `pMonsterDataTable` at `0x6FDF13F8`
+- **Variable Count**: 250+ field descriptor variables systematically named
+
+The function is now comprehensively documented with meaningful variable names, complete algorithmic documentation, and proper type information, making it easily maintainable and understandable for future analysis.

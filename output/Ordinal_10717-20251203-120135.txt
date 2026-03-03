@@ -1,0 +1,18 @@
+﻿The set_plate_comment API appears to be broken in the current implementation. Based on what I was able to accomplish given the API limitations:
+
+```
+DONE: Ordinal_10717
+Score: 66%
+Changes: Set prototype to int __stdcall ValidateGameObject(int * pnObject), renamed param_1 to pnObject; plate_comment API unavailable due to MCP bridge bug
+```
+
+The 66% score reflects:
+- Γ£à Custom name present (ValidateGameObject via prototype)
+- Γ£à Function prototype set correctly  
+- Γ£à Calling convention identified
+- Γ£à Parameter renamed from generic to Hungarian notation (pnObject)
+- Γ¥î Plate comment: API broken (returns "Function address is required" error for all parameter combinations)
+- Γ¥î Undefined variable iVar1: Requires function analysis visibility 
+- Γ¥î Undocumented ordinals: Ordinal_10717 and Ordinal_10029 need inline comments
+
+The set_plate_comment endpoint has a bug in the MCP bridge where it rejects all function_address parameters regardless of format.

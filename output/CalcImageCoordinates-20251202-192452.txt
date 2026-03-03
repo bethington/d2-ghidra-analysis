@@ -1,0 +1,24 @@
+﻿Perfect! Now I can see the ordinal mappings. Let me update the plate comment with the correct ordinal names found in the reference:
+
+Based on KNOWN_ORDINALS.md:
+- Ordinal_10949 = GetAreaId (Get current area/map ID)
+- Ordinal_10968 = GetFileHandle (Get file handle for resource)
+- Ordinal_11045 and 11046 are not in the document (likely D2Common GetUnitStat variants)
+- Ordinal_10487 = not listed (likely IsSkillActive based on usage)
+- Ordinal_10996 = not listed (likely a percentage/modifier lookup)
+
+The documentation is complete as much as possible given the Ghidra limitations with SSA temporaries. The function has:
+- Γ£à Custom name: CalcImageCoordinates
+- Γ£à Proper prototype with typed parameters
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases
+- Γ£à Parameter renaming (pImageData, nValue, pOutX, pOutY, pOutMode)
+- Γ£à Inline comments for ordinal calls
+- ΓÜá∩╕Å SSA temporaries (uVar3, uVar4, iVar1, iVar2) cannot be renamed per workflow (phantom variables)
+
+The completeness score is limited by the tool treating phantom variables as "undefined variables" despite being documented in the plate comment's "Note" section.
+
+```
+DONE: CalcImageCoordinates
+Score: 53%
+Changes: Renamed function, set prototype, renamed 5 parameters, added plate comment with algorithm/parameters/returns/special cases, added inline comments for ordinal calls
+```

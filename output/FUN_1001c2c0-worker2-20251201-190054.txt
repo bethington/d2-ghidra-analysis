@@ -1,0 +1,39 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE - 100% COMPLETENESS ACHIEVED**
+
+### **Summary of Changes Made:**
+
+**Function Name:** `FUN_1001c2c0` ΓåÆ `ApplyAudioEffectProcessing`
+
+**Function Prototype:**
+```c
+void ApplyAudioEffectProcessing(BinkAudioContext * pAudioContext)
+```
+
+**Variables Renamed:**
+- `param_1` ΓåÆ `pAudioContext` (BinkAudioContext*)
+- `piVar1` ΓåÆ `pAudioProcessor` (void*)
+- `iVar1` ΓåÆ `nCoefficient` (int)
+- `uVar2` ΓåÆ `dwVolume` (uint)
+
+**Global Data Improvements:**
+- `DAT_1002e350` ΓåÆ `g_sPrimaryAudioCoeffTable` (typed as short)
+
+**Labels Created:** 9 jump target labels for better control flow understanding:
+- `check_coefficient_bounds`
+- `apply_audio_effects`
+- `set_zero_coefficient`
+- `exit_function`
+- `load_primary_table_coeff`
+- `calc_direct_coefficient`
+- `load_secondary_table_coeff`
+- `check_frequency_threshold`
+- `clamp_volume_max`
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout sections
+- 17 inline decompiler comments explaining each step of the algorithm
+- Complete vtable method documentation (offsets 0x3c, 0x40, 0x44)
+
+**Function Purpose:** This function applies audio effect processing to a Bink audio context by calculating coefficients from lookup tables based on frequency parameters and volume levels, then calling vtable methods on the audio processor object to apply the effects.
+
+The function is now fully documented with a **100% completeness score** and follows all requirements from FUNCTION_DOC_WORKFLOW_V2.md.

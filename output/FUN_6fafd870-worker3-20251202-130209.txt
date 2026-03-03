@@ -1,0 +1,24 @@
+﻿Perfect! There are no orphaned functions - the next function starts at 0x6fafd8b0, which is right after the RET at 0x6fafd8a8 (with 8 bytes of padding/alignment).
+
+## Summary
+
+**Function Documentation Complete: InvokeMouse3DownCallback at 0x6fafd870**
+
+**Completeness Score: 100/100** Γ£ô
+
+**Changes Applied:**
+
+1. **Function Renamed**: FUN_6fafd870 ΓåÆ InvokeMouse3DownCallback
+2. **Prototype Set**: `void __stdcall InvokeMouse3DownCallback(void)`
+3. **Variables Renamed**:
+   - BVar1 ΓåÆ fIsInvalidPtr (bool type with 'f' prefix)
+4. **Globals Renamed**:
+   - DAT_6fbf5f14 ΓåÆ g_pfnMouse3DownHandler (void * function pointer)
+   - s_sgpfnMouse3DownFn_6fbb2ddc ΓåÆ g_szMouse3DownFnName
+   - s_C__Projects_Diablo2_Source_D2Cli_6fbb2df0 ΓåÆ g_szCmdTblSourceFile
+5. **Plate Comment**: Comprehensive header with Algorithm (6 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, Error Handling
+6. **Inline Comments**: 6 decompiler comments and 15 disassembly comments documenting each step
+
+**Function Purpose**: Validates and invokes the mouse button 3 down event callback. Performs NULL check, validates pointer with IsBadCodePtr, triggers fatal assertion if invalid, or invokes callback via indirect call.
+
+**No Orphaned Functions Detected**: Next function (InvokeMouse3LiftCallback) starts immediately at 0x6fafd8b0.

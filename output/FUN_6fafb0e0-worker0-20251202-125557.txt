@@ -1,0 +1,30 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+Function **InitializeStringLengthTable** at address **0x6fafb0e0** has been fully documented.
+
+**Completeness Score: 100/100**
+
+### Summary of Changes:
+
+1. **Function renamed**: FUN_6fafb0e0 ΓåÆ InitializeStringLengthTable
+2. **Structure created**: StringLengthEntry (18 bytes) with 5 fields
+3. **Prototype set**: void InitializeStringLengthTable(void) with __stdcall convention
+4. **Variables renamed** with Hungarian notation:
+   - sVar1 ΓåÆ dwStringLength (uint)
+   - psVar2/puVar1 ΓåÆ pdwEntry (uint *)
+   - unaff_EDI ΓåÆ wszCurrentString (wchar_t *)
+
+5. **Comprehensive plate comment** added with:
+   - Algorithm section with 4 numbered steps
+   - Parameters section documenting IMPLICIT EDI register parameter
+   - Returns section
+   - Special Cases section
+   - Structure Layout table
+   - Magic Numbers Reference
+
+6. **Inline comments** added:
+   - 7 decompiler comments mapping to algorithm steps
+   - 12 disassembly comments explaining each instruction
+
+### Function Purpose:
+Iterates through a 15-element array of StringLengthEntry structures, calling a dispatch function (Ordinal_10004) to set up each Unicode string pointer, then measuring and storing the string length for each entry. The function is part of an initialization sequence called early in program startup.

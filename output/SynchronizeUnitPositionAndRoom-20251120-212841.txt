@@ -1,0 +1,30 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function: `SynchronizeUnitPositionAndRoom` at 0x6fd5dab0**
+
+### **Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+I have successfully completed the full documentation of this function by addressing all the missing elements:
+
+#### **Completed Tasks:**
+
+1. **Γ£à Variable Renaming** - Resolved undefined variables with proper Hungarian notation:
+   - `uVar1` ΓåÆ `dwFlags` (uint for flag manipulation)
+   - `iVar2` ΓåÆ `nSourceUnitDataOrErrorCode` (int for unit data pointer or error code)
+
+2. **Γ£à Comprehensive Plate Comment** - Created a detailed 20+ line plate comment including:
+   - **Algorithm section**: 10 numbered steps explaining the validation, coordinate comparison, flag manipulation, and error handling
+   - **Parameters section**: Documented all parameters including EXPLICIT and IMPLICIT stack parameters
+   - **Returns section**: Explained return behavior and exit conditions
+
+#### **Function Purpose:**
+This function synchronizes position and room data between source and target units in what appears to be a Diablo II game engine. It compares coordinates, updates position-changed and room-changed flags, and calls `UpdatePositionAndValidateRoom` to apply the target unit's location data.
+
+#### **Key Implementation Details:**
+- Validates both source and target unit pointers (exits with error codes 0x54e/0x54f if NULL)
+- Compares X,Y coordinates at offsets +0x2 and +0x6
+- Manages flag bits: position-changed (bit 0x8) and room-changed (bit 0x1) at offset +0x34
+- Handles room pointer comparison at offset +0x1C
+- Uses stack parameters for implicit source/target unit passing
+
+The function is now fully documented with 100% completeness score and follows all required Hungarian notation and plate comment structure guidelines.

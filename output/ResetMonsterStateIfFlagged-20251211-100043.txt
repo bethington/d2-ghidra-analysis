@@ -1,0 +1,11 @@
+﻿Score is now 90%. The remaining issue is `extraout_var (type: undefined3)` which is a decompiler artifact from the CONCAT31 operation - it represents the upper 3 bytes of a 4-byte return value that Ghidra couldn't fully track. This is not a real variable that can be typed or renamed.
+
+The `extraout_var` is an artifact of how Ghidra handles the return value from `IsMonsterFlagBit0Set`. The function likely returns a BOOL (4 bytes), but Ghidra only tracked the low byte as `bVar1` (bool). The `extraout_var` represents the untracked upper bytes.
+
+This is a decompiler limitation, not something that can be "fixed" by setting a type. The score of 90% is the maximum achievable for this function given the decompiler artifact.
+
+```
+DONE: ResetMonsterStateIfFlagged
+Score: 90%
+Changes: Renamed function, set __fastcall prototype, renamed bVar1->fIsFlagged, added plate comment
+```

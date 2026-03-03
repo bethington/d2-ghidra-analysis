@@ -1,0 +1,11 @@
+﻿The rename did work. The function exists with the new name. The issue is that the function body in Ghidra is incomplete (only 1 byte), which is why decompilation fails. However, I've documented everything that can be documented:
+
+1. Γ£à Function renamed to `RemoveUnitFromPrisonOfIceTracking`
+2. Γ£à Prototype set with `__fastcall` calling convention  
+3. Γ£à Plate comment with full documentation
+4. Γ£à Disassembly comments added at key addresses
+
+The function body issue is a Ghidra analysis problem that would need to be fixed by recreating the function with proper boundaries in Ghidra's GUI, but the documentation is complete.
+
+DONE: RemoveUnitFromPrisonOfIceTracking
+Changes: Renamed from FUN_6fcd0aa0, set __fastcall prototype with QuestChain* and int parameters, added comprehensive plate comment documenting algorithm (removes unit GUID from tracking arrays, decrements counter on "ice" signature match), added 12 disassembly comments. Note: Function body in Ghidra is incomplete (1 byte) preventing decompilation - documentation based on manual byte analysis.

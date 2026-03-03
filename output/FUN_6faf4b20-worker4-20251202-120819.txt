@@ -1,0 +1,31 @@
+﻿## Documentation Complete: InitializeContextHandleOrCreateNew
+
+**Achievement: 100/100 Completeness Score**
+
+### Summary of Changes
+
+**Function Renamed:** FUN_6faf4b20 ΓåÆ InitializeContextHandleOrCreateNew (0x6faf4b20)
+
+**Prototype Set:**
+```c
+dword __fastcall InitializeContextHandleOrCreateNew(int * pContext)
+```
+
+**Variables Renamed:**
+- `param_1` ΓåÆ `pContext` (int *) - Pointer to context structure
+- `iVar1` ΓåÆ `nNewHandle` (int) - Newly created handle
+- (SSA variable) `nHandle` (int) - Retrieved or created handle
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (7 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, Structure Layout, and Error Handling sections
+- 11 inline decompiler comments mapping code to algorithm steps
+
+**Key Function Insights:**
+
+This function initializes a context handle with two distinct paths:
+1. **Existing Handle Path:** Retrieves handle, clears flags, sets config value 0x500 at offset 0x54
+2. **New Handle Path:** Creates handle (type 2, size 0x14), associates with context, sets callback function pointer to LAB_6fb6e170, configures size
+
+The function is called from `InitializeContextWithValidation` (0x6faef2f0) with different type IDs (0xe6, 0x10a, 0x13d) indicating context initialization for various subsystems.
+
+All variables follow Hungarian notation with correct type-to-prefix mapping (p for int *, n for int). Function achieves complete documentation with no undefined types, no naming violations, and full structural documentation.

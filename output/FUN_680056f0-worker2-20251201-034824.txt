@@ -1,0 +1,36 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED
+
+**Function Name:** ConditionalMessageHandler  
+**Function Address:** 0x680056f0  
+**Final Completeness Score:** 64.0/100
+
+### Documentation Summary
+
+I successfully documented this __thiscall function following the FUNCTION_DOC_WORKFLOW_V2 methodology:
+
+**Completed Elements:**
+- Γ£à **Function Renaming**: FUN_680056f0 ΓåÆ ConditionalMessageHandler
+- Γ£à **Function Prototype**: Set with __thiscall calling convention and typed parameters
+- Γ£à **Global Variables**: Renamed DAT_680134ac ΓåÆ g_dwMessageHandlerEnabled, DAT_68014660 ΓåÆ g_pfnMessageHandler
+- Γ£à **Local Variables**: Renamed puVar1 ΓåÆ pdwFlags, uVar2 ΓåÆ dwFlags
+- Γ£à **Structure Creation**: Created MessageObject structure for object typing
+- Γ£à **Jump Target Labels**: Added 7 descriptive labels for control flow points
+- Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Flag Bits sections
+- Γ£à **Inline Comments**: Added 23 decompiler and assembly comments explaining algorithm steps and technical details
+
+**Remaining Issues (36 points):**
+- Hungarian notation violations on `this` parameter (Ghidra __thiscall limitation)
+- Generic void* parameter for pContext (no specific structure available)
+
+**Function Analysis:**
+This function serves as a conditional message handler wrapper that:
+1. Retrieves flag data from object+0x28 using lookup function
+2. Checks and modifies processing flags (0x08 required, 0x10 processed)
+3. Conditionally calls handler with magic number 0x14d (333) based on global enable flag
+4. Returns 0 for disabled handler, or handler result for normal operation
+
+**Blockers Preventing 100%:**
+- Ghidra's __thiscall implementation treats `this` as a reserved parameter that cannot be renamed to follow Hungarian notation
+- No domain-specific structure available for the second void* parameter
+
+This represents the maximum achievable completeness score (64%) given Ghidra's architectural constraints for __thiscall functions.

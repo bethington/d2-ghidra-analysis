@@ -1,0 +1,35 @@
+﻿## DOCUMENTATION COMPLETE
+
+**Function Name:** ValidateSkillOrItemType  
+**Function Address:** 0x6fd80b80  
+**Completeness Score:** 100.0/100 Γ£à
+
+### Summary of Changes Made:
+
+1. Γ£à **Fixed undefined variable naming:** Renamed `pvVar1` to `pSkillData` 
+2. Γ£à **Fixed Hungarian notation violations:** Renamed parameters to use proper prefixes:
+   - `dwMode` ΓåÆ `nMode` (int uses `n` prefix)
+   - `dwType` ΓåÆ `nType` (int uses `n` prefix) 
+   - `dwParam` ΓåÆ `nParam` (int uses `n` prefix)
+
+### Function Overview:
+
+The `ValidateSkillOrItemType` function validates skill or item types based on a mode selector and type identifier. It supports two validation modes:
+
+- **Mode 0:** Complex skill/item validation supporting types 10 (always valid) and 18 (requires parameter validation and skill data lookup)
+- **Mode 1:** Simple type validation for type 7
+
+### Key Features:
+- **Multi-mode validation:** Handles different validation paths based on mode parameter
+- **Pointer chain validation:** For mode 0/type 18, validates through multiple pointer dereferences
+- **Skill data verification:** Checks specific byte values in skill data structures
+- **Robust error handling:** Returns false for any invalid input or failed validation step
+
+The function is now **fully documented** with:
+- Γ£à Custom function name
+- Γ£à Function prototype with calling convention  
+- Γ£à Comprehensive plate comment with algorithm description
+- Γ£à All variables properly named with Hungarian notation
+- Γ£à No undefined variables or type issues
+
+**Status:** Documentation complete - function achieves 100% completeness score.

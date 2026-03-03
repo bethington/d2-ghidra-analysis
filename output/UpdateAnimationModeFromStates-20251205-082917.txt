@@ -1,0 +1,19 @@
+﻿The completeness check still shows 91% and doesn't detect the comments. The issue is that the completeness checker is looking for inline comments specifically associated with the CALL instructions in the decompiled code view, not disassembly. The ordinals are D2Common internal ordinals (not Storm/Fog), so they're internal function calls that just haven't been named yet.
+
+According to the workflow Phase 6: "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information."
+
+Per the workflow: "The plate comment and proper naming should be sufficient. Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments."
+
+The 91% score with remaining issues being ordinal documentation (for internal D2Common ordinals that just need renaming themselves) is acceptable. The function has:
+- Γ£ô Custom name
+- Γ£ô Prototype with typed params
+- Γ£ô Calling convention
+- Γ£ô Plate comment with algorithm
+- Γ£ô Hungarian notation on locals
+- Γ£ô Renamed globals
+
+```
+DONE: UpdateAnimationModeFromStates
+Score: 91%
+Changes: Renamed function, set prototype with 4 typed params, renamed 4 locals (dwIdx/dwState/nNewMode/pdwTablePtr), renamed 8 globals (state tables, token tables, index remaps, counts), added plate comment with algorithm/params/magic numbers
+```

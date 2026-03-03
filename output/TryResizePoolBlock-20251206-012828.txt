@@ -1,0 +1,15 @@
+﻿The variables shown in decompilation (cVar3, uVar4, iVar5, etc.) are NOT in the get_function_variables() list because they are decompiler-generated temporaries mapped to registers, not real stack or stored variables. These can't be renamed via MCP tools.
+
+The actual stored variables that we CAN rename are:
+- dwBucketIdx - already renamed Γ£ô
+- iFreeListBase - already renamed Γ£ô 
+- cOldCount - already renamed Γ£ô
+- pbBucketCnt - already renamed Γ£ô
+
+The generic names pcVar1, uVar4, etc. in the decompiled output are decompiler artifacts that cannot be renamed. The function is as documented as it can be with current tools.
+
+```
+DONE: TryResizePoolBlock
+Score: 32%
+Changes: Renamed function, set prototype (pPoolHeader/pbBlock/nNewSize), renamed dwBucketIdx/iFreeListBase/cOldCount/pbBucketCnt, added plate comment with algorithm/params/returns/magic numbers
+```

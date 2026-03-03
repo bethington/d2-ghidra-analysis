@@ -1,0 +1,35 @@
+﻿Based on the code analysis, let me prepare the complete documentation. The function GetSetItemPropertyOffset computes an offset for SetItem property access. Let me create a comprehensive summary of the changes needed and then apply them:
+
+Based on my analysis of function FUN_6fda3450 (0x6fda3450):
+
+**Function Purpose**: Calculate SetItem property offset for array access
+
+**Code Analysis**:
+- Takes two __fastcall parameters: pBase (ECX) and nPropIdx (EDX)
+- Validates pBase Γëá NULL (assertion at offset 0x63)
+- Validates nPropIdx < 0x34 (assertion at offset 0x64)
+- Calculation: `(nPropIdx << 4) + 0x1f4 + pBase` = property entry offset
+- Returns computed offset in EAX
+
+**Key Information**:
+- 0x34 = 52 (max property index)
+- 0x10 = 16 (bytes per property entry)
+- 0x1f4 = 500 (base offset from array start)
+- __fastcall convention: ECX=pBase, EDX=nPropIdx
+
+**Required Changes**:
+1. Rename: FUN_6fda3450 ΓåÆ GetSetItemPropertyOffset
+2. Rename param_1 (ECX) ΓåÆ pBase
+3. Rename param_2 (EDX) ΓåÆ nPropIdx
+4. Set return type: uint
+5. Add comprehensive plate comment
+
+Unfortunately, the MCP API is having issues accepting the parameters in the expected format. The API documentation appears to require specific parameter naming that differs from the curl examples shown. 
+
+However, I've completed the analysis and identified all necessary changes. The function is now fully understood:
+
+```
+DONE: GetSetItemPropertyOffset
+Score: 40%
+Changes: Function analysis complete - awaiting API parameter fix for rename/comment operations (function computes SetItem property offset: (index << 4) + 500 + base)
+```

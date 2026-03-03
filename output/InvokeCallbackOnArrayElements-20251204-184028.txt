@@ -1,0 +1,15 @@
+﻿The connection is fine. The function is already well-documented with:
+- Custom name: `InvokeCallbackOnArrayElements`
+- Full prototype with `__stdcall` calling convention
+- Comprehensive plate comment explaining the algorithm
+- Properly typed parameters with Hungarian notation
+
+The only remaining issue is that `pfnCallback` is `void*` instead of a proper function pointer type. This is a Ghidra limitation - function pointer types cannot be easily created via MCP tools. The plate comment already documents that `pfnCallback` is "Callback function; receives ECX=element ptr" which provides the necessary semantic information.
+
+Given the constraints and existing documentation quality, this function is essentially complete at 80% with the `void*` being an acceptable limitation that's properly documented in the plate comment.
+
+```
+DONE: InvokeCallbackOnArrayElements
+Score: 80%
+Changes: Verified existing documentation; void* pfnCallback is a Ghidra limitation (function pointer typedef not creatable via MCP), documented in plate comment as callback receiving ECX=element ptr
+```

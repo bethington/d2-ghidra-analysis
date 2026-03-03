@@ -1,0 +1,11 @@
+﻿The remaining issues are `unaff_retaddr` and `puVar1` which are special decompiler variables representing registers/stack locations in this stack probe function. These cannot be renamed or typed as they are:
+- `unaff_retaddr` - unaffected return address (special decompiler representation)
+- `puVar1` - decompiler-generated for stack pointer tracking
+
+These are inherent to how Ghidra decompiles this low-level stack manipulation code and cannot be changed via MCP tools.
+
+```
+DONE: AllocateStackWithProbe
+Score: 80%
+Changes: Renamed FUN_6fc49cf0ΓåÆAllocateStackWithProbe, set void prototype, added plate comment documenting stack probe algorithm. Remaining 20% loss is from unfixable decompiler variables (unaff_retaddr, puVar1) inherent to stack manipulation code.
+```

@@ -1,0 +1,7 @@
+﻿Since this is an exported ordinal function with no callers in this binary (only external callers via export table), and the function is truly generic (stores at offset 0xC of any structure), using void* is appropriate. The remaining 20% penalty is for the inline comment density and void* type, both of which are reasonable for this trivial setter.
+
+```
+DONE: SetFieldAtOffset0xC
+Score: 80%
+Changes: Renamed function, set __stdcall prototype with (void* pStruct, int nValue), added plate comment with algorithm/params/returns
+```

@@ -1,0 +1,9 @@
+﻿The remaining issue is `unaff_EDI` - this is a decompiler artifact where Ghidra detects that EDI is used but cannot definitively track which input/local it came from. Looking at the assembly, EDI = ECX (param_1/nDataType), but the decompiler infers it as a separate unaffected register variable. This is a Ghidra limitation that cannot be resolved through variable renaming since it's not a real distinct variable - it's the decompiler's representation of register state flow.
+
+Since the function is substantially documented (92% score) and the remaining issue is a decompiler artifact beyond the scope of documentation (the register is correctly preserved and used as part of function logic), the documentation is complete for practical purposes.
+
+```
+DONE: LoadAsyncFileData
+Score: 92%
+Changes: Renamed function, set types (uint, char*), renamed params/locals (Hungarian), set prototype and plate comment
+```

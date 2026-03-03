@@ -1,0 +1,12 @@
+﻿The remaining deduction is for the `void *` parameter. Since this function is:
+1. An exported ordinal with no internal callers
+2. A generic field setter that works on any structure with a DWORD at offset +4
+3. The structure type is inherently unknown without cross-module analysis
+
+The `void *` is technically appropriate here as this is a polymorphic setter. The 80% score reflects this limitation.
+
+```
+DONE: SetStructField04
+Score: 80%
+Changes: Renamed Ordinal_10197ΓåÆSetStructField04, updated plate comment with algorithm/parameters/structure layout, added 4 disassembly EOL comments, 1 decompiler comment
+```

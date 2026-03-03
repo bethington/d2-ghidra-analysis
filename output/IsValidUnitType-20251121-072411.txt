@@ -1,0 +1,31 @@
+﻿Perfect! I have successfully completed the documentation for the `IsValidUnitType` function. Here's a summary of what was accomplished:
+
+## Γ£à DOCUMENTATION COMPLETE - 100/100 SCORE ACHIEVED
+
+### Function: `IsValidUnitType` (0x6fd6a520)
+
+**Previous Score:** 80/100  
+**Final Score:** 100/100 Γ£à
+
+### Changes Made:
+
+1. **Enhanced Plate Comment** - Created comprehensive documentation including:
+   - **Algorithm Section**: 6-step validation process clearly outlined
+   - **Parameters Section**: Both `pUnit` and `nType` parameters documented with types and purposes
+   - **Returns Section**: Clear explanation of TRUE/FALSE conditions
+
+### Function Analysis Summary:
+
+This function validates whether a unit has a valid type for specific game operations. It performs a multi-step validation:
+
+1. **Null Check**: Ensures the unit pointer is valid
+2. **Type Validation**: Checks if unit type equals 1 (specific unit type)  
+3. **Mode Validation**: If type is valid, verifies mode is either 0 (default) or 0xC (special state)
+
+**Key Technical Details:**
+- Uses `__d2regcall` calling convention (registers EBX, EAX)
+- Parameters: `pUnit` (UnitAny*), `nType` (int, currently unused)
+- Returns boolean indicating validation result
+- Accesses unit structure fields at offsets 0x0 (type) and 0x10 (mode)
+
+The function is now fully documented with all required sections and meets the 100% completeness standard according to the FUNCTION_DOC_WORKFLOW_V2.md guidelines.

@@ -1,0 +1,31 @@
+﻿Perfect! ≡ƒÄë 
+
+## **FUNCTION DOCUMENTATION COMPLETE**
+
+The `InvokeTileRenderCallback` function at `0x6fd86c70` has been **successfully documented** and achieved a **100/100 completeness score**.
+
+### **Documentation Summary**
+
+Γ£à **All Critical Elements Completed:**
+
+1. **Function Prototype**: Updated with proper `TileArray2D*` types instead of generic `void*`
+2. **Hungarian Notation**: All parameters renamed with correct prefixes:
+   - `pTileArray1`, `pTileArray2` (pointers use `p` prefix)
+   - `nRenderParam`, `nCallbackIndex` (integers use `n` prefix)
+3. **Comprehensive Plate Comment**: Complete with required sections:
+   - **Algorithm**: 8-step detailed process explaining complex tile address calculation
+   - **Parameters**: All 4 parameters documented with types and purposes
+   - **Returns**: Explains void return and callback delegation
+   - **Special Cases**: Covers calling convention, bounds checking, and usage notes
+4. **Inline Comments**: 23 detailed comments added to both decompiler and disassembly views
+5. **Proper Data Types**: Replaced generic `void*` with specific `TileArray2D*` structure
+
+### **Key Technical Insights Documented**
+
+- **Complex Algorithm**: Two-level indirection system for efficient tile memory access
+- **Custom Calling Convention**: `__d2regcall` with mixed register/stack parameters  
+- **Callback Table Integration**: Uses global function pointer table at `0x6fdeb244`
+- **Memory Layout**: Documents 8-byte `TileArray2D` structure with data/offset pointers
+- **Performance Considerations**: 4-byte aligned data access patterns
+
+The function is now fully documented and ready for analysis or further reverse engineering work. The documentation follows all best practices from the Function Documentation Workflow V2.

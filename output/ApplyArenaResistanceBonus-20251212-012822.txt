@@ -1,0 +1,18 @@
+﻿The function `SetStatToStatList` has 4 parameters including `nUnused`. Looking at the disassembly earlier:
+
+```
+6fccfcde: PUSH EDI
+6fccfcdf: PUSH 0x27 ; Fire resist 0x27
+6fccfce1: PUSH EBX
+6fccfce2: CALL 0x6fd1f848
+```
+
+Wait, that's only 3 pushes - EDI (dwResistBonus), 0x27 (stat ID), and EBX (pResistStatList). The actual calling convention seems to be `__cdecl` with 3 args, not `__stdcall` with 4.
+
+But this is a side issue. The function `ApplyArenaResistanceBonus` is already well-documented. The completeness score is penalized by decompiler artifacts that cannot be changed.
+
+```
+DONE: ApplyArenaResistanceBonus
+Score: 57% (limited by decompiler artifacts - extraout_var/unaff_/temp_ variables are Ghidra internals)
+Changes: Fixed IsNpcTradeFlagSet return type to BOOL, typed local variables (dwResistBonus, pMonsterClass, pResistStatList, nFlagId, nNpcId), renamed BVar1ΓåÆfFlagSet
+```

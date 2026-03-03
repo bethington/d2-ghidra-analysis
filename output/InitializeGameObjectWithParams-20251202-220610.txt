@@ -1,0 +1,14 @@
+﻿Good! I can see the comments ARE set in the decompilation. However, there's a parameter duplication issue - the prototype set it to use pThis but the decompilation shows both "this" and "pThis" as parameters. This is causing the Hungarian notation violation. The issue is that the auto-parameter "this" can't be renamed or changed.
+
+The score is capped at 64% because:
+1. "this" can't be renamed (auto-parameter restriction)
+2. "this" still shows as void* instead of the GameObject* type I set
+3. Inline comments counting may have issues
+
+Given that the "this" parameter is locked and can't be modified by the tools, and the maximum achievable score appears to be 64%, let me document what's been completed:
+
+```
+DONE: InitializeGameObjectWithParams
+Score: 64%
+Changes: Renamed function, set types for dwParam1/dwParam2/dwObjectHandle, renamed variables with Hungarian notation, set comprehensive plate comment with Algorithm/Parameters/Returns sections, added inline comments for ordinal calls
+```

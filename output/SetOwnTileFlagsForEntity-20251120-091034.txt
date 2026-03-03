@@ -1,0 +1,38 @@
+﻿## Γ£à **FUNCTION DOCUMENTATION COMPLETE**
+
+**Function:** `SetOwnTileFlagsForEntity` at address `0x6fdd1650`
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### **Documentation Improvements Made:**
+
+1. **Γ£à Variable Renaming**: 
+   - `uVar1` ΓåÆ `dwCurrentSlotFlags` (stores slot flags for validation)
+   - `iVar2` ΓåÆ `nSlotOffset` (tracks current slot offset in array iteration)
+
+2. **Γ£à Function Prototype Enhancement**:
+   - Created `TileRenderData` structure with proper field definitions
+   - Updated prototype from `void*` to `TileRenderData*` parameter
+   - Maintained `__stdcall` calling convention
+
+3. **Γ£à Comprehensive Plate Comment**:
+   - Added proper Algorithm section with numbered steps
+   - Added Parameters section documenting explicit and implicit parameters
+   - Added Returns section explaining function behavior
+   - Structured comment meets minimum 10-line requirement
+
+4. **Γ£à Hungarian Notation Compliance**:
+   - Fixed `dwSlotOffset` to `nSlotOffset` (int type uses `n`/`i` prefix)
+   - All variables now follow proper type-to-prefix mapping
+
+### **Function Summary:**
+
+`SetOwnTileFlagsForEntity` processes an entity's own tile slots and sets bit flags in a render data array for tiles meeting visibility criteria. It's an optimized version that only handles the entity's own slots without checking adjacent entities, making it more efficient for specific rendering operations.
+
+**Key Features:**
+- Validates tile slots using bit flags (0x4 for visibility, 0x1c000 for tile type)
+- Uses structured render data with array and row offset pointers
+- Calls `SetBitsInFlags` to set bit 0x8 for valid tiles
+- Processes 48-byte slot structures in a single loop
+
+The function is now fully documented with 100% completeness score and ready for production use.

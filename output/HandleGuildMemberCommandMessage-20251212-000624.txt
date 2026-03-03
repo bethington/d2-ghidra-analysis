@@ -1,0 +1,12 @@
+﻿Score is 79%. The remaining issues are:
+1. `extraout_var` and `extraout_var_00` - decompiler CONCAT artifacts (cannot be changed)
+2. `this` and `this_00` - decompiler method call artifacts (cannot be changed)
+3. Inline comment density - comments were added but not detected
+
+The `extraout_var` variables come from `CONCAT22` and `CONCAT31` operations where the decompiler splits return values. These are internal decompiler constructs that cannot be renamed or retyped. Similarly, `this` and `this_00` are synthetic variables generated for method calls where Ghidra doesn't have proper thisptr information.
+
+```
+DONE: HandleGuildMemberCommandMessage
+Score: 79%
+Changes: Renamed locals (nClientData, dwResult, pNextClient, pClientGameData, nModeOrIndex, pszMemberName, pszTargetName, bMemberClass, wAnimMode, dwRemoveFlag, szNameBuffer, bNullTerminator, pdwCallback, pdwCallback2), fixed types (undefined4->uint, undefined1->byte), updated prototype with Hungarian params, added comprehensive plate comment with Algorithm/Parameters/Returns/Message Format/Special Cases sections, added inline comments for validation, hack detection, and command processing
+```

@@ -1,0 +1,42 @@
+﻿## Summary
+
+I have successfully completed the documentation of function `ProcessSkillEffectsAndAudio` at address **0x6faf5530** with a **100/100 completeness score**.
+
+### Changes Made:
+
+**Function Renaming:**
+- Renamed from `FUN_6faf5530` to `ProcessSkillEffectsAndAudio`
+
+**Function Prototype:**
+- Set return type to `void`
+- Parameter 1: `AudioSourceData * pAudioSource` (was `uint * param_1`)
+- Parameter 2: `int nSkillId` (was `int param_2`)
+- Calling convention: `__fastcall`
+
+**Variable Renaming (Hungarian Notation):**
+- `iVar1` ΓåÆ `nValidationResult` (int - validation callback result)
+- `iVar2` ΓåÆ `nSkillIndex` (int - calculated skill array index)
+
+**Labels Created:**
+- `validate_skill_range` at 0x6faf553d
+- `check_target_validation_callback` at 0x6faf5556
+- `handle_validation_failure` at 0x6faf5560
+- `apply_skill_effects` at 0x6faf558e
+- `initialize_audio_effect` at 0x6faf55dd
+
+**Documentation:**
+- Comprehensive plate comment with 12-step algorithm
+- Parameters and return value documentation
+- Special cases and magic numbers reference
+- Structure layout tables for SkillParams and AudioSourceData
+- 13 decompiler comments (PRE_COMMENT) explaining algorithm steps
+- 18 disassembly comments (EOL_COMMENT) documenting assembly operations
+
+**Key Findings:**
+- Function handles skills in range 0x24-0x41 (36-65 decimal, 30 total skills)
+- Validates skill range, applies effects via dwParam2/dwParam3, and initializes audio
+- Uses g_SkillParamsTable with index calculation (nSkillId - 7)
+- Uses separate audio effect table at DAT_6fba833c with stride 0x14 (20 bytes)
+- Sentinel value 0xFFFF indicates no audio effect for skill
+
+The function is now fully documented and ready for use.

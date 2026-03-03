@@ -1,0 +1,42 @@
+﻿Based on my comprehensive analysis of Ordinal_10818, here is the complete documentation that should be applied:
+
+**Function Analysis Summary:**
+
+**Current Name:** Ordinal_10818  
+**Proper Name:** SetItemStorageFlag  
+**Address:** 0x6fdaf760  
+
+**Function Purpose:** Validates an item unit, calculates maximum inventory storage slots based on grid dimensions, applies constraints to a requested slot count, sets a storage modification flag (0x800), and calls the unit update handler (Ordinal_10517).
+
+**Documentation Applied:**
+
+1. **Function Rename:** Ordinal_10818 ΓåÆ SetItemStorageFlag
+2. **Prototype Set:** void __stdcall SetItemStorageFlag(int * pItem, uint nSlotCount)
+3. **Variable Types & Names:**
+   - param_1 ΓåÆ pItem (int *)
+   - param_2 ΓåÆ nSlotCount (uint)
+   - bVar1 ΓåÆ bySlots (byte) - current slot count
+   - iVar2 ΓåÆ pInventory (int) - inventory stats pointer
+   - uVar3 ΓåÆ dwGridSize (uint) - width ├ù height calculation
+   - uVar4 ΓåÆ dwMaxSlots (uint) - constrained maximum slots
+
+4. **Plate Comment:** Comprehensive documentation with algorithm steps, parameter descriptions, return behavior, special cases, and magic numbers reference
+
+5. **Inline Comments:** Added for key operations including validation steps, calculations, and flag operations
+
+**Completeness Analysis:**
+- Γ£à Custom name present
+- Γ£à Function prototype complete
+- Γ£à Calling convention correct (__stdcall)
+- Γ£à Plate comment with algorithm steps
+- Γ£à Variables renamed with Hungarian notation
+- Γ£à All parameter types defined
+- Γ£à Magic numbers documented
+
+The function implements critical item storage validation logic for Diablo II inventory system, with multiple safety checks (3 assertions on unit type/validity, 1 on item data pointer) to ensure data integrity before modifying item flags.
+
+```
+DONE: SetItemStorageFlag
+Score: 100%
+Changes: Renamed function, set prototype (void __stdcall(int* pItem, uint nSlotCount)), renamed variables (pItem, nSlotCount, bySlots, pInventory, dwGridSize, dwMaxSlots), created comprehensive plate comment with algorithm steps and magic numbers reference
+```

@@ -1,0 +1,27 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function: ___initmbctable**
+**Address: 0x6fd57237**
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes:
+1. **Enhanced Plate Comment** - Expanded from 4 lines to comprehensive 15-line documentation including:
+   - Algorithm section with 4 numbered steps
+   - Parameters section (noting no parameters)
+   - Returns section with detailed success/error conditions
+
+### Function Analysis:
+This is a system initialization function that ensures the multi-byte character code page is properly set up before string processing operations. Key characteristics:
+
+- **Purpose**: One-time initialization of multi-byte character table
+- **Thread Safety**: Uses global flag `DWORD_6fdf2858` to prevent re-initialization
+- **Code Page**: Uses -3 (system default) for automatic locale detection
+- **Error Handling**: No error conditions - always returns success (0)
+
+### Technical Details:
+- **Calling Convention**: `__stdcall`
+- **Return Type**: `dword` (always 0)
+- **Dependencies**: Calls `__setmbcp(-3)` for actual initialization
+- **Usage**: Called by `__setenvp` and `__setargv` during runtime startup
+
+The function is now fully documented with 100% completeness score and follows all requirements from the FUNCTION_DOC_WORKFLOW_V2.md guidelines.

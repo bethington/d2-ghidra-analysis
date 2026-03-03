@@ -1,0 +1,11 @@
+﻿The remaining issues are:
+1. `void* pfnCallback` and `void* pfnErrCallback` - these are function pointers with correct `pfn` prefix (can't improve without typedef support)
+2. Inline comments showing 0 - but we added 5 comments; this may be a detection issue
+
+The function documentation is complete within the tool limitations. The void* for function pointers is correct - they're generic callbacks, and the `pfn` prefix properly indicates function pointers per Hungarian notation.
+
+```
+DONE: ProcessSingleToken
+Score: 65%
+Changes: Renamed FUN_6ffb8a60ΓåÆProcessSingleToken, set __fastcall prototype with typed params, renamed locals (pdwNode, dwResult, szDelim), renamed DAT_6ffe44b0ΓåÆg_szOptionDelimiters, added plate comment with algorithm/params/returns, added 5 inline comments
+```

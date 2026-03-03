@@ -1,0 +1,12 @@
+﻿Good, the callback at 0x6fcd0440 is already named. The function is documented. Let me provide the summary:
+
+DONE: HandlePrisonOfIceQuestEvent
+Changes: 
+- Renamed FUN_6fcd0ae0 ΓåÆ HandlePrisonOfIceQuestEvent (Act 5 Quest 3 "Prison of Ice" handler)
+- Set prototype: `void __fastcall HandlePrisonOfIceQuestEvent(int pQuest, int *pEventData)`
+- Renamed 6 local variables with Hungarian notation: nEventType, nPreviousEventType, fStateAboveTwo, pNpcTradeBits, pMonsterClassData, fTradeFlagSet
+- Set variable types: int, bool, dword*, int*, BOOL
+- Renamed FUN_6fcd0c80 ΓåÆ SetNpcRewardTradeFlags (reward callback function)
+- Added comprehensive plate comment documenting algorithm (6 steps), parameters with structure layouts, quest states (0-6), event types (0x6D, 0x70-0x72, 0x79-0x7C), and special cases
+- Added 8 decompiler comments explaining event type handling branches
+- Added 17 disassembly EOL comments for key instructions

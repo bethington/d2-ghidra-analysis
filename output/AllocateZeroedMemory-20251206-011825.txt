@@ -1,0 +1,15 @@
+﻿The decompiler still shows the old signature (with int param_1, param_2 instead of uint dwCount, dwSize). This is a decompiler cache issue - the actual function has been updated but the decompiler text cache isn't refreshing. The underlying function data is correct (as shown by get_function_variables).
+
+The remaining "undefined" variables that the completeness check flags are all decompiler-generated temporaries:
+- `puVar2`, `puVar3`: Register expressions representing calculated sizes
+- `iVar1`: Return value from FUN_6f91a6c0 
+- `puStack_c`, `puStack_10`: SEH frame setup values
+- `_Size`: Parameter alias for memset
+
+These cannot be renamed because they're not actual variables - they're decompiler artifacts for intermediate expressions. This is a limitation of the completeness checker not distinguishing between actual local variables and decompiler-generated names.
+
+```
+DONE: AllocateZeroedMemory
+Score: 67%
+Changes: Renamed function, set prototype (void * AllocateZeroedMemory(uint dwCount, uint dwSize)), typed/renamed locals (dwSehScope, pPrevExcept, pAlloc), renamed globals (g_SehUnwindInfo_AllocateZeroedMemory, g_pfnNewHandler), added plate comment and inline comments
+```

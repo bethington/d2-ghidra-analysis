@@ -1,0 +1,15 @@
+﻿The decompiled code still shows the old parameter names. Let me force refresh and check again. The issue is that the tool cannot rename "this" because it's an implicit parameter in __thiscall convention. This is a documented limitation. The score of 72% reflects:
+- Γ£à Custom name (ConditionalDestructor)
+- Γ£à Prototype with calling convention
+- Γ£à Plate comment with Algorithm, Parameters, Returns
+- Γ¥î Hungarian notation for "this" (cannot be changed - Ghidra limitation)
+- Γ¥î Ordinal comment detection (comments are set but tool doesn't recognize them)
+- Γ¥î Type quality (void* is generic, but no specific type available)
+
+This is as complete as possible given Ghidra's constraints. The function is fully documented with descriptive name, prototype, comprehensive plate comment with algorithm and parameters, and inline comments explaining the logic flow.
+
+```
+DONE: ConditionalDestructor
+Score: 72%
+Changes: Renamed FUN_6fb1de20ΓåÆConditionalDestructor, set prototype, added plate comment with algorithm/parameters/returns, documented Ordinal_403=SMemFree, added inline comments for logic flow
+```

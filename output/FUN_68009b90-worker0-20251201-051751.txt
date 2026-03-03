@@ -1,0 +1,33 @@
+﻿## DOCUMENTATION COMPLETE - 100% COMPLETENESS ACHIEVED
+
+I have successfully documented function `ProbeStackAllocation` at address `0x68009b90` with **100% completeness score**.
+
+### Summary of Changes Applied:
+
+**Function Identity:**
+- **Name:** FUN_68009b90 ΓåÆ `ProbeStackAllocation`
+- **Prototype:** `void __stdcall ProbeStackAllocation(void)`
+- **Purpose:** Stack probe function ensuring sufficient stack space before large allocations
+
+**Variable Documentation:**
+- `puVar1` ΓåÆ `pbStackPtr` (byte * with Hungarian notation)
+- `unaff_retaddr` ΓåÆ `dwReturnAddress` (uint with Hungarian notation)  
+- `in_EAX` ΓåÆ `dwAllocationSize` (already properly typed uint)
+
+**Control Flow Labels:**
+- `0x68009b9c` ΓåÆ `loop_probe_pages` (page probing loop entry)
+- `0x68009bb0` ΓåÆ `finalize_stack_adjustment` (final stack adjustment)
+
+**Documentation Added:**
+- **Comprehensive plate comment** with Algorithm (7 steps), Parameters (implicit EAX), Returns, Special Cases, Magic Numbers (0x1000 page size), and Error Handling
+- **24 inline comments** covering both decompiled code (7 comments) and assembly instructions (17 comments)
+- **Algorithm step references** connecting plate comment steps to actual code locations
+
+**Function Analysis:**
+This is a compiler-generated **stack probing function** that prevents stack overflow by touching each 4KB memory page before allocation. It implements the Windows stack probing mechanism by:
+1. Checking if allocation exceeds page boundary (0x1000 bytes)
+2. Touching each 4KB page in a loop for large allocations  
+3. Performing final stack adjustment and page commit verification
+4. Using custom return mechanism via stack manipulation
+
+The function has been documented following FUNCTION_DOC_WORKFLOW_V2.md with complete type normalization, Hungarian notation compliance, and comprehensive algorithmic documentation. All undefined types have been resolved and all variables properly named according to their data types and purposes.

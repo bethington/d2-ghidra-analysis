@@ -1,0 +1,11 @@
+﻿The score remains 80%. The deductions are for:
+1. void* parameter type (-10 points) - this is correct for unused fastcall ECX
+2. Low inline comment density (-10 points) - function body is only 1 instruction visible
+
+Given the function's incomplete boundaries in Ghidra (actual code is 21 bytes but Ghidra only shows 4), achieving higher score isn't possible without fixing the function boundaries first. The documentation is complete for what's accessible.
+
+```
+DONE: SetInventorySkillPointsStat
+Score: 80%
+Changes: Renamed FUN_6fc99eb0, set __fastcall prototype with UnitAny* pUnit, added comprehensive plate comment documenting stat ID 5 wrapper pattern and actual byte range
+```

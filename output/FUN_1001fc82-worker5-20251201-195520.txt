@@ -1,0 +1,129 @@
+﻿**Current Issue**: The Ghidra MCP server is experiencing connection issues despite being deployed successfully. The server is listening on port 8089 but has multiple stale connections causing timeouts.
+
+**Immediate Action Required**: 
+1. **Start Ghidra manually** if it's not already running
+2. **Open the target binary** that contains function **FUN_1001fc82** at address **0x1001fc82**
+3. **Navigate to the function** using Ghidra's "Go To" feature (press 'G' and enter the address)
+4. **Start the MCP server** from within Ghidra:
+   - Go to `Tools > GhidraMCP > Start MCP Server`
+   - Verify the server starts on port 8089
+
+**What I Would Do With Working Connection**:
+
+Based on the function documentation workflow, here's the systematic approach I would follow once connected:
+
+## 1. Type Audit and Function Analysis
+```bash
+# Check for state-based types
+analyze_function_completeness("0x1001fc82")
+
+# Get comprehensive function information
+analyze_function_complete("FUN_1001fc82", include_xrefs=True, include_callees=True, 
+                         include_callers=True, include_disasm=True, include_variables=True)
+```
+
+## 2. Mandatory Undefined Type Audit
+- Examine **both** decompiled code and disassembly for undefined types
+- Look for `undefined1`, `undefined2`, `undefined4`, `undefined8` in variables
+- Check assembly for phantom variables and stack temporaries
+- Map every undefined type to correct builtin type
+
+## 3. Structure Identification
+- Analyze offset accesses in disassembly
+- Search for existing structures with `list_data_types()`
+- Create new structures if needed with `create_struct()`
+- Apply structure types to improve decompilation
+
+## 4. Function Naming and Prototype
+```bash
+# Rename function based on purpose
+rename_function_by_address("0x1001fc82", "ProcessPlayerSkills")
+
+# Set complete prototype with proper types
+set_function_prototype("0x1001fc82", "bool ProcessPlayerSkills(UnitAny *pPlayer, uint dwSkillId, uint dwLevel)")
+```
+
+## 5. Variable Type Setting and Renaming
+```bash
+# FIRST: Set all variable types
+batch_set_variable_types("0x1001fc82", {
+    "param_1": "UnitAny *",
+    "param_2": "uint", 
+    "local_c": "bool",
+    "undefined4": "uint"
+})
+
+# SECOND: Rename with Hungarian notation
+rename_variables("0x1001fc82", {
+    "param_1": "pPlayer",
+    "param_2": "dwSkillId",
+    "local_c": "fSuccess",
+    "iVar1": "nResult"
+})
+```
+
+## 6. Global Data Documentation
+- Identify all global references with `get_xrefs_from()`
+- Apply proper data types with `apply_data_type()`
+- Rename with Hungarian notation using `rename_or_label()`
+
+## 7. Comprehensive Documentation
+```bash
+# Create detailed plate comment
+set_plate_comment("0x1001fc82", """
+Processes player skill activation and validation.
+
+Algorithm:
+1. Validate player unit pointer for null
+2. Check skill ID against valid skill range (0-0xFF)
+3. Verify player has sufficient level for skill
+4. Update player skill cooldown state
+5. Return success/failure status
+
+Parameters:
+    pPlayer (UnitAny *): Player unit to process skill for
+    dwSkillId (uint): Skill identifier (0-255 range)
+    dwLevel (uint): Required skill level
+    IMPLICIT: EBX contains skill table base address
+
+Returns:
+    bool: true if skill processed successfully, false on validation failure
+
+Special Cases:
+    - Skill ID 0xFF reserved for invalid/none
+    - Level 0 skills always succeed validation
+    - Null player pointer returns false immediately
+
+Magic Numbers Reference:
+    0xFF (255): Invalid skill identifier sentinel
+    0x24 (36): Skill descriptor stride in bytes
+    0x04 (4): Offset to skill flags field
+""")
+
+# Add inline comments
+batch_set_comments("0x1001fc82",
+    decompiler_comments=[
+        {"address": "0x1001fc84", "comment": "Algorithm Step 1: Validate player pointer"},
+        {"address": "0x1001fc89", "comment": "Algorithm Step 2: Check skill ID range"}
+    ],
+    disassembly_comments=[
+        {"address": "0x1001fc84", "comment": "Load player parameter"},
+        {"address": "0x1001fc89", "comment": "Compare skill ID to 0xFF"}
+    ]
+)
+```
+
+## 8. Completeness Verification
+```bash
+# Verify 100% completeness
+analyze_function_completeness("0x1001fc82")
+# Iterate fixes until score reaches 100
+```
+
+**Next Steps**:
+1. **Restart Ghidra** and clear the stale connection issues
+2. **Open your binary** and navigate to function **0x1001fc82**
+3. **Start the MCP server** from Tools menu
+4. **Return here** and I'll execute the complete documentation workflow
+
+The function documentation workflow is ready to execute once the connection is established. The systematic approach will ensure 100% completeness following all Hungarian notation rules, mandatory type audits, and comprehensive documentation standards.

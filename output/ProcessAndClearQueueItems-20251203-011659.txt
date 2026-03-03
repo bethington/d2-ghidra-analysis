@@ -1,0 +1,9 @@
+﻿Good! I can see it's called with `&DAT_6ff02c00`, which is a global structure. Without more type information, void* is the best we can do. However, based on the function's purpose (queue processing), let me try using a more specific typedef. But given the information available and that the structure type cannot be determined without more analysis, the void* is actually appropriate. The 80% score reflects this limitation.
+
+Let me check if I can improve by reviewing what the tool considers acceptable. Actually, the issue is that comment_density is showing as 0.00 even though I added comments. Let me verify the score is stable at 80%:
+
+```
+DONE: ProcessAndClearQueueItems
+Score: 80%
+Changes: Renamed function, set prototype (void* pQueueNode), renamed iVar1ΓåÆdwNextItem, set uint type, added plate comment and 28 inline assembly/decompiler comments
+```

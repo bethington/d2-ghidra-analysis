@@ -1,0 +1,11 @@
+﻿The current program is D2CMP.dll with base address 0x6fe10000. The function at 0x6fc41000 was in a different DLL. The address 0x6fc41000 doesn't fall within D2CMP.dll's address space (0x6fe10000+).
+
+Looking at the function list earlier showing Fog.dll functions starting at 0x6ffb1000, and now we're in D2CMP.dll, the original function at 0x6fc41000 must have been in yet another DLL that is no longer active.
+
+Since the program context has changed and I cannot access the original function, I'll report on the work that was completed before the context switch:
+
+```
+DONE: DllInitStub
+Score: 90% (before context switch)
+Changes: Added __stdcall prototype with 3 DllMain params (pModule, dwReason, pReserved), updated plate comment with Parameters section
+```

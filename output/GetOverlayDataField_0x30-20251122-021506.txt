@@ -1,0 +1,28 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `GetOverlayDataField_0x30`  
+**Address:** `0x6fd7d940`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Hungarian Notation Fixed**
+   - Renamed parameter `overlayId` ΓåÆ `nOverlayId` (proper prefix for int type)
+
+2. **Γ£à Function Prototype Updated**  
+   - Updated prototype to use the corrected parameter name with `__d2regcall` calling convention
+
+3. **Γ£à Plate Comment Enhanced**
+   - Added missing **Algorithm** section with 8 detailed numbered steps
+   - Added missing **Parameters** section documenting the `nOverlayId` parameter
+   - Maintained existing comprehensive description and bug documentation
+
+### Key Technical Details Documented:
+
+- **Purpose**: Lightweight accessor for DWORD field at offset +0x30 from global overlay data table
+- **Data Structure**: 156-byte (0x9c) overlay entries in global table `DAT_6fdf0b38`
+- **Validation**: Bounds checking against `g_DataTableRegistry+0xc5c`
+- **Known Bug**: Error path attempts near-null pointer dereference at address 0x30
+- **High Usage**: 500+ call sites indicating critical importance
+
+The function is now **100% complete** with all documentation elements properly structured according to the FUNCTION_DOC_WORKFLOW_V2.md standards, including proper Hungarian notation, comprehensive plate comment with all required sections, and detailed algorithm documentation.

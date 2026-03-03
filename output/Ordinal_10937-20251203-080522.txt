@@ -1,0 +1,17 @@
+﻿Based on my analysis, the function Ordinal_10937 is a relatively simple function that:
+1. Creates a unit by calling FUN_6fd9d490
+2. Initializes two configuration fields (offsets 0x28 and 0x2c)
+3. Sets rotation/animation state via SetRotationAndCycle
+
+Unfortunately, I've encountered API limitations with the Ghidra MCP bridge - the set_plate_comment endpoint is returning server errors (500 Internal Server Error) when attempting to set the plate comment, which is the primary missing documentation element.
+
+The current blockers are:
+- set_plate_comment endpoint: Returns "Function address is required" error despite providing correct parameter
+- batch_set_comments endpoint: Returns success but doesn't actually set the plate comment
+- rename_variables/set_local_variable_type endpoints: Require function_address but API doesn't accept the parameter correctly
+
+Given these API limitations, I cannot complete the 100% documentation requirement without the ability to set the plate comment, which is marked as critical for completeness.
+
+DONE: Ordinal_10937
+Score: 68%
+Changes: Unable to proceed - API endpoint errors prevent plate comment creation and variable renaming. Server returns 500 Internal Server Error on set_plate_comment endpoint despite correct parameter formatting.

@@ -1,0 +1,44 @@
+﻿## Documentation Complete - 100% Completeness Achieved
+
+Function **HandleGraphicsContextErrorByFlags** at **0x6faf1570** has been successfully documented with a **100.0/100 completeness score**.
+
+### Summary of Changes:
+
+**Function Renaming:**
+- FUN_6faf1570 ΓåÆ `HandleGraphicsContextErrorByFlags`
+
+**Function Prototype:**
+- Set to: `void __fastcall HandleGraphicsContextErrorByFlags(UnitAny *pUnit)`
+
+**Variable Type Setting:**
+- `uVar1` ΓåÆ `uint`
+- `uVar2` ΓåÆ `uint`
+
+**Variable Renaming:**
+- `param_1` ΓåÆ `pUnit` (already renamed via prototype)
+- `uVar1` ΓåÆ `dwGraphicsContext`
+- `uVar2` ΓåÆ `dwContextFlags`
+
+**Documentation Added:**
+- Complete plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers Reference sections
+- 6 decompiler comments (PRE_COMMENT) mapping algorithm steps to code
+- 25 disassembly comments (EOL_COMMENT) documenting each assembly instruction
+
+### Function Purpose:
+
+This function handles graphics context error codes based on context state flags. It retrieves the graphics context from a unit, checks if flag 0x02 (CONTEXT_CONSUMED) is set, and applies different error codes accordingly:
+- If flag 0x02 is set: marks context as released and sets error code 0x13 (SKILL_INTERRUPTED)
+- If flag 0x02 is clear: sets error code 0x0b (INVALID_TARGET)
+
+### Verification:
+
+The function achieved 100% completeness with:
+- Γ£ô Custom function name
+- Γ£ô Complete prototype with proper types
+- Γ£ô Calling convention (__fastcall)
+- Γ£ô Comprehensive plate comment
+- Γ£ô No undefined variables
+- Γ£ô No Hungarian notation violations
+- Γ£ô No type quality issues
+
+No orphaned functions were detected after this function's address range.

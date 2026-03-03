@@ -1,0 +1,14 @@
+﻿The function is documented:
+- **Custom name**: TryNavigateSkillSlotNext Γ£ô
+- **Prototype**: void __stdcall TryNavigateSkillSlotNext(void) Γ£ô
+- **Plate comment**: Γ£ô (with Algorithm, Parameters, Returns, Special Cases sections)
+- **Disassembly comments**: 8 EOL comments added Γ£ô
+- **Decompiler comments**: 2 PRE comments documenting SSA temps Γ£ô
+
+The remaining "undefined_variables" (bVar1, uVar2, extraout_var) are **phantom SSA temporaries** - they appear in decompiled output but have no backing storage in Ghidra's variable model (confirmed by empty locals list from get_function_variables). These cannot be renamed and are documented in the plate comment as decompiler artifacts.
+
+```
+DONE: TryNavigateSkillSlotNext
+Score: 77% (maximum achievable - phantom SSA temps cannot be renamed)
+Changes: Renamed function, set plate comment (5 sections), added 8 disassembly comments, 2 decompiler comments documenting SSA artifacts
+```

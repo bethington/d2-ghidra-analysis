@@ -1,0 +1,18 @@
+﻿The remaining issues are blockers that cannot be fixed via MCP:
+- `dwOutParam1` (undefined4) - No HighVariable found, cannot set type
+- `puStack_10`, `puStack_c` - SEH frame internal variables, phantom
+- `pbVar1`, `SVar2` - Decompiler-generated temporaries (cannot be renamed)
+- void* pBlock - Correctly generic (this is a heap API for any memory block)
+
+The 55% score is the maximum achievable given these decompiler limitations. The function is properly documented with:
+- Custom name: GetHeapBlockSize  
+- Proper prototype with __cdecl calling convention
+- Comprehensive plate comment explaining algorithm
+- All renameable variables have Hungarian names
+- Global DAT renamed to g_pSehScopeTable_GetHeapBlockSize
+
+```
+DONE: GetHeapBlockSize
+Score: 55%
+Changes: Named function, set prototype, renamed 7 variables (dwSehCookie, pPrevExceptList, pbBlockInfo, dwSize, pbSmallBlock, dwOutParam1, dwOutParam2), renamed global g_pSehScopeTable_GetHeapBlockSize, added plate comment. Remaining undefined types are decompiler phantoms without HighVariables.
+```

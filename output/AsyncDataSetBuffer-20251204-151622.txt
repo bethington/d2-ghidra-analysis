@@ -1,0 +1,15 @@
+﻿The score is still 74%. The remaining issues are inherent to the function:
+- `this` parameter cannot be renamed (Ghidra __thiscall convention)
+- `void*` cannot be changed to specific type without creating AsyncData struct (which would require knowing full structure)
+
+The function is well documented:
+- Custom name: AsyncDataSetBuffer Γ£ô
+- Prototype with typed params: dwBuffer (uint), dwBufferSize (uint) Γ£ô
+- Calling convention: __thiscall Γ£ô
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers, Structure Offsets Γ£ô
+
+```
+DONE: AsyncDataSetBuffer
+Score: 74%
+Changes: Renamed from Ordinal_10096, set prototype with uint params, added plate comment with algorithm/magic numbers/structure offsets
+```

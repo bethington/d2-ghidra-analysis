@@ -1,0 +1,31 @@
+﻿## Γ£ô Function Documentation Complete - 100/100 Score
+
+**Function: CastSkill158WithTargetValidation @ 0x6faf5240**
+
+### Documentation Summary
+
+**Function renamed:** `FUN_6faf5240` ΓåÆ `CastSkill158WithTargetValidation`
+
+**Prototype set:**
+```c
+void __fastcall CastSkill158WithTargetValidation(UnitAny *pUnit, uint dwSkillParam)
+```
+
+**Variables documented:**
+- `pUnit` (UnitAny *) - Casting unit pointer
+- `dwSkillParam` (uint) - Skill parameter
+- `fValidTarget` (bool) - Target validation result
+- `extraout_var` (byte) - Compiler artifact resolved
+
+**Comments added:**
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout
+- 4 decompiler comments (PRE_COMMENT) explaining algorithm steps
+- 18 assembly comments (EOL_COMMENT) documenting register operations
+
+**Key findings:**
+- Function sets casting flag 0x40 at offset 0xE8 in UnitAny
+- Validates target for skill ID 0x9E (158 decimal)
+- Fires missile only if validation succeeds
+- Uses `__fastcall` convention (ECX=pUnit, EDX=dwSkillParam)
+
+**Completeness verification:** analyze_function_completeness() confirms 100.0/100 score with no outstanding issues.

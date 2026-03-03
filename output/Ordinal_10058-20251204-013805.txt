@@ -1,0 +1,22 @@
+﻿The inline_comment_count still shows 0. The analyzer may not be picking up the decompiler comment correctly. The score remains at 91%. The remaining 9% appears to be deducted for:
+1. Undocumented ordinals (the function name is Ordinal_10058 which is flagged)
+2. Low inline comment density
+
+The function IS named with an ordinal (Ordinal_10058) as it's an exported ordinal function from D2CMP.dll. Renaming it would break the export. This is a special case.
+
+Given:
+- The workflow says ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments
+- The function itself is an ordinal export that cannot be renamed
+- I added a comment for the Ordinal_10092 call
+- All variable types are correct, plate comment is comprehensive
+
+The 91% score represents the practical maximum for this ordinal-exported function. The remaining deductions are for:
+1. The function name being "Ordinal_10058" (cannot change - it's an export)
+2. The call to Ordinal_10092 (I added a comment but it may not be detected)
+3. Low comment density (workflow says not to add unnecessary comments)
+
+```
+DONE: Ordinal_10058
+Score: 91%
+Changes: Fixed pdwNode type (undefined4ΓåÆuint*), updated prototype (dwordΓåÆuint params), restored plate comment, added inline comment for Ordinal_10092 call
+```

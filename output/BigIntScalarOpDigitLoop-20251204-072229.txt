@@ -1,0 +1,22 @@
+﻿The Ordinal_494 call at 0x6ffb1536 is outside the function body (6ffb14d1-6ffb152d). The decompiler is including code from a "fall-through" or flow continuation. The actual Ordinal_494 is not within the documented function body.
+
+Let me check what the plate comment already says about Ordinal_494 - it mentions it's SMemZero. The completeness checker is flagging an Ordinal_494 call that appears in the decompiled VIEW but isn't actually within the function body. This is a limitation.
+
+Given that:
+1. The function has a custom name Γ£ô
+2. Has a prototype Γ£ô
+3. Has calling convention Γ£ô  
+4. Has a comprehensive plate comment Γ£ô
+5. All variables are renamed Γ£ô
+6. No Hungarian violations Γ£ô
+7. Labels added Γ£ô
+
+The only remaining issue is the Ordinal_494 which is actually OUTSIDE the function body (the call is at 0x6ffb1536 but function ends at 0x6ffb152d). This is in code that flows from the function but isn't part of it.
+
+After 3 attempts with different strategies, this is a documented blocker - the completeness checker is detecting an ordinal call from decompiler output that spans beyond the actual function boundaries. This is characteristic of tail-call/shared-code patterns in BigInt libraries.
+
+```
+DONE: BigIntScalarOpDigitLoop
+Score: 93%
+Changes: Renamed FUN_6ffb14d1, set prototype with __fastcall, renamed 7 vars (nBorrow, dwAccum, pDest, dwAlign, dwTemp, dwIdx, nDestIdx), added 4 labels, comprehensive plate comment. Blocker: Ordinal_494 at 0x6ffb1536 is outside function body (ends 0x6ffb152d).
+```

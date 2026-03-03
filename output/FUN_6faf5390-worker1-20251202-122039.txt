@@ -1,0 +1,28 @@
+﻿## Documentation Complete - 100% Completeness Achieved
+
+Function **PlayUnitSoundEffect** at `0x6faf5390` has been fully documented with a perfect 100/100 completeness score.
+
+### Summary of Changes:
+
+**Function Prototype:**
+- Renamed: `FUN_6faf5390` ΓåÆ `PlayUnitSoundEffect`
+- Set prototype: `void PlayUnitSoundEffect(UnitAny *pUnit)`
+- Calling convention: `__fastcall`
+
+**Variables Documented (13 total):**
+- `pUnit` (UnitAny *) - Unit requesting sound effect
+- `nResult` (int) - Validation results
+- `dwPathParam`, `dwPathValue`, `dwTempX` (uint) - Coordinate and path temporaries
+- `dwSoundId`, `dwUnitX`, `dwUnitY` (uint) - Sound and coordinate values
+- `dwFlags`, `dwRequestBase` (uint) - Request structure fields
+- `dwSoundType`, `dwCoordX`, `dwCoordY`, `dwSoundIdFinal` (uint) - Sound request parameters
+- `pdwRequest` (uint *) - Pointer for structure initialization
+- `nLoopCounter` (int) - Array initialization loop counter
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (9 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, Sound Request Structure Layout, and Error Handling sections
+- 16 decompiler comments explaining algorithm steps and logic
+- 35 disassembly comments documenting assembly operations
+
+**Function Purpose:**
+Plays difficulty-appropriate sound effects for units by constructing an 88-byte sound request structure containing unit coordinates, sound type codes (0x68=Normal, 0x69=Nightmare, 0x45=Hell), and submitting to the audio playback system.

@@ -1,0 +1,18 @@
+﻿The function documentation is essentially complete. The `local_40` name appears in decompiler due to the array - the rename may have succeeded on the symbol but the decompiler is still showing its internal name for the array. The key elements are all in place:
+
+- Custom descriptive name: FormatMonsterSkillDescriptionString
+- Prototype with __thiscall calling convention
+- Comprehensive plate comment with Algorithm (9 steps), Parameters, Returns, Special Cases, Magic Numbers
+- Variables properly typed and named where possible (nSkillId, nInitCounter, pwszLocalTemp, szFormattedSkillId)
+- Inline comments added for key operations
+
+The remaining issues are Ghidra limitations:
+- `this` parameter in __thiscall cannot have type changed from void*
+- `unaff_ESI`/`unaff_EDI` are decompiler artifacts for callee-saved registers
+- Array local variables sometimes show internal names in decompiler
+
+```
+DONE: FormatMonsterSkillDescriptionString
+Score: 68%
+Changes: Set prototype, renamed 2 variables (szSkillIdAnsi, awszSkillIdBuffer), set plate comment with 9-step algorithm, added 19 inline comments (11 decompiler + 8 disassembly)
+```

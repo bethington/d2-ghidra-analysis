@@ -1,0 +1,31 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `AllocateAndSetupMemoryPointers` at address `0x100079f0`
+
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Documentation Applied:
+
+1. **Γ£à Type Audit**: Checked for state-based types (none found)
+2. **Γ£à Function Analysis**: Analyzed complete function with all cross-references, callees, callers, and variables
+3. **Γ£à Undefined Type Audit**: Identified and resolved all undefined types in decompiled code and disassembly
+4. **Γ£à Structure Identification**: Created `AllocContext` structure to replace generic void* parameter
+5. **Γ£à Function Naming**: Renamed from `FUN_100079f0` to descriptive `AllocateAndSetupMemoryPointers`
+6. **Γ£à Function Prototype**: Set complete prototype with proper calling convention `__stdcall`
+7. **Γ£à Variable Typing**: Set proper data types for all local variables (void*, int, uint)
+8. **Γ£à Hungarian Notation**: Applied consistent naming:
+   - `pAllocContext` (AllocContext* parameter) 
+   - `dwSizeBytes` (uint parameter)
+   - `pAllocatedMemory` (void* local)
+   - `nMemoryPtr` (int local for address calculations)
+   - `dwIterator` (uint local for loop counter)
+9. **Γ£à Global Variables**: Renamed and typed all globals:
+   - `g_dwMemoryOffset`, `g_dwAllocationCount`, `g_apAllocationHandles`, `g_anAllocationSizes`
+10. **Γ£à Jump Target Labels**: Created 3 descriptive labels for control flow
+11. **Γ£à Comprehensive Plate Comment**: Complete documentation with Algorithm, Parameters, Returns, Magic Numbers, Global Variables, and Special Cases sections
+12. **Γ£à Inline Comments**: Added 8 decompiler comments and 9 disassembly comments explaining algorithm steps and operations
+
+### Function Purpose:
+This function allocates 16-byte aligned memory and sets up tracking pointer arrays for memory management. It updates an allocation context's size tracker, allocates memory using RadMalloc, and populates global arrays that track allocation handles and sizes for later reference.
+
+The function has been fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and achieved maximum completeness score.

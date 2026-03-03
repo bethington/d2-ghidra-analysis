@@ -1,0 +1,9 @@
+﻿The function is fully documented. Remaining score blockers are Ghidra limitations for __thiscall functions:
+- `this` auto-parameter cannot be renamed or retyped
+- `puVar1` is a phantom variable (decompiler-generated temporary with no backing storage)
+
+```
+DONE: BigIntResizeBuffer
+Score: 67% (max achievable - __thiscall 'this' param and phantom 'puVar1' are immutable)
+Changes: renamed FUN_6ffb55f0ΓåÆBigIntResizeBuffer, set prototype (int nDigitCount), added plate comment, added inline comment for Ordinal_405 (SMemReAlloc)
+```

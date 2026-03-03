@@ -1,0 +1,7 @@
+﻿The analysis tool reports 88% but isn't detecting the inline comments that are clearly visible in the decompiled output. The `abFileVersion` variable type couldn't be changed due to Ghidra's internal limitations (it's a stack variable without HighVariable binding). The Ordinal_10010 comment is visible in the decompiled code but the analyzer may not be detecting it properly.
+
+```
+DONE: ReadDemoRecordFileInternal
+Score: 88%
+Changes: Renamed 4 variables (pbNewBuffer, nHolderIndex, abFileVersion, dwBytesRead), renamed 7 globals (g_sgtReadFileHeader, g_nFileHeaderHolders, g_nFileHeaderRecords, g_aLogBufferStart, g_nRecordsToRead, g_szRecordFilename, g_szAssertHolderCheck), added plate comment with 13-step algorithm and structure layout, 17 decompiler comments, 28 disassembly comments
+```

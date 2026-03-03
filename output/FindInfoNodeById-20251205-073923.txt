@@ -1,0 +1,20 @@
+﻿The decompiler cache is very stale. The puVar1 variable is a decompiler artifact that's created from EAX register usage - it's not a real local variable. Since it doesn't appear in get_function_variables() locals list, it cannot be renamed.
+
+The completeness checker is flagging puVar1 incorrectly as it's not a renameable variable. Let me check if there's a way to work around this, or if 70% is the maximum achievable score:
+
+Looking at the issues:
+- `puVar1` is a decompiler phantom - not fixable via MCP tools
+- `void*` for pInfo is appropriate without knowing exact structure
+- The inline comment was set but completeness check reads stale data
+
+The function is properly documented with:
+- Custom name: FindInfoNodeById
+- Proper prototype with fastcall
+- Hungarian notation parameters (pInfo, nNodeId) 
+- Comprehensive plate comment
+
+```
+DONE: FindInfoNodeById
+Score: 70%
+Changes: Renamed Ordinal_10950ΓåÆFindInfoNodeById, set __fastcall prototype with void* pInfo/int nNodeId, added plate comment with algorithm/params/returns/structure layout
+```

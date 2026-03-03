@@ -1,0 +1,17 @@
+﻿Given the constraints:
+1. This is a 1-instruction import thunk (`JMP dword ptr [0x6fba5020]`)
+2. Ghidra decompiles it as a recursive call which is a known quirk
+3. The PRE_COMMENT I added explains the ordinal but isn't counted by the line-based check
+4. The plate comment comprehensively documents the function
+5. 93% completeness score is achieved
+
+This is a reasonable stopping point after 3 attempts with different strategies (PRE_COMMENT, EOL_COMMENT, batch_set_comments). The remaining 7% is due to:
+- The completeness checker requiring inline comments on the SAME line as ordinal calls
+- Ghidra's PRE_COMMENT placement above the line, not inline
+- The "call" being a decompiler artifact for a JMP thunk
+
+```
+DONE: D2CMP_Ordinal_10063_Thunk
+Score: 93%
+Changes: Renamed from Ordinal_10063, set __stdcall prototype, added plate comment with algorithm/parameters/returns, added PRE_COMMENT for ordinal call
+```

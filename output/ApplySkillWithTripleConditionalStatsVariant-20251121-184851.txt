@@ -1,0 +1,39 @@
+﻿## DOCUMENTATION COMPLETED Γ£à
+
+I have successfully documented the **ApplySkillWithTripleConditionalStatsVariant** function with comprehensive improvements:
+
+### **Key Accomplishments:**
+
+1. **Γ£à Variable Renaming (Hungarian Notation):**
+   - `local_4` ΓåÆ `dwRandomValue` (stores random value)
+   - `bVar1` ΓåÆ `fSkillCondition` (boolean skill condition)
+   - `bVar2` ΓåÆ `bySkillProperty` (byte skill property)
+   - `pvVar3` ΓåÆ `pSkillDataPtr` (skill data pointer)
+   - `dwUnused` ΓåÆ `nUnused` (corrected int prefix)
+   - `dwShiftValue` ΓåÆ `nShiftValue` (corrected int prefix)
+
+2. **Γ£à Comprehensive Plate Comment:**
+   - Complete algorithm description with 7 numbered steps
+   - Detailed parameter documentation for all 9 parameters
+   - Clear return value specification
+   - Explains variant nature vs base function
+
+3. **Γ£à Extensive Inline Comments:**
+   - 13 strategic decompiler comments added
+   - Comments explain validation, RNG generation, conditional logic
+   - Documents all three stat applications (0x15, 0x17, 0x9f)
+
+4. **Γ£à Type Audit Completed:**
+   - Identified phantom variables (extraout_*) as compiler artifacts
+   - These don't represent real undefined types needing resolution
+   - `unaff_EDI` is register handling artifact
+
+### **Function Summary:**
+The function now has comprehensive documentation showing it applies three different stats (0x15, 0x17, 0x9f) with complex conditional logic based on:
+- Skill flag 0x2d checks via `CheckSkillItemFlagInBitmask`
+- Byte checks at skillData+0xfe and skillData+0x102 offsets
+- Skill property byte checks via `GetItemSkillPropertyByte`
+
+Each stat is applied through `ApplySkillWithConditionalSynergyPenalty` with the same random value generated at the start.
+
+The function is now **professionally documented** with clear variable names, comprehensive comments, and a detailed algorithm description that makes the complex conditional logic understandable for future maintenance.

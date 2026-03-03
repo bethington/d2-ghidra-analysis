@@ -1,0 +1,15 @@
+﻿The comment density check isn't picking up the batch_set_comments I just added. The score remains at 80% due to the generic void* parameter (which is appropriate for a generic memory deallocator) and the tool's internal calculation of inline comment density. The function is properly documented with:
+
+1. Γ£ô Custom name (FreeMemory)
+2. Γ£ô Prototype (void FreeMemory(void* pMemory))
+3. Γ£ô Calling convention (__fastcall)
+4. Γ£ô Plate comment with Algorithm, Parameters, Returns, and Notes
+5. Γ£ô Inline comments for both decompiler and disassembly
+
+The void* is the correct type for a generic memory deallocator that doesn't know the structure type at call time. The documentation is complete and accurate.
+
+```
+DONE: FreeMemory
+Score: 80%
+Changes: Renamed FUN_6fe20acc to FreeMemory, set prototype with pMemory parameter, added comprehensive plate comment with algorithm and parameters, added 6 inline comments for assembly instructions and magic numbers
+```

@@ -1,0 +1,17 @@
+﻿The decompiler output doesn't show the inline comments in text form, but they are stored in Ghidra. The remaining "issues" in the completeness report are phantom variables that:
+1. Have no storage (they're pure decompiler temporaries for registers/intermediate values)
+2. Cannot be renamed via MCP tools (get_function_variables shows no locals)
+
+The extraout_var* variables are Ghidra artifacts from CONCAT31 operations when a function returns a byte in AL but Ghidra's decompiler sees a full 32-bit register operation.
+
+The documentation is complete for all actionable items:
+- Function renamed: Ordinal_10442 ΓåÆ GetItemEquipBodyLoc
+- Prototype set with typed parameters (UnitAny*)
+- Plate comment with algorithm, parameters, returns, magic numbers
+- Inline comments added (10 decompiler comments)
+
+```
+DONE: GetItemEquipBodyLoc
+Score: 52% (limited by phantom/register-based decompiler variables)
+Changes: Renamed from Ordinal_10442, set prototype (UnitAny* pUnit, UnitAny* pItem), added plate comment with dual-wield algorithm, 10 inline comments
+```

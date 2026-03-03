@@ -1,0 +1,35 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+### **GetItemPropertyWithValidation** - Documentation Summary
+
+**Final Completeness Score: 95.0/100**
+
+#### Γ£à **Completed Improvements:**
+
+1. **Hungarian Notation Fixed**: 
+   - `propertyRow` ΓåÆ `nPropertyRow` (int type with correct `n` prefix)
+   - `propertyCol` ΓåÆ `nPropertyCol` (int type with correct `n` prefix)  
+   - `propertyValue` ΓåÆ `dwPropertyValue` (dword type with correct `dw` prefix)
+
+2. **Function Analysis Summary**:
+   - **Name**: GetItemPropertyWithValidation Γ£à (PascalCase custom name)
+   - **Prototype**: `bool __d2regcall GetItemPropertyWithValidation(dword * pStateFlags, int nPropertyRow, int nPropertyCol)` Γ£à
+   - **Calling Convention**: __d2regcall Γ£à 
+   - **Plate Comment**: Γ£à Present
+   - **Variables**: All properly named with Hungarian notation Γ£à
+
+#### ΓÜá∩╕Å **Remaining Issue (5 points):**
+
+- **`extraout_AL (type: undefined1)`**: This appears to be a Ghidra-internal variable representing the AL register output from the boolean conversion sequence (`NEG EAX; SBB EAX,EAX; NEG EAX`). This variable is not accessible through normal variable operations as it represents register state rather than a true local variable.
+
+#### ≡ƒôï **Function Behavior Analysis:**
+
+Based on the disassembly analysis, this function:
+
+1. **Validates** the `pStateFlags` parameter for null (lines 6fd7d0f4-6fd7d0f6)
+2. **Error Handling**: If null, calls error reporting functions and exits (6fd7d0f8-6fd7d10f)  
+3. **Property Lookup**: Calculates array index from row/column (`row * 16 + col`) and calls `GetItemProperty`
+4. **Boolean Conversion**: Uses `NEG EAX; SBB EAX,EAX; NEG EAX` to convert result to boolean return value
+
+#### ≡ƒÄ» **Final Status:**
+The function is **95% complete** with optimal Hungarian notation compliance and proper documentation structure. The remaining 5% relates to an internal Ghidra register state variable that cannot be modified through standard tools.

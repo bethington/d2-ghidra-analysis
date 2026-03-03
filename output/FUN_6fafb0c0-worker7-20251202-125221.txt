@@ -1,0 +1,21 @@
+﻿## Documentation Complete Γ£ô
+
+**Function: ClearUnknownStateFlag @ 0x6fafb0c0**
+**Completeness Score: 100/100**
+
+### Summary
+This is a simple utility function that clears a global state flag (g_dwUnknownStateFlag) to zero. It's called from a dispatch routine (FUN_6fb5db40:6fb5dbfd) as the case 0 handler in a switch statement based on DAT_6fbfd7f8.
+
+### Changes Applied
+1. **Global Data**: Renamed DAT_6fbf4340 ΓåÆ g_dwUnknownStateFlag (type: uint)
+2. **Function Name**: FUN_6fafb0c0 ΓåÆ ClearUnknownStateFlag
+3. **Prototype**: `void ClearUnknownStateFlag(void)` with __stdcall convention
+4. **Plate Comment**: Complete documentation with Algorithm, Parameters, Returns, and Special Cases sections
+5. **Inline Comments**: Added decompiler and disassembly comments
+
+### Context
+- **Caller**: FUN_6fb5db40 (cleanup/shutdown dispatch routine)
+- **Related**: FUN_6fafb0d0 sets the same flag to 1
+- **Usage**: Flag at 0x6fbf4340 is only modified by these two complementary functions
+
+The function is now fully documented and ready for review in Ghidra.

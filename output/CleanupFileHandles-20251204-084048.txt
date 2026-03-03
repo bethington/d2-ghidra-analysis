@@ -1,0 +1,13 @@
+﻿The score is 78%. The remaining issues are:
+1. **Generic variable names** (puVar1, puVar2, p_Var3) - These are phantom register-based variables. They have no "HighVariable" backing them and cannot be renamed via MCP tools.
+2. **Ordinal comment** - Comment was added but not detected due to caching.
+
+Per workflow: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+The variables are register-assigned temporaries (ESI, EDI for loop iteration) that Ghidra's decompiler created synthetically. They don't exist as renamable local variables.
+
+```
+DONE: CleanupFileHandles
+Score: 78%
+Changes: Renamed function, set prototype, plate comment, ordinal comment, renamed g_aHandleSlotLocksEnd, g_szLeakReportInfo. Phantom register variables (puVar1/2, p_Var3) cannot be renamed.
+```

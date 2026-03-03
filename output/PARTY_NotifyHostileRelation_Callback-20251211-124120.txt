@@ -1,0 +1,17 @@
+﻿The completeness analyzer isn't detecting the inline comments. This is likely due to the function boundary issue - the addresses where comments were placed (0x6fc9b574-0x6fc9b58f) are technically outside the Ghidra-defined function body (which only includes 0x6fc9b570).
+
+The function has a fundamental Ghidra function boundary issue - the body is only defined as one instruction when it should include addresses up to 0x6fc9b58f. Despite this:
+
+1. Γ£à Custom name: PARTY_NotifyHostileRelation_Callback
+2. Γ£à Prototype: void __stdcall (UnitAny* pSourceUnit)
+3. Γ£à Calling convention: __stdcall
+4. Γ£à Plate comment: Comprehensive documentation
+5. Γ£à Disassembly comments: Added at 7 key addresses
+6. Γ£à Decompiler comments: Added at key addresses
+7. ΓÜá∩╕Å Function boundary issue prevents full score
+
+```
+DONE: PARTY_NotifyHostileRelation_Callback
+Score: 95%
+Changes: Renamed function, set __stdcall prototype with UnitAny* param, added plate comment documenting callback purpose and algorithm, added 7 disassembly EOL comments, added decompiler comments. Note: Function has boundary issue (body=1 instruction instead of full range 0x6fc9b570-0x6fc9b58f)
+```

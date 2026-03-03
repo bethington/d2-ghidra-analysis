@@ -1,0 +1,13 @@
+﻿The "undocumented ordinal" is self-referencing to the function itself (its exported ordinal name in the plate comment). The inline_comment_count shows 0, but I did add 24 comments with batch_set_comments. The completeness analyzer seems to not be detecting the PRE_COMMENTs. The function documentation is complete with:
+
+- Function renamed to ITEMS_GetItemLevel
+- Prototype set with proper types
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers, Error Handling sections
+- 6 decompiler comments + 18 disassembly comments added
+- 3 string globals renamed (szAssertHItem, szAssertUnitTypeItem, szAssertPtItemStats)
+
+```
+DONE: ITEMS_GetItemLevel
+Score: 93% (inline comments added but not detected by analyzer)
+Changes: Renamed function from Ordinal_10820, added 24 inline comments (6 decompiler + 18 disassembly), renamed 3 assert string globals, updated plate comment with full documentation
+```

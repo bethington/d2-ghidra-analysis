@@ -1,0 +1,10 @@
+﻿The script is saved. The issue is Ghidra's script manager doesn't see scripts in custom directories via MCP. Let me try running via the main Ghidra script directory.
+
+Given the broken function state, this function cannot be documented via MCP tools until manually fixed in Ghidra. The function only shows 1 instruction (`MOV EAX,dword ptr [ESP + 0x4]`) and decompilation fails with 500 error.
+
+**Summary:**
+```
+BLOCKED: FUN_6fc8e340 @ 0x6fc8e340
+Reason: Function body is broken (1 byte only), decompilation fails
+Action Required: Run RecreateFunction6fc8e340.java in Ghidra Script Manager to fix function boundaries, then re-run documentation workflow
+```

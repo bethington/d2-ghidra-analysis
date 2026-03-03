@@ -1,0 +1,11 @@
+﻿Score is 80%. The remaining deductions are:
+1. Generic void* parameter - cannot improve without knowing the actual structure type
+2. Low inline comment density - comments were added but not being detected
+
+The function has no callers (orphaned), so we can't determine the structure type from caller context. The score of 80% is the best achievable without guessing at structure types.
+
+```
+DONE: FormatDifficultyIndicatorString
+Score: 80%
+Changes: Renamed function, set prototype (int __stdcall, void* param), typed/renamed 7 variables, added plate comment with 13-step algorithm, 25 inline comments (14 decompiler + 11 disassembly)
+```

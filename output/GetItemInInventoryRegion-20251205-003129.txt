@@ -1,0 +1,9 @@
+﻿The analyzer keeps saying undocumented ordinals even though those are now renamed internal functions (Ordinal_10749 and the call to FindItemAtGridCell which was Ordinal_10252). The issue is that the analyzer is checking the function's callees list which still reports the old ordinal names. The decompilation shows the comments are added properly.
+
+The 91% score is due to the analyzer's detection of "undocumented ordinals" which are actually internal D2Common functions, not external DLL ordinals that need special documentation. The plate comment already describes their purpose in the Algorithm section.
+
+```
+DONE: GetItemInInventoryRegion
+Score: 91%
+Changes: Renamed from Ordinal_10248, set prototype with 8 params, renamed 9 locals (nRow, nCol, nPrevItem, dwItemHeight, adInvStats, nOutCol, dwInvCopy, dwPage, pFoundItem, nStatsOff), added plate comment with Algorithm/Parameters/Returns/Magic Numbers, added inline comments for ordinal calls
+```

@@ -1,0 +1,16 @@
+﻿The function is documented. The remaining issues flagged by the completeness checker are:
+1. SSA temporaries (`bVar1`, `iVar3`, etc.) - these are Ghidra decompiler-generated and cannot be renamed
+2. `undefined3` types (`extraout_var`, `extraout_var_00`) - these are SSA padding values and cannot be modified
+
+These are documented in the plate comment and the function has:
+- Custom name: ProcessMonsterSkillTargeting
+- Prototype: `void __fastcall ProcessMonsterSkillTargeting(UnitAny * pUnit)`
+- Plate comment with Algorithm, Parameters, Returns, Constants, Flag Bits, Ordinals, and SSA variable documentation
+- 5 labels at key jump targets
+- Inline comments for ordinal calls and key logic
+
+```
+DONE: ProcessMonsterSkillTargeting
+Score: 46% (SSA temporaries are decompiler-generated and cannot be renamed)
+Changes: Renamed function, set __fastcall prototype with UnitAny*, typed/renamed 5 stack variables, created 5 labels, added plate comment with 8-step algorithm and monster type constants, 28 inline comments for ordinals and key logic
+```

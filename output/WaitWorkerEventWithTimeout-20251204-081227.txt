@@ -1,0 +1,15 @@
+﻿The completeness analyzer is penalizing for "generic name" variables that are NOT actually part of this function - they come from inlined code at the tail-call target. The function has:
+- Γ£à Custom name: WaitWorkerEventWithTimeout
+- Γ£à Prototype: uint WaitWorkerEventWithTimeout(void) 
+- Γ£à Calling convention: __stdcall
+- Γ£à Plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- Γ£à Disassembly comments on key instructions
+- No actual local variables to rename (confirmed by get_function_variables)
+
+The 65% score is a false negative caused by the decompiler inlining the tail-call target's variables. This function is fully documented for its actual scope.
+
+```
+DONE: WaitWorkerEventWithTimeout
+Score: 65% (limited by decompiler inlining tail-call variables)
+Changes: Renamed FUN_6ffc5d0b, set prototype (uint __stdcall), plate comment, 7 disassembly comments
+```

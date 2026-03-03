@@ -1,0 +1,9 @@
+﻿The comments ARE showing in the decompiled code now (e.g., "Fog.AssertFail - fatal error", "Fog.Log - socket create fail", etc.). The completeness analyzer isn't counting them. This is a tool limitation where it counts inline_comment_count as 0 despite comments being present. The function is well documented now.
+
+The score of 91% is good given the documented comments are visible in the decompilation. The remaining flags about "undocumented ordinals" and "low comment density" are false positives since we can see comments in the decompiled output.
+
+```
+DONE: CreateListenSocket
+Score: 91%
+Changes: Renamed FUN_6ff66b30ΓåÆCreateListenSocket, set prototype (SOCKET __fastcall, int nQueueServer, ushort wPort), typed/renamed 15 local variables with Hungarian notation, added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections, added inline comments for ordinal calls (Fog.10023, Fog.10029, Fog.10042)
+```

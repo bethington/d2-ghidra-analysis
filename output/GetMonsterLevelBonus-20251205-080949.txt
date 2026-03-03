@@ -1,0 +1,15 @@
+﻿The variables listed are all phantom/register-based (pvVar2, puVar3, etc.) since there are no stack locals according to get_function_variables(). These cannot be renamed via MCP tools. The completeness score is 70% but the remaining issues relate to:
+1. Phantom variables that can't be renamed
+2. Comment density (subjective)
+
+The function is properly documented with:
+- Custom name: GetMonsterLevelBonus Γ£ô
+- Prototype with typed params Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Comprehensive plate comment Γ£ô
+
+```
+DONE: GetMonsterLevelBonus
+Score: 70%
+Changes: Renamed Ordinal_10987ΓåÆGetMonsterLevelBonus, set prototype with UnitAny* pUnit/int nMonsterId params, added plate comment documenting algorithm and magic number offsets (0x98, 0xCC, 0x34, 0x28)
+```

@@ -1,0 +1,21 @@
+﻿The inline comment count is still 0 - the comments may not be registering in the decompilation view. The remaining issues are:
+
+1. `extraout_var (type: undefined3)` - This is a compiler/decompiler phantom variable representing the upper 3 bytes of a register used in return value handling. It cannot be typed or renamed.
+2. The inline comment density check appears to be measuring from decompiled code that hasn't been refreshed.
+
+The score is 90% with:
+- Custom name: Γ£ô SFileOpenArchive
+- Prototype: Γ£ô `bool __stdcall SFileOpenArchive(char *szFilePath, dword dwPriority, dword dwFlags, HANDLE *phArchive)`
+- Calling convention: Γ£ô __stdcall
+- Plate comment: Γ£ô Full documentation
+- Variables renamed with Hungarian notation
+- Ordinals documented (SStrCopy, SMemZero)
+- Globals labeled (szDrivePathPattern, szUncPathPattern)
+
+The `extraout_var` is a decompiler artifact that cannot be fixed - it's the upper bits of EAX for return value extension. This is a known limitation.
+
+```
+DONE: SFileOpenArchive
+Score: 90%
+Changes: Renamed function from Ordinal_266, set prototype with typed params, added plate comment, renamed 15+ variables with Hungarian notation, documented Ordinal_501ΓåÆSStrCopy and Ordinal_494ΓåÆSMemZero, labeled globals szDrivePathPattern/szUncPathPattern
+```

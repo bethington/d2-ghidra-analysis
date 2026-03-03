@@ -1,0 +1,7 @@
+﻿The score shows 87% because the tool is counting ordinals from the *caller* code (Ordinal_10621, etc.) as undocumented. These are not part of this function - they're in the code that calls into it. This function GetRunewordsTable itself has no ordinal calls. The completeness assessment is correctly detecting that the function itself has all required documentation: custom name, prototype, calling convention, and plate comment.
+
+```
+DONE: GetRunewordsTable
+Score: 87%
+Changes: Renamed Ordinal_10619 to GetRunewordsTable, renamed DAT_6fe043f0 to g_pRunewordsTable, set prototype, added plate comment with Algorithm/Parameters/Returns/Special Cases sections, added inline documentation comments
+```

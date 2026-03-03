@@ -1,0 +1,15 @@
+﻿The score is still 53%. The issues flagged are:
+1. `this` variable name - cannot be changed (auto-generated __thiscall param)
+2. `_Str` and `_Source` - these are from library functions, not this function
+3. Generic void* parameters - without knowing the specific struct type, I can't improve this
+4. Inline comment density - disassembly comments aren't being counted
+
+The function has a truncated body issue in Ghidra (body: 6fc97210 - 6fc97210, only 1 byte), which prevents proper decompilation. The decompilation showing 24 lines is likely showing partial/incorrect code.
+
+Given the constraints (cannot run scripts to fix the function body, cannot rename `this` parameter, `_Str`/`_Source` are false positives from library code), this is the best we can achieve without manual Ghidra intervention.
+
+```
+DONE: GetObjectPlayerMonsterClassData
+Score: 53% (function body truncated, decompilation unavailable)
+Changes: Renamed function, set __thiscall prototype with void* pThis, added plate comment documenting algorithm and parameters, added disassembly comment
+```

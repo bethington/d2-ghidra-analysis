@@ -1,0 +1,18 @@
+﻿The completeness checker is still using cached decompilation that shows the old Ordinal_10525 name. The actual function has been renamed to ProcessSetItemAuraEffects. The remaining issues are:
+
+1. **extraout_var (undefined3)** - Phantom decompiler artifact from CONCAT31 operations - cannot be typed
+2. **iVar1** - Decompiler intermediate - not in actual variables list
+3. **Ordinal_10525** - Cached reference, actually renamed to ProcessSetItemAuraEffects
+
+These are all decompiler cache/artifact issues, not real documentation gaps. The actual documentation is complete:
+- Function renamed: UpdateUnitSetItemBonuses
+- Prototype set with typed parameters
+- All real local variables typed and renamed (pInvNode, dwLocation, fSuccess)
+- Plate comment added
+- Ordinal function renamed to ProcessSetItemAuraEffects
+
+```
+DONE: UpdateUnitSetItemBonuses
+Score: 83% (limited by decompiler cache/phantom variables)
+Changes: Renamed function, set prototype, typed/renamed locals (pInvNode, dwLocation, fSuccess), added plate comment, renamed callee Ordinal_10525ΓåÆProcessSetItemAuraEffects
+```

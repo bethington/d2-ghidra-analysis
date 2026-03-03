@@ -1,0 +1,43 @@
+﻿## DOCUMENTATION COMPLETE
+
+**Function Name: GetUnitCollisionHeight**
+**Function Address: 0x6fd80ee0**
+
+### Summary of Changes Made:
+
+1. **Γ£à Resolved Undefined Variables:**
+   - `in_stack_00000004` ΓåÆ `pUnitParam` (typed as `UnitAny *`)
+   - `pvVar1` ΓåÆ `pMonsterData` (typed as `MonsterData *`)
+
+2. **Γ£à Applied Proper Hungarian Notation:**
+   - All variables now follow proper Hungarian notation with type-appropriate prefixes
+   - `pUnitParam` - pointer to UnitAny structure
+   - `pMonsterData` - pointer to MonsterData structure
+
+3. **Γ£à Enhanced Documentation:**
+   - Added 8 decompiler comments explaining algorithm flow and data structure access
+   - Added 7 assembly comments documenting key instructions
+   - Comprehensive plate comment already present with full algorithm description
+
+4. **Γ£à Achieved 100% Completeness Score:**
+   - Custom name Γ£à
+   - Function prototype Γ£à 
+   - Calling convention Γ£à
+   - Plate comment Γ£à
+   - All variables properly typed and named Γ£à
+   - No Hungarian notation violations Γ£à
+
+### Key Function Details:
+
+**Purpose:** Returns the collision height for different unit types (player, monster, object, room/tile, item) using type-specific data lookups.
+
+**Algorithm:** Uses a jump table dispatch based on unit type (0-4) with type-specific collision height retrieval:
+- Type 0 (Player): Fixed height 2
+- Type 1 (Monster): Dynamic height from MonsterData->sbCollisionHeight  
+- Type 2 (Object): Dynamic height from nested object data structure
+- Type 3 (Room/Tile): Dynamic height from LevelData->ubCollisionHeight
+- Type 4 (Item): Fixed height 1
+
+**Error Handling:** Fatal error with _exit(-1) if unit pointer is NULL (error code 0x74b).
+
+The function is now **fully documented and complete at 100/100 completeness score**.

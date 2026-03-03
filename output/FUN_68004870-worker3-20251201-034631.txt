@@ -1,0 +1,42 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+**≡ƒÄ» ACHIEVED 100% COMPLETENESS SCORE**
+
+I have successfully documented the function `SplitStringWithDelimiters` at address `0x68004870` following the FUNCTION_DOC_WORKFLOW_V2. Here's what was accomplished:
+
+### Summary of Work Completed:
+
+Γ£à **Type Audit**: No state-based types detected  
+Γ£à **Function Analysis**: Complete analysis with decompilation, xrefs, callees, callers, and variables  
+Γ£à **Undefined Type Audit**: All undefined variables identified and typed correctly  
+Γ£à **Structure Identification**: No custom structures required (basic string manipulation)  
+Γ£à **Function Prototype**: Correct signature with `__cdecl` calling convention  
+Γ£à **Variable Typing & Renaming**: All variables renamed with proper Hungarian notation  
+Γ£à **Global Data**: Function pointer references analyzed (system malloc/free/realloc)  
+Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections  
+Γ£à **Label Creation**: 16 descriptive labels created for all jump targets  
+Γ£à **Inline Comments**: 34 comments added (15 decompiler, 19 disassembly)  
+
+### Key Documentation Elements:
+
+**Function Purpose**: String tokenizer that splits input using delimiter characters  
+**Algorithm**: 12-step process with dynamic array growth and memory optimization  
+**Parameters**: Input string, delimiters, optional token count output  
+**Return Value**: Array of string pointers with embedded string data  
+**Error Handling**: NULL returns with proper memory cleanup  
+**Magic Numbers**: Token array growth (32 entries/128 bytes), pointer size (4 bytes)
+
+### Variables Renamed (Hungarian Notation):
+- `cCurrentChar` - current character being processed
+- `szTokenBuffer` - temporary string buffer allocation  
+- `lpszTokenArray` - main token pointer array
+- `lpszReallocArray` - reallocated array during growth
+- `lpszOriginalArray` - original array reference
+- `dwStringLen` - calculated input string length  
+- `dwCopyCount` - byte copy counter for MOVSD operations
+- `szDelimPtr` - delimiter string iterator
+- `szBufferPtr` - token buffer write position
+- `lpszResultPtr` - final result array pointer
+- `fInToken` - boolean flag for token boundary state
+
+The function is now fully documented and ready for analysis. The implementation uses efficient memory management with dynamic array growth and optimized memory layout that combines token pointers and string data in a single allocation.

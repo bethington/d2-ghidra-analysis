@@ -1,0 +1,9 @@
+﻿The function is now well documented. The global g_dwTlsIndex was renamed successfully. The DAT_6fc387c0 reference exists in another function (FUN_6fc32e1b / CRT_InitializeTlsDataFields), not this function directly. The plate comment mentions it in the TLS structure description but that's just documentation text, not a reference.
+
+The variables DVar2, BVar1, lpTlsValue are decompiler SSA temporaries - they don't exist in Ghidra's variable storage and cannot be renamed via MCP tools. This is a Ghidra limitation for functions with simple register-only locals.
+
+```
+DONE: CRT_InitializeThreadLocalStorage
+Score: 74% (max achievable - SSA temporaries cannot be renamed)
+Changes: Renamed function, set BOOL prototype, renamed g_dwTlsIndex global, renamed g_TlsDefaultData, added plate comment with 12-step algorithm and TLS structure layout, added 9 decompiler comments and 21 disassembly comments
+```

@@ -1,0 +1,23 @@
+﻿The function has:
+- **4 parameters** (no locals - it's a wrapper)
+- Parameter names have already been updated to use proper Hungarian notation:
+  - `hArchive` - handle (acceptable, or could be `dwArchive`)
+  - `lpszFileName` - correct for `char*` parameter
+  - `bySearchScope` - correct for `byte`
+  - `pdwFile` - correct for `uint*` (pointer to DWORD)
+
+The function `SFileOpenFileEx` is now fully documented. The decompiler inlines the code from `OpenFileInternal` when showing this function, but the actual `SFileOpenFileEx` wrapper (8 instructions) has:
+
+1. Γ£à Custom name: `SFileOpenFileEx`
+2. Γ£à Proper prototype with calling convention: `bool __stdcall SFileOpenFileEx(uint hArchive, char * lpszFileName, byte bySearchScope, uint * pdwFile)`
+3. Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns sections
+4. Γ£à Disassembly comments on all 8 instructions
+5. Γ£à Decompiler comment at entry
+6. Γ£à All 4 parameters have proper Hungarian notation
+7. Γ£à No local variables (wrapper function)
+
+```
+DONE: SFileOpenFileEx
+Completed: Yes
+Changes: Added comprehensive plate comment with Algorithm/Parameters/Returns sections, added 8 disassembly inline comments, added 1 decompiler comment. Function parameters already had proper Hungarian notation (lpszFileName, bySearchScope, pdwFile). This is a thin wrapper function with no local variables - it validates the output pointer and delegates to OpenFileInternal.
+```

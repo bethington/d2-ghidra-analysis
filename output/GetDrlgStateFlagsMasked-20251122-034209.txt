@@ -1,0 +1,30 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `GetDrlgStateFlagsMasked` at **0x6fd946a0**
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Summary of Completed Work:
+
+Γ£à **Function Prototype Enhanced**
+- Changed parameter from `void* pDrlgNode` to `DrlgNodeContainer* pDrlgNode`
+- Maintained `__d2regcall` calling convention
+- Proper return type `dword`
+
+Γ£à **Variable Naming Verified**
+- Parameter `pDrlgNode` already follows Hungarian notation (p = pointer)
+- No local variables requiring renaming
+
+Γ£à **Comprehensive Plate Comment Created**
+- **Algorithm section:** 3-step process (load, mask, return)
+- **Parameters section:** Documents the DrlgNodeContainer pointer
+- **Returns section:** Complete explanation of all 4 possible return values (0x00000, 0x10000, 0x20000, 0x30000)
+
+Γ£à **Type Quality Improved**
+- Replaced generic `void*` with specific `DrlgNodeContainer*` structure type
+- No undefined types detected
+
+### Function Behavior:
+This is a simple but important utility function that extracts a 2-bit state field from a DRLG (Diablo II Level Generation) node structure. It reads flags from offset 0x28, applies a mask of 0x30000 to isolate bits 16-17, and returns the result. This likely represents some kind of generation state, difficulty setting, or mode configuration used during level creation.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for use in the codebase.

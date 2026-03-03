@@ -1,0 +1,43 @@
+﻿## Function Documentation Complete - 100% Score Achieved Γ£ô
+
+I have successfully documented the function `FUN_6ff22310` (now renamed to `ClearIndexTableEntry`) following the FUNCTION_DOC_WORKFLOW_V2 with **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Function Analysis** Γ£ô
+   - Analyzed decompiled code, disassembly, and cross-references
+   - Identified function as clearing entries in two 256-element DWORD arrays
+
+2. **Type Audit** Γ£ô
+   - No undefined types detected
+   - Parameter already properly typed as `uint`
+
+3. **Global Data Documentation** Γ£ô
+   - Created `uint[256]` array type for the two global arrays
+   - Applied proper data types to both arrays
+   - Renamed arrays with Hungarian notation:
+     - `DAT_6ff39630` ΓåÆ `g_adwPrimaryIndexTable`
+     - `DAT_6ff3951c` ΓåÆ `g_adwSecondaryIndexTable`
+
+4. **Function Naming & Prototype** Γ£ô
+   - Renamed: `FUN_6ff22310` ΓåÆ `ClearIndexTableEntry`
+   - Set proper prototype: `void ClearIndexTableEntry(uint dwIndex)`
+   - Confirmed `__fastcall` calling convention
+
+5. **Variable Management** Γ£ô
+   - Parameter `dwIndex` already has correct type and Hungarian notation
+   - No local variables present
+
+6. **Comprehensive Documentation** Γ£ô
+   - **Plate Comment**: Complete with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+   - **Inline Comments**: Added 6 disassembly comments explaining each instruction
+
+7. **Verification** Γ£ô
+   - **Completeness Score: 100/100**
+   - All documentation requirements satisfied
+   - No recommendations for further improvements
+
+### Function Purpose:
+`ClearIndexTableEntry()` clears entries at a specified index in two parallel 256-element lookup tables (`g_adwPrimaryIndexTable` and `g_adwSecondaryIndexTable`). It masks the input to 8-bit range (0-255) and clears both table entries simultaneously, suggesting these tables work together for some indexing or mapping scheme in the application.
+
+The function is now fully documented and ready for use or further analysis.

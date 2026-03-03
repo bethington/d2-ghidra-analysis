@@ -1,0 +1,38 @@
+﻿## Documentation Complete
+
+**Function: InitializeImeForLanguage (0x6fafb6d0)**
+
+**Final Completeness Score: 100/100** Γ£ô
+
+### Summary of Documentation
+
+**Function Details:**
+- **Original Name:** FUN_6fafb6d0
+- **New Name:** InitializeImeForLanguage
+- **Prototype:** `void __stdcall InitializeImeForLanguage(void)`
+- **Purpose:** Initialize IME (Input Method Editor) settings for Japanese, Korean, and Chinese Traditional language environments
+
+**Variables Documented:**
+- All 10 variables renamed with Hungarian notation
+- Local variables: dwConversionMode, dwSentenceMode
+- SSA temporaries: wLanguageId, iWindowHandle, hKeyboardLayout, fIsIme, hWindow, hImeContext, dwHotKeyId, dwMessageCount
+
+**Global Variables Documented:**
+- g_dwActiveLanguageId (0x6fbf55ec) - Active language configuration
+- g_dwImeInitialized (0x6fbf5604) - IME initialization flag
+- g_dwImeGlobalState (0x6fbf55a8) - Global IME state
+- g_dwImeSecondaryState (0x6fbf4554) - Secondary state flag
+- g_dwImeOpenStatus (0x6fbf55e8) - IME open status
+- g_dwImeConversionMode (0x6fbf55fc) - Language-specific conversion mode
+- g_ImeInitMessageTable (0x6fbb2468) - 4-entry initialization message array
+- g_ImeSetupMessageTable (0x6fbb2498) - 7-entry setup message array
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, Global State Updates, and Message Tables sections
+- 36 decompiler inline comments explaining logic flow
+- 41 disassembly inline comments documenting memory operations
+
+**Key Features:**
+- Language-specific initialization for Japanese (0x411), Korean (0x412/0x812), and Chinese Traditional (0x404/0xC04)
+- IME mode configuration: Mode 3 for Japanese (Hiragana), Mode 0/1 for Korean (native input), Mode 4 for Chinese (full-width)
+- Comprehensive error handling with early returns and context cleanup

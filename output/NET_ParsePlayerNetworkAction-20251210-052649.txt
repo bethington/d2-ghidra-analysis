@@ -1,0 +1,7 @@
+﻿90% complete. The remaining issue is `in_EAX` which is a phantom decompiler variable - it's not a real variable that can be typed. The disassembly shows only AX register is used (16-bit read), but the decompiler creates an undefined4 for EAX. This is documented in the plate comment. Since this is a phantom variable that cannot be renamed/typed via MCP tools, the 90% score is the maximum achievable.
+
+```
+DONE: NET_ParsePlayerNetworkAction
+Score: 90%
+Changes: Renamed function, set __fastcall prototype with byte* param, added 27-line plate comment with Algorithm/Parameters/Returns/Packet Layout sections, 5 disassembly EOL comments, 1 decompiler comment documenting in_EAX phantom variable
+```

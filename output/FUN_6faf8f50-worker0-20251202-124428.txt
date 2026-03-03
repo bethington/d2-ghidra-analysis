@@ -1,0 +1,34 @@
+﻿## Documentation Complete: RenderAutomapVersionString
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes
+
+**Function Renaming:**
+- `FUN_6faf8f50` ΓåÆ `RenderAutomapVersionString` at 0x6faf8f50:3665
+
+**Function Prototype:**
+- Set to `void RenderAutomapVersionString(void)` with `__stdcall` calling convention
+
+**Variable Renaming (5 variables):**
+- `pvVar1` ΓåÆ `pInstance` (game interface pointer)
+- `this` ΓåÆ `pwUnicodeBuffer` (Unicode buffer pointer for loop)
+- `iVar2` ΓåÆ `nLoopCounter` (loop counter for 100 iterations)
+- `acStack_12c` ΓåÆ `szVersionString` (char array for formatted ASCII string)
+- `local_c8` ΓåÆ `awUnicodeArray` (Unicode array, 100 wide chars)
+
+**Labels Created (6):**
+- 0x6faf8f61: `loop_initialize_unicode_objects`
+- 0x6faf8f78: `call_instance_method`
+- 0x6faf8fa9: `format_version_string`
+- 0x6faf8fba: `convert_to_unicode`
+- 0x6faf8fc4: `render_to_video`
+- 0x6faf8fe8: `increment_buffer_pointer`
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (10 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, and Structure Access sections
+- 9 decompiler inline comments mapping algorithm steps to code
+- 30 disassembly inline comments explaining low-level operations
+
+**Function Purpose:**
+This function renders the automap version string (formatted as "v major.minor") to the video buffer. It initializes a Unicode object array, retrieves version information from the game instance via a virtual method call, formats the version using integer division/modulo operations with compiler optimization (magic multiplier 0x51eb851f), converts to Unicode, and renders the text to the current video buffer position before advancing the buffer pointer.

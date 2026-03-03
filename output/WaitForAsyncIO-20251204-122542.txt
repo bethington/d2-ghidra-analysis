@@ -1,0 +1,18 @@
+﻿The `uVar1` and `DVar2` are phantom variables (not in locals list, meaning they're register-only compiler temporaries). These cannot be renamed. The void* type quality issue is acceptable since we don't have a known structure definition for this I/O context.
+
+The function is documented with:
+- Custom name: WaitForAsyncIO
+- Prototype with typed parameters
+- Plate comment with Algorithm, Parameters, Returns sections
+- Calling convention: __stdcall
+
+The remaining score deductions are for:
+1. Phantom variables (uVar1, DVar2) - cannot be renamed
+2. void* parameter - acceptable without known structure type
+3. Inline comment density - not required per workflow ("Do NOT add PRE_COMMENT or POST_COMMENT unless necessary")
+
+```
+DONE: WaitForAsyncIO
+Score: 70% (phantom variables cannot be renamed, void* acceptable without known struct)
+Changes: Renamed Ordinal_10177ΓåÆWaitForAsyncIO, set prototype with pContext/dwTimeout params, added plate comment
+```

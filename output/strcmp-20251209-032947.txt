@@ -1,0 +1,14 @@
+﻿The undefined2/undefined4 types for wTwoBytes and dwFourBytes are SSA temporaries that cannot be typed by Ghidra (confirmed by "WARNING: Unable to use type for symbol" in decompiler output). The underlying storage shows they have correct types set (ushort and uint respectively) but Ghidra's decompiler cannot display them.
+
+This is a standard CRT `strcmp` function with:
+- Custom name: strcmp
+- Prototype: int __cdecl strcmp(char *, char *)
+- Calling convention: __cdecl
+- Plate comment with full algorithm documentation
+- All renameable variables have Hungarian notation
+
+```
+DONE: strcmp
+Score: 85%
+Changes: Renamed function, set __cdecl prototype with char* params, typed/renamed 6 variables, added comprehensive plate comment with 7-step algorithm
+```

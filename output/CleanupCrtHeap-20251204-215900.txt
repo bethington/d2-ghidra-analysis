@@ -1,0 +1,14 @@
+﻿The remaining "undefined_variables" are decompiler-inferred register variables (iVar1, puVar2, ppuVar3) that don't exist as actual stack locals. Since `get_function_variables()` returned empty locals and empty parameters, these are phantom variables that cannot be renamed via MCP tools. The score is 70% due to:
+1. Generic names on phantom variables (cannot be fixed - they're not renameable)
+2. Low inline comment density (the plate comment covers the logic well for this simple function)
+
+The function is fully documented with:
+- Custom name: CleanupCrtHeap
+- Comprehensive plate comment with Algorithm, Parameters, Returns, and Magic Numbers sections
+- Globals renamed: g_nHeapBlockCount, g_pHeapBlockArray
+
+```
+DONE: CleanupCrtHeap
+Score: 70%
+Changes: Renamed function, added plate comment, renamed globals g_nHeapBlockCount and g_pHeapBlockArray
+```

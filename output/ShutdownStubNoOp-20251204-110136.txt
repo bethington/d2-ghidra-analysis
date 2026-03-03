@@ -1,0 +1,11 @@
+﻿Score is 93%. The remaining issues are:
+1. "Undocumented ordinals" - but this is a caller xref (Ordinal_301 calls this function), not a callee we're calling
+2. "Low inline comment density" - this function has only 1 instruction (RET), no code to comment
+
+This is a single-instruction stub function. The 93% score is as high as reasonable for a no-op stub. The decompiled code is just `return;` - there's nothing to add inline comments to.
+
+```
+DONE: ShutdownStubNoOp
+Score: 93%
+Changes: Renamed FUN_6ffdaca0 ΓåÆ ShutdownStubNoOp, added plate comment documenting empty shutdown stub
+```

@@ -1,0 +1,11 @@
+﻿Score is 80%. The remaining 20% is due to:
+1. Generic void* parameter (no specific struct type available - "ptInfo" is the only hint)
+2. Low inline comment density (function is very simple, 6 instructions, comments not needed)
+
+Since the actual structure type is unknown and the function is trivial (just validates and returns offset 0xC), 80% is the practical maximum without speculating on struct types.
+
+```
+DONE: GetSkillInfoData
+Score: 80%
+Changes: Renamed FUN_6fdc1d60ΓåÆGetSkillInfoData, set prototype (void* __fastcall), added plate comment
+```

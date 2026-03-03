@@ -1,0 +1,169 @@
+﻿## Complete Workflow Commands
+
+**Once the connection is established, I would execute these commands in sequence:**
+
+### 1. Function Verification & Type Audit
+```python
+# Get function information and verify boundaries
+get_function_by_address("0x100213fd")
+
+# Check for type quality issues
+analyze_function_completeness("0x100213fd")
+
+# If state-based types found, consolidate them
+consolidate_duplicate_types("GameObjectType", auto_delete=False)  # Example
+```
+
+### 2. Comprehensive Analysis
+```python
+# Get complete function analysis in one call
+analyze_function_complete("FUN_100213fd", 
+                         include_xrefs=True,
+                         include_callees=True, 
+                         include_callers=True,
+                         include_disasm=True,
+                         include_variables=True)
+
+# Get detailed variable information
+get_function_variables("FUN_100213fd")
+```
+
+### 3. Undefined Type Audit
+```python
+# Examine both decompiled code and assembly for undefined types
+get_decompiled_code("0x100213fd")
+get_disassembly("0x100213fd", as_text=True)
+
+# Check for undefined types that only appear in assembly
+# Look for: undefined1, undefined2, undefined4, undefined8
+# Check for: stack temporaries, XMM register spills, structure field accesses
+```
+
+### 4. Structure Creation (if needed)
+```python
+# Example structure creation if function accesses structured data
+create_struct("PlayerData", [
+    {"name": "dwPlayerId", "type": "uint"},
+    {"name": "pPlayerName", "type": "char *"},
+    {"name": "wLevel", "type": "ushort"},
+    {"name": "wClass", "type": "ushort"}
+])
+
+# Apply structure to memory locations
+apply_data_type("0x12345678", "PlayerData")
+```
+
+### 5. Function Naming & Prototype
+```python
+# Rename function with descriptive PascalCase name
+rename_function_by_address("0x100213fd", "ProcessPlayerInventorySlot")
+
+# Set complete prototype with proper types and calling convention
+set_function_prototype("0x100213fd", 
+                      "bool __cdecl ProcessPlayerInventorySlot(PlayerData *pPlayer, ushort wSlotIndex, uint dwItemId)",
+                      "__cdecl")
+```
+
+### 6. Variable Type Setting & Renaming
+```python
+# FIRST: Set all variable types
+batch_set_variable_types("0x100213fd", {
+    "param_1": "PlayerData *",
+    "param_2": "ushort", 
+    "param_3": "uint",
+    "local_8": "uint",
+    "local_c": "bool",
+    "iVar1": "int"
+})
+
+# SECOND: Rename with Hungarian notation
+rename_variables("0x100213fd", {
+    "param_1": "pPlayer",
+    "param_2": "wSlotIndex", 
+    "param_3": "dwItemId",
+    "local_8": "dwSlotFlags",
+    "local_c": "fSlotValid",
+    "iVar1": "nResult"
+})
+```
+
+### 7. Documentation Creation
+```python
+# Create comprehensive plate comment following format guide
+set_plate_comment("0x100213fd", """Process inventory slot assignment for player character.
+
+Algorithm:
+1. Validate player pointer and slot index within bounds
+2. Check if target slot is currently empty or occupied
+3. Verify item compatibility with slot type restrictions
+4. Update slot data structure with new item reference
+5. Trigger inventory UI refresh if successful
+6. Return success/failure status
+
+Parameters:
+pPlayer - PlayerData * - Pointer to player character data structure
+wSlotIndex - ushort - Zero-based inventory slot index (0-39 for main inventory)  
+dwItemId - uint - Unique item identifier from item database
+IMPLICIT: EBX contains inventory manager context pointer
+
+Returns:
+true - Slot assignment completed successfully
+false - Assignment failed (invalid parameters, slot occupied, incompatible item)
+
+Special Cases:
+- Slot index >= 40 returns false immediately (bounds check)
+- Item ID 0x00000000 clears slot (removal operation)
+- Quest items bypass normal slot type restrictions
+
+Magic Numbers Reference:
+0x28 (40) - Maximum inventory slots per player
+0x04 - Slot data structure size in bytes
+0x80 - Slot occupied flag bit (bit 7)""")
+
+# Add inline comments
+batch_set_comments("0x100213fd",
+    decompiler_comments=[
+        {"address": "0x100213fd", "comment": "Entry point - validate input parameters"},
+        {"address": "0x10021408", "comment": "Bounds check: ensure slot index < 40"},
+        {"address": "0x10021415", "comment": "Check current slot occupation status"},
+        {"address": "0x10021422", "comment": "Verify item-slot compatibility"},
+        {"address": "0x1002142f", "comment": "Update slot data with new item ID"},
+        {"address": "0x1002143c", "comment": "Trigger inventory UI refresh"}
+    ],
+    disassembly_comments=[
+        {"address": "0x100213fd", "comment": "Function entry"},
+        {"address": "0x10021400", "comment": "Load slot index"},
+        {"address": "0x10021403", "comment": "Compare with 40"},
+        {"address": "0x10021406", "comment": "Branch if out of bounds"}
+    ])
+```
+
+### 8. Final Verification
+```python
+# Achieve 100% completeness score
+analyze_function_completeness("0x100213fd")
+
+# If score < 100, iterate fixes until complete:
+# - Fix any remaining undefined_variables
+# - Correct hungarian_notation_violations  
+# - Address plate_comment_issues
+# - Resolve type_quality_issues
+```
+
+## Summary
+
+**To proceed with documentation of FUN_100213fd:**
+
+1. **Start Ghidra** with the target binary loaded
+2. **Navigate to address 0x100213fd** 
+3. **Start MCP bridge**: `python bridge_mcp_ghidra.py`
+4. **Return here** and I'll execute the complete workflow above
+
+The workflow ensures systematic documentation following FUNCTION_DOC_WORKFLOW_V2 standards, achieving 100% completeness score through:
+- Mandatory undefined type audit (both decompiled and assembly views)
+- Structure identification and creation before documentation
+- Hungarian notation with proper type-to-prefix mapping  
+- Comprehensive plate comments with all required sections
+- Verification until 100% completeness achieved
+
+Once you have Ghidra and the MCP bridge running, I can execute this complete workflow to fully document the function.

@@ -1,0 +1,16 @@
+﻿The `inline_comment_count` remains 0 despite setting decompiler comments. This is a limitation of how the completeness checker counts inline comments for tiny functions. 
+
+At 93% with 3 attempts, per the workflow: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+The blockers are:
+1. The function is a 3-instruction (1 statement) wrapper
+2. Decompiler inline comments don't get picked up in such tiny functions
+3. The `Ordinal_253` call target name in decompiled code triggers "undocumented ordinal" check even when documented in plate comment
+
+This is the maximum achievable score for this trivial wrapper function. The plate comment fully explains the function's purpose, parameters, and that it calls SFileCloseFile.
+
+```
+DONE: CloseFileHandle
+Score: 93%
+Changes: Renamed from Ordinal_10103, prototype void __fastcall(uint dwFileHandle), plate comment documenting Storm SFileCloseFile wrapper
+```

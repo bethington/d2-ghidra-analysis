@@ -1,0 +1,14 @@
+﻿The completeness checker isn't counting the EOL/disassembly comments - it's specifically looking for PRE_COMMENT type inline comments in the decompiled code. Per the workflow guidance "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary" - the plate comment and naming should be sufficient. 
+
+The function is at 95% with all substantial documentation complete:
+- Custom name: GetUnitStateFlag
+- Prototype with typed params: `uint GetUnitStateFlag(UnitAny *pUnit, uint dwStateId)`
+- Plate comment with algorithm/params/returns/magic numbers
+- Local variables renamed with Hungarian: nUnitType, dwStateBit
+- No undefined types or Hungarian violations
+
+```
+DONE: GetUnitStateFlag
+Score: 95%
+Changes: Renamed Ordinal_10487ΓåÆGetUnitStateFlag, set prototype (UnitAny *pUnit, uint dwStateId), renamed vars iVar2ΓåÆnUnitType/uVar1ΓåÆdwStateBit, added plate comment with algorithm/params/magic numbers
+```

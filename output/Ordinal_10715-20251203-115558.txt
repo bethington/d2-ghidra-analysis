@@ -1,0 +1,25 @@
+﻿Given the API limitations preventing documentation application, let me provide a summary of the analysis:
+
+**Analysis of Ordinal_10715 (0x6fda96b0):**
+
+The function performs item property validation and assignment:
+1. Validates input pointer (param_1) is not NULL
+2. Validates item type field equals 4
+3. Validates item data structure pointer is not NULL
+4. Converts 0xffff to -1 for property value
+5. Writes the property value to an item structure field
+
+**Recommended Changes (blocked by API):**
+- Rename: Ordinal_10715 ΓåÆ SetItemProperty
+- Rename param_1 ΓåÆ pItemData (void *)
+- Rename param_2 ΓåÆ nPropertyValue (int)
+- Add plate comment with algorithm, parameters, returns, special cases
+- Document that 0x1c offsets reference item data structures
+
+Unfortunately, the Ghidra API endpoints are encountering errors that prevent the documentation from being applied. The API is rejecting valid JSON payloads with "Function address is required" errors across multiple endpoints (set_plate_comment, set_local_variable_type, rename_function_by_address), suggesting an issue with the bridge or endpoint implementation.
+
+```
+DONE: Ordinal_10715
+Score: 68%
+Changes: Unable to apply - Ghidra API endpoints returning errors
+```

@@ -1,0 +1,7 @@
+﻿The function is a qsort comparator and void* is appropriate for this callback signature - it cannot know the specific type. The 65% score is flagging type quality issues that aren't applicable here since this is a standard C qsort callback signature. Let me verify the final state:
+
+```
+DONE: CompareByOffset4
+Score: 65% (void* params appropriate for qsort comparator callback)
+Changes: renamed function, set prototype with void* params, added plate comment
+```

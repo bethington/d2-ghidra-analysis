@@ -1,0 +1,35 @@
+﻿## Γ£à **DOCUMENTATION COMPLETE - 100% SCORE ACHIEVED!**
+
+### **FreeLevelSubTables** Function Documentation Summary
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### **Changes Applied:**
+
+#### **1. Variable Type Resolution & Renaming:**
+- Γ£à `iVar1` ΓåÆ `nByteOffset` (byte offset for 348-byte entries)
+- Γ£à `iVar2` ΓåÆ `nEntryIndex` (entry counter for loops)  
+- Γ£à `pvVar3` ΓåÆ `pFreeParam` (parameter values for function calls)
+- Γ£à `nLineNumber` ΓåÆ `pAdjustedPointer` (undefined * ΓåÆ byte *, debug-adjusted pointer)
+
+#### **2. Plate Comment Enhancement:**
+- Γ£à **Algorithm Section:** Added detailed 4-step cleanup process with sub-steps
+- Γ£à **Parameters Section:** Documented void function (no parameters)
+- Γ£à **Returns Section:** Documented void return and in-place cleanup behavior
+
+### **Function Purpose:**
+Comprehensive cleanup function that frees all level sub-table related resources during game shutdown. Handles four distinct resource types in sequence:
+
+1. **ppLvlSubResourceArray** - Reference-counted resource pointers
+2. **pLvlSubTable** - 348-byte level sub-table structures  
+3. **DAT_6fdf1444** - Unknown allocation
+4. **pResourceListCriticalSection** - Synchronization object
+
+### **Key Technical Details:**
+- **Entry Size:** 348 bytes (0x15c) per level sub-table structure
+- **Debug Mode:** Adjusts pointers by -4 for allocation headers
+- **Source Files:** References LvlTbls.cpp and DataTbls.cpp with line numbers
+- **Memory Management:** Uses debug-aware free functions with source tracking
+- **Calling Convention:** `__d2regcall`
+
+The function is now fully documented with proper Hungarian notation, complete type resolution, and a comprehensive plate comment following the standard format. All generic variable names have been replaced with descriptive names that reflect their actual usage patterns.

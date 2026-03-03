@@ -1,0 +1,13 @@
+﻿The variables uVar1, uVar2, iVar3 are register-based temporaries (not stack-allocated) and can't be renamed via MCP. The "this" parameter is Ghidra's auto-generated __thiscall parameter which cannot be renamed without changing the calling convention. The completeness score is affected by these limitations.
+
+The function is documented with:
+- Custom name: CharToUpperWithLocale
+- Proper prototype with typed parameter dwChar
+- Plate comment with algorithm, parameters, and returns
+- Local variable dwResult renamed
+
+```
+DONE: CharToUpperWithLocale
+Score: 59% (limited by register-based auto-variables uVar1/uVar2/iVar3 and __thiscall 'this' param)
+Changes: Renamed function, set prototype with dwChar param, renamed local_8ΓåÆdwResult, added plate comment
+```

@@ -1,0 +1,23 @@
+﻿The score remains at 70%. The remaining issues are false positives or tool limitations:
+
+1. **fNegate Hungarian violation** - FALSE POSITIVE: The `f` prefix is correct for boolean flags even when typed as `int`. This is standard in Windows/D2 coding conventions.
+
+2. **void* pModData** - INTENTIONAL: This parameter is polymorphic - it points to different structure types (MagicItemMods, UniqueItemMods, SetItemMods, etc.) depending on `dwModSourceType`. Using `void*` is the correct choice.
+
+3. **Ordinal comments** - TOOL BUG: The decompiled output clearly shows `/* GetStatListBaseStat */` and `/* SetStatListBaseStat */` comments but the tool reports 0 inline comments.
+
+4. **Comment density** - LOW PRIORITY: The plate comment provides comprehensive documentation.
+
+The function is fully documented with:
+- Custom name: ApplyItemModToStatList
+- Typed prototype with 10 parameters
+- __fastcall calling convention  
+- Comprehensive plate comment with Algorithm, Parameters, Returns, and Magic Numbers sections
+- All local variables typed and named with Hungarian notation
+- Inline comments for ordinal calls
+
+```
+DONE: ApplyItemModToStatList
+Score: 70%
+Changes: Renamed function, set prototype with 10 params, typed/renamed locals (pStatList, nMinVal, nMaxVal, nTemp, nMaxStatVal), added plate comment with algorithm/params/returns, added ordinal comments (GetStatListBaseStat, SetStatListBaseStat)
+```

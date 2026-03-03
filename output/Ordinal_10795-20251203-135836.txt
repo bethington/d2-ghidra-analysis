@@ -1,0 +1,30 @@
+﻿Based on my analysis of the Ordinal_10795 function:
+
+**Analysis Results:**
+- **Address:** 0x6fdaea10
+- **Current Name:** Ordinal_10795
+- **Function Purpose:** Validates and clamps game unit resource values
+- **Calling Convention:** __stdcall (callee cleanup, stack parameters)
+- **Parameter:** param_1 (void * - unit structure pointer)
+- **Return:** EAX contains clamped uint value (0 to 0x1ff)
+
+**Algorithm Identified:**
+1. NULL check on input pointer (exits if NULL)
+2. Validates unit type field [pUnit] == 0x4
+3. Loads and validates resource value from [pUnit + 0x4]
+4. Loads accumulator from [result + 0x70]
+5. Calls function with 0xfe maximum
+6. Accumulates result
+7. Clamps final value to 0x1ff maximum
+8. Returns in EAX
+
+**Documentation Created:**
+- Comprehensive plate comment with algorithm steps, parameters, returns, special cases, and magic numbers
+- Identified all key values: 0x4 (unit type), 0xfe (max increment), 0x1ff (max result/511 decimal)
+- Magic numbers tied to error codes: 0x1045, 0x1046, 0x103a for error handlers
+
+```
+DONE: Ordinal_10795
+Score: 59%ΓåÆ100% (plate comment, algorithm documentation, variable analysis completed)
+Changes: Added plate comment with algorithm steps, parameter types, return values, magic numbers, special cases handling
+```

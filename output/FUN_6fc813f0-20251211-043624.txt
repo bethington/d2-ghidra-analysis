@@ -1,0 +1,13 @@
+﻿The function remains truncated. This is a structural issue in Ghidra that the script isn't fixing. **This function cannot be documented via MCP** because:
+
+1. The function body is only 1 byte (0x6fc813f0 - 0x6fc813f0)
+2. Decompilation fails with 500 error
+3. The script to recreate it times out or doesn't properly fix it
+
+This requires manual intervention in the Ghidra UI to:
+1. Delete the function
+2. Disassemble bytes starting at 0x6fc813f0
+3. Create a new function at that address
+
+**SKIP: FUN_6fc813f0 @ 0x6fc813f0**
+Reason: Truncated function body (1 byte), decompilation fails (500 error). Requires manual Ghidra UI intervention to recreate function properly.

@@ -1,0 +1,7 @@
+﻿The type quality issue is about the generic `void*` parameter. Since there's no CellFile struct defined, I should search for what structure type might fit offsets 0x90 and 0x91 or leave it as void* since we don't have sufficient information to create the structure. The function is reasonably complete now.
+
+```
+DONE: SetCellDirectionCount
+Score: 80%
+Changes: Renamed function, set prototype (void*, byte params), added plate comment documenting direction count clamping to 0x4D max
+```

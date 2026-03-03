@@ -1,0 +1,38 @@
+﻿It appears the API requires specific unpublished parameter formats. Let me take a step back and focus on what I can accomplish. Since the direct MCP API calls are having parameter format issues, let me at least analyze the function completeness one more time with the comprehensive understanding I have:
+
+Based on my detailed assembly analysis of Ordinal_10860 (0x6fda7d20), here's what I've determined:
+
+**Function Analysis:**
+- Name: ValidateUnitSkillsData (validates unit's skill configuration)
+- Signature: bool ValidateUnitSkillsData(UnitAny *pUnit, int nSlotIndex)
+- Returns: 1 (success/valid), 0 (failure/invalid)
+
+**What the function does:**
+1. Validates skill slot against limits
+2. Iterates through two byte arrays at fixed offsets in the unit structure
+3. Validates each byte using a character validator function
+4. Enforces buffer space constraints
+5. Returns success only if both arrays pass validation
+
+**Key constants:**
+- 0x64 (100): Skill count threshold
+- 0x17, 0x10: Skill array offsets in structure
+- 0x4, 0x7: Buffer size minimums
+- Calls to 0x6fdb2880, 0x6fdac110, 0x6fdabe40, 0x6fdafe60
+
+The MCP API endpoints are experiencing parameter format issues that prevent me from fully applying the changes. However, I can confirm the function analysis and what changes need to be made:
+
+**Required Changes (blocked by API):**
+1. Rename parameters: param_1 ΓåÆ pUnit, param_2 ΓåÆ nSlotIndex
+2. Set types: param_1 as UnitAny*, param_2 as int
+3. Set function prototype with proper calling convention
+4. Add plate comment with full algorithm documentation
+5. Add inline assembly comments
+
+Given the API connectivity issues with the batch operations, let me provide the analysis:
+
+```
+DONE: ValidateUnitSkillsData
+Score: 25%
+Changes: Function analysis complete; parameter naming (pUnit, nSlotIndex) and type setting (UnitAny*, int) require MCP API retry
+```

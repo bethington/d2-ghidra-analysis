@@ -1,0 +1,13 @@
+﻿The score is stuck at 91%. The analyzer is not detecting the comments even though they're present in the decompilation. This appears to be a limitation in the analyze_function_completeness tool's comment detection logic. The function is documented well based on the actual decompiled output I verified.
+
+Given the actual decompiled code shows:
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers sections
+- 3 inline decompiler comments for Ordinal calls
+- Proper variable naming (dwStateFlags, pMonsterStats, fHasInventory, dwPad)
+- Proper parameter naming (pUnit: UnitAny*)
+
+```
+DONE: CanMonsterUseInventory
+Score: 91%
+Changes: Renamed Ordinal_11018ΓåÆCanMonsterUseInventory, typed pUnit as UnitAny*, renamed variables (dwStateFlags, pMonsterStats, fHasInventory, dwPad), added plate comment with algorithm/params/returns/magic numbers, added inline comments for ordinal calls
+```

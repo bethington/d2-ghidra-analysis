@@ -1,0 +1,33 @@
+﻿## Documentation Complete: ApplySkillEffectAtUnitPosition
+
+**Completeness Score: 100/100** Γ£ô
+
+Successfully documented function at `0x6faf0130` following FUNCTION_DOC_WORKFLOW_V2.
+
+### Changes Applied
+
+**Function Naming:**
+- Renamed `FUN_6faf0130` ΓåÆ `ApplySkillEffectAtUnitPosition`
+
+**Prototype:**
+```c
+void __fastcall ApplySkillEffectAtUnitPosition(UnitAny *pUnit, uint dwEffectType)
+```
+
+**Variable Renaming (Hungarian Notation):**
+- `param_1` (int *) ΓåÆ `pUnit` (UnitAny *)
+- `param_2` (undefined4) ΓåÆ `dwEffectType` (uint)
+- `local_4` (undefined4 ΓåÆ int) ΓåÆ `nXCoord`
+- `local_8` (undefined4 ΓåÆ int) ΓåÆ `nYCoord`
+- `iVar1` (int) ΓåÆ `nSuccess`
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (4 steps), Parameters (including IMPLICIT registers), Returns, Special Cases, and Magic Numbers Reference
+- 3 decompiler comments marking algorithm steps
+- 19 disassembly comments documenting register operations and stack management
+
+### Function Purpose
+
+Wrapper function that retrieves unit coordinates and applies skill effects at that position. Validates coordinate calculation before calling the skill effect handler `FUN_6fb77e50` with effect type 0x226 (BnetData structure offset).
+
+All workflow phases completed successfully on first attempt.

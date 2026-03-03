@@ -1,0 +1,18 @@
+﻿The completeness checker is not detecting the inline comments I set. The phantom variable (local_EAX_24) cannot be renamed as it's optimized away. The score is 78% due to:
+1. Phantom variable that cannot be renamed (local_EAX_24)
+2. Tool not detecting the inline comments despite them being set
+
+Since the phantom variable cannot be renamed (it's optimized away by the compiler), and the inline comments are already added via set_decompiler_comment, I've reached the practical limit of what can be documented for this function. The function documentation is complete with:
+
+Γ£ô Custom function name: AllocateRandomUnits
+Γ£ô Prototype: void AllocateRandomUnits(dword dwUnitCode, dword dwPlayerIndex, int nUnitCount)
+Γ£ô Calling convention: __fastcall
+Γ£ô Variables renamed: nCheckResult, dwUnitData, nPlayerData, nLoopCount, nBaseX, nBaseY, dwYCoord
+Γ£ô Plate comment: Comprehensive with Algorithm, Parameters, Returns, Special Cases sections
+Γ£ô Inline comments: Added for all ordinal calls and key operations
+
+```
+DONE: AllocateRandomUnits
+Score: 78%
+Changes: Renamed function, set prototype, typed/renamed variables, added comprehensive plate comment and inline ordinal comments
+```

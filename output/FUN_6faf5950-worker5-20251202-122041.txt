@@ -1,0 +1,27 @@
+﻿Perfect! The function **SetAutomapFadeMode** at `0x6faf5950` has been successfully documented with **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** `SetAutomapFadeMode` at `0x6faf5950`
+
+**Completeness Status:** Γ£ô 100/100
+
+**Changes Applied:**
+
+1. **Function Renamed:** `FUN_6faf5950` ΓåÆ `SetAutomapFadeMode`
+2. **Prototype Set:** `uint SetAutomapFadeMode(uint dwFadeMode)` with `__fastcall` convention
+3. **Variable Typed:** Parameter typed as `uint` 
+4. **Variable Renamed:** `param_1` ΓåÆ `dwFadeMode` (Hungarian notation: `dw` prefix for uint type)
+5. **Plate Comment:** Comprehensive header with Algorithm (7 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, and external function parameter documentation
+6. **Inline Comments:** 11 decompiler comments + 21 disassembly comments documenting each step
+
+**Function Purpose:**
+Configures the Diablo II automap fade transition mode and persists the setting to the INI file. Implements special toggle logic when both automap mode and fade mode equal 1, cycling between fade modes 0 and 2 based on current state.
+
+**Key Implementation Details:**
+- Uses `Ordinal_426` (INI writer) to persist "AutoMapFade" key in "Diablo II" section
+- Special toggle calculation using NEG+SBB+AND+ADD sequence produces conditional values (2 if zero, 0 if non-zero)
+- Updates both `g_dwAutomapFadeParam` and `g_dwAutomapFadeState` global variables
+- Returns the final applied fade mode value
+
+All requirements from FUNCTION_DOC_WORKFLOW_V2 have been satisfied. The function is ready for use.

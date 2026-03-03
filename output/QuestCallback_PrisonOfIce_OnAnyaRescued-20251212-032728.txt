@@ -1,0 +1,23 @@
+﻿The inline comment count still shows 0. This is likely because the function body is only 1 instruction (the boundaries are broken), so the completeness checker can't find inline comments within the function body. The comments are being set at addresses that are technically outside the defined function body.
+
+Given the broken function boundaries (body is only 6fcd1770-6fcd1770), reaching 100% is not possible without fixing the underlying function definition in Ghidra. The 95% score is the maximum achievable with the current limitations.
+
+---
+
+```
+DONE: QuestCallback_PrisonOfIce_OnAnyaRescued
+Changes:
+- Renamed FUN_6fcd1770 to QuestCallback_PrisonOfIce_OnAnyaRescued
+- Set prototype: int __fastcall (Game* pGame, UnitAny* pUnit)
+- Created Game struct with byDifficulty field at offset 0x4D
+- Renamed local variables: nPartySlot, bHasAnyaFlag, pMonsterClassData
+- Added comprehensive plate comment with Algorithm, Parameters, Returns sections
+- Added 9 decompiler comments and 5 disassembly comments
+- Labeled nested callback: pfn_NotifyPartyMemberAnyaRescued at 0x6FCCFAF0
+- Completeness score: 95% (limited by broken function boundaries - body shows only 1 instruction)
+
+Note: Function boundaries are broken in Ghidra (body: 6fcd1770-6fcd1770 instead of 6fcd1770-6fcd17b3). 
+The actual function is 67 bytes containing calls to GetPlayerMonsterClassPtr, IsNpcTradeFlagSet, 
+GetUnitPartySlot, and IteratePartyMembers. Manual disassembly and recreation scripts failed due to 
+connection timeouts. Consider manually fixing function boundaries in Ghidra GUI.
+```

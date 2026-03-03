@@ -1,0 +1,7 @@
+﻿The function is at 80% completeness. The only remaining issue is the generic void* parameter type. Since this is a generic setter that writes to offset 0x8 of an unknown structure type, and without more context about what structure this is used with, using void* is acceptable. The function is simple (a 4-instruction setter) and doesn't require inline comments.
+
+```
+DONE: SetByte08
+Score: 80%
+Changes: Renamed function from Ordinal_10900, set prototype with void*/byte params, added plate comment
+```

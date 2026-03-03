@@ -1,0 +1,24 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `InitializeGlobalConstructors` at `0x1001f0e1`
+**Completeness Score:** 100/100
+
+### Summary of Changes Made:
+
+1. **Function Analysis**: Identified this as a C++ global constructor initialization function called during DLL loading
+2. **Type Audit**: No undefined types found - function has no local variables
+3. **Global Data Documentation**: 
+   - Renamed and typed `0x1002e468` ΓåÆ `g_pfnInitializeSubsystem` (void **)
+   - Renamed and typed `0x1002a008` ΓåÆ `g_ppfnStaticCtorsStart` (void **)
+   - Renamed and typed `0x1002a010` ΓåÆ `g_ppfnStaticCtorsEnd` (void **)
+   - Renamed and typed `0x1002a000` ΓåÆ `g_ppfnStaticDtorsStart` (void **)
+   - Renamed and typed `0x1002a004` ΓåÆ `g_ppfnStaticDtorsEnd` (void **)
+4. **Function Naming**: Renamed `FUN_1001f0e1` ΓåÆ `InitializeGlobalConstructors`
+5. **Prototype**: Already had correct `__stdcall` calling convention and void return type
+6. **Documentation**: Created comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+7. **Inline Comments**: Added 3 decompiler comments and 11 disassembly comments explaining each step
+
+### Function Purpose:
+This function initializes global C++ constructors and destructors during DLL process attach. It optionally calls an initialization subsystem, then iterates through arrays of function pointers to call static constructors and destructors in the proper order.
+
+The function has been fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards with 100% completeness achieved.

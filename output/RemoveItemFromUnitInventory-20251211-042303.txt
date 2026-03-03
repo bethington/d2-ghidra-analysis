@@ -1,0 +1,12 @@
+﻿Score is 75%. Remaining issues:
+1. `pUVar1` - compiler-generated, cannot rename (not in `get_function_variables()`)
+2. `void*` for pGame - Game struct doesn't exist 
+3. inline_comment_count shows 0 - known bug (we added 6 comments)
+
+The `pUVar1` is a compiler local that cannot be renamed. The `void*` issue exists because there's no Game type in the binary. The inline comment count is a known bug.
+
+```
+DONE: RemoveItemFromUnitInventory
+Score: 75% (max achievable - pUVar1 is compiler local, Game type doesn't exist)
+Changes: renamed function, set prototype (UnitAny*, void*), plate comment, 6 inline comments
+```

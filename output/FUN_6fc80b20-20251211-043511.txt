@@ -1,0 +1,16 @@
+﻿The function at 0x6fc80b20 has a Ghidra analysis issue where it only contains a single instruction (PUSH EDI) but the actual code extends to around 0x6fc80b93 (RET 8 instruction). This cannot be properly documented via MCP tools without first fixing the function boundaries in Ghidra directly.
+
+**The function requires manual repair in Ghidra:**
+1. Right-click on FUN_6fc80b20 ΓåÆ Delete Function
+2. Select addresses 0x6fc80b20 through 0x6fc80b93
+3. Press 'C' to clear any defined data
+4. Press 'D' to disassemble
+5. Press 'F' to create function
+
+Once the function body is properly defined, documentation can proceed.
+
+```
+BLOCKED: FUN_6fc80b20
+Score: 30% (cannot improve)
+Issue: Function body truncated to 1 instruction. Requires manual Ghidra repair - delete function, disassemble 0x6fc80b20-0x6fc80b93, recreate.
+```

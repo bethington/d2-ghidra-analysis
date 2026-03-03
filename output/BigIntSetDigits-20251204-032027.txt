@@ -1,0 +1,13 @@
+﻿The score is 62%. The remaining issues are:
+1. `puVar1`, `uVar2` - decompiler phantom variables (no locals in function, cannot rename)
+2. `this` - auto-parameter for __thiscall (cannot be renamed)
+3. Ordinal comment not detected (but added)
+4. void* type for `this` (cannot change to BigInt* via set_parameter_type)
+
+These are all limitations - phantom variables and auto-parameters cannot be modified. Let me document what was accomplished:
+
+```
+DONE: BigIntSetDigits
+Score: 62%
+Changes: Renamed FUN_6ffb5530ΓåÆBigIntSetDigits, set prototype with typed params (dwCount, pdwSrcDigits), added plate comment, added ordinal comment. Remaining issues are phantom decompiler vars (puVar1/uVar2) and __thiscall auto-param 'this' which cannot be renamed.
+```

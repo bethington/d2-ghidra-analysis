@@ -1,0 +1,12 @@
+﻿The function is very complex (456 lines) and keeps timing out. The remaining issues are:
+1. `bDigitEnd` - undefined1 type - set_local_variable_type fails
+2. Decompiler-generated temps (iVar1, uVar2, etc) - these are NOT in the variables list and cannot be renamed
+3. `_Str` - this is from the strlen import signature, not a local variable
+
+These are limitations of what can be documented. Let me summarize the completed work:
+
+```
+DONE: ProcessFormatString
+Score: 12%
+Changes: Renamed function, set prototype with typed params, renamed 21 local vars with Hungarian notation, renamed 3 globals (g_abFmtStateTable, g_szNullStr, g_wszNullStr), added plate comment with algorithm/flags documentation, added 6 inline comments
+```

@@ -1,0 +1,47 @@
+﻿## **DOCUMENTATION COMPLETED**
+
+I have successfully documented the `ApplyUnitCollisionToRoom` function at address `0x6fd81850`. Here's a summary of the work completed:
+
+### **Final Completeness Score: 85.0/100**
+
+**Improvements Made:**
+
+1. **Γ£à Hungarian Notation Fixed**
+   - Renamed `dwPosX` ΓåÆ `nPosX` (int type uses 'n' prefix)
+   - Renamed `dwPosY` ΓåÆ `nPosY` (int type uses 'n' prefix)
+   - Renamed `unaff_EBX` ΓåÆ `pUnitRegister` (pointer type uses 'p' prefix)
+
+2. **Γ£à Function Prototype Enhanced**
+   - Updated parameter types to use proper `Room*` instead of `void*`
+   - Corrected parameter names to match Hungarian notation
+
+3. **Γ£à Comprehensive Plate Comment Added**
+   - Complete Algorithm section with 7 numbered steps
+   - Detailed Parameters section including IMPLICIT register usage
+   - Returns section with special cases documentation
+   - Covers error handling, validation, and parameter casting
+
+4. **Γ£à Extensive Inline Comments**
+   - 11 decompiler comments explaining code logic flow
+   - 12 disassembly comments documenting assembly instructions
+   - Comments cover validation, API calls, and parameter handling
+
+### **Function Analysis Summary:**
+
+**Purpose:** Applies unit collision properties to a room at specified coordinates
+
+**Key Behavior:**
+- Validates unit pointer (exits with error -1 if NULL)
+- Retrieves collision size and height from unit
+- Only proceeds if both collision properties are non-zero
+- Gets unit cursor type for collision mapping
+- Calls `ApplyPlayerCollisionToRoom` with all parameters
+
+**API Dependencies:**
+- `GetErrorMessageString` (error handling)
+- `GetUnitCollisionSize` (collision properties)
+- `GetUnitCollisionHeight` (collision properties)
+- `GetUnitCursorType` (cursor mapping)
+- `ApplyPlayerCollisionToRoom` (core collision application)
+
+The function is now thoroughly documented with professional-grade comments and follows all Hungarian notation conventions. The decompilation shows clear logic flow with comprehensive inline documentation.

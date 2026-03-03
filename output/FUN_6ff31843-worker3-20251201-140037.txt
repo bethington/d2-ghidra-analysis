@@ -1,0 +1,27 @@
+﻿## ≡ƒÄ» **FUNCTION DOCUMENTATION COMPLETE**
+
+**Function: GetEnvironmentVariableValue (0x6ff31843)**
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made:
+
+Γ£à **Function Renamed**: `FUN_6ff31843` ΓåÆ `GetEnvironmentVariableValue`
+Γ£à **Prototype Set**: `char * GetEnvironmentVariableValue(char * lpszVariableName)`
+Γ£à **Variables Renamed** (Hungarian notation):
+   - `param_1` ΓåÆ `lpszVariableName` 
+   - `iVar1` ΓåÆ `nResult`
+   - `sVar2` ΓåÆ `dwCurrentStrLen` 
+   - `_MaxCount` ΓåÆ `dwSearchNameLen`
+   - `puVar3` ΓåÆ `ppszCurrentEnvVar`
+   - `iVar2` ΓåÆ `nCompareResult`
+   - `sVar1` ΓåÆ `dwCandidateStrLen`
+
+Γ£à **Global Variable Fixed**: `DAT_6ff39e6c` ΓåÆ `g_dwEnvironmentInitFlag` (with proper dword type)
+Γ£à **18 Jump Target Labels Created**: Including `return_null`, `env_array_loop`, `found_match`, `compare_env_names`, etc.
+Γ£à **Comprehensive Plate Comment**: Complete with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+Γ£à **Inline Comments Added**: 9 decompiler comments and 13 assembly comments explaining each step
+
+### Function Purpose:
+This function searches through an array of environment variable strings to find a variable by name and returns a pointer to its value portion (after the '=' character). It performs case-insensitive matching and includes comprehensive validation of system state before processing.
+
+The function follows proper environment variable parsing conventions and handles all error conditions gracefully, making it a robust utility for configuration and environment management systems.

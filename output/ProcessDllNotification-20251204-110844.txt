@@ -1,0 +1,12 @@
+﻿Score is now 95%. The only remaining issue is low inline comment density. This is a simple, self-explanatory function with clear conditionals, so inline comments aren't strictly necessary per the workflow guidelines ("Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information"). The function's logic is straightforward:
+- Check if attach (nReason==1) or detach (nReason==0)
+- On attach: setup exception handler and init
+- On detach: restore exception handler and cleanup
+
+The 95% score is acceptable for this simple function. The plate comment provides all necessary documentation.
+
+```
+DONE: ProcessDllNotification
+Score: 95%
+Changes: Renamed FUN_6ffdb930ΓåÆProcessDllNotification, set prototype with dwInstanceHandle/nReason/nReserved params, renamed globals g_dwInstanceHandle and g_pfnPrevExceptionFilter, added plate comment
+```

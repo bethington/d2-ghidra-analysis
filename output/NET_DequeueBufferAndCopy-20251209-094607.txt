@@ -1,0 +1,11 @@
+﻿The 90% score is the best achievable for this function. The "dVar1" being flagged is a false positive - it's coming from the callee function (DequeueBufferAndCopy) not this function. This function has:
+- No local variables (confirmed by get_function_variables)
+- Only 2 parameters which are properly typed and renamed (pbDestBuf, dwMaxSize)
+- A complete plate comment with Algorithm, Parameters, and Returns sections
+- Inline disassembly comments on all 9 instructions
+
+```
+DONE: NET_DequeueBufferAndCopy
+Score: 90% (dVar1 is false positive from callee function - this function has no locals)
+Changes: Renamed function from Ordinal_10011, set prototype (dword, byte*, dword), added 27-line plate comment with algorithm/params/returns, added 9 disassembly comments
+```

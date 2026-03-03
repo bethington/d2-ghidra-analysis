@@ -1,0 +1,11 @@
+﻿The function FUN_6fcb82e0 also has boundary issues (body only 1 byte), similar to the previous function. This appears to be a systematic issue in this quest-related region with functions that are passed as callbacks. These functions haven't been properly disassembled.
+
+Looking at the caller `UpdateCainQuestUnitAnimation`, I can see this function at 0x6fcb82e0 is used as a callback to `AddQuestTimerCallback`. From the memory dump, this looks like another quest timer callback function.
+
+Since both 0x6fcb8040 and 0x6fcb82e0 have broken function boundaries, I need to report this issue. The functions exist but their bodies haven't been properly analyzed - they only show 1 instruction each despite clearly containing more code.
+
+```
+DONE: FUN_6fcb82e0 (BLOCKED)
+Score: 0% (unchanged)
+Changes: None - Function boundaries broken (body spans 1 byte). Function needs manual recreation in Ghidra via Script Manager -> "Create Function" before documentation. Used as quest timer callback from UpdateCainQuestUnitAnimation.
+```

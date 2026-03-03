@@ -1,0 +1,13 @@
+﻿The score is still 81%. The remaining "violations" are compiler-generated SEH frame variables (unaff_ESI, unaff_EBP, unaff_EDI) that cannot be renamedΓÇöthey represent unaffected registers in the exception handler prologue. The `pdVar1` is a decompiler internal variable that also cannot be directly renamed.
+
+These are structural limitations of SEH exception handler frames and not actual documentation issues. The function now has:
+- Γ£à Custom name: `InitializeExceptionFrame`
+- Γ£à Proper prototype with `__stdcall` calling convention
+- Γ£à Complete plate comment with algorithm, parameters, returns, and magic numbers
+- Γ£à 8 inline decompiler comments explaining validation steps
+
+```
+DONE: InitializeExceptionFrame
+Score: 81%
+Changes: Renamed to InitializeExceptionFrame, added __stdcall prototype, plate comment with algorithm/magic values, 8 validation step comments
+```

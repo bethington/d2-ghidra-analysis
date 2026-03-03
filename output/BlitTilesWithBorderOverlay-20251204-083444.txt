@@ -1,0 +1,11 @@
+﻿The remaining issues are:
+1. `iVar2`, `uVar1` - decompiler temporaries (phantom variables, cannot be renamed)
+2. `unaff_EBP`, `unaff_EBX` - implicit register parameters (these are "unaffected" registers that Ghidra detected as being used but not saved/restored)
+
+These are all phantom/implicit variables that have no backing storage in `get_function_variables()` and cannot be renamed. The 74% score is the maximum achievable for this function structure.
+
+```
+DONE: BlitTilesWithBorderOverlay
+Score: 74% (maximum achievable - function uses only phantom/implicit stack variables)
+Changes: Renamed FUN_6ffca1cf ΓåÆ BlitTilesWithBorderOverlay, added plate comment documenting tile blitting with border overlay algorithm
+```

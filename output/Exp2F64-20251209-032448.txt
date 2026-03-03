@@ -1,0 +1,16 @@
+﻿The score is 51% due to FPU-related phantom variables (extraout_ST1, fVar3, Var4, bVar2, pfVar1) that are decompiler artifacts for x87 floating-point stack operations. These cannot be renamed in Ghidra as they are not actual program variables but SSA temporaries generated during decompilation of FPU code.
+
+The function body is only 1 byte in Ghidra's view (6f9e6810 - 6f9e6810), which is causing the decompiler to generate many phantom variables for the actual code that lies outside the defined function bounds. This is a function boundary issue in Ghidra's analysis.
+
+Key accomplishments:
+- Renamed function to `Exp2F64` (base-2 exponential)
+- Set prototype: `float10 Exp2F64(double dExponent)` with `__fastcall` convention
+- Renamed global `DAT_6f9f0d30` to `g_ldNegativeInfinity`
+- Added comprehensive plate comment explaining the algorithm
+- Added inline comments
+
+```
+DONE: Exp2F64
+Score: 51% (limited by FPU phantom variables and 1-byte function body boundary issue)
+Changes: Renamed function, set __fastcall prototype, renamed 1 global (g_ldNegativeInfinity), added plate comment with 12-step algorithm, 2 inline comments
+```

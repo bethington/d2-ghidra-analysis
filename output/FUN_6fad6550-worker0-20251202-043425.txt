@@ -1,0 +1,17 @@
+﻿## Documentation Complete: SetProcessingFlags
+
+The function **FUN_6fad6550** at address **0x6fad6550** has been successfully documented with **100% completeness score**.
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6fad6550` ΓåÆ `SetProcessingFlags`
+2. **Prototype Set**: `void SetProcessingFlags(uint dwFlags)` with `__fastcall` convention
+3. **Parameter Typed and Named**: `param_1` ΓåÆ `dwFlags` (type: `uint`)
+4. **Comprehensive Plate Comment**: Added with Algorithm, Parameters, Returns, Special Cases, and Flag Bits sections
+5. **Inline Comments**: Added decompiler and disassembly comments explaining each step
+6. **Hungarian Notation**: Corrected type to `uint` to match `dw` prefix for flags
+
+### Function Purpose:
+This is a simple setter function that stores a 32-bit processing flags value to the global variable `g_dwProcessingFlags` (at address 0x6fbaf14c). The flags control various system behaviors, including enhanced sorting mode (bit 1, 0x02) as used by the `IsSortingModeEnabled` function.
+
+The function performs no validation and directly overwrites the global flags value, providing direct write access to critical system state.

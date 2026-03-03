@@ -1,0 +1,33 @@
+﻿## DOCUMENTATION COMPLETE
+
+I have successfully documented the `LoadPropertiesDataTable` function at address `0x6fdc2e20` and achieved a **100/100 completeness score**!
+
+### Summary of Changes Made:
+
+**Function Analysis:**
+- The function creates a large field descriptor array (46 descriptors) on the stack to parse properties.txt
+- It handles 14 stat/func column pairs (stat1-7, func1-7) for item property data
+- Allocates a 1942-byte ItemStatCost lookup buffer and parses the text file
+
+**Variable Documentation:**
+- Renamed **149 local variables** from generic `local_*` names to meaningful Hungarian notation names
+- Each variable now reflects its purpose (e.g., `dwStat1FieldType`, `pFunc2ColumnName`, `dwStat3ValidationMode`)
+- All variables follow proper Hungarian notation conventions
+
+**Function Prototype:**
+- Updated parameter from `void* pDataGlobal` to `char* szDataFilePath`
+- Maintained `__d2call` calling convention
+- Parameter now properly indicates it's a file path string
+
+**Comments Added:**
+- **Comprehensive plate comment** with Algorithm, Parameters, and Returns sections
+- **12 decompiler comments** explaining major code sections
+- **6 disassembly comments** highlighting key assembly operations
+
+**Key Insights:**
+- This function sets up a complex field descriptor array for parsing properties.txt data
+- Each stat/func pair has specific validation modes and buffer pointers
+- The descriptors define the structure layout with offsets from 0x18 to 0x2c
+- Creates ItemStatCost lookup buffer for stat validation during parsing
+
+The function is now fully documented with meaningful variable names, comprehensive comments, and proper typing, making it much easier to understand and maintain.

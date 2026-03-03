@@ -1,0 +1,9 @@
+﻿The completeness checker is flagging SSA temporaries (iVar1, iVar2, piVar3, iVar4) as "undefined variables" but these are decompiler-generated - they don't exist as actual Ghidra local variables. The function has no actual local variables to rename (confirmed by get_function_variables).
+
+The void* for pContext is appropriate since we don't have a defined structure type for this game context. The function is a leaf function performing coordinate proximity checks.
+
+```
+DONE: IsPositionAwayFromStoredPoints
+Score: 60% (SSA temporaries not renameable - no actual locals)
+Changes: Renamed function, set __fastcall prototype with 4 typed params, added plate comment with algorithm/params/structure layout, 21 disassembly comments, 5 decompiler comments
+```

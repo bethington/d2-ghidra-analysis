@@ -1,0 +1,35 @@
+﻿## ≡ƒÄ» DOCUMENTATION COMPLETE
+
+**Function**: `ApplyStatBonusesToUnit` at `0x6fd8ab30`
+
+**Final Completeness Score: 100.0/100** Γ£à
+
+### Summary of Changes Made:
+
+1. **Fixed Undefined Types**:
+   - `pStatStructure` (undefined *) ΓåÆ `void*`
+
+2. **Variable Renaming with Hungarian Notation**:
+   - `pUVar1` ΓåÆ `pUnit` (pointer to UnitAny)
+   - `pSVar3` ΓåÆ `pStatDesc` (pointer to StatDescriptor)
+   - `iVar2` ΓåÆ `nStatValue` (integer stat value)
+   - `dVar4` ΓåÆ `dwStatValue` (dword stat value)
+   - `pvVar5` ΓåÆ `pRegistry` (pointer to registry)
+   - `unitPtr` ΓåÆ `pUnitAny` (parameter rename to avoid conflict)
+
+3. **Enhanced Plate Comment**:
+   - Added comprehensive Algorithm section with 5 detailed steps
+   - Added Parameters section documenting `pUnitAny`
+   - Added Returns section explaining void return behavior
+   - Added Special Cases section covering edge conditions
+   - Total comment length: 25+ lines (exceeds 10-line minimum)
+
+### Function Analysis:
+This function applies stat bonuses from data tables to a unit's inventory by:
+- Validating unit and inventory pointers
+- Loading stat tables from registry at specific offsets
+- Comparing current stats against table values
+- Applying deltas when current stats are below table thresholds
+- Handling multiple stat types (Strength, Dexterity, Vitality, Damage Enhancement)
+
+The function is now **fully documented** according to the FUNCTION_DOC_WORKFLOW_V2.md standards with proper Hungarian notation, comprehensive commenting, and 100% completeness score.

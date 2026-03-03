@@ -1,0 +1,37 @@
+﻿## Documentation Complete! Γ£à
+
+**Function: `__lseek` at address `0x6fd572c9`**
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Variable Type Resolution & Hungarian Notation**:
+   - `piVar1` ΓåÆ `piErrno` (pointer to errno)
+   - `puVar2` ΓåÆ `pulDosErrno` (pointer to DOS errno) 
+   - `iVar3` ΓåÆ `iHandleOffset` (handle offset calculation)
+   - `local_20` ΓåÆ `lResult` (seek result, corrected type to `long`)
+   - `local_8` ΓåÆ `dwUnused` (unused variable)
+   - `_FileHandle` ΓåÆ `nFileHandle` (file handle parameter)
+   - `_Offset` ΓåÆ `lOffset` (seek offset parameter)
+   - `_Origin` ΓåÆ `nOrigin` (seek origin parameter)
+   - `unaff_EDI` ΓåÆ `nFileHandleForUnlock` (implicit register parameter)
+
+2. **Γ£à Comprehensive Plate Comment**:
+   - **Algorithm**: 8-step process covering validation, locking, seek operation, and error handling
+   - **Parameters**: All 4 parameters documented with types and purposes (including IMPLICIT parameter)
+   - **Returns**: Success and error conditions clearly defined
+
+3. **Γ£à Function Structure**: 
+   - Custom name: Γ£ô Present
+   - Function prototype: Γ£ô Present  
+   - Calling convention: Γ£ô Present (`__cdecl`)
+   - All undefined variables resolved: Γ£ô
+
+### Key Insights:
+- Function implements thread-safe file seeking with handle validation
+- Uses Microsoft Visual C Runtime file handle table structure
+- Proper error handling with errno/doserrno setting
+- Includes implicit register parameter handling for unlock operation
+
+The `__lseek` function is now fully documented and ready for analysis or further reverse engineering work!

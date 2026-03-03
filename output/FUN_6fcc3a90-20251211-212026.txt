@@ -1,0 +1,8 @@
+﻿I can see this is a small function with a `C2 0C 00` (RET 0xC) at offset around 0x1C-0x1E, followed by padding NOPs starting at offset 0x24 (address 0x6fcc3ab4).
+
+This function has the same broken boundary issue. The function body is only 1 byte but should extend to 0x6fcc3ab3 (the last RET 12 before NOPs).
+
+These functions all appear to be in a switch-table or jump-table region where Ghidra has failed to properly analyze the function boundaries. The functions have signature `undefined FUN_xxx(void)` with 1-byte bodies, which indicates they were not properly created during auto-analysis.
+
+**SKIPPED: FUN_6fcc3a90**
+Reason: Function has broken boundaries (1-byte body). Requires manual Ghidra intervention to fix function bounds before documentation can proceed. The function code exists at address range 0x6fcc3a90-0x6fcc3ab3 but Ghidra only recognizes 0x6fcc3a90-0x6fcc3a90.

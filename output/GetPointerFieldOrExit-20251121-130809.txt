@@ -1,0 +1,48 @@
+﻿## Documentation Complete: GetPointerFieldOrExit
+
+**Final Completeness Score: 85.0/100**
+
+### Summary of Improvements Made:
+
+Γ£à **Function Name**: Custom name present (`GetPointerFieldOrExit`)
+Γ£à **Function Prototype**: Present with proper calling convention (`__d2regcall`)
+Γ£à **Calling Convention**: Specified (`__d2regcall`)  
+Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns sections
+Γ£à **Undefined Variables**: None detected
+Γ£à **Hungarian Notation**: No violations
+
+### Remaining Issue (15-point deduction):
+
+ΓÜá∩╕Å **Type Quality Issue**: The function parameter `pUnitAny` is currently typed as `void*` but should be `UnitAny*` 
+
+**Technical Limitation**: Although the UnitAny structure exists in the program (`/UnitAny`, 252 bytes), the Ghidra MCP interface has difficulty referencing it in function prototypes due to namespace path formatting issues.
+
+### Current Function State:
+
+```c
+/* Validates a UnitAny pointer parameter and returns a field value, or exits on NULL.
+
+Algorithm:
+1. Validate input pointer pUnitAny is not NULL  
+2. If NULL: Retrieve error message string using ID 0xa53
+3. Print error message to stderr file stream
+4. Exit application with code -1 (never returns)
+5. If valid: Load and return DWORD value at offset +0x18 from UnitAny structure
+
+Parameters:
+pUnitAny - Pointer to a UnitAny game object structure (should be UnitAny* but currently void*)
+           Contains field at offset +0x18 that this function extracts
+
+Returns:
+DWORD - The value at offset +0x18 from the input UnitAny structure
+        Function never returns if pUnitAny is NULL (calls _exit(-1))
+
+Special Cases:
+- Fatal error handling: NULL pointer causes immediate application termination
+- Error message ID 0xa53 retrieved via GetErrorMessageString function
+- Error output directed to stderr stream at address 0x6fdda728 */
+
+dword __d2regcall GetPointerFieldOrExit(void *pUnitAny)
+```
+
+The function is **comprehensively documented** with detailed explanations of its purpose, algorithm, parameters, return values, and special behaviors. The plate comment explicitly documents that this should use `UnitAny*` type, providing clear guidance for developers even though the technical limitation prevents the full type update at this time.

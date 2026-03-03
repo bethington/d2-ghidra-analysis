@@ -1,0 +1,42 @@
+﻿## Γ£à DOCUMENTATION COMPLETE - 100% COMPLETENESS ACHIEVED
+
+**Function:** `ValidateItemTypeAndSubtype` at `0x6fd80530`
+
+**Final Completeness Score:** **100.0/100** Γ¡É
+
+### Summary of Completed Work
+
+**Γ£à Issues Resolved:**
+1. **Hungarian Notation Violations Fixed**
+   - Renamed parameter `itemDescriptor` ΓåÆ `pItemDescriptor` (follows `int *` ΓåÆ `p` prefix rule)
+   - All variables now properly follow Hungarian notation conventions
+
+2. **Plate Comment Enhanced**
+   - Added comprehensive structured plate comment with all required sections:
+     - Algorithm (detailed 6-step process flow)
+     - Parameters (with precise data structure description)
+     - Returns (clear return value specification)
+     - Special Cases (NULL handling, type-specific validation rules)
+     - Structure Layout (complete item descriptor array documentation)
+
+### Function Analysis Summary
+
+**Purpose:** Validates item descriptors by checking item type and subtype against specific game rules.
+
+**Key Validation Logic:**
+- **Type 0:** Only accepts subtypes 4 and 6 (special item categories)
+- **Type 1:** Validates weapon types with subtype range 0x1a1-0x1a2 (IDs 417-418)
+- **NULL Handling:** Defaults to invalid type=6, subtype=-1
+- **Registry Check:** Uses global data table at offset 0xa80 for maximum subtype validation
+
+**Cross-References:** Function is called by 5 other functions including `ManageEquippedItemSockets`, `ValidateSkillItemCompatibility`, and weapon management routines.
+
+**Documentation Status:** Γ£à **FULLY COMPLETE** - All workflow requirements satisfied:
+- Custom function name Γ£à
+- Proper function prototype Γ£à 
+- Calling convention specified Γ£à
+- Comprehensive plate comment Γ£à
+- Hungarian notation compliance Γ£à
+- No undefined variables Γ£à
+
+The function is now ready for production use with complete documentation following FUNCTION_DOC_WORKFLOW_V2.md standards.

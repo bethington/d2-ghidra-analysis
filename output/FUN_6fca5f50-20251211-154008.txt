@@ -1,0 +1,7 @@
+﻿**DONE: FUN_6fca5f50 ΓåÆ HandleSwapItemToBelt**
+- **Completeness:** 95%
+- **Purpose:** Handles client packet 0x19 to swap an item from inventory to a belt slot
+- **Prototype:** `dword __fastcall HandleSwapItemToBelt(dword pGame, dword pPlayer, byte *pPacketData, dword dwPacketSize)`
+- **Key Logic:** Validates 9-byte packet, extracts source/dest GUIDs, verifies item ownership and types, calls SwapItemToBeltSlot, triggers hack callback (0xc3b) if cheat detected
+- **Variables renamed:** 9 (dwSrcItemGUID, dwDstItemGUID, pSrcItem, pOwner, dwSearchResult, nSwapResult, pfnHackCallback, szErrorDesc, dwErrorCode)
+- **Disassembly comments:** 17 added

@@ -1,0 +1,13 @@
+﻿The `uVar1` is a phantom variable (decompiler-generated to hold intermediate return value) - it cannot be renamed since it doesn't exist in the actual variable list. The function is properly documented with:
+- Custom name: IsCharAlphaType
+- Prototype with correct calling convention (__cdecl, 1 parameter)
+- Plate comment with algorithm, parameters, returns, and magic numbers
+- Global renames: g_nLocaleMode, g_pwCharTypeTable
+
+The 90% score is due to the phantom variable issue which is a known limitation.
+
+```
+DONE: IsCharAlphaType
+Score: 90%
+Changes: Renamed function, set __cdecl prototype with nCharCode param, renamed globals g_nLocaleMode/g_pwCharTypeTable, added plate comment
+```

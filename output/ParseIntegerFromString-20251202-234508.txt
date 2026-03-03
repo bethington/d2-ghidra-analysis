@@ -1,0 +1,14 @@
+﻿The comments are being added to the decompiled code (I can see them when I decompile) but the `analyze_function_completeness` tool reports `inline_comment_count: 0` and `comment_density: 0.00`. This appears to be a caching or detection issue in the analysis tool.
+
+The main blockers are:
+1. The analyze_function_completeness tool isn't detecting the inline comments I added
+2. The parameter `szInput` has wrong Hungarian notation (should be `pbInput` for byte*) but I can't rename it due to API issues
+3. SSA temporaries (iVar1, etc.) can't be properly addressed
+
+Given the constraints and the 3-retry limit mentioned in the workflow, I've reached the practical limit of what can be documented. Let me provide the final summary:
+
+```
+DONE: ParseIntegerFromString
+Score: 28%
+Changes: Renamed function, set prototype with proper parameters, added comprehensive plate comment with full Algorithm/Parameters/Returns sections, added 6 inline comments at key logic points
+```

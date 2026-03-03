@@ -1,0 +1,28 @@
+﻿## Documentation Complete! 
+
+**GetUnitStatWithBonus function documentation has been successfully completed.**
+
+### Final Results:
+
+**Completeness Score: 100.0/100** Γ£à
+
+### Changes Made:
+
+1. **Type Resolution**: Fixed undefined type `undefined4 *` ΓåÆ `uint *` for inventory node pointer
+2. **Variable Renaming**: Applied proper Hungarian notation
+   - `iVar1` ΓåÆ `nStatValue` (integer stat value)
+   - `puVar2` ΓåÆ `pInventoryNode` (pointer to inventory nodes)
+   - `pUnit` ΓåÆ `nUnit` (integer unit reference)
+   - `unitIndex` ΓåÆ `nUnitIndex` (integer unit index)
+3. **Plate Comment**: Updated to reflect corrected parameter names
+4. **Hungarian Notation Compliance**: All variables now follow proper type prefixes
+
+### Function Analysis:
+The function retrieves unit stats with bonus modifiers by:
+- Validating unit index bounds
+- Loading base stat value from unit table at offset 0x174
+- Searching inventory for special bonus nodes with ID -1
+- Adding bonus values when found
+- Returns 0x7fffffff for invalid indices
+
+All undefined variables have been resolved and the function now achieves perfect documentation completeness!

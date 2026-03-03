@@ -1,0 +1,21 @@
+﻿The iVar1 and iVar2 are indeed phantom variables - they appear in the decompilation but don't have actual storage (they're computed expressions held in registers). Since they have no local storage, they cannot be renamed via the MCP tools.
+
+Looking at the disassembly:
+- ESI is used for the computed pointer (iVar1)
+- EDI is used for the offset computation (iVar2)
+
+These are register-based temporaries that Ghidra shows as local variables in decompilation but aren't actual stack variables. Since locals is empty, these can't be renamed.
+
+Let me check one more time with the analyze_function_completeness result - the 85% score with only "generic name" issues for phantom variables is likely the best we can achieve. The key documentation elements are in place:
+- Custom name Γ£ô
+- Prototype Γ£ô  
+- Calling convention Γ£ô
+- Plate comment Γ£ô
+
+The iVar1/iVar2 are phantom variables that cannot be renamed because they have no storage. This is a Ghidra limitation for register-based intermediate values.
+
+```
+DONE: LockFileHandle
+Score: 85%
+Changes: Renamed function, set prototype (void LockFileHandle(uint dwHandleIndex)), added plate comment with algorithm/params/magic numbers. iVar1/iVar2 are phantom variables with no storage - cannot be renamed.
+```

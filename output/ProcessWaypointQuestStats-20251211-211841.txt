@@ -1,0 +1,9 @@
+﻿The remaining issues are about decompiler-generated temporary names (uVar1, uVar2) that represent switch case values and local calculations. These aren't actual variables I can rename - they're SSA temporaries created by the decompiler for the switch statement logic. The "pGame" violation is false positive since it IS a pointer (passed to CollectStatsByTypeToList as int*).
+
+The function is documented with all key elements - custom name, plate comment with algorithm, inline comments at key points. The completeness score is 79% but the remaining items are decompiler artifacts.
+
+```
+DONE: ProcessWaypointQuestStats
+Score: 79%
+Changes: Renamed function, renamed params (pGame, pCtx), plate comment with algorithm/magic numbers, 5 inline comments at key code paths
+```

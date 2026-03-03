@@ -1,0 +1,28 @@
+﻿## Ghidra MCP Plugin Setup Required
+
+I've successfully built and deployed the Ghidra MCP plugin v1.9.3 to your Ghidra installation at `F:\ghidra_11.4.2`. Ghidra has been started automatically, but we need to complete the setup:
+
+### Required Steps:
+
+1. **Enable the Plugin in Ghidra:**
+   - In Ghidra, go to `File > Configure...`
+   - Navigate to `Miscellaneous > GhidraMCP`
+   - Check the checkbox to enable the plugin
+   - Click OK
+
+2. **Start the MCP Server:**
+   - Go to `Tools > GhidraMCP > Start MCP Server`
+   - This will start the REST API server on port 8089
+
+3. **Load Your Target Binary:**
+   - Navigate to the function `FUN_10021596` at address `0x10021596`
+   - Ensure it's displayed in the decompiler view
+
+Once you've completed these steps and the function is loaded, I'll be able to connect to Ghidra and begin the systematic documentation workflow for `FUN_10021596` following the FUNCTION_DOC_WORKFLOW_V2.
+
+### Plugin Locations:
+- **Plugin:** `F:\ghidra_11.4.2\Extensions\Ghidra\GhidraMCP-1.9.3.zip`
+- **JAR:** `%APPDATA%\ghidra\ghidra_11.4.2_PUBLIC\Extensions\GhidraMCP\lib\GhidraMCP.jar`
+- **Python Bridge:** `F:\ghidra_11.4.2\bridge_mcp_ghidra.py`
+
+Let me know when you've completed these steps and I can proceed with documenting the function!

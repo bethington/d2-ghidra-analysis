@@ -1,0 +1,31 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `GetTableFieldFromRegistry` at address `0x6fd6a720`
+
+### Summary of Changes Made:
+
+1. **Variable Renaming**: Successfully renamed the generic variable `iVar1` ΓåÆ `nTableIndex` 
+   - Applied Hungarian notation (n prefix for integer)
+   - Variable represents the table index parameter used for bounds checking and offset calculation
+
+### Final Completeness Score: **100.0/100** Γ£à
+
+**All Documentation Elements Complete:**
+- Γ£à **Custom Name:** GetTableFieldFromRegistry (PascalCase)
+- Γ£à **Function Prototype:** Properly typed with specific parameters
+- Γ£à **Calling Convention:** `__d2regcall` 
+- Γ£à **Plate Comment:** Comprehensive header with Algorithm, Parameters, Returns sections
+- Γ£à **Variable Names:** All variables now follow Hungarian notation
+- Γ£à **No Undefined Variables:** All generic names resolved
+
+### Function Purpose:
+The function validates and extracts a masked field from a registry-based data table. It performs extensive validation on input parameters, bounds checking, and pointer validation before extracting a single byte field with bitmask application.
+
+**Key Implementation Details:**
+- Validates parameter array structure (type must equal 1)
+- Bounds checks the table index against registry limits
+- Uses stride of 0x1a8 (552 bytes) per table entry
+- Extracts byte at offset +0xc from calculated table entry
+- Applies bitmask from global `gdwBitMasks_exref` array
+
+The function is now fully documented and ready for production use with 100% completeness score achieved.

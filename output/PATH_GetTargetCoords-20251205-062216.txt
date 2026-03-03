@@ -1,0 +1,16 @@
+﻿The function doesn't call any ordinals - only FogAssert and FUN_6fdd5a09. The Ordinal_10345 and Ordinal_10346 are callers of this function (not callees). The analysis tool is incorrectly flagging them as needing documentation.
+
+The function is well documented:
+- Custom name: PATH_GetTargetCoords Γ£ô
+- Prototype with typed params: void PATH_GetTargetCoords(Path *pPath, uint *pnOutX, uint *pnOutY) Γ£ô
+- Plate comment with Algorithm, Parameters, Returns Γ£ô
+- No undefined variables Γ£ô
+- No Hungarian violations Γ£ô
+
+The 91% score is due to inline comment density which per the workflow we should NOT add unless necessary. The function is simple and self-explanatory.
+
+```
+DONE: PATH_GetTargetCoords
+Score: 91%
+Changes: Renamed from Ordinal_10171, set prototype with Path*, uint*, uint* params, added plate comment
+```

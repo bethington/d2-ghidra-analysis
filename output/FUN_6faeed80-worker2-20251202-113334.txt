@@ -1,0 +1,26 @@
+﻿## Summary - Function Documentation Complete
+
+**Function: RenderControlWithTransparency @ 0x6faeed80**
+
+**Final Completeness Score: 100/100** Γ£ô
+
+### Documentation Completed:
+
+1. Γ£ô **Function Renamed**: FUN_6faeed80 ΓåÆ **RenderControlWithTransparency**
+2. Γ£ô **Prototype Set**: `void __fastcall RenderControlWithTransparency(uint *pControl, uint dwColor, int nTransparencyMode)`
+3. Γ£ô **All Variables Typed**: Normalized all undefined types (undefined4 ΓåÆ uint/int, undefined1 ΓåÆ byte/char)
+4. Γ£ô **All Variables Renamed**: Applied Hungarian notation to 18 variables
+5. Γ£ô **Plate Comment Created**: Comprehensive header with Algorithm (7 steps), Parameters (3), Returns, Special Cases, and Magic Numbers Reference
+6. Γ£ô **Inline Comments Added**: 8 decompiler comments and 26 disassembly comments
+
+### Function Purpose:
+Renders a UI control with modified transparency/alpha blending. The function temporarily adjusts the control's alpha value based on a transparency mode flag (adding either 42 or 21 to the base alpha, masked to 6-bit range), converts coordinates between world and screen space based on viewport state, renders the control, then restores the original alpha value.
+
+### Key Technical Details:
+- **Control Structure**: Accesses offset 0x38 (14th uint element) for alpha/light value
+- **Transparency Modes**: Mode 0 adds 0x2A (higher transparency), Mode 1 adds 0x15 (lower transparency)
+- **Alpha Masking**: 0x3F (63) limits alpha to 6-bit range (0-63)
+- **Coordinate Systems**: Dynamically switches between viewport-relative and direct screen coordinates
+- **Calling Convention**: __fastcall (ECX=pControl, EDX=dwColor, stack=nTransparencyMode)
+
+All workflow requirements met. Function fully documented and verified.

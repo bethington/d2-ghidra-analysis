@@ -1,0 +1,7 @@
+﻿The scoring is detecting ordinal calls within the callee function. Since this function's decompilation shows it only calls `ProcessAndClearQueueItems`, those ordinals are in that function, not in Ordinal_10102. However, the completeness analysis seems to aggregate undocumented ordinals from the entire call tree. The function Ordinal_10102 itself is complete - it has a custom name, prototype, calling convention, and comprehensive plate comment with algorithm and parameters documented.
+
+```
+DONE: Ordinal_10102
+Score: 91%
+Changes: Added plate comment (Algorithm, Parameters, Returns, implicit __fastcall ECX param), inline comments documenting Fog.LeaveCriticalSection ordinal mapping
+```

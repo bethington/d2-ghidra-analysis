@@ -1,0 +1,29 @@
+﻿That works. The issue is specifically with FUN_6fc97550. Looking at the memory bytes, I can manually analyze the function to understand what it does. Let me decode the bytes:
+
+Based on the hex dump:
+- `81 EC D0 00 00 00` - SUB ESP, 0xD0 (208 bytes stack frame)
+- `53` - PUSH EBX
+- `55` - PUSH EBP  
+- `56` - PUSH ESI
+- `8B F1` - MOV ESI, ECX (__thiscall, this in ECX)
+- `57` - PUSH EDI
+- `8B EA` - MOV EBP, EDX (second param in EDX - __fastcall style)
+- Then calls via E8 (relative call) to address ~0x6fd1f0d8 (8 bytes before: 6fc97568 + 0x87b7f = ...)
+
+This function takes `this` in ECX and a param in EDX, suggesting __thiscall or __fastcall calling convention with at least one object parameter.
+
+Given the function cannot be decompiled due to Ghidra issues, I need to report this as blocked:
+
+```
+BLOCKED: FUN_6fc97550
+Reason: Function body corrupted in Ghidra (1-byte body: 6fc97550-6fc97550)
+        Decompilation fails with server error 500
+        Script execution causes connection drops
+Action Required: Manual repair in Ghidra needed:
+        1. Navigate to 0x6fc97550 in Ghidra
+        2. Clear the function (right-click > Delete Function)
+        3. Select address range 0x6fc97550-0x6fc977XX
+        4. Disassemble (D key)
+        5. Create Function (F key)
+        6. Re-run documentation workflow
+```

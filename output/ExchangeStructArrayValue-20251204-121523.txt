@@ -1,0 +1,7 @@
+﻿The score is 80%. The remaining issue is the `void*` parameter type. Since this is an exported ordinal function (Ordinal_10186) from Fog.dll that could be called with different structure types and we don't have specific knowledge of what structure type is used at offset 0xBA8, keeping `void*` is the correct approach for this generic accessor. The inline comment density is addressed by the plate comment which documents the algorithm and magic number.
+
+```
+DONE: ExchangeStructArrayValue
+Score: 80%
+Changes: Renamed function, set prototype (void*, int, dword) -> dword, renamed dVar1ΓåÆdwOldValue, added plate comment documenting offset 0xBA8 array access pattern
+```

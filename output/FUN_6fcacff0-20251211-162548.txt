@@ -1,0 +1,18 @@
+﻿**LoadPlayerCorpseItems (0x6fcacff0)** documentation is complete:
+
+### Summary:
+| Attribute | Value |
+|-----------|-------|
+| **Function Name** | `LoadPlayerCorpseItems` |
+| **Prototype** | `uint __fastcall LoadPlayerCorpseItems(int *pGame, UnitAny *pPlayerUnit, byte *pbSaveData, uint dwFlags, int nDataSize, int nLoadMode, int *pnBytesRead)` |
+| **Completeness** | 95% (comments added but may not be counted in cache) |
+
+### Purpose:
+Loads corpse item data from player save buffer. Parses items with 0x4D4A ("JM") magic header, creates item units via `CreateItemFromBitstream`, and places them via `ProcessItemPlacement` or `RestoreCorpseItemToPlayer` depending on load mode. Handles socketed items recursively.
+
+### Documentation Applied:
+- Γ£à Function renamed from FUN_6fcacff0
+- Γ£à Prototype set with typed parameters and __fastcall
+- Γ£à Plate comment with Algorithm/Parameters/Returns
+- Γ£à Variables renamed with Hungarian notation (pbOriginalData, dwCorpseCount, pItemUnit, dwPlacementResult, pbCurrentData, nSocketsRemaining, nNumSocketed, adwBitfield, pSocketTarget)
+- Γ£à Inline comments added (12 disassembly + 9 decompiler comments)

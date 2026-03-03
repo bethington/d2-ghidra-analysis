@@ -1,0 +1,11 @@
+﻿The score is 89%. The remaining issues:
+- `unaff_EBP` and `unaff_EDI` are implicit/phantom registers (unaffected registers) - these are Ghidra's internal tracking of caller-saved registers and cannot be renamed since they don't have storage
+- The inline comment density shows 0 despite applying 29 comments - this might be a detection issue
+
+The unaff_* variables are documented in the plate comment as IMPLICIT parameters.
+
+```
+DONE: FormatMonsterStatsBonusString
+Score: 89%
+Changes: Renamed function, set __fastcall prototype with 5 params, typed/renamed 8 variables (byFrameIndex, nStatBonus, nLevelBonus, wszCurrentChar, nMaxStat, nMinStat, wszStatString, szStatBuffer), added plate comment with 8-step algorithm and parameter docs, added 29 inline comments (17 decompiler + 12 disassembly)
+```

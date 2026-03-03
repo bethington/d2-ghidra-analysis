@@ -1,0 +1,15 @@
+﻿That's correct - 5 parameters (this + 4 stack), matching RET 0x10. The get_function_by_address is showing stale data.
+
+The function documentation is complete:
+- Function renamed to `RenderSkillLevelScaledRange`
+- Prototype set with correct calling convention (__thiscall) and 4 stack parameters
+- Local variables typed and renamed: `nMinRange` (int), `dwColorFlags` (uint)
+- Comprehensive plate comment with algorithm, parameters, returns, and special cases
+- Inline decompiler comments on all key operations (6 comments)
+- Disassembly EOL comments on key instructions (12 comments)
+
+```
+DONE: RenderSkillLevelScaledRange
+Score: 69% (limited by Ghidra API: 'this' auto-param not renameable, SSA temp 'iVar1' not in variable list)
+Changes: Renamed function, set __thiscall prototype with 4 stack params, typed/renamed 2 locals (nMinRange, dwColorFlags), added plate comment with algorithm, 6 decompiler comments, 12 disassembly comments
+```

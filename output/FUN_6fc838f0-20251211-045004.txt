@@ -1,0 +1,13 @@
+﻿The function is truncated to a single instruction. The decompiler is failing because the function body is incomplete. This is a Ghidra database issue that requires manual intervention in Ghidra to:
+
+1. Delete the existing FUN_6fc838f0 function
+2. Disassemble the bytes from 0x6fc838f0
+3. Recreate the function
+
+Since scripts aren't loading and the create_function endpoint isn't available, I cannot fix this programmatically.
+
+```
+BLOCKED: FUN_6fc838f0 @ 0x6fc838f0
+Reason: Function truncated to 1 byte (PUSH ESI only), decompilation fails with 500 error
+Action Required: Manual repair in Ghidra - delete function, disassemble bytes, recreate function
+```

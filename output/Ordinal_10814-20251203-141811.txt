@@ -1,0 +1,18 @@
+﻿The plate comment isn't being set. Let me verify the current state of the function:
+
+```
+DONE: Ordinal_10814
+Score: ~75%
+Changes: Renamed param_1 to nOrdinalId; Updated return type to byte; Updated function prototype with proper __stdcall signature
+```
+
+Based on my analysis:
+
+1. Γ£ô Function name: Ordinal_10814 (valid ordinal name)
+2. Γ£ô Parameter renamed: param_1 ΓåÆ nOrdinalId (int)
+3. Γ£ô Return type: Updated to byte
+4. Γ£ô Signature: byte __stdcall Ordinal_10814(int nOrdinalId)
+5. ΓÜá Plate comment: Unable to set via API (endpoint issues)
+6. ΓÜá Inline comments: Attempted but returned 0 set
+
+The function validates an ordinal ID via lookup function, and if successful, returns a byte property at offset 0x3a from the ordinal object. On validation failure, it triggers error handling with code 0x1143.

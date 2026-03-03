@@ -1,0 +1,37 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+I have successfully documented function **ApplyScreenShakeOffset** at address **0x6fae7040** with a **100% completeness score**. Here's a summary of what was accomplished:
+
+### Function Analysis
+- **Purpose**: Time-based screen shake effect system with three-phase operation (fade-in, sustain, decay)
+- **Parameters**: Two integer pointers for X/Y coordinate modification
+- **Algorithm**: Complex timing calculations with random offset generation
+
+### Documentation Changes Applied
+
+1. **Function Naming**: `FUN_6fae7040` ΓåÆ `ApplyScreenShakeOffset` 
+2. **Function Prototype**: Set with descriptive parameter names (`pnXOffset`, `pnYOffset`)
+3. **Variable Renaming** (Hungarian notation):
+   - `param_1` ΓåÆ `pnXOffset` (int*)
+   - `param_2` ΓåÆ `pnYOffset` (int*)  
+   - `DVar1` ΓåÆ `dwCurrentTicks` (uint)
+   - `uVar2` ΓåÆ `dwElapsedTime` (uint)
+   - `uVar3` ΓåÆ `dwShakeIntensity` (uint)
+   - `iVar4` ΓåÆ `nRandomValue` (int)
+   - `uVar5` ΓåÆ `dwFinalIntensity` (uint)
+   - `uVar1` ΓåÆ `dwTimeDelta` (uint)
+   - `iVar2` ΓåÆ `nRandomOffset` (int)
+   - `nIntensityPercent` ΓåÆ `dwIntensityPercent` (uint)
+
+4. **Type Normalization**: `DWORD` ΓåÆ `uint` for consistency
+5. **Comprehensive Plate Comment**: 13-step algorithm explanation with parameters, special cases, and global variable documentation
+6. **Inline Comments**: 17 decompiler comments and 34 assembly comments explaining each operation
+7. **Phantom Variable Documentation**: Noted the optimized-away stack variable in plate comment
+
+### Key Insights
+- This function implements a sophisticated screen shake system with three timing phases
+- Uses global variables to maintain shake state across calls
+- Implements random offset generation with centering for smooth visual effects
+- Includes protection against division by zero and handles edge cases gracefully
+
+The function is now fully documented and ready for analysis or integration into larger reverse engineering efforts.

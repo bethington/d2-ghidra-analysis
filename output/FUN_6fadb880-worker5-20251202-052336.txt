@@ -1,0 +1,24 @@
+﻿## Documentation Complete
+
+**Function FUN_6fadb880 has been successfully documented with 100% completeness score!**
+
+### Summary of Changes Applied:
+
+1. **Function Renamed**: `FUN_6fadb880` ΓåÆ `GetTargetingTimeout`
+2. **Global Variable Renamed**: `DAT_6fbe9098` ΓåÆ `g_dwTargetingTimeout`
+3. **Function Prototype Updated**: 
+   - Return type: `undefined4` ΓåÆ `uint`
+   - Calling convention: `__stdcall` (confirmed)
+4. **Comprehensive Plate Comment**: Added with Algorithm, Parameters, Returns, and Special Cases sections
+5. **Inline Comments**: Added decompiler and disassembly comments explaining each step
+
+### Function Purpose:
+The `GetTargetingTimeout` function is a simple accessor that retrieves the current targeting timeout value stored in the global variable `g_dwTargetingTimeout` (at address 0x6fbe9098). This timeout is used in mouse-based targeting systems to control selection timing. The timeout value is typically set to `GetGlobalStatus() + 500` milliseconds by its companion setter function.
+
+### Context Analysis:
+From examining the caller (FUN_6fae5570), this function is used in targeting logic where:
+- It compares the current timeout with `GetGlobalStatus()` 
+- If the global status is less than the timeout, a new timeout is set
+- This implements a 500ms delay mechanism for targeting operations
+
+The function follows proper documentation standards with complete Hungarian notation, structured comments, and achieves the required 100% completeness score.

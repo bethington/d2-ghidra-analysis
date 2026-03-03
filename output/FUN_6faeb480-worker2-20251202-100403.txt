@@ -1,0 +1,45 @@
+﻿Excellent! Let me provide a summary of the completed documentation:
+
+## Documentation Complete - BuildAndExecuteItemQuery (0x6faeb480)
+
+**Final Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes
+
+**Function Renamed:** `FUN_6faeb480` ΓåÆ `BuildAndExecuteItemQuery`
+
+**Prototype Set:** 
+```c
+void __fastcall BuildAndExecuteItemQuery(dword pItemSource, dword pItemTarget, dword pCriteria, dword dwQueryFlags)
+```
+
+**Variables Renamed (Hungarian Notation):**
+- Parameters: `pItemSource`, `pItemTarget`, `pCriteria`, `dwQueryFlags`
+- Locals: `nLoopCount`, `dwItemResult1`, `dwItemResult2`, `pCriteriaStorage`, `dwErrorCode`, `adQueryBlock`, `pdwQueryBlock`
+
+**Data Types Set:**
+- All parameters and locals typed as `dword` or array variants
+- `local_20` typed as `dword[4]` (query block array)
+- `iVar1` typed as `int` (loop counter)
+
+**Plate Comment Created:** Comprehensive header documenting:
+- Algorithm with 11 numbered steps
+- Parameters section with register locations and purposes
+- Returns section explaining no return value semantics
+- Special Cases for bit manipulation and flag handling
+- Structure Layout table showing query block format (4 dwords, 16 bytes)
+
+**Inline Comments Added:**
+- 12 decompiler comments (PRE_COMMENT) mapping algorithm steps to code
+- 17 disassembly comments (EOL_COMMENT) explaining instruction purposes
+
+**Key Function Purpose:**
+This function constructs a query parameter block (4 dwords) containing:
+1. Flags with bits 0-1 set
+2. Item source reference
+3. Item target reference  
+4. Auxiliary data from external function
+
+The block is then passed to `FindBestMatchingItem` for item matching operations. A conditional check on bit 3 of the flags (0x8) determines whether to use a function result or substitute error code 0x805.
+
+The documentation follows FUNCTION_DOC_WORKFLOW_V2 standards with complete type safety, Hungarian notation compliance, and comprehensive algorithm verification.

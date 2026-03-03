@@ -1,0 +1,17 @@
+﻿The Ghidra function info is showing old data. But we can see from the completeness analysis that the function name is "HandleSpawnSummonPacket" and it has all the documentation. The score of 90% is good - the decompiler cache issues don't affect the actual Ghidra database state.
+
+```
+DONE: HandleSpawnSummonPacket
+
+Changes:
+- Renamed function from FUN_6fcd1270 to HandleSpawnSummonPacket
+- Set prototype: void __fastcall HandleSpawnSummonPacket(int *pPacket)
+- Renamed variables: piVar3ΓåÆpClient, iVar1ΓåÆnUnitData, iVar2ΓåÆdwUnitId
+- Set variable types: pClient (int*), nUnitData (int), dwUnitId (uint)
+- Added comprehensive plate comment with Algorithm, Parameters, Returns, and Special Cases sections
+- Added decompiler comments at key addresses (FindClientById call, state checks, spawn call, flag updates)
+- Added disassembly EOL comments for magic numbers and key operations
+- Completeness score: 90%
+
+Summary: This function handles a packet that spawns a summon monster. It finds client ID 0x21, validates the unit state (offset 0x88 == 1) and summon flag (offset 0x92 == 0), then calls SpawnMonsterBySkillType with skill type 0x2a0 (672). On success, it marks the summon active and stores the spawned unit ID.
+```

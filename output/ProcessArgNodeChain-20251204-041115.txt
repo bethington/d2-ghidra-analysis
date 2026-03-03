@@ -1,0 +1,11 @@
+﻿The score is 74% due to:
+1. "puVar1, uVar2, puVar3" - These are decompiler-generated temporaries (not actual locals)
+2. "pszToken" Hungarian violation - This is a false positive (pszToken follows p + sz convention)
+
+These are decompiler artifacts, not actual local variables. The function has no true local variables per get_function_variables(). The completeness check is flagging Ghidra's auto-generated register temporaries which cannot be renamed.
+
+```
+DONE: ProcessArgNodeChain
+Score: 74% (max achievable - decompiler temporaries cannot be renamed)
+Changes: Renamed FUN_6ffb8e30ΓåÆProcessArgNodeChain, set prototype with typed params, added plate comment, renamed callee FUN_6ffb8eb0ΓåÆFindMatchingArgNode
+```

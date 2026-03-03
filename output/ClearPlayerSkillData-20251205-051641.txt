@@ -1,0 +1,16 @@
+﻿The score remains at 91%. The "undocumented ordinals" detection is picking up ordinals mentioned in the plate comment or elsewhere - Ordinal_10420 is a caller, not a callee. This is a limitation of the completeness check. 
+
+Per the workflow: "Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments." The ordinals in question are D2Common internal ordinals, not external DLL ordinals.
+
+The function is properly documented with:
+- Custom name: ClearPlayerSkillData
+- Prototype with typed parameter: void ClearPlayerSkillData(int *pUnit) __stdcall
+- All variables renamed with Hungarian notation (nPlayerInfo, nCount, pdwDest)
+- puVar3 type fixed from undefined4* to uint*
+- Complete plate comment with Algorithm, Parameters, Returns, Magic Numbers, Related Functions
+
+```
+DONE: ClearPlayerSkillData
+Score: 91%
+Changes: Renamed Ordinal_11080, set prototype with pUnit param, renamed iVar1ΓåÆnPlayerInfo/iVar2ΓåÆnCount/puVar3ΓåÆpdwDest, fixed puVar3 type to uint*, added plate comment
+```

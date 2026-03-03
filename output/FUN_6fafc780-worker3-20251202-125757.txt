@@ -1,0 +1,27 @@
+﻿Excellent! I've successfully documented function `InitializeGlobalCounters` at address `0x6fafc780` with a **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** `InitializeGlobalCounters` (was FUN_6fafc780)
+**Address:** 0x6fafc780
+**Completeness Score:** 100.0/100 Γ£ô
+
+### Changes Made:
+
+1. **Global Variables Documented (5 total)**:
+   - `0x6fbb2460` ΓåÆ `g_dwCounterA` (uint) - Countdown counter initialized to 7
+   - `0x6fbb2464` ΓåÆ `g_dwCounterB` (uint) - Countdown counter initialized to 7
+   - `0x6fbf4594` ΓåÆ `g_dwCounterC` (uint) - Counter initialized to 0
+   - `0x6fbf55f0` ΓåÆ `g_wCounterIndex` (ushort) - 16-bit counter index initialized to 0
+   - `0x6fbf55f4` ΓåÆ `g_dwStateFlags` (uint) - State flags initialized to 0
+
+2. **Function Renamed**: FUN_6fafc780 ΓåÆ InitializeGlobalCounters
+
+3. **Prototype Set**: `void InitializeGlobalCounters(void)` with `__stdcall` convention
+
+4. **Plate Comment Created**: Comprehensive header with Algorithm (5 steps), Parameters, Returns, Special Cases, and Magic Numbers sections
+
+5. **Inline Comments Added**: 7 disassembly comments documenting each initialization step
+
+### Function Purpose:
+This initialization function sets up global counter and state variables used throughout the game system. The counters operate in cycles of 8 iterations (0-7), with counters A and B starting at 7 and counting down, while counter C and the index start at 0. Called by `InitializeGameSystems` at 0x6fad8e10.

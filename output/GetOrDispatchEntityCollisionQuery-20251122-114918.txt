@@ -1,0 +1,23 @@
+﻿## Documentation Complete! ≡ƒÄë
+
+**Function: GetOrDispatchEntityCollisionQuery**  
+**Address: 0x6fd85ba0**  
+**Final Completeness Score: 100.0/100**
+
+### Changes Made:
+
+1. **Fixed Hungarian Notation Violation:**
+   - Renamed `unaff_EBX` ΓåÆ `pRoom` (proper pointer prefix for `Room1 *` type)
+
+2. **Improved Function Prototype:**
+   - Changed parameter from generic `void* pUnit` ΓåÆ `UnitAny* pUnit`
+   - This provides specific type information and improves decompilation quality
+
+3. **Verified Plate Comment:**
+   - Restored comprehensive plate comment with proper structure
+   - Contains Algorithm, Parameters, Returns, Special Cases, and Structure Layout sections
+
+### Function Summary:
+This function implements collision caching for game entities. It checks if collision data is already cached at offset +0x7c, and if not, extracts entity coordinates and collision properties to dispatch a collision query. The result is cached and returned for future calls, providing an optimization for repeated collision checks.
+
+The function is now **100% documented** according to the FUNCTION_DOC_WORKFLOW_V2.md standards!

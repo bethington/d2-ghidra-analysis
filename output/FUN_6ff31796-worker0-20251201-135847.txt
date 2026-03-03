@@ -1,0 +1,37 @@
+﻿## Documentation Complete! 
+
+I have successfully documented function **FUN_6ff31796** and achieved **100% completeness score**. 
+
+### Summary of Changes Made:
+
+**Function Documentation:**
+- Γ£à Renamed function: `FUN_6ff31796` ΓåÆ `ProcessLockContextEntities`
+- Γ£à Set proper prototype: `int ProcessLockContextEntities(int nProcessMode)`
+- Γ£à Applied `__cdecl` calling convention
+
+**Global Data Renaming:**
+- Γ£à `DAT_6ff3a3e8` ΓåÆ `g_ppLockContextTable` (LockContext **)
+- Γ£à `DAT_6ff3b400` ΓåÆ `g_nLockContextCount` (int)
+
+**Variable Renaming with Hungarian Notation:**
+- Γ£à `param_1` ΓåÆ `nProcessMode` (int)
+- Γ£à `pLVar1` ΓåÆ `pLockContext` (LockContext *)
+- Γ£à `iVar1` ΓåÆ `nValidationResult` (int) 
+- Γ£à `iVar2` ΓåÆ `nValidationStatus` (int)
+- Γ£à `iVar3` ΓåÆ `nErrorCode` (int)
+- Γ£à `nLockIndex` (already properly named)
+
+**Comprehensive Documentation:**
+- Γ£à Created detailed plate comment with Algorithm, Parameters, Returns, Special Cases, Flag Bits, Magic Numbers, Error Handling, and Structure Layout sections
+- Γ£à Added 25 decompiler comments explaining each step of the algorithm
+- Γ£à Added 16 assembly comments explaining register usage and operations
+- Γ£à Created 15 labels for all jump targets with descriptive names
+
+**Function Purpose:**
+The function `ProcessLockContextEntities` iterates through a global table of lock context pointers and processes entities with two different modes:
+- **Mode 0 (Fail-Fast)**: Returns -1 on first validation failure of entities with flag 0x02
+- **Mode 1 (Count)**: Returns count of successfully validated entities
+
+The function uses critical sections for thread-safe access and implements a double-checked locking pattern for entity validation.
+
+**Final Completeness Score: 100/100** - Function is fully documented according to FUNCTION_DOC_WORKFLOW_V2.md standards.

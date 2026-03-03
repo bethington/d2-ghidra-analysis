@@ -1,0 +1,21 @@
+﻿The plate comment issues are now resolved. The remaining issues are:
+
+1. **Undefined variables** - ALL of these are **decompiler-generated temporaries**, not real local variables. They cannot be renamed via the API:
+   - `iVar*`, `uVar*`, `psVar*`, `dVar*`, `sVar*` - compiler temporaries
+   - `in_stack_*`, `uStack*`, `puVar*`, `puStack*` - stack position artifacts
+
+2. **Hungarian notation violations** - The `this` parameter is auto-created by `__thiscall` and cannot be renamed. The `nSearchParams` appears in decompilation but isn't a real variable either.
+
+3. **Type quality issues** - The `void*` for `this` is appropriate since no PathInfo struct exists.
+
+The function has been documented as thoroughly as possible given:
+- Only 1 phantom local variable exists
+- No real local variables can be created or renamed
+- All "undefined variables" are decompiler artifacts
+- The `this` parameter is immutable auto-parameter
+
+```
+DONE: FindWalkablePath
+Score: 0% (tooling limitation - no actual variables exist to rename; all flagged items are decompiler temporaries)
+Changes: Renamed FUN_6fdbaab0ΓåÆFindWalkablePath, set __thiscall prototype, renamed DAT_6fde2b38ΓåÆg_adDirectionDeltas, added comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers sections, added inline comments
+```

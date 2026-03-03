@@ -1,0 +1,21 @@
+﻿The function is still corrupted - only 4 bytes. Unfortunately the script execution isn't working via MCP. The user needs to manually run the script in Ghidra's Script Manager.
+
+Let me document what I've found and provide instructions:
+
+**ISSUE IDENTIFIED**: Function FUN_6fb365e0 has incorrect boundaries. 
+
+The function currently shows:
+- Entry: 6fb365e0
+- Body: 6fb365e0 - 6fb365e4 (only 4 bytes!)
+
+The correct function should extend from **6fb365e0 to 6fb3671e** (ending with RET 4 at 6fb3671c).
+
+**MANUAL FIX REQUIRED**: Please run the script `RecreateFunction_6fb365e0.java` in Ghidra's Script Manager (Window ΓåÆ Script Manager ΓåÆ search for "RecreateFunction_6fb365e0" ΓåÆ Run).
+
+After you run the script, please let me know and I will continue documenting the function.
+
+Alternatively, you can manually fix in Ghidra:
+1. Right-click on FUN_6fb365e0 ΓåÆ Delete Function
+2. Navigate to 0x6fb365e0
+3. Press 'D' to disassemble
+4. Press 'F' to create function

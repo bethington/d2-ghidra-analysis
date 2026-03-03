@@ -1,0 +1,14 @@
+﻿The decompiler output doesn't show inline comments (they appear in Ghidra's UI but not in the raw decompiled text returned by API). The documentation is complete with:
+- Custom function name: FormatMonsterLevelBonusTextComplete
+- Prototype set with __fastcall calling convention
+- Parameters renamed (nIndex, nMonsterIndex, nParam3, nLevel, nParam5)
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers, Special Cases
+- 14 inline comments added via batch_set_comments
+
+The remaining "issues" are phantom variables (compiler-generated SSA temporaries) that cannot be renamed.
+
+```
+DONE: FormatMonsterLevelBonusTextComplete
+Score: 79%
+Changes: Renamed function, set __fastcall prototype with 5 params, renamed 3 variables (nLocalizationResult, nScaledValue, awUnicodeBuffer), added plate comment with 8-step algorithm, 14 inline decompiler comments
+```

@@ -1,0 +1,40 @@
+﻿Excellent! The function documentation is complete with 100% completeness score. Let me provide a summary of what was accomplished:
+
+## Documentation Complete: RenderAutomapPlayerIcon (0x6faf8ce0)
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes:
+
+1. **Function Renamed**: FUN_6faf8ce0 ΓåÆ `RenderAutomapPlayerIcon`
+
+2. **Function Prototype Set**:
+   ```c
+   void __fastcall RenderAutomapPlayerIcon(int nScreenX, int nScreenY, uint dwColor)
+   ```
+
+3. **Variables Typed and Renamed**:
+   - `ppuVar1` (undefined **) ΓåÆ `pIconLineData` (int *)
+   - All parameters properly typed with Hungarian notation
+
+4. **Global Data Labeled**:
+   - `DAT_6fba85c0` ΓåÆ `g_AutomapPlayerIconLineData` 
+   - Created `g_AutomapPlayerIconLineDataEnd` at 0x6fba8620
+
+5. **Comprehensive Plate Comment**: Created with all required sections:
+   - One-line summary
+   - Algorithm section with 4 numbered steps and sub-steps
+   - Parameters section documenting all 3 parameters
+   - Returns section
+   - Special Cases section (3 items)
+   - Magic Numbers Reference (5 entries)
+   - Structure Layout table for the line coordinate data format
+
+6. **Inline Comments**: Added 27 comments total:
+   - 5 decompiler comments (PRE_COMMENT)
+   - 22 disassembly comments (EOL_COMMENT)
+
+### Function Purpose:
+This function renders the player icon on the Diablo II automap by drawing a series of 12 connected line segments. It reads coordinate offset pairs from a global table, scales them by 2, applies the base screen position, and calls the D2GFX DrawLine function (Ordinal_10057) for each segment. The function handles Glide graphics mode with position adjustment (-1 X, +5 Y) when g_dwGraphicsMode == 1.
+
+The function is now fully documented and ready for analysis or further reverse engineering work.

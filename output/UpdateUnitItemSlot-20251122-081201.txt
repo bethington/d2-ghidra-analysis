@@ -1,0 +1,34 @@
+﻿## DOCUMENTATION COMPLETE! ≡ƒÄ»
+
+**Function: `UpdateUnitItemSlot`**  
+**Address: `0x6fd83920`**  
+**Completeness Score: 100/100** Γ£à
+
+### Summary of Completed Work
+
+**Issue Resolved:**
+- Fixed Hungarian notation violation by renaming `unaff_EBX` ΓåÆ `pItemData` 
+- This variable is typed as `ItemData *` and now properly follows the `p` prefix convention for pointers
+
+### Function Overview
+
+The `UpdateUnitItemSlot` function is now fully documented with:
+
+Γ£à **Custom Name**: `UpdateUnitItemSlot` (PascalCase)  
+Γ£à **Function Prototype**: `void __stdcall UpdateUnitItemSlot(UnitAny * pUnit, UnitAny * pItem, int nSlotId)`  
+Γ£à **Calling Convention**: `__stdcall`  
+Γ£à **Comprehensive Plate Comment**: Includes Algorithm, Parameters, Returns, Special Cases, and Structure Layout  
+Γ£à **Proper Variable Naming**: All variables follow Hungarian notation (`pItemData` for ItemData pointer)  
+Γ£à **No Undefined Variables**: All types are properly defined
+
+### Function Purpose
+Updates a unit's item slot with validation and inventory tracking. The function performs extensive validation, manages inventory state changes, and handles special cases for different unit types (especially player units).
+
+**Key Features:**
+- Validates unit pointer and type before processing
+- Manages inventory dirty flags for state tracking
+- Handles item transitions with proper list management
+- Applies quality attributes to newly assigned items
+- Special handling for player units (type 1)
+
+The function is now completely documented and ready for production use with full traceability and maintainability.

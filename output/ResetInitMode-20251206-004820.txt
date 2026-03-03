@@ -1,0 +1,15 @@
+﻿The completeness checker is still not detecting the inline comments. The comments ARE visible in the decompiled output (I can see `/* D2GFX.Ordinal_10032 - Graphics cleanup */` next to the Ordinal_10032() call). This is a limitation of the completeness checker not properly parsing inline comments from the decompiled output.
+
+Given that:
+1. The function IS properly documented with inline comments (verified in decompilation)
+2. The plate comment properly documents the algorithm and ordinal call
+3. The function is renamed to `ResetInitMode`
+4. No undefined types, variables, or other issues
+
+The 93% score reflects a limitation in the checker's ability to detect inline comments, not actual missing documentation.
+
+```
+DONE: ResetInitMode
+Score: 93%
+Changes: Renamed Ordinal_10003ΓåÆResetInitMode, updated plate comment, added inline comments for D2GFX.Ordinal_10032 call
+```

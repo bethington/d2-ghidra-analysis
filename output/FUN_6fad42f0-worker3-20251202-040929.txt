@@ -1,0 +1,31 @@
+﻿## Documentation Complete! ≡ƒÄ»
+
+**Function**: `SetLightRadius` at `0x6fad42f0` - **100% Completeness Score Achieved**
+
+### Summary of Documentation:
+
+**Γ£à Function Analysis:**
+- **Purpose**: Sets radius for light source with validation and clamping
+- **Parameters**: `LightData * pLightData`, `int nRadius` 
+- **Return**: `void` (aborts on validation failure)
+- **Calling Convention**: `__fastcall`
+
+**Γ£à Structure Creation:**
+- Created `LightData` structure (32 bytes) with proper field layout
+- Identified offset 0x1c as `dwRadiusUnits` field storing radius * 8
+
+**Γ£à Variable Documentation:**
+- Parameters follow Hungarian notation: `pLightData`, `nRadius`
+- Both variables properly typed with specific types (`LightData *`, `int`)
+
+**Γ£à Comprehensive Comments:**
+- **Plate Comment**: Full algorithm with 4 numbered steps, parameter descriptions, magic numbers reference, structure layout table, and error handling
+- **Inline Comments**: 10 decompiler comments and 13 assembly comments covering all key operations
+
+**Γ£à Algorithm Verification:**
+1. **Radius Validation**: Checks `nRadius > 0`, aborts with error if invalid
+2. **Range Clamping**: Limits radius to maximum of 18 (0x12) 
+3. **Pointer Validation**: Checks `pLightData != NULL`, aborts if NULL
+4. **Radius Storage**: Stores `nRadius * 8` in `dwRadiusUnits` field at offset 0x1c
+
+This function is now completely documented following FUNCTION_DOC_WORKFLOW_V2 standards with full traceability from high-level algorithm steps to specific assembly instructions.

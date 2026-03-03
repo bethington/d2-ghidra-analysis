@@ -1,0 +1,34 @@
+﻿## Setup Complete - Next Steps Required
+
+I have successfully deployed the GhidraMCP plugin v1.9.3 to Ghidra and started the application. However, the MCP server within Ghidra needs to be manually activated. Here's what you need to do:
+
+### Manual Steps Required:
+
+1. **Wait for Ghidra to fully load** (it was just started by the deployment script)
+
+2. **Enable the GhidraMCP plugin** (if not already enabled):
+   - In Ghidra, go to `File > Configure...`
+   - Navigate to `Miscellaneous > GhidraMCP`
+   - Check the checkbox to enable it
+   - Click OK and restart Ghidra if prompted
+
+3. **Start the MCP Server**:
+   - In Ghidra's menu, go to `Tools > GhidraMCP > Start MCP Server`
+   - This should start the HTTP server on port 8089
+
+4. **Open your target binary**:
+   - Make sure you have the binary containing function `FUN_1001fc6c` loaded in Ghidra
+   - Navigate to address `0x1001fc6c` in the CodeBrowser
+
+5. **Place cursor at function**: Position the cursor within function `FUN_1001fc6c` so the tools can analyze it
+
+Once these steps are complete and the MCP server is running (you should see it respond at http://127.0.0.1:8089), I can proceed with the complete documentation workflow for function `FUN_1001fc6c`.
+
+The workflow will follow FUNCTION_DOC_WORKFLOW_V2 and systematically:
+- Analyze the function boundaries and decompilation
+- Perform type audits and structure identification  
+- Apply Hungarian notation and proper typing
+- Create comprehensive documentation with plate comments
+- Verify 100% completeness before finishing
+
+**Please complete the manual setup steps above, then let me know when the MCP server is responding and you're positioned at function `0x1001fc6c`.**

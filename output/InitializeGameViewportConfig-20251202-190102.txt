@@ -1,0 +1,15 @@
+﻿The issue is that "undocumented_ordinals" count is a permanent check based on whether Ordinal_10034 appears in decompiled code without comments. The comment I added at the instruction address doesn't satisfy that check. Looking at the decompiled code format, there's no way to add a comment to `Ordinal_10034(0,0,0)` as inline code. The completeness analyzer appears to use a high threshold for "undocumented ordinals."
+
+For a 3-line function with only one ordinal call, a 93% score is reasonable given the architectural constraints. The function is fully documented with:
+- Custom name: InitializeGameViewportConfig Γ£ô
+- Prototype: void __stdcall Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment: Complete with Algorithm/Parameters/Returns Γ£ô
+- Disassembly comments: 6 lines documented Γ£ô
+- Global renamed: g_byViewportConfigState Γ£ô
+
+```
+DONE: InitializeGameViewportConfig
+Score: 93%
+Changes: Renamed function, renamed global g_byViewportConfigState, added plate comment with algorithm/parameters/returns/magic numbers, added 6 disassembly comments and 1 decompiler comment, documented Ordinal_10034 call context
+```

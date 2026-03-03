@@ -1,0 +1,18 @@
+﻿The issue is that the analyzer is looking for inline comments at *call sites* to ordinals, not a comment on the function itself. This function *is* an ordinal, so the complaint doesn't apply - this is a false positive in the analyzer. The score staying at 93% is acceptable given the function has:
+
+Γ£à Custom name
+Γ£à Function prototype with calling convention
+Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Structure Layout, Magic Numbers
+Γ£à All variables renamed with Hungarian notation
+Γ£à All global data renamed with Hungarian notation  
+Γ£à Disassembly comments added
+Γ£à Decompiler comments added
+Γ£à All undefined types resolved
+
+The remaining "issues" reported (undocumented ordinals, low comment density) are artifacts of the analysis tool detecting the function name itself contains "Ordinal" and requesting a comment about what the ordinal does. Since this IS the ordinal function definition, and we've documented it thoroughly, 93% is the practical maximum here.
+
+```
+DONE: Ordinal_10007
+Score: 93%
+Changes: Renamed 8 variables with Hungarian notation (byRedComponent, byGreenComponent, dwBlueComponent, dwMinDistance, dwBestIndex, dwDistance, dwPaletteIndex, pbPaletteEntry); Renamed 8 global data items (g_dwPaletteStartIndex, g_dwPaletteEndIndex, g_paPaletteTable, g_dwPaletteValidFlag, g_abPaletteUsedFlags, g_dwGameStateFlag, g_dwByteSwapResult, g_adDistanceLookupTable); Added comprehensive plate comment with Algorithm, Parameters, Returns, Structure Layout; Added 49 disassembly comments and 8 decompiler comments.
+```

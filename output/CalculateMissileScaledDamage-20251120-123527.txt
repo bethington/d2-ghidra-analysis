@@ -1,0 +1,34 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `CalculateMissileScaledDamage` at address `0x6fdcc4a0`
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Changes Made:
+
+1. **Γ£à Resolved Undefined Variables:**
+   - Changed `pMissileData` from `undefined *` to `byte *` based on usage analysis
+
+2. **Γ£à Applied Hungarian Notation:**
+   - Renamed `missileIndex` ΓåÆ `nMissileIndex` (int prefix `n`)
+   - Renamed `scaleFactor` ΓåÆ `nScaleFactor` (int prefix `n`)
+   - `pMissileData` already had correct prefix `p` for pointer
+
+3. **Γ£à Updated Plate Comment:**
+   - Expanded to comprehensive format with all required sections
+   - Added detailed Algorithm section with 8 numbered steps
+   - Added Parameters section with type and purpose documentation
+   - Added Returns section explaining success/error conditions
+   - Added Special Cases section covering rounding, offsets, and error handling
+
+### Function Summary:
+
+The `CalculateMissileScaledDamage` function computes scaled damage for missiles with proper mathematical rounding. It validates input parameters, accesses missile data arrays with 0x1a4-byte stride, extracts damage values from specific offsets, applies scaling calculations, and returns computed results with robust error handling.
+
+**Key Technical Details:**
+- Uses `__d2regcall` calling convention
+- Accesses global arrays `pMissileDataArray` and `dwMissileDataCount`  
+- Implements signed arithmetic shift with proper rounding via bit masking
+- Returns 0 for all invalid inputs (negative index, out-of-bounds, NULL pointer)
+
+The function is now fully documented according to the FUNCTION_DOC_WORKFLOW_V2.md standards and achieves 100% completeness score.

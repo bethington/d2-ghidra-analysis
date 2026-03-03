@@ -1,0 +1,23 @@
+﻿The decompilation fails with 500 error because the function only has 1 instruction. This is a broken function that needs to be fixed manually in Ghidra.
+
+**The issue:** FUN_6fc80f30 has a body of only 1 byte (6fc80f30 - 6fc80f30), meaning only the first instruction (SUB ESP,0x70) was analyzed. The rest of the function code exists in memory but wasn't included in the function body. This typically happens when:
+1. A flow override was incorrectly set
+2. Auto-analysis was interrupted
+3. There's corrupt data or analysis artifacts
+
+**Unable to document this function through MCP** because:
+1. The function body is truncated to 1 byte
+2. Decompilation fails with 500 error
+3. The disassemble_bytes tool causes connection drops
+4. The script to recreate the function didn't execute properly
+
+The user needs to manually fix this in Ghidra by:
+1. Right-click on FUN_6fc80f30 ΓåÆ Delete Function
+2. Select address 0x6fc80f30 ΓåÆ Press 'D' to disassemble
+3. Press 'F' to create function
+
+```
+BLOCKED: FUN_6fc80f30 @ 0x6fc80f30
+Score: 1%
+Issue: Function body truncated to 1 byte (0x6fc80f30-0x6fc80f30). Decompilation returns 500 error. Manual repair required in Ghidra: delete function, disassemble bytes at 0x6fc80f30, recreate function.
+```

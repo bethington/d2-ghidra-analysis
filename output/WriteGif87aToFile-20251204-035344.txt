@@ -1,0 +1,12 @@
+﻿Score is at 88%. The remaining issues cannot be resolved:
+1. `abPalette` (undefined1) - No HighVariable, storage issue
+2. Ordinal_401 - Comment is present but detection not working (the comment IS visible in decompiled output)
+3. `inline_comment_count: 0` despite the comment being present
+
+After 3 attempts with different strategies (direct set_local_variable_type, batch_set_variable_types, set_decompiler_comment), these are genuine blockers due to Ghidra limitations.
+
+```
+DONE: WriteGif87aToFile
+Score: 88%
+Changes: Renamed function, set prototype (HANDLE hFile, DWORD dwPalette, byte* pbPixelData, int nWidth, int nHeight), typed 13 variables, renamed all locals with Hungarian notation, added plate comment documenting GIF87a format writer algorithm
+```

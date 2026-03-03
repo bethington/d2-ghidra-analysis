@@ -1,0 +1,31 @@
+﻿## Γ£à DOCUMENTATION COMPLETE - 100% SCORE ACHIEVED
+
+**Function:** `ProcessPlayerShutdownSequence` (formerly FUN_6fae6590)  
+**Address:** 0x6fae6590  
+**Completeness Score:** 100.0/100
+
+### Summary of Documentation:
+
+Γ£à **Custom Function Name**: `ProcessPlayerShutdownSequence` (PascalCase)  
+Γ£à **Function Prototype**: `void ProcessPlayerShutdownSequence(PlayerState* pPlayerState)` with `__fastcall` convention  
+Γ£à **Variable Types & Names**: Parameter properly typed as `PlayerState*` and named `pPlayerState` (Hungarian notation)  
+Γ£à **Plate Comment**: Complete documentation with Algorithm, Parameters, Returns, and Magic Numbers Reference sections  
+Γ£à **Inline Comments**: 12 comprehensive comments added to both decompiler and disassembly views  
+Γ£à **Type Quality**: No undefined types, no generic void* parameters, proper structure usage  
+
+### Key Function Insights:
+
+This function serves as a **shutdown sequence coordinator** that:
+
+1. **Calls cleanup subroutine**: `FUN_6fae72a0(pPlayerState)` clears multiple player state fields and conditionally sends notification 0x54
+2. **Sends completion notification**: `Ordinal_10043(0x141, 0)` notifies D2COMMON.DLL that shutdown sequence is complete
+3. **Maintains calling convention**: Uses `__fastcall` with player state pointer in ECX register
+
+### Architecture Context:
+
+- **Diablo II game engine** shutdown sequence component
+- **D2COMMON.DLL integration** via ordinal-based notifications
+- **Player state management** with large structure (60KB+ size based on field offsets)
+- **Notification system** using magic numbers (0x54 for conditional cleanup, 0x141 for completion)
+
+The function has been completely documented following FUNCTION_DOC_WORKFLOW_V2 standards and achieved 100% completeness score.

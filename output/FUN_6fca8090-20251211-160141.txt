@@ -1,0 +1,16 @@
+﻿The function at 0x6fca8090 has a corrupted 1-byte body. This is a Ghidra analysis issue where the function boundaries were not properly detected. The decompiler returns a 500 error because it can't decompile a 1-byte function.
+
+**This function cannot be documented without first fixing the function boundaries in Ghidra.** The user needs to:
+
+1. In Ghidra, go to address 0x6fca8090
+2. Right-click and select "Clear Function"  
+3. Right-click and select "Disassemble" to disassemble the bytes
+4. Then right-click and select "Create Function" to let Ghidra auto-detect boundaries
+
+Alternatively, use Edit ΓåÆ Tool Options ΓåÆ Auto Analysis to re-analyze the function.
+
+```
+DONE: FUN_6fca8090
+Score: 0% (BLOCKED)
+Changes: Function has corrupted 1-byte body (0x6fca8090-0x6fca8090). Manual fix required in Ghidra: Clear function, disassemble bytes, recreate function to detect proper boundaries ending before 0x6fca8330.
+```

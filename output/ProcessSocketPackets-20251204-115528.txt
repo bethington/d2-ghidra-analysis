@@ -1,0 +1,21 @@
+﻿Comments are clearly visible. The issue is that the analyze_function_completeness tool's comment counter isn't working correctly - it shows inline_comment_count: 0 despite multiple inline comments being present.
+
+Given this is a tool limitation (after 3 attempts with different strategies), I'll document the status:
+
+The function is well-documented with:
+- Custom name: ProcessSocketPackets
+- Prototype with typed params and __fastcall convention
+- Comprehensive plate comment with Algorithm, Parameters, Returns, structure fields
+- All variables renamed with Hungarian notation
+- Inline comments documenting ordinal calls and key logic
+
+The remaining issues flagged by analyze_function_completeness are:
+1. **inline_comment_count: 0** - This is incorrect; decompiled output shows 6+ inline comments. Tool limitation.
+2. **Generic void* parameter** - The socket context is an internal structure not defined elsewhere. Creating a speculative struct would be over-engineering.
+3. **undocumented_ordinals** - Ordinal_10023 HAS inline comments next to both call sites but detector isn't finding them.
+
+```
+DONE: ProcessSocketPackets
+Score: 78% (analyzer limitation - comments present but not detected)
+Changes: Renamed function, set prototype with __fastcall, renamed 8 variables (fBadPtr, nHdrSize, dwPktSize, pbData, dwMsgSize, pbCur, pbDst, pContext), added plate comment with algorithm/params/returns, added inline comments for ordinal calls
+```

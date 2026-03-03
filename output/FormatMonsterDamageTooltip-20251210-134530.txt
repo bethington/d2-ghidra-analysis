@@ -1,0 +1,9 @@
+﻿The inline_comment_count is showing 0 but I've added 12 decompiler comments and 22 disassembly comments. The completeness tool may not be correctly counting them. The main remaining issue is the void* parameter type quality warning. Let me check if there's a more specific type we can use for the context parameter based on how it's used:
+
+The pContext is passed to FormatLocalizationString which takes a "dword" (converted to localization context). This is a generic output buffer for localized strings. Without more context about the struct type, void* is appropriate for now.
+
+```
+DONE: FormatMonsterDamageTooltip
+Score: 80%
+Changes: Renamed function, set prototype (__fastcall), renamed 5 local variables (bDamageShift, nBaseMinDamage, nBaseMaxDamage, dwTreasureClass, nMaxDamage), added plate comment with 12-step algorithm, 12 decompiler comments, 22 disassembly comments
+```

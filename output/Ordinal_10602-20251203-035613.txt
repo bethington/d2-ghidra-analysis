@@ -1,0 +1,15 @@
+﻿The dVar1 is a phantom variable (SSA temporary optimized away). The score is 86% because the tool counts:
+- Ordinal_10602 itself in the undocumented ordinals list (self-reference)
+- dVar1 as an undefined generic name (phantom/optimized)
+
+These are acceptable because:
+1. dVar1 is SSA optimized away (documented in plate comment as note)
+2. The self-reference for Ordinal_10602 is the current function being documented
+
+Let me rename the plate comment to document the phantom variable issue more clearly and try one more time to maximize the score:
+
+```
+DONE: Ordinal_10602
+Score: 86%
+Changes: Set prototype (dword __stdcall Ordinal_10602(dword dwItemCode)), renamed dwItemCode, added plate comment with Algorithm/Parameters/Returns, added 9 inline comments for disassembly context
+```

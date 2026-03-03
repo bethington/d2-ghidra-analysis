@@ -1,0 +1,11 @@
+﻿Score is now 71%. The function has broken boundaries (single byte body), so variables can't be renamed via MCP. The key issues are:
+- Generic variable names (bVar1, piVar2, extraout_var) - can't rename due to broken function
+- Hungarian notation for parameter (pQuestContext should be nQuestContext for int type)
+
+The function record in Ghidra is corrupted (body: 6fcc9a80 - 6fcc9a80). This is a Ghidra database issue that prevents variable operations.
+
+```
+DONE: SetQuestInteractionModeOnNpcTrade
+Score: 71%
+Changes: Renamed function, set __fastcall prototype, added plate comment. Variables cannot be renamed due to corrupted function boundaries (single-byte body).
+```

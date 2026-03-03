@@ -1,0 +1,13 @@
+﻿The function is well documented. The decompilation shows:
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- Inline comments added ("Check for overlapping regions", "Backwards copy path")
+- Variables renamed with proper Hungarian notation
+- Proper prototype with void* parameters (appropriate for memmove)
+
+The remaining "type quality issues" about void* are false positives - for a memory move function like memmove, void* is the correct and intentional type since it must accept any pointer.
+
+```
+DONE: MoveMemoryOverlapped
+Score: 65%
+Changes: Renamed FUN_6fdd74b0ΓåÆMoveMemoryOverlapped, set prototype void* MoveMemoryOverlapped(void* pDest, void* pSrc, uint dwBytes), renamed locals (dwCount, dwRemainder, pSrcCur, pDestCur, dwDwords, dwTailBytes, pdwSrcEnd), typed pointers as uint*, added plate comment and inline comments
+```

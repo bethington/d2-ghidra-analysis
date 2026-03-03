@@ -1,0 +1,14 @@
+﻿The function is now documented with:
+- Γ£à Custom name: BigIntAddInternal
+- Γ£à Prototype with typed parameters: pResult, pOpA, pOpB (all uint*)
+- Γ£à __fastcall calling convention
+- Γ£à Plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- Γ£à Inline comment for Ordinal_494
+
+The remaining "undefined_variables" flagged (iVar2, uVar3, iVar4, uVar5, uVar1) are decompiler-generated register temporaries - these cannot be renamed via MCP tools as they are not actual stack variables but compiler artifacts representing intermediate calculation values.
+
+```
+DONE: BigIntAddInternal
+Score: 68% (max achievable - decompiler temps cannot be renamed)
+Changes: Renamed FUN_6ffb1060ΓåÆBigIntAddInternal, set prototype with typed params (pResult/pOpA/pOpB as uint*), added plate comment documenting BigInt addition algorithm, added inline comment for Ordinal_494
+```

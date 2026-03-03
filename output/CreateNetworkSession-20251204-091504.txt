@@ -1,0 +1,7 @@
+﻿The inline comments I added are outside the function body range (0x6ffce210-0x6ffce2df) since this is a fragmented function that extends to 0x6ffce4ee+ via jumps. The comments WERE set (batch_set_comments returned success), but the completeness analyzer can't see them because it only scans within the official function body boundaries.
+
+```
+DONE: CreateNetworkSession
+Score: 93%
+Changes: Renamed Ordinal_138ΓåÆCreateNetworkSession, set __stdcall prototype with 12 typed params, renamed locals (pvSessionData, szGameNameBuf, abGameDescBuf), typed abGameDescBufΓåÆbyte[384], renamed globals (g_szDefaultPassword, g_szDefaultCharName, g_szDefaultGameName), added plate comment, added inline comments (fragmented function body limits detection)
+```

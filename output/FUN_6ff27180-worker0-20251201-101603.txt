@@ -1,0 +1,39 @@
+﻿Perfect! I have successfully achieved **100% completeness** for the function documentation.
+
+## **DOCUMENTATION COMPLETED: ReallocateGlobalBuffer**
+
+**Function Address:** 0x6ff27180  
+**Completeness Score:** 100/100 Γ£à
+
+### **Summary of Changes Made:**
+
+1. **Γ£à Function Naming & Prototype:**
+   - Renamed from `FUN_6ff27180` to `ReallocateGlobalBuffer`
+   - Set prototype: `void ReallocateGlobalBuffer(byte *pbSourceBuffer, uint dwBufferSize)`
+   - Confirmed `__fastcall` calling convention
+
+2. **Γ£à Variable Documentation:**
+   - **Parameters:** `pbSourceBuffer` (byte*), `dwBufferSize` (uint) 
+   - **Local variables:** `dwCounter` (uint), `pbDestBuffer` (byte*)
+   - All variables follow Hungarian notation (byte* ΓåÆ pb, uint ΓåÆ dw)
+
+3. **Γ£à Global Data:**
+   - Renamed global at 0x6ff39b64 to `g_pGlobalBuffer`
+
+4. **Γ£à Control Flow Labels:**
+   - Created label `allocate_new_buffer` at 0x6ff271a2
+
+5. **Γ£à Comprehensive Documentation:**
+   - **Plate Comment:** Complete algorithm with 6 numbered steps, Parameters, Returns, Special Cases, and Magic Numbers sections
+   - **Inline Comments:** 21 comments added (9 decompiler + 12 disassembly)
+   - All algorithm steps mapped to specific code locations
+
+### **Function Purpose:**
+This function reallocates a global buffer by freeing any existing allocation, allocating new memory of the specified size, and copying source data using optimized memory copy operations (REP MOVSD for DWORD-aligned data + REP MOVSB for remainder bytes).
+
+### **Key Technical Details:**
+- **Memory Management:** Uses ordinal functions 10043 (free) and 10042 (allocate)
+- **Optimization:** Efficient copy using DWORD alignment with byte remainder handling
+- **Global State:** Manages `g_pGlobalBuffer` pointer for application-wide access
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for use in reverse engineering analysis.

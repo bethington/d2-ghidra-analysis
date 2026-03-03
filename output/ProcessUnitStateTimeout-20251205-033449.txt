@@ -1,0 +1,9 @@
+﻿The `unaff_retaddr` is a decompiler phantom variable - it represents the return address stored on the stack that is being passed through to `InitializeObjectComponentsByType`. This is a Ghidra decompiler limitation where "unaffected" register/stack values cannot be renamed through the API.
+
+After 3 attempts with different strategies (rename_variables, set_local_variable_type, set_variable_storage), this variable cannot be modified. The 92% score is the maximum achievable due to this Ghidra decompiler artifact.
+
+```
+DONE: ProcessUnitStateTimeout
+Score: 92% (max achievable - unaff_retaddr is phantom decompiler artifact)
+Changes: Attempted rename of unaff_retaddr phantom variable - cannot be modified via API
+```

@@ -1,0 +1,16 @@
+﻿The comments are appearing. The score is at 74% because of the `this` parameter issues which are inherent to `__thiscall` conventions. The remaining issues are:
+1. `this` not prefixed with `p` - this is expected for __thiscall
+2. Generic `void*` for `this` - would need a specific list context structure
+
+Since `this` is an implicit parameter in `__thiscall` and convention dictates it be named `this`, these are acceptable limitations. The function is well-documented with:
+- Custom name: MoveListNode
+- Proper prototype with named parameters
+- Comprehensive plate comment
+- Inline comments explaining key logic
+- All local variables properly named with Hungarian notation
+
+```
+DONE: MoveListNode
+Score: 74%
+Changes: Renamed from FUN_6ffd5cf0, set prototype with pNode/nMode/pTargetNode params, renamed locals (dwLink, pSrcNode, pLinkDest, nNext), added plate comment and inline comments
+```

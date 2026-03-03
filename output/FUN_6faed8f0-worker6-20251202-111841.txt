@@ -1,0 +1,29 @@
+﻿## Documentation Complete: InitializeGameObjectWithOrdinalData
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes
+
+**Function Documentation:**
+- **Name**: InitializeGameObjectWithOrdinalData (was FUN_6faed8f0)
+- **Prototype**: `void InitializeGameObjectWithOrdinalData(GameObject *pGameObject, int nOrdinalIndex)`
+- **Calling Convention**: `__fastcall` (ECX, EDX parameter passing)
+
+**Variables Documented:**
+- Γ£ô pGameObject: GameObject pointer parameter (ECX)
+- Γ£ô nOrdinalIndex: Integer index parameter (EDX)
+- Γ£ô pOrdinalData1: void* local variable (ordinal data structure #1)
+- Γ£ô pOrdinalData2: void* local variable (ordinal data structure #2)
+
+**Documentation Added:**
+- Γ£ô Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Algorithm Verification sections
+- Γ£ô 5 decompiler comments mapping algorithm steps to code
+- Γ£ô 15 disassembly comments documenting register usage and operations
+
+**Key Function Insights:**
+1. Sets bit 0x40 in GameObject flags at offset 0xe8 to enable ordinal processing mode
+2. Retrieves two ordinal data structures using class type 0x95 (skill data tables)
+3. Calculates array offset using stride multiplication: `base + (stride * (index-1))`
+4. Calls InitializeGameObject with mode 0xffff (skip array copy mode)
+
+The function has been fully documented following FUNCTION_DOC_WORKFLOW_V2 requirements.

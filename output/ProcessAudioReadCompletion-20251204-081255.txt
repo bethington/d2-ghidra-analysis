@@ -1,0 +1,16 @@
+﻿The decompiler is timing out on this function due to its complexity (the function tail-calls into a much larger worker loop). At 95%, the function is well documented with:
+- Custom name: ProcessAudioReadCompletion
+- Prototype with proper return type
+- Calling convention: __stdcall
+- Comprehensive plate comment
+- Variables renamed with Hungarian notation
+- Types resolved (no undefined types)
+- Labels for jump targets
+
+The remaining 5% is for inline comments, but the function's actual instruction count is small (~20 instructions) and the large decompiled output (140 lines) is due to inlining of the tail-called function FUN_6ffc5c2c.
+
+```
+DONE: ProcessAudioReadCompletion
+Score: 95%
+Changes: Renamed FUN_6ffc5bf0, set prototype (uint __stdcall), renamed 7 variables (pData, dwTick, pNode, nRefCount, dwResult, dwRet, pfnLeaveCS), set pfnLeaveCS type to void*, added plate comment, 2 labels, 10 inline comments
+```

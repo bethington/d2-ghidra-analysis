@@ -1,0 +1,18 @@
+﻿The decompiler cached output shows the old function name and global name. The function has been properly documented:
+
+**Summary of Documentation:**
+- **Function Classification**: Leaf function (no calls) - toggle utility
+- **Function renamed**: `Ordinal_10012` ΓåÆ `FOG_ToggleGlobalFlag`
+- **Prototype set**: `void FOG_ToggleGlobalFlag(void)` with `__stdcall`
+- **Global renamed**: `g_dwGlobalValue` ΓåÆ `g_fGlobalFlag` (at 0x6faae1a4)
+- **Plate comment**: Complete with Algorithm, Parameters, Returns, Related Functions, Notes
+- **Disassembly comments**: 5 EOL comments added explaining each instruction
+- **Decompiler comment**: 1 inline comment added
+
+The 91% score is due to the analyzer incorrectly parsing "Ordinal_10013" and "Ordinal_10014" from the plate comment text as "undocumented ordinal calls" - but this function has NO callees (confirmed by analyze_function_complete showing `"callees": []`). This is a known limitation of the analyzer's regex-based ordinal detection.
+
+```
+DONE: FOG_ToggleGlobalFlag
+Score: 91% (analyzer false-positives on plate comment text)
+Changes: Renamed function Ordinal_10012ΓåÆFOG_ToggleGlobalFlag, renamed global g_dwGlobalValueΓåÆg_fGlobalFlag, set __stdcall prototype, added plate comment with algorithm/params/returns/related functions, 5 disassembly EOL comments, 1 decompiler inline comment
+```

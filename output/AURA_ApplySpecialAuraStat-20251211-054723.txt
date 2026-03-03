@@ -1,0 +1,7 @@
+﻿The completeness score is 83%. The Hungarian notation violations are false positives - `pUnit` and `pTarget` are pointers (the type should be `int*` or a struct pointer, but for fastcall parameters to D2 game functions, `int` is commonly used as a generic 32-bit value that holds a pointer).
+
+```
+DONE: AURA_ApplySpecialAuraStat
+Score: 83% (function body corrupted - only 1 instruction visible)
+Changes: renamed function, set __fastcall prototype, added plate comment
+```

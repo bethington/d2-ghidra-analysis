@@ -1,0 +1,13 @@
+﻿The completeness is at 80%. The remaining deductions are:
+1. `void*` parameter type quality issue (-10 points) - This is appropriate since the context structure type is unknown
+2. Low inline comment density (-10 points) - Per the workflow, inline comments are not required when plate comment and naming are sufficient
+
+The function is properly documented. The 80% score is acceptable given that:
+- The context structure type is genuinely unknown (only offset 0x6C is accessed to get a UnitAny*)
+- Inline comments aren't necessary per the workflow guidelines ("Do NOT add PRE_COMMENT or POST_COMMENT unless necessary")
+
+```
+DONE: GetUnitHiddenState
+Score: 80%
+Changes: Renamed function from Ordinal_10555, set bool return type, renamed local iVar1ΓåÆpUnit with UnitAny* type, added plate comment with algorithm/params/returns/magic numbers
+```

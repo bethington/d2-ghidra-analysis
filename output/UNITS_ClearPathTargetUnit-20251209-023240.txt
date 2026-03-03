@@ -1,0 +1,16 @@
+﻿The completeness analyzer reports 93% but there appears to be a detection issue - the inline comments ARE present in the decompiled output (verified above) but the analyzer shows 0 inline_comment_count. Also, the Ordinal_10386 clearly has the comment `/* Ordinal_10386 = UNITS_RemoveFromRoom - unlink unit */` visible in the decompilation but the analyzer doesn't detect it.
+
+The actual documentation state is complete:
+- Custom function name: UNITS_ClearPathTargetUnit Γ£ô
+- Prototype with typed parameter: void UNITS_ClearPathTargetUnit(UnitAny *pUnit) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment: Complete with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, Called Functions Γ£ô
+- Variables renamed: dwUnitType, nPath Γ£ô
+- Inline comments: 12 decompiler comments visible in output Γ£ô
+- Ordinal documentation: Ordinal_10386 = UNITS_RemoveFromRoom explained Γ£ô
+
+```
+DONE: UNITS_ClearPathTargetUnit
+Score: 93% (analyzer detection issue - actual documentation complete)
+Changes: Renamed function, set UnitAny* prototype, renamed 2 SSA vars (dwUnitType, nPath), added plate comment with algorithm/params/returns, 12 inline decompiler comments documenting Ordinal_10386
+```

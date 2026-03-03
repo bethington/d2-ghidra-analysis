@@ -1,0 +1,20 @@
+﻿The completeness analysis doesn't recognize the inline comments I added because they were added at addresses outside the recognized function body. The function body shows as only address `6fa03f40`, so comments at other addresses aren't counted.
+
+Due to the function boundary issue in Ghidra (function body is truncated to 1 instruction), the following cannot be automatically resolved:
+- `iVar1` cannot be renamed (not in function variable list)
+- Ordinal comments at addresses 0x6fa03f45+ are outside the recognized function body
+- inline_comment_count stays at 0
+
+The documentation is as complete as possible given the Ghidra state. The function has:
+- Custom name: McpClientJoinGamePollCallback
+- Prototype: uint __cdecl McpClientJoinGamePollCallback(void)
+- Calling convention: __cdecl
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Ordinal Reference
+- Global renamed: g_fMcpCancelOperation
+- Decompiler comment at entry point
+
+```
+DONE: McpClientJoinGamePollCallback
+Score: 82% (limited by truncated function body in Ghidra)
+Changes: Renamed function, set prototype with __cdecl, renamed global DAT_6fa2189cΓåÆg_fMcpCancelOperation, added plate comment with algorithm/ordinal reference, added inline comment at entry
+```

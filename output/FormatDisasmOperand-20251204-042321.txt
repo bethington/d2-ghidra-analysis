@@ -1,0 +1,9 @@
+﻿The analyzer is not detecting inline comments properly and is flagging `puVar1` which is a decompiler intermediate. The actual documentation is complete as shown in the decompilation output.
+
+The `puVar1` is the return value from `Ordinal_501` calls and cannot be renamed through the API - it's a decompiler-generated intermediate variable. The inline comments for Ordinals ARE present in the decompiled output (visible above).
+
+```
+DONE: FormatDisasmOperand
+Score: 81% (remaining deductions from decompiler-generated puVar1 intermediate variable)
+Changes: Renamed function, set prototype with typed params, renamed 7 variables with Hungarian notation, typed all database variables, renamed global g_szHex0FFh, added plate comment with algorithm/params/returns, added inline ordinal comments
+```

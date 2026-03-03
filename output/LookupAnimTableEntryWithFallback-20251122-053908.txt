@@ -1,0 +1,36 @@
+﻿Perfect! I have successfully documented the `LookupAnimTableEntryWithFallback` function and achieved **100% completeness score**.
+
+## Documentation Summary
+
+**Function**: `LookupAnimTableEntryWithFallback` at `0x6fd91f70`
+
+### What was completed:
+
+1. **Variable Renaming**: Renamed all generic variables with proper Hungarian notation:
+   - `local_c` ΓåÆ `dwSearchKeyBuffer1` 
+   - `local_8` ΓåÆ `dwSearchKeyBuffer2`
+   - `local_4` ΓåÆ `dwSearchKeyBuffer3`
+   - `piVar1` ΓåÆ `pAnimEntry`
+
+2. **Plate Comment Enhancement**: Expanded from 1 line to comprehensive 22-line documentation including:
+   - **Algorithm section**: 9 detailed steps describing the function's operation
+   - **Parameters section**: Complete documentation of all 5 parameters with types and purposes
+   - **Returns section**: Clear explanation of return values and fallback behavior
+
+### Key Technical Insights:
+
+- **Function Purpose**: Looks up animation table entries using a hash table with automatic fallback to default entry
+- **Search Key Construction**: Uses a 12-byte buffer to construct search keys via `FormatCOFPropertyString`
+- **Fallback Mechanism**: Returns entry at `g_pAnimDataTable + 0x404` when hash lookup fails
+- **Never Returns NULL**: Always provides a valid entry pointer (either found or fallback)
+
+### Final Status:
+- **Completeness Score**: 100.0/100 Γ£à
+- **Custom Name**: Γ£à Present
+- **Function Prototype**: Γ£à Present  
+- **Calling Convention**: Γ£à Present (`__d2call`)
+- **Plate Comment**: Γ£à Complete with all required sections
+- **Variable Names**: Γ£à All properly renamed with Hungarian notation
+- **No Issues**: Γ£à No undefined variables, notation violations, or type quality issues
+
+The function is now fully documented and ready for use.

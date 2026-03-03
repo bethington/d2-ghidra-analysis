@@ -1,0 +1,11 @@
+﻿The "undefined_variables" DVar2 and BVar1 are decompiler-generated names for return values (DWORD and BOOL from API calls). These are not actual local variables with storage - they're register values that can't be renamed via the variable rename tools. The function has no local variable storage (the locals array is empty).
+
+The score is 85% with the remaining issues being:
+1. Generic-named decompiler temporaries (DVar2, BVar1) - these are phantom return values, not renameable
+2. Low inline comment density - not required per workflow (plate comment is sufficient)
+
+```
+DONE: GetOrAllocTlsData
+Score: 85%
+Changes: Renamed FUN_6fc455baΓåÆGetOrAllocTlsData, added plate comment with algorithm/params/returns/magic numbers
+```

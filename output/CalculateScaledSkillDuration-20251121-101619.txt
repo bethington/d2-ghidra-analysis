@@ -1,0 +1,30 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function:** `CalculateScaledSkillDuration` at `0x6fd9f930`
+
+### Documentation Summary
+
+**Γ£à Completed Tasks:**
+1. **Variable Renaming**: Fixed Hungarian notation violation by renaming `bUseFourthDivisor` ΓåÆ `fUseFourthDivisor`
+2. **Comprehensive Plate Comment**: Added detailed documentation with:
+   - **Algorithm Section**: 5-step process covering validation, branching logic, stat calculations, and scaling
+   - **Parameters Section**: Complete documentation of both input parameters with types and purposes
+   - **Returns Section**: Detailed return value documentation including edge cases and format
+   - **Dependencies Section**: External function and global variable dependencies
+
+**Γ£à Function Quality Achieved:**
+- **Custom Name**: Γ£à `CalculateScaledSkillDuration` (descriptive PascalCase)
+- **Function Prototype**: Γ£à Proper calling convention (`__d2regcall`) with typed parameters
+- **Variable Names**: Γ£à All variables have descriptive names (`firstStatValue`, `secondStatValue`, `durationValue`, etc.)
+- **Hungarian Notation**: Γ£à Correctly applied (`fUseFourthDivisor` for bool flag)
+- **Documentation**: Γ£à Comprehensive plate comment covering all required sections
+
+### Key Implementation Details
+
+The function implements a dual-path skill duration calculation:
+- **Path 1 (Type 0)**: Item/Object units use combined stats from registry indices 0 and 2
+- **Path 2 (Type Γëá 0)**: Unit/Monster entities use single stat from registry index 12
+- **Scaling**: Applies either ├╖4 or ├╖3 divisor with 256├ù fixed-point scaling
+- **Safety**: Enforces minimum value of 1 and handles null pointer edge cases
+
+The function is now fully documented and ready for production analysis. All variable names are descriptive, the algorithm is clearly explained, and the plate comment follows the required documentation standard with Algorithm, Parameters, and Returns sections.

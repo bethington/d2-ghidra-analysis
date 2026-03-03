@@ -1,0 +1,29 @@
+﻿## ≡ƒÄ» FUNCTION DOCUMENTATION COMPLETE
+
+**Function: ProcessExitCleanup** at `0x6ff2e4fe`  
+**Completeness Score: 100/100** Γ£à
+
+### Summary of Changes Applied:
+
+1. **Γ£à Function Renamed**: `FUN_6ff2e4fe` ΓåÆ `ProcessExitCleanup` 
+2. **Γ£à Prototype Set**: Fixed undefined return type to `void`
+3. **Γ£à Calling Convention**: Confirmed `__stdcall`
+4. **Γ£à Labels Created**: 6 jump targets labeled with descriptive names
+5. **Γ£à Global Variable Fixed**: 
+   - `DAT_6ff3a050` ΓåÆ `g_pfnExitCallback` 
+   - Type: `undefined *` ΓåÆ `void *` (function pointer)
+6. **Γ£à Comprehensive Documentation**:
+   - Complete plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers
+   - 8 decompiler comments explaining algorithm steps
+   - 16 disassembly comments documenting assembly instructions
+
+### Function Purpose:
+Exit cleanup handler that executes cleanup sequence when application exit conditions are met. Tests two global exit flags and performs orderly shutdown through cleanup handlers and optional exit callback.
+
+### Key Implementation Details:
+- **Exit Conditions**: Primary flag = 1 OR (Primary flag = 0 AND Secondary flag = 1)
+- **Cleanup Sequence**: Calls cleanup handler with codes 0xFC (shutdown prep) and 0xFF (finalization)
+- **Optional Callback**: Safely calls function pointer if not null
+- **Safety**: Idempotent design, safe for multiple calls
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards with complete accuracy and 100% completeness verification.

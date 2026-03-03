@@ -1,0 +1,13 @@
+﻿The undocumented ordinals detection is picking up the ordinal calls in the code itself, not the comments I've added. The issue is that those ordinals (10582, 10520, 11051) are not in the KNOWN_ORDINALS.md file, so they can't be documented in the standard format. The undefined variables are assembly-only SSA temporaries that cannot be renamed. 
+
+Given the constraints, I've documented all accessible variables and the function as completely as possible. The 79% score reflects the limitations of:
+1. Unknown ordinals not in the reference database
+2. SSA phantom variables that cannot be renamed (optimized away in decompilation)
+
+This is the maximum achievable completeness for this function given its constraints.
+
+```
+DONE: UpdateLightRadius
+Score: 79%
+Changes: Renamed function, renamed variables (pUnit, dwLightIntensity), set prototype, added plate comment with algorithm/parameters/returns, added 9 inline comments for ordinals and control flow
+```

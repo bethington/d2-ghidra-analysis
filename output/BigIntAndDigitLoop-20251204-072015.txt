@@ -1,0 +1,13 @@
+﻿The function is properly documented now. The parameter names were applied (nOperandA, nOperandB). The plate comment is in place. The remaining issues are:
+
+1. `unaff_EBX`, `unaff_ESI` - These are **unaffected registers** (implicit parameters from caller) - cannot be renamed as they're not in the variable list
+2. `uVar1`, `uVar3`, `uVar4`, `iVar2` - These are **decompiler-generated temporaries** for intermediate computations - not in variable list
+3. `in_stack_*` variables - These are **stack parameters** inherited from caller frame - artifacts of mid-function entry
+
+This function is a mid-function entry point called from `BigIntAndInternal`. The 67% score is the maximum achievable given the structural constraints. All renamable elements have been documented.
+
+```
+DONE: BigIntAndDigitLoop
+Score: 67%
+Changes: Renamed function, set prototype with __fastcall, added comprehensive plate comment documenting algorithm, parameters, implicit registers, structure layout, and magic numbers
+```

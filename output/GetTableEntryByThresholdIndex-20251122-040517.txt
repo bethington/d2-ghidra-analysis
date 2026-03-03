@@ -1,0 +1,34 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** GetTableEntryByThresholdIndex  
+**Address:** 0x6fd7f040  
+**Final Completeness Score:** **100.0/100** Γ¡É
+
+### Summary of Documentation Improvements Made:
+
+1. **Γ£à Enhanced Plate Comment** - Added complete Algorithm section with numbered steps:
+   - Threshold comparison logic
+   - Array offset calculation  
+   - Conditional table selection
+   - Return value computation
+
+2. **Γ£à Fixed Hungarian Notation** - Renamed parameters to follow proper conventions:
+   - `thresholdValue` ΓåÆ `nThresholdValue` (int with 'n' prefix)
+   - `arrayIndex` ΓåÆ `nArrayIndex` (int with 'n' prefix)
+
+3. **Γ£à Added Comprehensive Inline Comments** - Enhanced both decompiler and assembly views:
+   - **Decompiler Comments:** Branch logic explanations at key decision points
+   - **Assembly Comments:** Detailed instruction-level documentation for threshold comparison, offset calculation, and table addressing
+
+### Function Analysis:
+
+This is a **dual-table lookup function** that implements conditional data structure access based on a threshold value of 410. The function demonstrates efficient assembly-level optimization using LEA instructions for combined multiplication and addressing.
+
+**Key Technical Details:**
+- **Calling Convention:** `__d2regcall` (ECX, EAX parameter passing)
+- **Structure Size:** 20 bytes (0x14) per entry
+- **Tables:** Two parallel data tables at 0x6fddc788 and 0x6fddc8c8
+- **Threshold:** Value 410 (0x19a) likely represents expansion/difficulty boundary
+- **Optimization:** Single LEA instruction performs arrayIndex * 20 + base_address
+
+The function is now **100% documented** with complete plate comments, proper Hungarian notation, comprehensive inline documentation, and all workflow requirements satisfied.

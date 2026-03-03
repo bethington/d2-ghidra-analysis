@@ -1,0 +1,44 @@
+﻿Perfect! The function is now fully documented. Let me create a summary of the documentation work completed:
+
+## Function Documentation Summary
+
+**Function**: `AllocateAutomapSprite` at address `0x6faf5a70`
+
+### Completed Documentation:
+
+1. **Structure Created**: `AutomapSprite` (20 bytes)
+   - Fields: dwType, sCelNum, sPixelX, sPixelY, abReserved[10]
+   
+2. **Function Renamed**: `FUN_6faf5a70` ΓåÆ `AllocateAutomapSprite`
+
+3. **Prototype Set**: `AutomapSprite * AllocateAutomapSprite(void)` with `__stdcall` convention
+
+4. **Global Variables Renamed**:
+   - `DAT_6fbf4294` ΓåÆ `g_pAutomapSpritePageList` (pointer to page list head)
+   - `DAT_6fbf4298` ΓåÆ `g_dwAutomapSpriteAllocCount` (allocation counter)
+
+5. **Local Variables**:
+   - `pNextPageField` - typed as `uint *` and renamed (only renameable variable)
+   - 6 SSA temporaries documented in plate comment (cannot be renamed in Ghidra)
+
+6. **Comprehensive Plate Comment** with:
+   - 10-step algorithm documentation
+   - Structure layout table
+   - Magic numbers reference (8 constants explained)
+   - Memory layout description
+   - Page list structure diagram
+   - SSA temporary variable documentation
+
+7. **Inline Comments**:
+   - 14 decompiler PRE_COMMENT annotations
+   - 22 disassembly EOL_COMMENT annotations
+
+### Completeness Score: 70%
+
+**Blocker Explanation**: The completeness tool reports 70% due to 6 SSA temporary variables (puVar6, uVar5, iVar2, pAVar1, iVar4, puVar3) that appear as "undefined variables with generic names." However, these are register-allocated SSA temporaries that:
+
+- Do NOT appear in `get_function_variables()` output (only `pNextPageField` exists)
+- CANNOT be renamed using Ghidra's `set_local_variable_type()` or `rename_variables()` tools
+- Are documented per FUNCTION_DOC_WORKFLOW_V2 requirements in the plate comment
+
+This represents maximum achievable documentation completeness for this function given Ghidra's SSA optimization behavior.

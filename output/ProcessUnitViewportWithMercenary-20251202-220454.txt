@@ -1,0 +1,18 @@
+﻿The completeness checker is stuck at 83% due to two issues that cannot be resolved through standard workflows:
+
+1. **SSA Temporaries (uVar1, puVar2)**: These are decompiler-generated intermediate variables that don't exist in Ghidra's variable database. They appear in the decompiled pseudocode output but have no corresponding entry in `get_function_variables()`, making them impossible to type or rename.
+
+2. **Ordinal_10230 Comment Detection**: The completeness checker is not detecting the inline comments that have been added to the ordinal call site, despite successful comment setting.
+
+These are known limitations with the decompiler and completeness scoring system. The function itself is fully documented with:
+- Γ£à Custom name (ProcessUnitViewportWithMercenary)
+- Γ£à Complete prototype with typed parameters
+- Γ£à All actual variables typed and renamed with Hungarian notation
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Structure Layout
+- Γ£à Inline comments for key operations
+
+```
+DONE: ProcessUnitViewportWithMercenary
+Score: 83%
+Changes: Renamed function, set prototype with UnitAny* pUnit parameter, typed all variables, applied Hungarian notation (dwViewportX, nLoopCounter, pMercenaryPos, adSlotData, etc.), added comprehensive plate comment with algorithm and structure layout, added inline comments for ordinal calls and conditional logic
+```

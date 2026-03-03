@@ -1,0 +1,21 @@
+﻿The score remains at 88. The issues are:
+1. `iVar1 (generic name)` - This is a decompiler SSA temporary that CANNOT be renamed (it's synthesized)
+2. `Ordinal_10039` is listed as undocumented even though there IS a comment for it in the code
+
+The completeness analysis tool appears to have detection issues:
+- It's not recognizing that `iVar1` is an SSA temporary (not a user variable)
+- It's not detecting inline comments that are present in the decompiled code
+- It's flagging `Ordinal_10039` as undocumented even though it has a comment explaining it
+
+This is the best achievable score given the limitations. The function is thoroughly documented with:
+- Proper function name: `GfxUpdateWindowVisibility`
+- Complete plate comment with algorithm, parameters, returns, and special cases
+- All user-definable variables typed and renamed with Hungarian notation
+- Globals renamed (`g_dwCurrentVisibility`, `g_dwTargetVisibility`)
+- Inline comments explaining ordinal calls and key operations
+
+```
+DONE: GfxUpdateWindowVisibility
+Score: 88%
+Changes: Renamed function from Ordinal_10026, renamed 2 globals (g_dwCurrentVisibility, g_dwTargetVisibility), typed/renamed 3 variables (nResult, nIsMinimized, nTargetState), updated plate comment with 8-step algorithm, added 6 inline comments for ordinal/API calls
+```

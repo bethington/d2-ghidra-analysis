@@ -1,0 +1,18 @@
+﻿The disassembly comments are showing correctly. The function is well documented:
+
+- Custom name: FormatMonsterScaledStatDisplay
+- Prototype with typed parameters including void* for pConfig
+- All parameters have Hungarian notation (dwStringIndex, nMonsterId, pConfig, nLevel, nParam5)
+- Local variable dwScaledStat properly named
+- Plate comment with Algorithm, Parameters, Returns sections
+- Disassembly EOL comments showing
+
+The score of 80.0 is due to:
+1. void* parameter penalty (would need specific struct type)
+2. inline_comment_count detection not picking up the comments (tool limitation)
+
+```
+DONE: FormatMonsterScaledStatDisplay
+Score: 80%
+Changes: Renamed function, set __fastcall prototype with void* pConfig, renamed 5 params + 1 local with Hungarian notation, added 25-line plate comment with Algorithm/Parameters/Returns, 10 disassembly EOL comments, 3 decompiler comments
+```

@@ -1,0 +1,33 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved
+
+Successfully documented function **CalculateScaledStatValue** at address **0x6faf4c20**.
+
+### Summary of Changes:
+
+**Function Naming:**
+- Renamed from `FUN_6faf4c20` to `CalculateScaledStatValue`
+
+**Function Prototype:**
+- Set calling convention: `__fastcall`
+- Parameter types: `GameObject *pGameObject, int nRange`
+- Return type: `void`
+
+**Variable Documentation:**
+- Renamed `iVar1` ΓåÆ `pStatsData` (void* pointer type)
+- Parameters already properly named: `pGameObject`, `nRange`
+
+**Plate Comment:**
+- Comprehensive header with one-line summary
+- Algorithm section with 7 numbered steps
+- Parameters section documenting both parameters
+- Returns section explaining void return and abort conditions
+- Special Cases section covering assertion failures
+- Magic Numbers Reference with all constants explained
+- Stats Data Structure Layout table
+
+**Inline Comments:**
+- 9 decompiler comments (PRE_COMMENT) at key algorithm steps
+- 22 assembly comments (EOL_COMMENT) documenting register operations
+
+**Analysis:**
+The function calculates a scaled value by retrieving stats data based on a game object's event type field, reading a byte value at offset 0x58, scaling it by 256, and dividing by a range parameter. It includes robust validation with assertions for null pointers and zero division.

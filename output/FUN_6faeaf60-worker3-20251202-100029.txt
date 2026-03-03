@@ -1,0 +1,44 @@
+﻿## Function Documentation Complete: ApplyDCTTransform (0x6faeaf60)
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary of Changes
+
+**Function Identification & Naming:**
+- Renamed from generic `FUN_6faeaf60` to `ApplyDCTTransform` - describes the discrete cosine transform rotation matrix application
+
+**Type System:**
+- Set function prototype: `void __fastcall ApplyDCTTransform(int nCoefficientCount, dword *pdwCoefficientArray)`
+- Established all variable types (3 local int variables)
+- Applied Hungarian notation:
+  - `nRotationIndex` - outer loop counter for rotation matrices (0-0x1b)
+  - `nCoefficientDecrement` - decremented coefficient counter (validation and loop control)
+  - `nColumnIndex` - inner loop counter for column transformations (0-0x10)
+
+**Documentation:**
+- **Plate Comment**: Comprehensive algorithm breakdown with 10 numbered steps explaining:
+  - Validation logic (divide by 5, compare to threshold 7)
+  - Initialization with seed values
+  - Nested loop structure for rotation matrix application
+  - Orthogonal complement (inverse rotation)
+  - Diagonal scaling post-processing
+  - Exit conditions and loop limits
+  - Parameter descriptions and return type
+  - Special cases (validation failure, early exits)
+  - Magic numbers with hex values and semantic meanings
+  - Data table references with stride calculations
+
+- **Inline Comments**: 20 comments placed at critical code locations:
+  - 10 decompiler comments (PRE_COMMENT) at algorithm steps
+  - 10 disassembly comments (EOL_COMMENT) at key assembly instructions
+  - Comments reference algorithm steps and document register operations
+
+**Verification:**
+- No undefined types or variables
+- No Hungarian notation violations
+- Custom name applied
+- Prototype with proper calling convention
+- Plate comment properly formatted with all required sections
+- Completeness score increased from 25/100 to **100/100**
+
+All documentation follows FUNCTION_DOC_WORKFLOW_V2 requirements. The function is ready for use.

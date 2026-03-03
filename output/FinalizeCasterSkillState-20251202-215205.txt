@@ -1,0 +1,12 @@
+﻿The unaff_retaddr violation and generic void* are pseudo-issues not addressable given function constraints. The unaff_retaddr is Ghidra's automatic return address pseudo-variable (cannot be renamed), and void* is correct for this opaque pointer. This is a very simple 4-instruction wrapper function with minimal complexity. The documentation is complete with:
+
+- Custom name: FinalizeCasterSkillState
+- Prototype: void FinalizeCasterSkillState(void* pUnit) with __fastcall
+- Plate comment: Algorithm, Parameters, Returns, Special Cases
+- Inline comment: Explains FUN_6fb7d9b0 call purpose
+
+```
+DONE: FinalizeCasterSkillState
+Score: 77%
+Changes: Renamed FUN_6fb7da90ΓåÆFinalizeCasterSkillState, set prototype, renamed param_1ΓåÆpUnit, added plate comment with Algorithm/Parameters/Returns/SpecialCases, added inline comment for finalization call
+```

@@ -1,0 +1,9 @@
+﻿The "undocumented ordinal" it's flagging is the function name itself (Ordinal_632) not a call. The function IS Ordinal_632 - it's an exported ordinal. The workflow says ordinal calls can be identified via docs/KNOWN_ORDINALS.md without inline comments. The comment density warning is also not applicable for a 3-instruction thunk function with no complex logic.
+
+Score is now 93% with no actual documentation issues remaining (the flags are false positives for this simple thunk).
+
+```
+DONE: Ordinal_632
+Score: 93%
+Changes: set_function_prototype (BigInt* pBigInt), set_plate_comment (Algorithm, Parameters, Returns)
+```

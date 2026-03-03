@@ -1,0 +1,12 @@
+﻿The remaining issues are:
+1. `this` auto-parameter naming violation - **Cannot be fixed** (Ghidra auto-generates this for __thiscall)
+2. Generic void* for `this` - **Cannot be fixed** without defining a new struct for the implicit this object
+3. Low inline comment density - The workflow doc states "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information"
+
+The 74% score is the practical maximum for this function. The `this` violations are false positives from the analyzer not recognizing auto-generated __thiscall parameters.
+
+```
+DONE: RemoveGuildMemberByName
+Score: 74%
+Changes: Renamed function, set prototype with byte* params, renamed locals (pCurr/pNode/pPrev/dwCmpRes), added plate comment with algorithm/params/magic numbers
+```

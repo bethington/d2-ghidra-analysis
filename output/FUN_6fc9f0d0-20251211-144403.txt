@@ -1,0 +1,12 @@
+﻿**ClearPlayerWaypointBitByAct (0x6fc9f0d0)** documentation complete!
+
+**Final Score: 95%**
+
+Summary of changes:
+- **Function name**: `ClearPlayerWaypointBitByAct`
+- **Prototype**: `void __fastcall ClearPlayerWaypointBitByAct(int nActData, UnitAny *pPlayer, int nActId)`
+- **Variables renamed**: `pPlayerInfo`, `nIndex`, `pnActEntry`
+- **Plate comment**: Documented algorithm (act table lookup for waypoint bit clear), parameters, returns, and magic numbers
+- **Inline comments**: 6 decompiler comments + 12 disassembly comments explaining the waypoint table search and bit clearing logic
+
+This function is the counterpart to `SetPlayerWaypointBitByAct` (0x6fc9ef70) and `TestPlayerWaypointBitByAct` (0x6fc9f080) - all three use the same `g_aWaypointActTable` lookup pattern to map act IDs to waypoint bit indices.

@@ -1,0 +1,38 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `FormatLastErrorMessage` at `0x68004e40`  
+**Completeness Score:** 100/100 Γ£¿
+
+### Summary of Documentation Applied:
+
+**Γ£à Function Identity:**
+- Renamed from `FUN_68004e40` to `FormatLastErrorMessage` 
+- Set proper prototype: `HLOCAL FormatLastErrorMessage(void)`
+- Confirmed `__stdcall` calling convention
+
+**Γ£à Variable Documentation:**
+- `DVar1` ΓåÆ `dwResult` (uint - return values from API calls)
+- `lpBuffer` ΓåÆ `lpszBuffer` (char * - message buffer pointer)  
+- `nSize` ΓåÆ `dwSize` (uint - buffer size parameter)
+- `Arguments` ΓåÆ `pArguments` (void * - FormatMessageA arguments)
+- `DVar1` ΓåÆ `dwLanguageId` (DWORD - language identifier)
+
+**Γ£à Control Flow Labels:**
+- `0x68004e5a` ΓåÆ `format_new_message`
+- `0x68004e86` ΓåÆ `return_success`
+
+**Γ£à Comprehensive Plate Comment:**
+- Function purpose and algorithm steps (1-6)
+- Parameters, returns, special cases
+- Magic numbers (0x1300, 0x400) with semantic meanings
+- Error handling patterns
+- Global variable references
+
+**Γ£à Inline Comments:**
+- 8 decompiler comments mapping algorithm steps to code
+- 9 assembly comments explaining instruction purposes
+
+### Function Purpose:
+This function formats Windows error codes into human-readable message strings using the Windows FormatMessageA API. It manages a global message buffer, automatically freeing previous messages and allocating new ones. Used for converting system error codes into user-friendly error text.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for production analysis.

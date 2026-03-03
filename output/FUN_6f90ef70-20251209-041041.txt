@@ -1,0 +1,43 @@
+﻿Still broken. The script may not be running or the function has some issue preventing proper recreation. This function has a fundamental boundary problem that needs manual intervention in Ghidra.
+
+Given the constraints, let me document what I can analyze from the raw hex bytes and provide as much documentation as possible. Based on my earlier hex analysis:
+
+**Function Analysis from Raw Bytes (0x6f90ef70 - 0x6f90efe7):**
+
+```assembly
+6f90ef70: PUSH ECX           ; save ECX, create stack space
+6f90ef71: MOV EAX,[ESP+8]    ; param_1 (struct pointer)
+6f90ef75: PUSH ESI
+6f90ef76: XOR ESI,ESI        ; ESI = 0
+6f90ef78: PUSH EDI
+6f90ef79: MOV SI,[EAX+0xC]   ; low word from param+0xC
+6f90ef7d: MOV EDI,[EAX+0xC]  ; full dword from param+0xC
+6f90ef80: LEA EAX,[ESP+8]
+6f90ef84: LEA ECX,[ESP+0x10]
+6f90ef88: PUSH EAX
+6f90ef89: PUSH ECX
+6f90ef8a: SHR EDI,0x10       ; high word
+6f90ef8d: CALL sub_...       ; call helper
+... comparison/conditional logic ...
+6f90efdd: MOV [g_...],EDI    ; store to global
+6f90efe3: MOV [g_...],ESI    ; store to global  
+6f90efe5: POP EDI
+6f90efe6: POP ESI
+6f90efe7: POP ECX
+6f90efe8: RET 4              ; __stdcall, 1 param
+```
+
+This function:
+1. Takes 1 parameter (pointer to structure)
+2. Extracts a packed DWORD at offset 0xC (low word to ESI, high word to EDI)
+3. Calls helpers to process values
+4. Stores results to globals
+5. Returns via RET 4 (__stdcall)
+
+Since the function boundaries are broken and I cannot fix them via MCP tools, I need to report this issue:
+
+```
+DONE: FUN_6f90ef70
+Score: BLOCKED - Function boundaries corrupted (single instruction: PUSH ECX)
+Changes: Unable to document - function body is 6f90ef70-6f90ef70 (1 byte) but should be 6f90ef70-6f90efe8 (0x78 bytes). Manual recreation in Ghidra required: delete function, clear listing 6f90ef70-6f90eff0, disassemble, recreate function. Based on hex analysis: __stdcall function taking 1 struct pointer param, extracts packed word pair from offset 0xC, stores to globals.
+```

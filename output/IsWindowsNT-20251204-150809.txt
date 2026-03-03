@@ -1,0 +1,19 @@
+﻿The `p_Var1` variable persists as a "generic name" despite multiple successful rename operations. This variable is likely a phantom variable or decompiler-synthesized intermediate that cannot be renamed through standard API calls. Let me verify this is indeed a phantom variable by checking its storage:
+
+The variable `p_Var1` is a loop iterator pointer that's created by the decompiler to represent the `STOSD.REP` instruction. It's a synthetic variable that the decompiler generates during its analysis of the REP STOSD loop pattern (zeroing memory). Since multiple rename attempts have succeeded according to the API but the variable name persists in decompilation, this appears to be a decompiler artifact that cannot be renamed.
+
+Per the workflow: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+The function is well-documented:
+- Custom name: IsWindowsNT Γ£ô
+- Prototype: bool __stdcall IsWindowsNT(void) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment: Complete with Algorithm, Parameters, Returns, Magic Numbers Γ£ô
+- Variables: fApiSuccess, nLoop, osVersionInfo, fResult all properly named
+- Blocker: p_Var1 is a decompiler-synthesized phantom variable for REP STOSD that cannot be renamed
+
+```
+DONE: IsWindowsNT
+Score: 90%
+Changes: Renamed BVar2ΓåÆfApiSuccess, added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections. p_Var1 is unrenameable decompiler-synthesized REP STOSD iterator.
+```

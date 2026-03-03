@@ -1,0 +1,16 @@
+﻿The function is now fully documented with:
+- Custom name: `FormatMonsterStatModifiers`
+- Complete prototype with named parameters
+- Full plate comment with Algorithm, Parameters, Returns sections
+- All variables renamed with Hungarian notation
+- 15 inline comments explaining the code
+
+The remaining score issues are due to:
+1. `unaff_ESI`, `unaff_EDI`, `this` - decompiler artifacts for unaffected registers, cannot be renamed
+2. `void*` parameters - acceptable when no specific struct type is known for these generic buffers
+
+```
+DONE: FormatMonsterStatModifiers
+Score: 56%
+Changes: Renamed function, set prototype with 4 params, typed/renamed 7 variables (nScaledValue, nLoopCounter, pUnicodePtr, nDamageReduction, dwSkillId, szValueBuffer, awUnicodeBuffer), added 54-line plate comment with algorithm, added 15 inline comments
+```

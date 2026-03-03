@@ -1,0 +1,25 @@
+﻿## Documentation Complete! Γ£à
+
+The function `FUN_6ff30e24` has been **completely documented** with a **100% completeness score**. Here's what was accomplished:
+
+### Summary of Changes:
+1. **Function Renamed**: `FUN_6ff30e24` ΓåÆ `SelectCodePageForLocale`
+2. **Prototype Set**: `int SelectCodePageForLocale(int nLocaleSpecifier)` 
+3. **Variables Renamed** (Hungarian notation):
+   - `param_1` ΓåÆ `nLocaleSpecifier` 
+   - `bVar2` ΓåÆ `fIsDefaultCodePage`
+   - `iVar1` ΓåÆ `nAnsiCodePage`
+   - `nCodePage` (already correctly named)
+4. **Global Variable Renamed**: `DAT_6ff3a18c` ΓåÆ `g_fCodePageInitialized`
+5. **Global Variable Typed**: Applied `int` type to `g_fCodePageInitialized`
+6. **Jump Target Labels Created**:
+   - `check_ansi_code_page` (0x6ff30e44)
+   - `check_default_code_page` (0x6ff30e59) 
+   - `return_parameter` (0x6ff30e6d)
+7. **Comprehensive Plate Comment**: Complete algorithm description with Parameters, Returns, Special Cases, and Magic Numbers sections
+8. **Inline Comments**: 11 decompiler comments + 15 disassembly comments explaining each step
+
+### Function Purpose:
+`SelectCodePageForLocale` is a Windows code page selection function that handles special locale specifier constants (-2, -3, -4) to return appropriate code pages via Windows APIs (GetOEMCP, GetACP) or system defaults. It's used by the character type initialization system for locale-aware text processing.
+
+The function is now ready for production use and follows all documentation standards from FUNCTION_DOC_WORKFLOW_V2.md.

@@ -1,0 +1,17 @@
+﻿Now I understand the function. It:
+1. Takes ECX (game context) and EDX (ptr to something with RosterUnit at offset 4)
+2. Gets RosterUnit ptr from [EDX+4]
+3. Gets pRosterUnit->field_0x38 and calls GetRosterUnitXPos
+4. If result is 0, returns (early exit)
+5. Otherwise calls SetUnitAnimationModeWithInit with mode 0xF and returns 1
+
+This is a function that sets animation mode based on roster unit X position. The function is broken and needs manual repair. Let me note this and provide a summary:
+
+```
+BLOCKED: FUN_6fc89040
+Score: N/A (function body truncated to 1 byte)
+Issue: Function body range is 6fc89040-6fc89040 (1 byte only). Actual code is ~42 bytes.
+Required: Manual repair in Ghidra - delete function, re-disassemble 0x6fc89040-0x6fc89069, recreate function.
+Analysis: __fastcall function that checks RosterUnit X position and sets animation mode 0xF if non-zero.
+Calls: GetRosterUnitXPos, SetUnitAnimationModeWithInit
+```

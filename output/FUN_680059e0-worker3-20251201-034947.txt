@@ -1,0 +1,27 @@
+﻿## Function Documentation Complete
+
+I have successfully documented function **InitializeBaseStats** (formerly FUN_680059e0) at address **0x680059e0** achieving a **100% completeness score**.
+
+### Documentation Summary:
+
+**Function Purpose**: Initializes global base stat values used in game calculations by setting one stat to a fixed default value and another to a random value within configured bounds.
+
+**Changes Made**:
+1. **Function Rename**: `FUN_680059e0` ΓåÆ `InitializeBaseStats`
+2. **Prototype**: Set proper `void` return type with `__stdcall` calling convention  
+3. **Global Variable Renaming**: 
+   - `DAT_680145e8` ΓåÆ `g_nBaseStat1DefaultValue`
+   - `DAT_680134b0` ΓåÆ `g_nRandomRangeMin` 
+   - `DAT_680134b4` ΓåÆ `g_nRandomRangeMax`
+4. **Data Types**: Applied `int` type to all global variables
+5. **Plate Comment**: Comprehensive header with Algorithm, Parameters, Returns, and Special Cases sections
+6. **Inline Comments**: Added 2 decompiler comments and 9 assembly comments explaining each operation
+
+**Function Flow**:
+1. Sets `g_nBaseStat1` to fixed default value from `g_nBaseStat1DefaultValue`
+2. Generates random value using `GenerateRandomInRange(g_nRandomRangeMin, g_nRandomRangeMax)`
+3. Stores random result in `g_nBaseStat2`
+
+**Context**: Called from `ProcessTimedServerUpdates` during server tick processing to refresh base statistics used in game calculations.
+
+The function is now fully documented with 100% completeness and ready for production use.

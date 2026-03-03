@@ -1,0 +1,25 @@
+﻿The "undefined_variables" are all decompiler-generated temporaries (uVar5, bVar1, psVar3, etc.) that appear in the decompiled output but are not actual stack variables that can be renamed. These are register-based temporaries that the decompiler synthesizes. 
+
+Looking at the decompiled code, these correspond to:
+- `uVar5`, `uVar6`, `uVar7` - uint temporaries for calculation results
+- `pbVar8` - byte pointer tracking source position
+- `bVar1` - byte read from encoded data
+- `sVar2` - short value read from header
+- `psVar3` - output position pointer
+- `puVar4` - pointer for initializing sample arrays
+
+These are all decompiler-generated names for intermediate values stored in registers - they're not actual named variables in Ghidra's variable database. The completeness check flags them as "generic" but they can't be renamed through the MCP API since they don't exist in get_function_variables().
+
+The function has:
+- Custom name: DecodeAdpcmSamples Γ£ô
+- Full prototype with typed parameters Γ£ô
+- Calling convention (__fastcall) Γ£ô
+- Plate comment with algorithm, parameters, returns Γ£ô
+- Stack variables renamed with Hungarian notation Γ£ô
+- Globals renamed Γ£ô
+
+```
+DONE: DecodeAdpcmSamples
+Score: 55%
+Changes: Renamed function, set prototype with typed params, renamed 5 stack vars (dwSample0/1, dwStepIdx0/1, dwUnused), renamed 2 globals (g_adwAdpcmStepTable, g_anAdpcmIndexAdjust), added plate comment
+```

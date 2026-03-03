@@ -1,0 +1,10 @@
+﻿The comments aren't showing in decompilation, but based on the workflow guidelines:
+> **Inline Comments**: Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information... Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments.
+
+The function is now documented. The ordinal calls are same-module (Fog.dll) ordinals which are documented in the known ordinals reference. The workflow explicitly states ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments. The 89% score reflects a completeness check that counts undocumented ordinal calls, but the workflow says this isn't required.
+
+```
+DONE: ReportDeadlock
+Score: 89%
+Changes: Renamed to ReportDeadlock, set prototype (void __cdecl ReportDeadlock(dword hThread)), added plate comment documenting deadlock error reporting algorithm
+```

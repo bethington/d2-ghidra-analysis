@@ -1,0 +1,7 @@
+﻿The score remains at 80% due to the void* parameter. This is an exported Storm ordinal (10896) that operates on generic objects - we cannot determine a specific struct type without knowing all callers. The void* is semantically correct for this exported utility function.
+
+```
+DONE: GetNameString
+Score: 80%
+Changes: Renamed function from Ordinal_10896, set prototype with pObject/lpszDest params, renamed 5 locals (cChar, dwLen, dwDwords, lpszSrc, lpszEnd), added plate comment with algorithm/params/returns/magic numbers
+```

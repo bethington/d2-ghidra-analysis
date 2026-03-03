@@ -1,0 +1,13 @@
+﻿The score remains 85%. The issue is that the function has phantom variables (uVar1, puVar2) that appear in the decompiled output but cannot be renamed because they are register-only without stack storage. The completeness analyzer flags them as "generic names" but:
+
+1. There are no local variables in `get_function_variables()` - all are phantom
+2. `rename_variables()` returned 0 variables renamed
+3. These are decompiler-generated temporaries that exist only in registers (EBX, ESI, EDI)
+
+This is the maximum achievable score for this function given the phantom variable limitation.
+
+```
+DONE: CacheMarkEntryForCopy
+Score: 85%
+Changes: Renamed from Ordinal_377, set prototype with dwKey1/dwKey2 params, added plate comment, added 5 inline comments. Phantom variables (puVar1, uVar2, puVar3) cannot be renamed - they are register-only temporaries.
+```

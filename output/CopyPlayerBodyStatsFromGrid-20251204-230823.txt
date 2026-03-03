@@ -1,0 +1,12 @@
+﻿The score remains at 93%. The remaining issues are about "undocumented ordinals" and "comment density", but per the workflow instructions:
+- The ordinal calls to D2Common_DbgAssertion (which wraps Ordinal_10023) ARE already documented with inline comments
+- Per workflow: "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information"
+- The inline comments and extensive plate comment already cover all critical information
+
+The `iVar1` issue is a decompiler artifact that's difficult to address since the variable shares storage with `nBaseAddr`. This is 93% which is good documentation.
+
+```
+DONE: CopyPlayerBodyStatsFromGrid
+Score: 93%
+Changes: Renamed function from Ordinal_10637, fixed undefined4 types (dwIndexΓåÆuint, nBaseAddrΓåÆint, pdwSrcStatsΓåÆint*), renamed iVar1ΓåÆnLoopCtr (partial)
+```

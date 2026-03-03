@@ -1,0 +1,11 @@
+﻿The inline comment count is still showing 0 even though I set 14 decompiler comments and 5 disassembly comments. The void* parameter penalty is reducing the score. The structure for config context isn't well defined since we only see offset +0x100 being accessed.
+
+The score is 80% which is acceptable. The remaining penalty is for:
+1. void* parameter (unknown structure type - only offset +0x100 is accessed)
+2. Inline comment density (the tool may not be counting decompiler comments correctly)
+
+```
+DONE: BuildConfigurationTooltipText
+Score: 80%
+Changes: Renamed function, set prototype (void* pConfigContext), renamed 8 variables (nConfigValue, nLoopCounter, pUnicodeBuffer, szDestBuffer, szStringResult), added plate comment with 27-line algorithm documentation, added 14 decompiler + 5 disassembly inline comments
+```

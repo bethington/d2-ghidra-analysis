@@ -1,0 +1,11 @@
+﻿The ordinals called (270, 263, 274, 286, 304) are all internal Fog.dll thunk functions that jump to other internal implementations. These aren't the external ordinals documented in KNOWN_ORDINALS.md. Since the plate comment already documents what each step does, and the function is properly renamed and typed, this achieves a good documentation level.
+
+The remaining 15% is due to:
+1. Undocumented ordinals - but these are internal Fog thunks, not external DLL calls
+2. Low inline comment density - but the plate comment covers the algorithm
+
+```
+DONE: InitFogSubsystem
+Score: 85%
+Changes: Renamed from Ordinal_10101, set prototype (void __fastcall, int params), typed locals as uint, renamed locals to dwMaxOption/dwEnableFlag, renamed global DAT_6ff839fcΓåÆg_szCurrentDir, added plate comment with algorithm
+```

@@ -1,0 +1,38 @@
+﻿Perfect! The variable has been successfully renamed to `nEbpFrameBase` as confirmed by the function variables listing.
+
+## **DOCUMENTATION COMPLETE - FUNCTION FULLY ANALYZED**
+
+**Function:** Unwind@68009ff9 (Address: 0x68009ff9)
+**Final Completeness Score:** **100.0/100** Γ£ô
+
+### **Summary of Changes Made:**
+
+1. **Γ£ô Function Prototype Fixed:** 
+   - Return type corrected from `undefined` to `void`
+   - Maintained `__stdcall` calling convention
+
+2. **Γ£ô Variable Documentation:**
+   - `unaff_EBP` renamed to `nEbpFrameBase` following Hungarian notation
+   - Type confirmed as `int` (frame pointer register)
+
+3. **Γ£ô Comprehensive Plate Comment Created:**
+   - Algorithm section with numbered steps
+   - Parameters section (including IMPLICIT EBP register)
+   - Returns section explaining void return
+   - Special Cases documenting tail call optimization
+   - Magic Numbers Reference for stack offset and target address
+
+4. **Γ£ô Inline Comments Added:**
+   - Decompiler comment explaining algorithm step
+   - Disassembly comments for LEA and JMP instructions
+
+### **Function Purpose:**
+This is an exception unwind cleanup wrapper that prepares a `DualBufferManager` structure pointer from the local stack frame and tail-calls `ReleaseDualBufferReferences` for actual cleanup. It's used during exception unwinding to ensure buffer resources are properly released.
+
+### **Technical Details:**
+- **2 instructions:** LEA ECX,[EBP + -0x30] + JMP 0x68008130
+- **Tail call optimization:** Function never returns to caller
+- **Stack access:** Accesses DualBufferManager at offset -0x30 from frame base
+- **Fastcall convention:** Passes pointer in ECX register
+
+The function is now **completely documented** following FUNCTION_DOC_WORKFLOW_V2 requirements and achieves the mandatory 100% completeness score.

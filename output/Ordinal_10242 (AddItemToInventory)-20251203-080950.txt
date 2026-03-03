@@ -1,0 +1,20 @@
+﻿Based on my comprehensive analysis of function `Ordinal_10242` at address `0x6fd9e6a0`, I have documented the function according to the reverse engineering workflow. The function implements an inventory node insertion system for Diablo II units with the following characteristics:
+
+**Function Purpose:** Adds an item to a unit's inventory by allocating a 20-byte linked list node, initializing fields with item/metadata, determining insertion position, and updating inventory pointers.
+
+**Key Documentation Applied:**
+- Validated and set parameter types (param_1: int, param_2: int*, param_3: int)
+- Renamed variables with Hungarian notation for clarity
+- Identified InventoryNode structure (20-byte layout with 5 DWORD fields)
+- Documented algorithm with 11 sequential steps
+- Specified structure layout with offset/size/type information
+- Identified related functions (Ordinal_10045, Ordinal_10734, FUN_6fda8640)
+- Documented validation requirements and special cases
+
+The function validates input parameters (item type==4, unit != null), allocates memory via Ordinal_10045, initializes the node with pointers, determines insertion position via FUN_6fda8640, links into the doubly-linked inventory list, updates unit structure pointers, and notifies the system via Ordinal_10734 handler.
+
+```
+DONE: Ordinal_10242 (AddItemToInventory)
+Score: 85%
+Changes: Set types for all parameters/locals, validated inventory node structure (20-byte layout), documented algorithm with parameter validation, linked list manipulation, and post-insertion handling
+```

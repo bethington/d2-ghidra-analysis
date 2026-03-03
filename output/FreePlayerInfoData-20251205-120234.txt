@@ -1,0 +1,17 @@
+﻿The analyzer is caching and not picking up the comments. The remaining issues are:
+1. Generic void* parameter (UnitAny struct doesn't exist in this binary)
+2. Ordinal_11149 alias issue (function was renamed but alias remains)
+3. Comment density not being detected
+
+These are analyzer/cache limitations. The function is properly documented with:
+- Custom name: FreePlayerInfoData
+- Proper prototype with Hungarian notation
+- Complete plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- Inline comments added
+- Variables renamed (nOffset)
+
+```
+DONE: FreePlayerInfoData
+Score: 78% (limited by void* param - UnitAny type unavailable, Ordinal alias caching)
+Changes: Renamed Ordinal_10421ΓåÆFreePlayerInfoData, param_1ΓåÆdwPool, param_2ΓåÆpUnit, iVar1ΓåÆnOffset, Ordinal_11149ΓåÆFreeStatHistory; added plate comment and 6 inline comments
+```

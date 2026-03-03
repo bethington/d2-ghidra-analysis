@@ -1,0 +1,37 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved
+
+Successfully documented function **DispatchOverlayEffectByType** at address **0x6faed3f0**.
+
+### Summary of Changes:
+
+**Function Identification:**
+- Renamed from `FUN_6faed3f0` to `DispatchOverlayEffectByType`
+- Set proper `__fastcall` calling convention
+- Updated function prototype with descriptive parameter names
+
+**Parameters (with Hungarian notation):**
+- `pEntity` (int *) - Pointer to entity structure in ECX
+- `fEnabled` (bool) - Boolean flag in EDX/DL 
+- `nOverlayType` (int) - Overlay type selector (1-3) on stack
+
+**Type Corrections:**
+- Fixed `fEnabled` from `int` to `bool` (correcting Hungarian notation violation)
+- Resolved `in_register_00000009` from `undefined3` to `byte[3]` (upper 3 bytes of EDX register)
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (8 steps), Parameters, Returns, Special Cases, and Magic Numbers Reference sections
+- 11 decompiler PRE_COMMENT entries documenting algorithm steps
+- 24 disassembly EOL_COMMENT entries explaining assembly instructions
+- Documented phantom variable in plate comment note
+
+**Function Purpose:**
+This function dispatches overlay visual effects and sound effects based on an overlay type parameter (1-3). Each type creates a specific overlay ID (0x122-0x124) and plays corresponding sound effect (0x8ea-0x8ec).
+
+**Final Verification:**
+Γ£à Custom name: DispatchOverlayEffectByType  
+Γ£à Function prototype: Complete with proper types  
+Γ£à Calling convention: __fastcall  
+Γ£à Plate comment: Comprehensive with all required sections  
+Γ£à Variable types: All resolved (no undefined types)  
+Γ£à Hungarian notation: All violations corrected  
+Γ£à Completeness score: **100.0/100**

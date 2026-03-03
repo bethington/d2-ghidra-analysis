@@ -1,0 +1,9 @@
+﻿All local variables are phantom (is_phantom=true, in_decompiled_code=false). These exist only at assembly level (FSAVE buffer, FPU control word storage) and cannot be modified via Ghidra's high-level APIs. The parameters have already been properly named with Hungarian notation.
+
+Since the decompiler is failing for this function (500 errors), and all locals are phantom variables that cannot be typed or renamed, this function is as complete as possible. The low completeness score is due to phantom variables being flagged, which is a limitation of the analysis tool, not actual incomplete documentation.
+
+```
+DONE: ComputePowerInternal
+Score: 45% (phantom variables cannot be modified - decompiler unavailable)
+Changes: Renamed FUN_6ff71e82ΓåÆComputePowerInternal, set prototype with typed params (nBaseLo, dwBaseHi, nExpLo, dwExpHi), added comprehensive plate comment documenting FYL2X-based pow() algorithm
+```

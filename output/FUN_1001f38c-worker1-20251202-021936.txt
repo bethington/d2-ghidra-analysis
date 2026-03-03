@@ -1,0 +1,33 @@
+﻿## Function Documentation Complete
+
+**Function `CleanupFileDescriptorTable` at address `0x1001f38c` has been fully documented and achieved a 100% completeness score.**
+
+### Summary of Documentation Applied:
+
+1. **Function Renaming**: `FUN_1001f38c` ΓåÆ `CleanupFileDescriptorTable` (descriptive PascalCase)
+
+2. **Function Prototype**: Set to `void CleanupFileDescriptorTable(void)` with `__stdcall` calling convention
+
+3. **Variable Type Resolution**: 
+   - `puVar1` (undefined4 *) ΓåÆ `void **` (proper pointer to pointer array)
+
+4. **Variable Renaming with Hungarian Notation**:
+   - `puVar1` ΓåÆ `ppCurrentDescriptor` (double pointer prefix `pp` for `void **`)
+
+5. **Global Data Renaming**:
+   - `DAT_1003cce0` ΓåÆ `g_apFileDescriptorTable` (global array of pointers with `g_ap` prefix)
+
+6. **Comprehensive Plate Comment**: Added complete header documentation including:
+   - One-line summary
+   - Algorithm section with 8 numbered steps
+   - Parameters section (none for this function)
+   - Returns section (void return explanation)
+   - Special Cases section
+   - Magic Numbers Reference with all addresses and sizes
+
+7. **Inline Comments**: Added 4 decompiler comments and 10 assembly comments explaining each step
+
+### Function Purpose:
+This function iterates through a global file descriptor table (64 pointer entries spanning 256 bytes from `0x1003cce0` to `0x1003cde0`), deallocating any non-null descriptors using `SmartFree()` and setting the table entries to null. It's called during DLL cleanup/finalization to ensure proper memory management of allocated file descriptors.
+
+The documentation follows FUNCTION_DOC_WORKFLOW_V2.md requirements and achieved the mandatory 100% completeness score before completion.

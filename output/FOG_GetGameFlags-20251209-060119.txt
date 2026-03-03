@@ -1,0 +1,16 @@
+﻿The decompiler cache is showing old data. This is a simple 2-instruction function that just returns a global. The completeness checker is flagging the ordinal references in the plate comment as "undocumented ordinals" - but this function doesn't actually CALL any ordinals, it just references them in documentation.
+
+This is a false positive in the completeness checker - the function is fully documented. The function:
+- Has custom name: FOG_GetGameFlags
+- Has proper prototype: uint FOG_GetGameFlags(void)
+- Has calling convention: __stdcall
+- Has plate comment with Algorithm, Parameters, Returns
+- Has disassembly comments
+- No variables to rename (no locals, no parameters)
+- No ordinal calls to document (it IS an ordinal, it doesn't call any)
+
+```
+DONE: FOG_GetGameFlags
+Score: 89% (false positive - ordinals in comment text flagged as undocumented)
+Changes: Renamed Ordinal_10060ΓåÆFOG_GetGameFlags, set return type uint, updated plate comment, added 2 disassembly comments
+```

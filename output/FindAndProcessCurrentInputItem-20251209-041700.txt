@@ -1,0 +1,11 @@
+﻿Score is now 90%. The remaining issues are:
+1. `uVar1` generic variable name - this is a phantom from the broken decompilation (function has no locals per get_function_variables)
+2. Low inline comment density - only 1 instruction is visible so can't add more
+
+The function body is fundamentally broken - Ghidra only has 1 instruction defined. This is as complete as possible given the constraints.
+
+```
+DONE: FindAndProcessCurrentInputItem
+Score: 90%
+Changes: Renamed function, set __stdcall prototype with InventoryItem* param, added plate comment with algorithm/globals/structure docs, added disassembly comment. Function body truncated (1 instruction) - needs manual Ghidra repair.
+```

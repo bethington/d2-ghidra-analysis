@@ -1,0 +1,33 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved Γ£ô
+
+Successfully documented function **PlayHitClassResistanceSound** at address **0x6faed940**.
+
+### Summary of Changes:
+
+**Function Naming & Prototype:**
+- Renamed from `FUN_6faed940` to `PlayHitClassResistanceSound`
+- Set proper prototype: `int PlayHitClassResistanceSound(UnitAny * pUnit)`
+- Calling convention: `__fastcall` (ECX register for parameter)
+
+**Variable Documentation:**
+- `param_1` ΓåÆ `pUnit` (UnitAny* pointer)
+- `uVar1` ΓåÆ `dwResistanceValue` (uint for resistance calculation)
+
+**Comprehensive Plate Comment:**
+- One-line summary explaining function purpose
+- Algorithm section with 5 numbered steps documenting the complete flow
+- Parameters section documenting pUnit with proper UnitAny* type
+- Returns section explaining success return value
+- Special Cases section explaining signed saturation logic
+- Magic Numbers Reference documenting sound ID 0x9c9 (2505 decimal)
+
+**Inline Comments:**
+- 3 decompiler comments marking algorithm steps
+- 19 disassembly comments explaining each assembly instruction
+- Documented signed saturation pattern (SETS/DEC/AND)
+- Explained register usage and calling convention
+
+**Function Purpose:**
+This function plays a sound effect based on hit class resistance calculations. It retrieves the current hit class type, calculates a resistance-adjusted damage value for the unit, applies signed saturation to clamp the result, and plays sound effect 0x9c9 with volume proportional to the resistance value.
+
+**Final Completeness Score: 100.0/100** Γ£ô

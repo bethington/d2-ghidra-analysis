@@ -1,0 +1,45 @@
+﻿## ≡ƒÄë **FUNCTION DOCUMENTATION COMPLETE!**
+
+**Function**: `CalculateItemStatBonus` at address `0x6fd9fe80`
+**Final Completeness Score**: **100.0/100** Γ£à
+
+### **Summary of Changes Made:**
+
+1. **Γ£à Variable Renaming** - Fixed all 4 generic variable names:
+   - `pvVar1` ΓåÆ `pDataRegistry` (pointer to global data registry)
+   - `dVar2` ΓåÆ `dwStatValue` (DWORD stat value from calculations)
+   - `iVar3` ΓåÆ `nCurrentItem` (int current item in linked list iteration)
+   - `iVar4` ΓåÆ `iStatOffset` (int for various offset calculations)
+
+2. **Γ£à Parameter Renaming** - Applied Hungarian notation:
+   - `unitPointer` ΓåÆ `pUnitAny` (int* pointer to unit structure)
+   - `parameterIndex` ΓåÆ `nParameterIndex` (int parameter table index)
+
+3. **Γ£à Function Prototype** - Updated with proper parameter names and calling convention:
+   ```c
+   int __stdcall CalculateItemStatBonus(int* pUnitAny, int nParameterIndex)
+   ```
+
+4. **Γ£à Comprehensive Plate Comment** - Added proper Algorithm/Parameters/Returns sections:
+   - **Algorithm**: 12-step detailed process flow
+   - **Parameters**: Documented both input parameters with types and purposes
+   - **Returns**: Clear explanation of return values and error conditions
+
+5. **Γ£à Inline Comments** - Added 20 detailed inline comments explaining:
+   - Input validation steps
+   - Magic number meanings (0x2a, 0x23c, 0x148, etc.)
+   - Linked list traversal logic
+   - Statistical calculation methodology
+   - Rounding and division operations
+
+### **Key Function Insights Discovered:**
+
+- **Purpose**: Calculates equipment-based stat bonuses for game characters
+- **Core Logic**: Searches item linked lists for stat ID 0x2a (42), applies multipliers
+- **Magic Numbers**: 
+  - `0x2a` = Stat ID (42 decimal)
+  - `0x23c` = 572 bytes (character parameter record size) 
+  - `0x148` = Offset to stat multiplier in item record
+- **Math**: Uses signed arithmetic with proper rounding (add 7, then divide by 8)
+
+The function is now fully documented and ready for analysis or further reverse engineering work!

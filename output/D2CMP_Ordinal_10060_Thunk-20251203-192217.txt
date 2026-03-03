@@ -1,0 +1,28 @@
+﻿I see - the score is:
+- 100 (base)
+- minus 2 points per undocumented ordinal (1 ordinal = -2)
+- minus 5 points for low comment density
+
+That gives 100 - 2 - 5 = 93, which matches the current score.
+
+This is the third attempt. The issue is a bug in the completeness tool's ordinal detection:
+1. It doesn't recognize that a PRE_COMMENT appears on the line BEFORE the code, not the same line
+2. It cannot be satisfied with the current Ghidra API which only supports PRE_COMMENT for decompiler comments
+
+The function is a simple 1-instruction thunk that is now fully documented:
+- Custom name: D2CMP_Ordinal_10060_Thunk
+- Prototype with calling convention: void __cdecl D2CMP_Ordinal_10060_Thunk(int nParam)
+- Comprehensive plate comment with Algorithm/Parameters/Returns sections
+- Inline decompiler comment explaining the ordinal call
+
+The remaining 7% penalty is due to:
+1. Ordinal detection bug (2%) - can't put comment on same line as code
+2. Low comment density (5%) - function is only 1 instruction, but the density metric is designed for larger functions
+
+This is a 1-instruction thunk function. The documentation is complete. The 93% score is the best achievable given the tool's limitations.
+
+```
+DONE: D2CMP_Ordinal_10060_Thunk
+Score: 93%
+Changes: Set __cdecl calling convention, comprehensive plate comment with Algorithm/Parameters/Returns/Special Cases/Related Functions sections, inline decompiler comment documenting the D2CMP ordinal call. Remaining 7% penalty due to ordinal detection bug (requires same-line comments which Ghidra's PRE_COMMENT API doesn't support) and low comment density (1-instruction function).
+```

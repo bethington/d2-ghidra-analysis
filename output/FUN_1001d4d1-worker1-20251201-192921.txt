@@ -1,0 +1,45 @@
+﻿I need to provide instructions to the user on how to properly set up Ghidra with the MCP plugin so that we can proceed with the function documentation workflow:
+
+I can see that the Ghidra MCP server is not running, which means either Ghidra isn't started or the GhidraMCP plugin isn't enabled and running. To proceed with documenting function **FUN_1001d4d1** at address **0x1001d4d1**, I need the Ghidra MCP server to be active.
+
+## Setup Instructions
+
+Please follow these steps to set up Ghidra with the MCP plugin:
+
+### 1. **Deploy the Plugin** (if not already done):
+```bash
+# From the ghidra-mcp project directory:
+mvn clean package assembly:single -DskipTests
+./deploy-to-ghidra.ps1
+```
+
+### 2. **Start Ghidra and Load Binary**:
+1. Navigate to your Ghidra installation: `F:\ghidra_11.4.2\`
+2. Run `ghidraRun.bat`
+3. Open your project and load the binary containing function **FUN_1001d4d1** (appears to be Diablo II based on the directory)
+
+### 3. **Enable GhidraMCP Plugin**:
+1. In Ghidra: **File ΓåÆ Configure...**
+2. Navigate to **Miscellaneous ΓåÆ GhidraMCP**
+3. **Check the checkbox** to enable the plugin
+4. Click **OK** and restart Ghidra if prompted
+
+### 4. **Start the MCP Server**:
+1. In Ghidra: **Tools ΓåÆ GhidraMCP ΓåÆ Start MCP Server**
+2. The server should start on **http://127.0.0.1:8089/**
+
+### 5. **Navigate to Target Function**:
+1. Navigate to address **0x1001d4d1** in the CodeBrowser
+2. Position your cursor within the function boundaries
+
+Once the MCP server is running and you're positioned at the target function, I can proceed with the complete **FUNCTION_DOC_WORKFLOW_V2** process to achieve 100% documentation completeness for **FUN_1001d4d1**.
+
+The workflow will include:
+- Γ£à Type quality audit and structure identification
+- Γ£à Function prototype with correct calling convention  
+- Γ£à Variable type normalization and Hungarian notation
+- Γ£à Comprehensive plate comment with algorithm documentation
+- Γ£à Inline decompiler and assembly comments
+- Γ£à Completeness verification to achieve 100% score
+
+**Please complete the setup steps above, then let me know when the MCP server is running and you're positioned at function 0x1001d4d1.**

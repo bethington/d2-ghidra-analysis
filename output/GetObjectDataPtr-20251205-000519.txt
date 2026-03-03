@@ -1,0 +1,9 @@
+﻿The remaining issue is the generic `void*` type. Since this is an exported ordinal function and we don't have information about the specific structure type being passed (it's used externally via ordinal), `void*` is actually the appropriate type here - this is a generic accessor function that works with any object having a data pointer at offset 0xc.
+
+The comment density is low but this is a trivial 6-instruction function with clear naming and comprehensive plate comment. Adding inline comments would be redundant.
+
+```
+DONE: GetObjectDataPtr
+Score: 80%
+Changes: Renamed Ordinal_10089ΓåÆGetObjectDataPtr, added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections
+```

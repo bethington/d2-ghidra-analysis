@@ -1,0 +1,31 @@
+﻿Perfect! I have successfully documented function **ProcessUnitChangeStateCommand** at address **0x6fae25c0** and achieved a **100% completeness score**.
+
+## Documentation Summary
+
+**Function Completed**: ProcessUnitChangeStateCommand (0x6fae25c0)
+
+### Key Changes Made:
+1. **Function Renamed**: `FUN_6fae25c0` ΓåÆ `ProcessUnitChangeStateCommand`
+2. **Function Prototype Set**: `void ProcessUnitChangeStateCommand(PacketHeader * pPacket)` with `__fastcall` convention
+3. **Variables Renamed with Hungarian Notation**:
+   - `param_1` ΓåÆ `pPacket` (PacketHeader *)
+   - `iVar1` ΓåÆ `nNewState` (int)  
+   - `piVar2` ΓåÆ `pUnit` (pointer)
+   - `dwUnitId` (uint) - already properly named
+4. **Comprehensive Plate Comment Added**: Includes Algorithm, Parameters, Returns, Special Cases, Structure Layout, and Magic Numbers sections
+5. **Inline Comments Added**: 7 decompiler comments and 9 disassembly comments explaining each step
+
+### Function Purpose:
+This function processes a unit state change command packet from a client. It extracts the unit ID, command type, and new state value from the packet, looks up the target unit, and applies the state change. If the unit is not found, it logs a warning message.
+
+### Structure Layout Documented:
+```
+PacketHeader at pPacket:
+Offset  Size  Field Name    Type    Description
+------  ----  ----------    ----    -----------
++0x1    1     bCmdType      byte    Command type identifier  
++0x2    4     dwUnitId      uint    Target unit identifier
++0x6    4     nNewState     int     New state value to apply
+```
+
+The function documentation is now complete with **100% completeness score** and follows all requirements of the FUNCTION_DOC_WORKFLOW_V2.

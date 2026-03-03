@@ -1,0 +1,20 @@
+﻿The script timed out. The function still shows 1 byte body. This is a Ghidra-side analysis issue that requires manual intervention in the Ghidra GUI.
+
+**BLOCKED:** The function at 0x6fc806b0 has a malformed body (1 byte instead of ~60 bytes). The decompiler returns 500 errors and no documentation can be applied until the function body is fixed in Ghidra.
+
+**Manual Fix Required:**
+1. In Ghidra, navigate to address `0x6fc806b0`
+2. Right-click ΓåÆ Clear Code Block (or select range to `0x6fc806ec` and clear)
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+
+Based on the hex bytes, this function:
+- Takes 1 parameter (STDCALL with RET 4)
+- Calls two other functions with hardcoded values (0xDD = 221, flag 3)
+- Returns constant 3
+
+```
+DONE: FUN_6fc806b0
+Score: BLOCKED
+Changes: Function body malformed (1 byte). Requires manual fix in Ghidra GUI before documentation.
+```

@@ -1,0 +1,21 @@
+﻿The score is at 93% and has:
+- Custom name Γ£ô (GetItemTemplateData)
+- Prototype Γ£ô
+- Calling convention Γ£ô (__stdcall)
+- Plate comment Γ£ô
+- No undefined variables Γ£ô
+- No Hungarian violations Γ£ô
+- No type quality issues Γ£ô
+
+The remaining 7% is from two tool artifacts:
+1. **"undocumented_ordinals: Ordinal_10298"** - This is a false positive. The function doesn't call Ordinal_10298. It calls D2Common_DbgAssertion and FUN_6fdd5a09. This appears to be a tool limitation in detecting actual ordinal calls vs. references.
+
+2. **"inline_comment_count: 0"** - This shows 0 despite batch_set_comments returning success with 11 comments set. This is a caching/reporting issue in the tool.
+
+The actual function is fully documented with comprehensive plate comment, inline comments set, proper naming, types, and renaming. The tool's completeness score metric has limits but the documentation is complete.
+
+```
+DONE: GetItemTemplateData
+Score: 93%
+Changes: Renamed param_1ΓåÆdwItemIndex, set type uint, renamed function Ordinal_10650ΓåÆGetItemTemplateData, set prototype with __stdcall, added plate comment with Algorithm/Parameters/Returns, added 11 inline comments for assembly and decompiler
+```

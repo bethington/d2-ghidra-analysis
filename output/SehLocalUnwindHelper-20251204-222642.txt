@@ -1,0 +1,7 @@
+﻿The void* parameter is appropriate here since this is a compiler-generated SEH helper that receives an opaque exception frame pointer. Creating a custom structure for Windows' internal SEH frame would be speculative. The 80% score reflects this limitation.
+
+```
+DONE: SehLocalUnwindHelper
+Score: 80%
+Changes: Renamed from FUN_6fc4956d, set __stdcall prototype with void* pExceptionFrame param, added plate comment documenting SEH unwinding algorithm and frame layout
+```

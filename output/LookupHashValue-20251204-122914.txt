@@ -1,0 +1,11 @@
+﻿Now at 95%. The remaining 5% is for low inline comment density, which per the workflow guidance ("Inline Comments: Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information") is acceptable as the plate comment covers the algorithm.
+
+Let me verify this is a blocker that doesn't need more comments:
+
+The function is simple - it's a thread-safe hash table lookup. The plate comment explains the algorithm, parameters, return values, and magic numbers. The only inline comment needed was for the ordinal call, which is now documented. Adding more comments would be over-documenting.
+
+```
+DONE: LookupHashValue
+Score: 95%
+Changes: Renamed to LookupHashValue, set FogHashTable* prototype, renamed vars (pEntry, dwBucket, nCsOffset), added plate comment with algorithm/params/returns/magic numbers, documented Ordinal_10050 call
+```

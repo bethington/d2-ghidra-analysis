@@ -1,0 +1,18 @@
+﻿The remaining issues are:
+1. **DVar1** - Decompiler auto-generated variable for DWORD return from GetTickCount(). Cannot be renamed via API.
+2. **in_register_00000009** - Phantom register artifact. Cannot be typed/renamed via API.
+3. **Ordinal_506** - Comment was set but the analyzer checks inside the truncated function body (0x6ffcb330-0x6ffcb343) while the actual call is at 0x6ffcb3bf which is outside that range due to the fragmented function.
+4. **Comment density** - Inline comments exist but aren't counted due to the function body fragmentation.
+
+These are limitations due to the function's fragmented body structure in Ghidra. The core documentation is complete:
+- Custom name: WriteTimestampToBuffer Γ£ô
+- Prototype with typed params and bool flag Γ£ô  
+- Plate comment with Algorithm/Parameters/Returns Γ£ô
+- Globals renamed with Hungarian notation Γ£ô
+- Inline comment for Ordinal_506 set Γ£ô
+
+```
+DONE: WriteTimestampToBuffer
+Score: 83%
+Changes: Renamed function, set prototype (uint* pFileCtx, bool fWriteTimestamp), renamed globals (g_dwLastTickCount, g_nTimestampLen), added plate comment with algorithm/params/returns, added Ordinal_506 inline comment. Remaining 17% loss due to decompiler artifacts (DVar1, in_register phantom) and fragmented function body preventing comment detection.
+```

@@ -1,0 +1,24 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+I have successfully documented function `FUN_680220dd` (now `ProcessEntityCallback`) at address `0x680220dd` following the FUNCTION_DOC_WORKFLOW_V2 guidelines and achieved **100% completeness score**.
+
+### Documentation Summary:
+
+**Function Renamed:** `ProcessEntityCallback`
+**Function Signature:** `void __stdcall ProcessEntityCallback(void)`
+
+**Key Changes Made:**
+1. **Function Naming:** Renamed from `FUN_680220dd` to `ProcessEntityCallback` based on its purpose
+2. **Function Prototype:** Set correct return type as `void` with `__stdcall` calling convention
+3. **Global Variables Fixed:**
+   - `DAT_68021263` ΓåÆ `g_dwEntityCallbackEnabled` (typed as `uint`)
+   - `DAT_68021132` ΓåÆ `g_pfnEntityCallbackHandler` (typed as `void *`)
+4. **Jump Target Labels:** Created labels for control flow points:
+   - `call_entity_handler` (0x680220e9)
+   - `function_exit` (0x680220f8)
+5. **Comprehensive Documentation:** Added plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Global References sections
+6. **Inline Comments:** Added detailed decompiler and assembly comments explaining each step
+
+**Function Purpose:** This function conditionally invokes an entity processing callback handler. It checks a global enable flag, and if enabled, calls a function pointer with specific parameters (0x4, 0x11, and the ESI register value).
+
+**Completeness Score:** **100.0/100** - All documentation requirements fulfilled according to FUNCTION_DOC_WORKFLOW_V2 standards.

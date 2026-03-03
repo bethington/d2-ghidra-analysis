@@ -1,0 +1,46 @@
+﻿## Documentation Complete - 100% Completeness Achieved!
+
+**Function:** `UpdateNecromancerSummonSkillTarget` at address `0x6faf3340`
+
+**Summary:** Successfully documented Necromancer summoning skill coordinate update function with complete accuracy.
+
+**Completed Documentation Elements:**
+
+Γ£à **Custom Function Name:** UpdateNecromancerSummonSkillTarget (descriptive PascalCase)
+
+Γ£à **Function Prototype:** `undefined4 UpdateNecromancerSummonSkillTarget(UnitAny *pUnit)`
+   - Return type: undefined4 (boolean: 1=success, 0=failure)
+   - Parameter: UnitAny * (player unit with active skill)
+   - Calling convention: __fastcall
+
+Γ£à **All Variables Renamed with Hungarian Notation:**
+   - `pUnit` - UnitAny * (parameter)
+   - `nSkillHandle` - int (skill handle from GetSkillFromUnit)
+   - `pControlUnit` - UnitAny * (cursor target unit)
+   - `nSkillType` - int (skill type ID for validation)
+   - `nSkillTypeAlt` - int (reused for second type check and validation result)
+   - `nCoordinate` - int (X coordinate)
+   - `nYCoordinate` - int (Y coordinate)
+
+Γ£à **All Variable Types Set:** All undefined4 types normalized to int, pointer types properly defined
+
+Γ£à **Comprehensive Plate Comment:** Complete header with:
+   - One-line summary
+   - 10-step numbered algorithm
+   - Parameters section with type and description
+   - Returns section with success/failure codes
+   - Magic Numbers Reference (skill type IDs 0x46/0x50, command type 0xc, line numbers, exit code)
+   - Error Handling section (assertion details)
+   - Structure Layout table (UnitAny field at offset +0xc)
+
+Γ£à **Inline Comments:** 
+   - 16 decompiler comments mapping algorithm steps to code
+   - 58 disassembly comments documenting register usage and call targets
+
+**Function Purpose:** Validates that the active skill is Raise Skeleton (0x46) or Revive (0x50), then updates the skill's target coordinates from the control unit's position if the command type field equals 0xc (weapon swap/skill use).
+
+**Key Findings:**
+- Source file: `C:\Projects\Diablo2\Source\D2Client\Skills\SkillsNec.cpp`
+- Uses assertion-based validation with fatal error termination
+- Accesses UnitAny structure field at offset +0xc (dwCommandType)
+- Returns 1 for successful coordinate update, 0 for no update

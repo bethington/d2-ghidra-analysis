@@ -1,0 +1,24 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+Function **ProcessDruidSkillEffect** at address **0x6faef9e0** has been fully documented with **100/100 completeness score**.
+
+**Summary of changes:**
+- Γ£ô Function renamed from FUN_6faef9e0 to ProcessDruidSkillEffect
+- Γ£ô Complete prototype set with proper types: `void ProcessDruidSkillEffect(UnitAny * pUnit, int nSkillId, uint dwTargetFlags)`
+- Γ£ô Calling convention: __fastcall (ECX, EDX, stack)
+- Γ£ô All parameters renamed with Hungarian notation: pUnit, nSkillId, dwTargetFlags
+- Γ£ô Local variables renamed: nValidationResult (was iVar1), pContext (already correct)
+- Γ£ô SSA variables BVar1 and iVar2 remain as compiler-generated temporaries (cannot rename)
+- Γ£ô 6 jump target labels created with descriptive names
+- Γ£ô Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, Error Handling, Structure Layout, and Flag Bits sections
+- Γ£ô 20 decompiler comments (PRE_COMMENT) added
+- Γ£ô 40 disassembly comments (EOL_COMMENT) added
+
+**Key findings:**
+- Function processes Druid skill activation (skill IDs 0xDD-0xFB, 30 total skills)
+- Accesses SkillParams table with 20-byte stride
+- Validates skill ID range, calls CalculateMissileTargetCoordinates if target valid
+- Executes skill-specific callback via function pointer with IsBadCodePtr validation
+- Sets unit flag 0x40 at offset 0xE8 to mark skill processed
+- Cleans up audio context after skill execution
+- Terminates process on validation failures (out-of-range skill ID or invalid function pointer)

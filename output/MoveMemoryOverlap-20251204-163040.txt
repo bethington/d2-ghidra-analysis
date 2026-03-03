@@ -1,0 +1,14 @@
+﻿Comments aren't being counted. The remaining issues are architectural limitations:
+1. `void*` parameters - correct for memmove semantics, not a quality issue
+2. Comment density - the plate comment fully documents this standard library function
+
+The score of 65% is reasonable given:
+- This is a standard C library function (memmove) with well-defined semantics
+- void* parameters are intentional, not generic oversight
+- The comprehensive plate comment explains the algorithm
+
+```
+DONE: MoveMemoryOverlap
+Score: 65%
+Changes: Renamed FUN_6ff765f0ΓåÆMoveMemoryOverlap, set prototype (void* pDest, void* pSrc, uint dwBytes), renamed 8 local vars (dwDwords/dwRemainder/pdwSrc/pdwDest/dwCount/dwExtra/pdwRead/dwIter/dwLoop), added plate comment with algorithm/params/magic numbers
+```

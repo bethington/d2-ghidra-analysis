@@ -1,0 +1,13 @@
+﻿The score is at 80%. The remaining issues are phantom variables (`iVar1` and `puVar2`) which are register-based decompiler artifacts, not actual local variables. Since `get_function_variables()` shows no locals, these cannot be renamed or typed - they're internal decompiler representations of ECX and EDI registers used by the REP STOSD instruction.
+
+This is the maximum achievable score for this function given its register-only implementation. The function uses:
+- ECX as loop counter (shown as `iVar1`)
+- EDI as destination pointer (shown as `puVar2`)
+
+These are not stack-based local variables and cannot be modified through the MCP API.
+
+```
+DONE: ResetMbcsCharacterClassTable
+Score: 80%
+Changes: Renamed FUN_6f918d10ΓåÆResetMbcsCharacterClassTable, set __stdcall prototype, added plate comment documenting MBCS table reset algorithm
+```

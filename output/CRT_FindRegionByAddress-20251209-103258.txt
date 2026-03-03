@@ -1,0 +1,11 @@
+﻿The score is 80%. The deductions are for:
+1. Generic void* parameter (but this is intentional - any heap address can be passed)
+2. Inline comment density (comments were added but not counting in decompiler view)
+
+The void* is appropriate here since this is a generic heap address lookup function. The completeness tool is being overly strict about void*.
+
+```
+DONE: CRT_FindRegionByAddress
+Score: 80%
+Changes: Renamed function, set prototype (void *pAddress), renamed globals g_nRegionCount/g_pRegionArray, renamed dVar1ΓåÆpCurrentRegion, added plate comment with algorithm, 13 disassembly comments, 3 decompiler comments
+```

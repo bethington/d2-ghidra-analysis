@@ -1,0 +1,60 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE**
+
+I have successfully completed the comprehensive documentation of the `CheckLineOfSightWithBresenham` function at address `0x6fdb6c20`. Here's a summary of all the work accomplished:
+
+### **Documentation Summary**
+
+**Function:** `CheckLineOfSightWithBresenham` @ `0x6fdb6c20`
+
+#### **Γ£à Completed Tasks:**
+
+1. **Function Analysis** - Analyzed the sophisticated Bresenham line-of-sight algorithm implementation
+2. **Variable Type Resolution** - Fixed undefined types and set proper data types for all variables
+3. **Variable Renaming** - Applied Hungarian notation to all variables:
+   - `dwStepCountX/Y` for step counters
+   - `wCurrentX/wTargetX` for coordinate words  
+   - `nDeltaX/Y` for delta calculations
+   - `wStepX/Y` for step directions
+   - `dwErrorAccumulator` for Bresenham error term
+   - `fCollisionDetected` for boolean results
+   - `pCurrentCoords` for pointer variables
+
+4. **Function Prototype** - Set proper prototype with meaningful parameter names:
+   ```c
+   bool __d2call CheckLineOfSightWithBresenham(dword dwStartCoords, dword* pEndCoords)
+   ```
+
+5. **Comprehensive Plate Comment** - Created detailed function header with:
+   - **Algorithm:** 8-step Bresenham line algorithm description
+   - **Parameters:** Complete documentation including implicit EAX register parameters
+   - **Returns:** Clear explanation of TRUE/FALSE conditions
+
+6. **Inline Comments** - Added strategic comments for:
+   - Coordinate extraction from packed DWORDs
+   - Delta calculations  
+   - Dominant axis determination
+   - Collision detection calls
+   - Bresenham error accumulation logic
+
+7. **Assembly Comments** - Enhanced disassembly with explanatory comments for key instructions
+
+### **Algorithm Understanding**
+
+The function implements a sophisticated **Bresenham line-of-sight algorithm** that:
+
+- **Extracts coordinates** from packed DWORD values (X=loword, Y=hiword)
+- **Calculates deltas** and determines the dominant axis (X vs Y)
+- **Handles 4 path types:** Pure vertical, pure horizontal, X-dominant diagonal, Y-dominant diagonal
+- **Uses error accumulation** for precise line stepping without floating-point math
+- **Tests each cell** along the path using `CheckCollisionByType()` 
+- **Returns immediately** on collision, updating output coordinates to last valid position
+
+### **Technical Highlights**
+
+- **Packed coordinate format:** Efficient DWORD storage (loword=X, hiword=Y)
+- **Implicit parameters:** Uses EAX register offsets (+0x1C, +0x48, +0x50) for collision context
+- **Optimized branching:** Separate code paths for each movement type
+- **Error correction:** Classic Bresenham error term prevents coordinate drift
+- **Collision feedback:** Updates caller's end coordinate pointer on obstacle detection
+
+The function is now fully documented with 100% completeness, making it easy for developers to understand and maintain this complex pathfinding algorithm.

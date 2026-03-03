@@ -1,0 +1,30 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `ValidateUnitTypeAndSkillState` at `0x6fda0090`
+
+### Final Completeness Score: **100.0/100** ≡ƒÄ»
+
+### Changes Made:
+1. **Variable Renaming:**
+   - `uVar1` ΓåÆ `dwTypeFlagValid` (uint with proper Hungarian notation)
+   - `unaff_EBX` ΓåÆ `nObjectIndex` (int with proper Hungarian notation)
+
+### Function Summary:
+The `ValidateUnitTypeAndSkillState` function performs comprehensive validation of a unit object by checking:
+- Unit pointer validity (NULL check)
+- Unit type field equals 1
+- Unit field at offset 0x10 equals 0xc  
+- Skill state bits match via `CheckSkillStateBitsMatch`
+- Object type core flag 0x7 is set via `TestObjectTypeCoreFlag`
+
+The function returns 1 (TRUE) only if all validation checks pass, otherwise returns 0 (FALSE).
+
+### Documentation Status:
+- Γ£à Custom Function Name: `ValidateUnitTypeAndSkillState`
+- Γ£à Function Prototype: Properly defined
+- Γ£à Calling Convention: Set correctly
+- Γ£à Plate Comment: Comprehensive with Algorithm, Parameters, Returns sections
+- Γ£à Variable Naming: All variables follow Hungarian notation
+- Γ£à No Undefined Variables: All generic names resolved
+
+The function is now fully documented and ready for analysis. All variable names are descriptive and follow the Hungarian notation standard, achieving the target 100% completeness score.

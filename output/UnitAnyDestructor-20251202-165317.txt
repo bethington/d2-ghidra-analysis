@@ -1,0 +1,9 @@
+﻿As confirmed, the `this` parameter in __thiscall functions is protected and cannot be renamed. This is a fundamental Ghidra restriction. The completeness tool's requirements are incompatible with __thiscall function limitations. 
+
+Let me document this as an exception and finalize:
+
+```
+DONE: UnitAnyDestructor
+Score: 79%
+Changes: Renamed function, set prototype, renamed parameter fDelete, created comprehensive plate comment with Algorithm/Parameters/Returns sections and inline comments. Unable to achieve 100% due to Ghidra architecture: __thiscall auto-parameter 'this' cannot be typed as UnitAny* or renamed to Hungarian notation - Ghidra restriction prevents SSA variable modification on auto-parameters.
+```

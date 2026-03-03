@@ -1,0 +1,11 @@
+﻿The function is now properly documented. The `pvVar1` is a decompiler-generated temp variable for the return value - it cannot be renamed as it's not a declared local. This is acceptable as it simply holds the function result before returning.
+
+The score of 75% is the practical maximum because:
+1. `pvVar1` is an auto-generated decompiler temp (not renameable)
+2. `void*` for raw bitmap data is semantically correct (no struct to apply)
+
+```
+DONE: SBmpCompressRLE
+Score: 75%
+Changes: Renamed Ordinal_445ΓåÆSBmpCompressRLE, set __stdcall prototype with typed params (pSrcBmp, nSrcWidth, nSrcHeight, nBitDepth, dwDestRect, dwFlags, pdwOutSize), added plate comment with algorithm/params/returns
+```

@@ -1,0 +1,11 @@
+﻿The remaining issues are:
+1. Ordinal_437 is mentioned in the plate comment as a caller but appears in the related functions reference - this function doesn't call any ordinals itself
+2. Low inline comment density - but this is a simple 3-line function that doesn't need extra inline comments
+
+The function is actually at 93% which is high given its simplicity. The undocumented ordinal warning refers to Ordinal_437 appearing in related functions, but since this function doesn't actually call any ordinals directly (it only calls SMemAlloc), this is a false positive in the completeness check.
+
+```
+DONE: AllocAutoTranslucentData
+Score: 93%
+Changes: renamed function, set prototype (void* __fastcall), added plate comment, renamed puVar1ΓåÆpData
+```

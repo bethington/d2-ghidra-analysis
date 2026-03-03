@@ -1,0 +1,12 @@
+﻿That's a small function ending before 0x6fc6a250. So the function at 0x6fc6a250 needs to be created. Since I can't create it via MCP tool directly, and the Ghidra script runner is having path issues, I should inform the user.
+
+**BLOCKED: Cannot Document Function**
+
+The function `Ordinal_10019` at address `0x6fc6a250` in D2Game.dll exists as an export entry but the function body has not been defined in Ghidra (the bytes at that address are not recognized as a function).
+
+**Required Action:** Please create the function in Ghidra manually:
+1. In Ghidra, navigate to address `0x6fc6a250`
+2. Press `F` to create a function at that address
+3. The function should be named `Ordinal_10019` automatically since it's an export
+
+Once the function is created, please run this workflow again and I can document it.

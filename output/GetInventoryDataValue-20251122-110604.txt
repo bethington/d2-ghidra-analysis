@@ -1,0 +1,29 @@
+﻿Perfect! **Documentation complete for `GetInventoryDataValue` function.**
+
+## FINAL RESULTS
+
+**Function:** `GetInventoryDataValue` at `0x6fd8c000`
+**Completeness Score:** **100.0/100** Γ£à
+
+### Changes Made:
+
+1. **Fixed Function Prototype:** 
+   - Changed `void* inventoryPtr` ΓåÆ `UnitAny* pUnit`
+   - Applied correct `__d2regcall` calling convention
+
+2. **Resolved Hungarian Notation:**
+   - Parameter now properly named `pUnit` (p prefix for pointer to UnitAny structure)
+
+3. **Enhanced Plate Comment:**
+   - Added comprehensive Algorithm section with 6 detailed steps
+   - Added Parameters section documenting the UnitAny* parameter
+   - Added Returns section explaining return values and special cases
+   - Expanded to 18 lines meeting the minimum 10-line requirement
+
+4. **Eliminated Type Quality Issues:**
+   - Replaced generic `void*` with specific `UnitAny*` structure type
+
+### Function Summary:
+The `GetInventoryDataValue` function safely retrieves a value from a nested structure chain within Diablo II's game engine. It performs null pointer validation and follows a three-level pointer dereferencing pattern: `pUnit[+0x10][+0x58][+0x1d0]` to extract inventory-related data values.
+
+All documentation requirements have been met and the function now achieves a perfect 100% completeness score.

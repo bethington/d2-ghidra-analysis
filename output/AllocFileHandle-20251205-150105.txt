@@ -1,0 +1,15 @@
+﻿The undefined variables in the completeness check (piVar3, puVar1, puVar2, uVar4) are decompiler-generated register variables that aren't accessible via set_local_variable_type. They only appear in get_function_variables() if they're on the stack. Since they're register-based, they can't be renamed through MCP - they're synthesized by the decompiler.
+
+The function is documented with:
+- Custom name Γ£ô
+- Prototype Γ£ô
+- Plate comment Γ£ô
+- Stack variables renamed Γ£ô
+
+The remaining issues are decompiler-generated register variables which cannot be renamed via the API.
+
+```
+DONE: AllocFileHandle
+Score: 65%
+Changes: Renamed function, typed/renamed locals (nBaseIndex, nTableIndex), added plate comment with algorithm/returns/magic numbers
+```

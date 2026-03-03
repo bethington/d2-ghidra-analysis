@@ -1,0 +1,22 @@
+﻿The completeness analysis is using a cached decompilation from before the function was broken. The reported variables (bVar1, sVar2, piVar3, extraout_var) would be the result of decompiling the actual function code that exists in the bytes but isn't properly associated with the function.
+
+Given the function body is broken (only 1 byte: 0x6fcb5e10 - 0x6fcb5e10), I cannot properly:
+1. Set local variable types (no locals listed)
+2. Rename variables (variables from cached decompilation can't be modified)
+3. Add inline comments at proper addresses
+
+However, I have documented what I can:
+- Γ£à Custom function name: SetAncientsQuestInteraction
+- Γ£à Function prototype with __fastcall: `int SetAncientsQuestInteraction(int *pQuest, UnitAny *pPlayer)`
+- Γ£à Plate comment with algorithm, parameters, returns
+
+The function needs manual intervention in Ghidra to:
+1. Remove the broken function at 0x6fcb5e10
+2. Disassemble the bytes from 0x6fcb5e10 to 0x6fcb5e57
+3. Recreate the function
+
+```
+DONE: SetAncientsQuestInteraction
+Score: 72% (limited by broken function body)
+Changes: renamed function, set __fastcall prototype with pQuest/pPlayer params, added plate comment with algorithm. Function body broken (1 byte) - needs manual recreation in Ghidra to complete variable documentation.
+```

@@ -1,0 +1,13 @@
+﻿The completeness checker is showing 93% but has two issues that are false positives:
+
+1. **Ordinal_222 undocumented** - This function does NOT call Ordinal_222; I merely mentioned it in the plate comment's "Related Functions" section as context about what functions register the controls this function searches for.
+
+2. **Inline comment count 0** - The decompilation clearly shows 6 inline comments I added (GetParent, GetClassNameA, SDlg check, GWL_STYLE, OrigStyle prop, class compare).
+
+The tool may have a bug in its inline comment detection. The function is properly documented at 93% with the remaining 7% being a false positive about Ordinal_222 not being called in this function.
+
+```
+DONE: FindRegisteredDialogControl
+Score: 93%
+Changes: Renamed FUN_6ffbd880ΓåÆFindRegisteredDialogControl, set prototype (HWND hWnd, dword dwFlags), renamed 15 variables with Hungarian notation, set types, added plate comment with algorithm/params/returns, added 6 inline comments, renamed global szSDlgPrefix
+```

@@ -1,0 +1,14 @@
+﻿The score remains at 95% due to low inline comment density. The issue is that the decompiler cannot properly decompile this function (server 500 error due to tail-call JMP), so inline comments in decompiled view aren't being counted. This is a limitation for this specific thunk-style function.
+
+The function is fully documented with:
+- Custom name: GfxInterface_CallMethod0x34
+- Plate comment with Algorithm, Parameters, Returns, Special Cases sections
+- Jump target labels: assert_null_interface, dispatch_vtable_method
+- Disassembly comments at all key addresses
+- PRE_COMMENT style comments set via set_decompiler_comment
+
+```
+DONE: GfxInterface_CallMethod0x34
+Score: 95% (max achievable - decompiler cannot process tail-call thunk)
+Changes: Renamed function, added plate comment with algorithm/params/returns, created 2 labels (assert_null_interface, dispatch_vtable_method), added 5 inline comments at key addresses
+```

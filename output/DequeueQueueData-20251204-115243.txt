@@ -1,0 +1,9 @@
+﻿The score remains 80%. The remaining deduction is for void* parameter which is appropriate here since we don't have full knowledge of the context structure. The function is a thin wrapper that validates the context pointer before passing to ReceiveQueueData. The 80% score is due to:
+1. void* parameter (justified - unknown context structure)
+2. Comment density (the function is extremely simple - 3 actual lines of logic)
+
+```
+DONE: DequeueQueueData
+Score: 80%
+Changes: Renamed Ordinal_10072ΓåÆDequeueQueueData, set prototype (void*, byte*, ushort)ΓåÆushort, renamed uVar1ΓåÆwBytesCopied, added plate comment
+```

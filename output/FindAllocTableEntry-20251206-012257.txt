@@ -1,0 +1,11 @@
+﻿The score remains at 80%. The `void*` parameter is the appropriate type for this function - it accepts generic heap block addresses. The remaining 20% is due to:
+1. Generic `void*` parameter (but this is intentional design)
+2. Low inline comment density (the function is very simple, plate comment covers everything)
+
+This is the maximum appropriate completeness for this function. The `void*` is semantically correct here since the function searches for any heap-allocated block.
+
+```
+DONE: FindAllocTableEntry
+Score: 80%
+Changes: Renamed FUN_6f919298ΓåÆFindAllocTableEntry, set prototype uint* FindAllocTableEntry(void* pBlock), renamed puVar1ΓåÆpEntry, added plate comment
+```

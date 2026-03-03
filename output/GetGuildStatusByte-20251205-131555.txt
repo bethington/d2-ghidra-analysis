@@ -1,0 +1,7 @@
+﻿The score is 80% with the only issue being "Generic void* parameter" - but this is correct because we don't have a proper struct type for guild data with 548+ bytes. The existing GuildData struct is only 20 bytes, so using it would be incorrect.
+
+```
+DONE: GetGuildStatusByte
+Score: 80%
+Changes: Renamed from Ordinal_11168, set __stdcall prototype with byte return and void* pGuildData param, added plate comment with algorithm/parameters/returns/magic numbers
+```

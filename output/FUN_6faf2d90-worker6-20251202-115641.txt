@@ -1,0 +1,42 @@
+﻿Excellent! The function is fully documented with:
+
+Γ£ô **100% Completeness Score Achieved**
+
+## Summary of Documentation
+
+**Function: ExecuteSkillEffect @ 0x6faf2d90**
+
+### Completed Tasks:
+1. Γ£ô Identified structure (skill effect execution system with table lookups)
+2. Γ£ô Set proper types for all variables (UnitAny *, int, dword, AudioContext *)
+3. Γ£ô Renamed function from FUN_6faf2d90 to ExecuteSkillEffect
+4. Γ£ô Set function prototype with __fastcall calling convention
+5. Γ£ô Renamed all variables with Hungarian notation:
+   - param_1 ΓåÆ pUnit (UnitAny *)
+   - param_2 ΓåÆ nSkillId (int)
+   - param_3 ΓåÆ dwExtraParam (dword)
+   - iVar1 ΓåÆ nValidationResult (int)
+   - iVar2 ΓåÆ nSkillIndex (int)
+   - pContext ΓåÆ pAudioContext (AudioContext *)
+6. Γ£ô Created comprehensive plate comment with:
+   - One-line summary
+   - 6-step algorithm with sub-steps
+   - Parameters section with IMPLICIT details
+   - Returns section
+   - Special Cases
+   - Magic Numbers Reference (8 documented constants)
+   - Structure Layout table for 20-byte skill entries
+   - Error Handling section
+7. Γ£ô Added 41 inline comments (20 decompiler + 21 disassembly)
+8. Γ£ô Renamed global data:
+   - DAT_6fba79c4 ΓåÆ g_SkillEffectTable
+   - PTR_ApplyClassSpecificOverlay_6fba79c8 ΓåÆ g_SkillCallbackTable
+
+### Key Findings:
+- Function handles Diablo II skill execution (IDs 156-217)
+- Uses dual parallel tables for missile targeting and callback handlers
+- 20-byte stride structure with missile target (offset 0x0) and callback pointer (offset 0x4)
+- Sets unit flag 0x40 at offset +0xE8 to mark completion
+- Includes assertion validation with process termination for invalid skill IDs
+
+The function is now completely documented and ready for use!

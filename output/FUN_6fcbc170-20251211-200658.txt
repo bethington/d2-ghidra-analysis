@@ -1,0 +1,25 @@
+﻿Now I can piece together what FUN_6fcbc170 does. Based on the hex analysis:
+- It's a __thiscall method on a quest/NPC handler object
+- Takes a UnitAny* in EDX
+- Increments a counter at offset 0x192 in a structure
+- When counter reaches 10: does something with another callback at 0x6fcbc1f0
+- When counter reaches 12 and certain byte conditions: returns 1
+- Otherwise returns 0
+
+The counter at 0x192 and comparisons to 10/12 suggest this tracks progress for a quest like "Sisters to Slaughter" or similar multi-kill quest.
+
+Since the function has truncated bounds, I cannot apply changes through MCP tools. Let me document what I can determine:
+
+**Function Analysis:**
+- **Name:** `CheckSisterSlaughterProgress` or similar
+- **Calling Convention:** `__thiscall` (ECX=this, EDX=pUnit)
+- **Return:** bool (0 or 1)
+- **Purpose:** Track NPC kill count for Sisters to Slaughter quest, trigger completion at specific thresholds
+
+The function bounds issue (Body: 6fcbc170 - 6fcbc170) prevents proper documentation through MCP. This requires manual Ghidra intervention to fix the function boundaries first.
+
+```
+DONE: FUN_6fcbc170
+Score: Cannot complete - function has truncated bounds (1 byte)
+Changes: Analysis complete but MCP tools cannot operate on malformed function. Requires manual Ghidra fix to expand function body from 0x6fcbc170-0x6fcbc1c5
+```

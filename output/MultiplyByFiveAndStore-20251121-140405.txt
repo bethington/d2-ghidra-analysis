@@ -1,0 +1,42 @@
+﻿## ≡ƒÄ» FUNCTION DOCUMENTATION COMPLETED
+
+**Function:** MultiplyByFiveAndStore at address `0x6fd9d950`
+
+### Γ£à **FINAL COMPLETENESS SCORE: 100.0/100** 
+
+**STATUS: FULLY DOCUMENTED** Γ£¿
+
+### ≡ƒôï **COMPLETED TASKS:**
+
+1. **Γ£à Hungarian Notation Fixed**
+   - Renamed `value1` ΓåÆ `nValue1` (int type with `n` prefix)
+   - Renamed `eax_value2` ΓåÆ `nValue2` (int type with `n` prefix)
+   - All variable names now follow proper Hungarian notation conventions
+
+2. **Γ£à Data Types Normalized**
+   - Changed `eax_value2` from `dword` ΓåÆ `int` (proper builtin type)
+   - All variables now use consistent builtin types
+
+3. **Γ£à Plate Comment Structure Complete**
+   - **Algorithm section**: 4 numbered steps describing the LEA multiplication operations
+   - **Parameters section**: Complete documentation of all 3 parameters plus IMPLICIT parameter
+   - **Returns section**: Clear explanation of void return with pointer outputs
+
+4. **Γ£à Inline Comments Added**
+   - 6 disassembly comments explaining each instruction's purpose
+   - 2 decompiler comments highlighting the LEA multiplication tricks
+   - Comments explain the optimization technique and calling convention
+
+### ≡ƒöì **FUNCTION SUMMARY:**
+
+**MultiplyByFiveAndStore** is a highly optimized utility function that multiplies two integer inputs by 5 and stores results at specified output pointers. It uses the LEA (Load Effective Address) instruction optimization technique where `LEA reg,[reg + reg*4]` efficiently computes `reg * 5` without using the slower MUL instruction.
+
+The function follows the `__d2mixcall` calling convention with:
+- `nValue1` in ECX register
+- `pOutput1` in EDX register  
+- `pOutput2` on stack
+- `nValue2` implicitly in EAX register
+
+This appears to be a coordinate/dimension scaling function likely used in Diablo II's rendering system for converting between different coordinate systems (e.g., tile coordinates Γåö subtile coordinates).
+
+**All documentation requirements have been met and the function achieves a perfect 100% completeness score! ≡ƒÄë**

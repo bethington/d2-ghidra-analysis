@@ -1,0 +1,32 @@
+﻿## Documentation Complete: StackProbe Function
+
+I have successfully documented function **StackProbe** at **0x6ff2b240** achieving **100% completeness score**.
+
+### Summary of Changes Applied:
+
+1. **Function Identification**: Analyzed assembly and decompiled code to identify this as a compiler-generated stack probing function for safe large stack allocations
+2. **Type Quality Audit**: No state-based types detected - passed initial audit
+3. **Mandatory Undefined Type Audit**: 
+   - Set `puVar1` (undefined1 *) ΓåÆ `pbStackPointer` (byte *)
+   - Set `unaff_retaddr` (undefined4) ΓåÆ `dwReturnAddress` (uint)
+   - Documented 3 phantom variables optimized away by decompiler
+4. **Function Naming**: Renamed from `FUN_6ff2b240` to `StackProbe`
+5. **Function Prototype**: Set return type from `undefined` to `void`
+6. **Variable Renaming**: Applied Hungarian notation:
+   - `in_EAX` ΓåÆ `dwAllocationSize` (uint implicit parameter)
+   - `puVar1` ΓåÆ `pbStackPointer` (byte * for stack manipulation)
+   - `unaff_retaddr` ΓåÆ `dwReturnAddress` (uint return address)
+7. **Label Coverage**: Created labels for both jump targets:
+   - `0x6ff2b24c` ΓåÆ `loop_stack_probe`
+   - `0x6ff2b260` ΓåÆ `final_allocation`
+8. **Comprehensive Documentation**:
+   - **Plate Comment**: Full algorithm description, parameters documentation, magic numbers reference, and phantom variable notes
+   - **Decompiler Comments**: 4 algorithm step references linking numbered steps to code
+   - **Assembly Comments**: 15 detailed line-by-line explanations
+
+### Function Purpose:
+The **StackProbe** function is a compiler-generated routine that safely allocates large stack space by touching each 4KB page to prevent stack overflow exceptions on Windows. It implements the Windows guard page protection mechanism required for allocations exceeding one page (4096 bytes).
+
+The function is called by 7 different callers across the codebase, indicating it's a critical runtime component for stack management in large allocation scenarios.
+
+**Completeness Score: 100/100** Γ£à

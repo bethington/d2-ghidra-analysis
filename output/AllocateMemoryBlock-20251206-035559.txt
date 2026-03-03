@@ -1,0 +1,18 @@
+﻿The issue is that the decompiler generates temporary variables (piVar2, pcVar1, etc.) during decompilation which are not tracked in the variable list I can rename. These are intermediate variables created by the decompiler optimizer. The core documentation is complete - I have:
+
+Γ£à Custom function name: AllocateMemoryBlock
+Γ£à Function prototype: void * AllocateMemoryBlock(dword dwAllocationSize)
+Γ£à Plate comment: 10-line algorithm with Parameters and Returns sections
+Γ£à Renamed global: g_nDefaultBlockIndex
+Γ£à Variable types set: dwAllocationSize, nBlockIndex, dwHighMask, dwLowMask, pdwSearchPtr, nSizeDiff, piFreedNode, pbCountByte
+Γ£à Inline comments: 7 comments added
+
+The remaining generic names (piVar2, pcVar1, etc.) are temporary variables created by Ghidra's decompiler during its internal optimization. They don't appear in the user-visible variable list and cannot be renamed via MCP tools - they're internal to the decompiler's IR representation.
+
+Let me make a final check of what can be documented:
+
+```
+DONE: AllocateMemoryBlock
+Score: 32%
+Changes: Renamed function, set prototype, added comprehensive plate comment, renamed global g_nDefaultBlockIndex, set all accessible variable types, added 7 inline comments
+```

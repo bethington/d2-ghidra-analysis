@@ -1,0 +1,23 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function: `GetMovementRange` at 0x6fad92e0**
+
+**Completeness Score: 100/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Function Renamed**: `FUN_6fad92e0` ΓåÆ `GetMovementRange`
+2. **Γ£à Function Prototype Set**: `undefined4 GetMovementRange(void)` with `__stdcall` convention
+3. **Γ£à Global Data Renamed**: `DAT_6fbe9074` ΓåÆ `g_dwMovementRange` with Hungarian notation
+4. **Γ£à Comprehensive Plate Comment**: Added complete documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+5. **Γ£à Inline Comments**: Added both decompiler and disassembly comments explaining the simple load-and-return operation
+6. **Γ£à Type Quality**: Applied proper data types (undefined4) to global data
+
+### Function Analysis:
+This is a simple accessor function that returns a global movement range configuration value used in game movement calculations. The function:
+- Takes no parameters
+- Loads a DWORD value from global memory location `0x6fbe9074`
+- Returns the value for use in distance/range calculations by caller functions
+- The value is used in bitwise operations like `(value + 0x32) >> 7 + offset` for movement validation
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and achieves the mandatory 100% completeness score.

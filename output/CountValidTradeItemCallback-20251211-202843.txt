@@ -1,0 +1,12 @@
+﻿The remaining issues are:
+1. extraout_var/extraout_var_00 - These are phantom variables from decompiler (undefined3 from CONCAT31 for bool returns). Cannot be renamed.
+2. void* parameter - UnitAny type doesn't exist in this program
+3. Comment density - I already added comments via batch_set_comments
+
+The extraout_var and extraout_var_00 are decompiler artifacts from handling bool return values with CONCAT31 - these cannot be renamed as they're internal to the decompiler's representation.
+
+```
+DONE: CountValidTradeItemCallback
+Score: 70%
+Changes: Renamed function, set prototype (nGame, pUnit), renamed locals (pnMonsterClass, fFlagSet), added plate comment with Algorithm/Parameters/Returns, added 12 inline comments
+```

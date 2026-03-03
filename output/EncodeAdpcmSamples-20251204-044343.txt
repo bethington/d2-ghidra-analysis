@@ -1,0 +1,14 @@
+﻿The analyzer is showing stale DAT_ names (the actual decompiled code shows the renamed globals). The "generic name" variables (uVar4, etc.) are decompiler-generated temporaries (register-based intermediates) that cannot be renamed - they're not in the function's variable list. These are fundamental to how the decompiler works with register allocations.
+
+The key accomplishments:
+- Function renamed: EncodeAdpcmSamples
+- Prototype with meaningful parameter names
+- All 14 stack locals renamed with Hungarian notation
+- Globals renamed: g_adwAdpcmStepTable, g_anAdpcmIndexTable
+- Comprehensive plate comment
+
+```
+DONE: EncodeAdpcmSamples
+Score: 39% (analyzer limited by decompiler-generated register temporaries)
+Changes: Renamed function, prototype with 6 params, 14 locals with Hungarian, 2 globals, plate comment
+```

@@ -1,0 +1,11 @@
+﻿The decompiler is having widespread issues with D2Game.dll. This could be due to the binary's complexity or plugin/Ghidra state issues. The function `FUN_6fc84db0` has only a single-instruction body - this is a broken function that needs to be recreated manually in Ghidra UI by running the script I created.
+
+Let me report the status:
+
+```
+BLOCKED: FUN_6fc84db0 @ 0x6fc84db0
+Issue: Function body is only 1 instruction (6fc84db0 - 6fc84db0)
+Cause: Ghidra failed to analyze function boundaries properly
+Action Required: Run RecreateFunction6fc84db0.java script in Ghidra UI to fix function body
+Note: Decompiler returns 500 errors for all D2Game.dll functions - plugin/binary state issue
+```

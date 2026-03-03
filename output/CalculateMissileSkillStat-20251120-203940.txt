@@ -1,0 +1,29 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**CalculateMissileSkillStat** function at `0x6fdbb360` has been fully documented with **100/100 completeness score**.
+
+### Changes Made:
+
+1. **Variable Renaming**: 
+   - `iVar1` ΓåÆ `nStatValue` (holds calculated stat value)
+   - `iVar2` ΓåÆ `nStatBonus` (holds bonus calculation result) 
+   - `iVar3` ΓåÆ `pSkillData` (pointer to skill data structure)
+
+2. **Type Correction**:
+   - Fixed `pSkillData` type from `int` to `int *` to match Hungarian notation
+
+3. **Comprehensive Plate Comment**:
+   - Added detailed algorithm description with 10 numbered steps
+   - Documented all parameters with types and purposes
+   - Explained return values and error conditions
+   - Included technical details about offsets and calculations
+
+### Function Summary:
+The `CalculateMissileSkillStat` function calculates final stat values for missile units by:
+- Validating input parameters and unit types
+- Auto-resolving skill ID and level from unit data when needed
+- Looking up skill data from registry tables
+- Applying base calculations, modifiers, and bit shifting
+- Returning the final computed stat value or 0 for invalid inputs
+
+The function is now fully documented and ready for production use.

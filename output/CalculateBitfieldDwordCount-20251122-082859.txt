@@ -1,0 +1,33 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function: CalculateBitfieldDwordCount**
+**Address: 0x6fd83c80**
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made
+
+Γ£à **Variable Renaming**: 
+- `iVar1` ΓåÆ `nAdjustedCount` (Hungarian notation for integer representing adjusted count)
+
+### Final Function State
+
+The function is now **100% complete** with:
+
+- Γ£à **Custom Name**: `CalculateBitfieldDwordCount` 
+- Γ£à **Function Prototype**: `int __d2regcall CalculateBitfieldDwordCount(void)`
+- Γ£à **Calling Convention**: `__d2regcall`
+- Γ£à **Comprehensive Plate Comment**: Includes Algorithm, Parameters, Returns, Special Cases, and Structure Layout sections
+- Γ£à **Proper Variable Naming**: `nAdjustedCount` (Hungarian notation)
+- Γ£à **No Undefined Types**: All variables properly typed
+
+### Function Purpose
+
+This function calculates how many DWORDs (32-bit integers) are needed to store a bitfield array by:
+1. Reading a bit count from `g_pDataTableRegistry + 0xc4`
+2. Adding 31 for ceiling division
+3. Dividing by 32 using arithmetic right shift
+4. Returning the DWORD count needed
+
+The function implements the formula `ceil(bitCount / 32)` which is commonly used for bitmap allocation in data structures.
+
+**DOCUMENTATION STATUS: COMPLETE - READY FOR PRODUCTION** ≡ƒÄ»

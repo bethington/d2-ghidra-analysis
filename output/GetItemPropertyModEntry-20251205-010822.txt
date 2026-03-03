@@ -1,0 +1,22 @@
+﻿Score is now 70%. The undefined_variables list is now empty (piVar1 must have been renamed or removed from tracking).
+
+The remaining issues:
+1. `this` Hungarian notation violation - can't be renamed (auto-parameter)
+2. `this` type quality - can't change void* to uint without breaking __thiscall convention
+3. Ordinal comments - the tool isn't detecting them even though they're in the decompiled output
+4. Low inline comment density - the plate comment is comprehensive
+
+The `this` parameter is correctly being used as an enum selector passed in ECX. The void* type is a decompiler artifact of __thiscall convention where Ghidra expects an object pointer but this function uses it as an integer enum. Changing it would break the calling convention.
+
+The function is well documented with:
+- Custom name: GetItemPropertyModEntry
+- Complete prototype with proper Hungarian notation
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers sections
+- Inline comments for ordinal calls
+- Local variable renamed (apGemOffsets)
+
+```
+DONE: GetItemPropertyModEntry
+Score: 70%
+Changes: Renamed function, set prototype with __thiscall (pItem, pModBase, dwMod, dwGemType), renamed local_c to apGemOffsets, added plate comment with algorithm/params/returns/magic numbers, added inline comments for Ordinal_10708/10818
+```

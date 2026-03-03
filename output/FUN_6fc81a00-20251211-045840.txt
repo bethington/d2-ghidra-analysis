@@ -1,0 +1,26 @@
+﻿The function at 0x6fc81a00 has a corrupted body (only 1 byte) and cannot be decompiled. This requires manually fixing in Ghidra by:
+
+1. In Ghidra, navigate to address 0x6fc81a00
+2. Clear existing function definition
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+
+I have created a script at `ghidra_scripts/CreateFunctionAt6fc81a00.java` that you can run from Ghidra's Script Manager to fix this.
+
+**BLOCKED:** FUN_6fc81a00 cannot be documented because:
+- Function body is corrupted (1 byte instead of expected ~180 bytes)
+- Decompilation returns 500 error
+- Script execution fails due to path not in Ghidra's script directories
+
+**Action Required:** 
+1. In Ghidra, go to 0x6fc81a00
+2. Right-click ΓåÆ Clear Code Block
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+5. Re-run documentation workflow
+
+```
+BLOCKED: FUN_6fc81a00 @ 0x6fc81a00
+Reason: Corrupted function body (1 byte). Requires manual fix in Ghidra.
+Action: Clear and recreate function at 0x6fc81a00, then retry.
+```

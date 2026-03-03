@@ -1,0 +1,44 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `CustomExceptionFilter` at `0x6ff2cceb`  
+**Completeness Score:** **100/100** Γ£à
+
+### Summary of Documentation Applied:
+
+**Γ£à Function Identity:**
+- Renamed from `FUN_6ff2cceb` to `CustomExceptionFilter`
+- Set proper prototype with descriptive parameters: `LONG CustomExceptionFilter(int nExceptionCode, _EXCEPTION_POINTERS *pExceptionInfo)`
+- Confirmed `__cdecl` calling convention
+
+**Γ£à Variable Documentation:**
+- Applied Hungarian notation to all variables:
+  - `pThreadContext` (ThreadContext pointer)
+  - `pExceptionRecord` (exception record pointer) 
+  - `pfnHandler` (function pointer)
+  - `lResult` (long return value)
+  - `nExceptionCodeValue`, `nCounter` (integers)
+  - `dwSavedExceptionPtr` (uint for saved context)
+
+**Γ£à Global Variable Documentation:**
+- Renamed `DAT_6ff36980` ΓåÆ `g_nExceptionArrayStart`
+- Renamed `DAT_6ff36984` ΓåÆ `g_nExceptionArraySize`
+- Applied proper `int` data types
+
+**Γ£à Control Flow Documentation:**
+- Created 19 descriptive labels for jump targets:
+  - `check_handler_type_5`, `check_handler_type_1`, `check_handler_type_8`
+  - `loop_clear_exception_array`
+  - `set_exception_code_0x83` through `set_exception_code_0x8a`
+  - `call_handler_with_code`, `call_handler_simple`
+  - `return_continue_execution`, `call_unhandled_exception_filter`
+
+**Γ£à Comprehensive Documentation:**
+- **Plate Comment:** Complete algorithm with 9 numbered steps, parameter descriptions, return values, special cases, magic number reference, error handling, and global variable documentation
+- **Inline Comments:** 12 decompiler comments mapping to algorithm steps + 42 assembly comments explaining each key instruction
+
+**Γ£à Technical Analysis:**
+- **Purpose:** Custom exception filter that routes exceptions to registered handlers and maps NT floating-point exception codes to handler-specific codes
+- **Key Functionality:** Exception handler lookup, type-based routing, floating-point exception code mapping, exception array clearing
+- **Exception Code Mapping:** 7 NT_STATUS codes mapped to handler codes (0x81-0x86, 0x8A)
+
+The function is now fully documented following FUNCTION_DOC_WORKFLOW_V2.md with 100% completeness verification. All undefined types have been resolved, variables follow Hungarian notation, comprehensive comments explain the algorithm and implementation, and global references are properly named.

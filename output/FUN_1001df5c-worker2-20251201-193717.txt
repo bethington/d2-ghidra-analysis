@@ -1,0 +1,40 @@
+﻿## Setup Required for Function Documentation
+
+To proceed with the systematic documentation of function `FUN_1001df5c` at address `0x1001df5c` following the FUNCTION_DOC_WORKFLOW_V2, you need to:
+
+### 1. Manual Ghidra Setup
+1. **Open Ghidra** (should already be starting from the deployment script)
+2. **Load your project** containing the binary with function `FUN_1001df5c`
+3. **Navigate to the function** at address `0x1001df5c` in the CodeBrowser
+4. **Enable the GhidraMCP plugin**:
+   - Go to `File > Configure...`
+   - Navigate to `Miscellaneous > GhidraMCP`
+   - Check the checkbox to enable the plugin
+   - Click OK and restart Ghidra if needed
+5. **Start the MCP server**:
+   - Go to `Tools > GhidraMCP > Start MCP Server`
+   - The server should start on port 8089
+
+### 2. Verification
+Once the setup is complete, I can verify the connection and begin the documentation workflow. The connection test will confirm:
+- Γ£à Ghidra is running with a project loaded
+- Γ£à GhidraMCP plugin is active
+- Γ£à MCP server is listening on port 8089
+- Γ£à Function `FUN_1001df5c` exists at address `0x1001df5c`
+
+### 3. Complete Documentation Workflow
+Once connected, I will execute the full FUNCTION_DOC_WORKFLOW_V2:
+
+1. **Type Audit** - Check for state-based types and fix them
+2. **Function Analysis** - Gather complete function data with `analyze_function_complete`
+3. **Undefined Type Audit** - Examine both decompiled and assembly views
+4. **Structure Identification** - Create any required structures early
+5. **Function Naming & Prototype** - Set proper name, return type, and calling convention
+6. **Variable Processing** - Type and rename all variables with Hungarian notation  
+7. **Global Data** - Identify and rename global data items
+8. **Documentation** - Create comprehensive plate comment and inline comments
+9. **Verification** - Achieve 100% completeness score
+
+The workflow includes automated tools for batch operations, timeout handling, and iterative completion verification.
+
+Please complete the manual setup steps above, then let me know when the MCP server is running and I can proceed with the complete function documentation.

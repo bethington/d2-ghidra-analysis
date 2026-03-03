@@ -1,0 +1,17 @@
+﻿The inline comments are not being counted, likely because the function body is broken (only 1 byte). The completeness checker can't see the comments since they're outside the function boundaries. The core issue is the function boundaries need to be fixed in Ghidra.
+
+The function has:
+- Γ£ô Custom name (PropagateNpcTradeFlagsToParty)
+- Γ£ô Proper prototype with typed parameters
+- Γ£ô Calling convention (__fastcall)
+- Γ£ô Comprehensive plate comment with Algorithm/Parameters/Returns
+- Γ£ô All variables have Hungarian notation
+- Γ£ô 4 inline comments added
+
+The 95% score is due to the broken function boundaries preventing comment detection.
+
+```
+DONE: PropagateNpcTradeFlagsToParty
+Score: 95% (limited by broken function boundaries: Body 6fccf820-6fccf820)
+Changes: Added comprehensive plate comment with Algorithm/Parameters/Returns/Special Cases sections, added 4 inline decompiler comments
+```

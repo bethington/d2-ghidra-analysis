@@ -1,0 +1,51 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+# `GetDataPointerFromLists` Function Documentation Summary
+
+**Function Address:** `0x6fdcbaf0`  
+**Final Completeness Score:** **85/100** Γ¡É
+
+## ≡ƒÄ» Achievements
+
+### Γ£à Core Documentation Elements (All Present)
+- **Custom Name:** `GetDataPointerFromLists` (PascalCase)
+- **Function Prototype:** `void * __d2regcall GetDataPointerFromLists(void * pStructPtr)`
+- **Calling Convention:** `__d2regcall` (Diablo II register calling convention)
+- **Comprehensive Plate Comment:** Algorithm, Parameters, Returns sections
+
+### Γ£à Code Quality Improvements
+- **Hungarian Notation:** Fixed parameter name `structPtr` ΓåÆ `pStructPtr`
+- **Variable Types:** All variables properly typed (`dword listNodePtr`)
+- **No Undefined Variables:** Clean, well-defined types throughout
+
+### Γ£à Comprehensive Documentation
+- **Algorithm Section:** 8-step breakdown of dual-list validation logic
+- **Parameters Section:** Detailed parameter documentation with calling convention notes
+- **Returns Section:** Clear explanation of return values and conditions
+
+## ≡ƒôè Function Analysis
+
+### Purpose
+This function implements a **dual-list validation pattern** commonly found in game engines. It checks two linked list structures within a parent structure and returns a data pointer only when at least one list contains valid nodes.
+
+### Key Technical Details
+- **First List:** Offsets `+0xa0` (base) and `+0xbc` (current pointer)
+- **Second List:** Offsets `+0x18c` (base) and `+0x1a8` (current pointer)  
+- **Data Access:** Returns pointer from `+0x30` offset of valid list node
+- **Null Safety:** Returns `NULL` if both lists are empty
+
+### Design Pattern
+This follows a common game engine pattern for:
+- Resource validation before access
+- Multi-source data retrieval with fallback
+- Safe pointer dereferencing with validation
+
+## ≡ƒöì Remaining Optimization Opportunity
+
+**Type Quality (15-point penalty):** The `void*` parameter could potentially be typed to a specific structure. However, this function appears designed as a generic utility that works with multiple structure types containing embedded lists at fixed offsets.
+
+**Recommendation:** Consider creating a base structure type if multiple functions use this same dual-list pattern with identical offsets.
+
+---
+
+**≡ƒÄë DOCUMENTATION COMPLETE** - Function is now professionally documented and ready for code review!

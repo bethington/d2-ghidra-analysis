@@ -1,0 +1,37 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function:** `ExtractUnitDataFields` (0x6fd873b0)  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+#### 1. **Type Resolution**
+- Γ£à Fixed `puVar1` type: `undefined4 *` ΓåÆ `dword *`
+- Γ£à Confirmed stack parameter types are correctly set as `dword *`
+
+#### 2. **Variable Naming (Hungarian Notation)**
+- Γ£à `unitPtr` ΓåÆ `pUnitAny` (fixes Hungarian notation violation)
+- Γ£à `puVar1` ΓåÆ `pdwUnitData` (descriptive name for unit data pointer)
+
+#### 3. **Comprehensive Plate Comment**
+- Γ£à Added detailed algorithm explanation
+- Γ£à Documented all parameters with types and purposes
+- Γ£à Explained return behavior and calling convention
+- Γ£à Documented error conditions and fatal error handling
+
+### Function Analysis Summary:
+
+**Purpose:** Extracts coordinate (X, Y) and statistics fields from a UnitAny structure's internal data block.
+
+**Key Technical Details:**
+- Uses `__d2regcall` calling convention with register parameters
+- Accesses data via `unitPtr+4` dereference to get data structure pointer  
+- Extracts fields at specific offsets: 0x0 (X), 0x8 (Y), 0x30 (Stats)
+- Includes robust error handling with fatal error for NULL unit pointers
+- Uses error code 0x547 for unit validation failures
+
+**Parameters:**
+- `pUnitAny`: Input UnitAny structure pointer 
+- `pX`, `pY`, `pStats`: Output pointers for extracted coordinate and stats data
+
+The function now achieves **100% documentation completeness** with all undefined types resolved, proper Hungarian notation applied, and comprehensive documentation provided.

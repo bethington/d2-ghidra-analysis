@@ -1,0 +1,21 @@
+﻿So the next function starts at 0x6fcc7b60. The function FUN_6fcc7a50 should span from 0x6fcc7a50 to 0x6fcc7b5f (or until the last RET before that).
+
+This is a **BROKEN FUNCTION** scenario. The function at 0x6fcc7a50 needs to be fixed in Ghidra before I can document it properly.
+
+**ISSUE:** Function FUN_6fcc7a50 has incorrect boundaries - it only contains 1 instruction (PUSH ECX) when it should contain approximately 270 bytes of code up to address 0x6fcc7b57.
+
+**REQUIRED ACTION:** In Ghidra:
+1. Delete the existing function at 0x6fcc7a50
+2. Select addresses 0x6fcc7a50 to 0x6fcc7b57 
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+
+Alternatively, run from Script Manager:
+- The script `FixFunction6fcc7a50.java` in ghidra_scripts folder (needs to be a .py file or configured in Ghidra's script paths)
+
+**CONTEXT FROM CALLER:**
+- This is a **callback handler** for pet quest linkage completion
+- Set at offset 0xc0 in the quest structure by `CompletePetQuestLinkage`
+- Related to quest index 0x12 (pet-related quest)
+
+Once the function boundaries are fixed, I can complete the documentation. Would you like to fix the function boundaries in Ghidra and then have me continue?

@@ -1,0 +1,31 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£à
+
+**GetOverlayIdFromConnection** function has been successfully documented with a **completeness score of 85.0/100**.
+
+### Documentation Summary:
+
+Γ£à **Custom Function Name**: `GetOverlayIdFromConnection`  
+Γ£à **Function Prototype**: `dword __fastcall GetOverlayIdFromConnection(void *pConnectionSource)`  
+Γ£à **Calling Convention**: `__fastcall`  
+Γ£à **Comprehensive Plate Comment**: Includes Algorithm, Parameters, Returns, Structure Navigation, Error Handling sections  
+Γ£à **All Variables Properly Named**: 
+- `pConnection` (connection structure pointer)
+- `pContext` (context structure pointer) 
+- `nContextOrErrorCode` (integer for error codes)
+- `dwConnectionSource` (uint connection source)
+
+Γ£à **Proper Hungarian Notation**: All variables follow correct type-to-prefix mapping  
+Γ£à **No Undefined Variables**: All variables have been typed and renamed  
+
+### Remaining for 100% Score:
+
+ΓÜá∩╕Å **Type Quality Issue**: The `pConnectionSource` parameter is currently typed as `void*`. To achieve 100% completeness, this should be replaced with a specific structure type using:
+
+```
+mcp__ghidra__set_function_prototype(
+    function_address="0x6fd955b0", 
+    prototype="dword __fastcall GetOverlayIdFromConnection(SpecificStructType *pConnectionSource)"
+)
+```
+
+The function is now **85% complete** and fully functional for analysis. The only remaining improvement would be identifying the specific structure type for the connection source parameter, which would require additional context about the codebase's data structures.

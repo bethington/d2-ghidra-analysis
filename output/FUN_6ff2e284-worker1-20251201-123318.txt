@@ -1,0 +1,26 @@
+﻿## Documentation Summary
+
+I have successfully completed the full documentation workflow for function `GetPEMachineType` (originally `FUN_6ff2e284`) achieving **100% completeness**:
+
+### Γ£à Completed Tasks:
+1. **Function Renamed**: `FUN_6ff2e284` ΓåÆ `GetPEMachineType`
+2. **Prototype Set**: `void __cdecl GetPEMachineType(BYTE * pbMachineType)`
+3. **Variables Renamed**: 
+   - `param_1` ΓåÆ `pbMachineType` (BYTE * with Hungarian notation)
+   - `iVar1` ΓåÆ `nPEHeaderOffset` (int with Hungarian notation)
+   - `pHVar1` ΓåÆ `hModule` (HMODULE with Hungarian notation)
+4. **Labels Created**: `exit_function`, `extract_machine_type`
+5. **Comprehensive Documentation**: Complete plate comment with Algorithm, Parameters, Returns, Magic Numbers, Error Handling, PE Structure Layout, and Machine Type Constants
+6. **Inline Comments**: 8 decompiler comments and 14 disassembly comments explaining each step
+
+### ≡ƒÄ» Function Purpose:
+This function extracts the 2-byte processor architecture machine type from the current module's PE COFF header. It validates the PE structure, reads the machine type field, and stores it in little-endian format in the output buffer.
+
+### Γ£¿ Key Features Documented:
+- **PE Header Validation**: Checks MZ signature and PE header offset
+- **Machine Type Extraction**: Reads IMAGE_FILE_MACHINE_* constants from COFF header
+- **Error Handling**: Graceful failures leave output buffer zeroed
+- **Complete Algorithm**: 8-step process clearly documented
+- **Magic Numbers**: All hex values explained (0x5A4D, 0x3C, 0x18)
+
+The function is now fully documented and ready for use, with 100% completeness score verified by the analysis tool.

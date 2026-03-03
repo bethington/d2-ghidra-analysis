@@ -1,0 +1,22 @@
+﻿The function is definitely broken and causing server errors. Let me document what we can understand from the raw bytes and context:
+
+Looking at the hex dump, I can identify the following patterns:
+- `55` - PUSH EBP
+- `56` - PUSH ESI
+- `8B F2` - MOV ESI, EDX
+- `57` - PUSH EDI
+- `8B E9` - MOV EBP, ECX
+- `33 FF` - XOR EDI, EDI
+- Function calls (E8 xx xx xx xx)
+- `5F 5E 5D C2 08 00` at end - POP EDI, POP ESI, POP EBP, RET 8
+
+The function has `__fastcall` calling convention (ECX/EDX used) and takes additional stack parameters (RET 8 = 2 dword params).
+
+Since I cannot fix the function programmatically through the MCP tools (the scripts and disassemble_bytes operations fail), I need to report this as a broken function that requires manual intervention in Ghidra.
+
+```
+BLOCKED: FUN_6fc8e980 @ 0x6fc8e980
+Score: 14% (unchanged - function body is broken/truncated)
+Issue: Function body is 1 byte only (0x6fc8e980-0x6fc8e980), decompilation fails with 500 error
+Action Required: Manual fix in Ghidra UI - select address, press 'F', recreate function bounds to 0x6fc8ea27
+```

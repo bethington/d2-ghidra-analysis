@@ -1,0 +1,11 @@
+﻿The function is broken with a body of only `6f90ef70 - 6f90ef70` (single address). Based on the memory bytes I inspected earlier, this function should extend to approximately `6f90efec` (ending with `C2 04 00` - RET 4).
+
+**ISSUE:** The function at `0x6f90ef70` is broken in Ghidra. The function body only contains a single instruction (`PUSH ECX`), but the actual code extends approximately 124 bytes (to `RET 4` at ~`0x6f90efec`).
+
+**REQUIRED ACTION:** Please run the script `RecreateFunction_6f90ef70` from Ghidra's Script Manager:
+1. In Ghidra, open the Script Manager (Window ΓåÆ Script Manager)
+2. Navigate to and select `RecreateFunction_6f90ef70.java`
+3. Run the script (click the green play button)
+4. The script will delete the broken function and recreate it properly
+
+After you've run the script, let me know and I'll continue with the documentation.

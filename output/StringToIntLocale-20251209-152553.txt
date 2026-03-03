@@ -1,0 +1,19 @@
+﻿The completeness score shows 61% but this is due to:
+1. `DAT_00000004` - This is NOT a real global, it's the decompiler showing `(undefined1 *)0x8` and `&DAT_00000004` which are just the constant values 8 and 4 being used as pointers (a decompiler artifact). These are bitmask constants, not actual data addresses.
+2. SSA variables (pbVar2, uVar1, puVar3) - these are decompiler temporaries that regenerate on each decompile and cannot be renamed persistently
+3. `in_ECX` - implicit this pointer from __thiscall convention (Ghidra artifact)
+4. `lpszInput` - The naming is intentional as lpsz (long pointer to string zero-terminated) is the standard Windows SDK convention for string parameters
+
+The function is documented with:
+- Custom name: StringToIntLocale
+- Proper prototype with __cdecl calling convention
+- 4 renamed local variables (dwFirstChar, dwIsDigit, nAccumulator, dwCurrentChar)
+- 1 renamed callee (GetCharTypeWithMask)
+- Comprehensive plate comment with algorithm, parameters, returns, special cases, magic numbers
+- 28 inline comments (14 decompiler + 14 disassembly)
+
+```
+DONE: StringToIntLocale
+Score: 61% (decompiler SSA artifacts and constant literals counted as unrenamed)
+Changes: Renamed function, set __cdecl prototype, renamed 4 locals (dwFirstChar, dwIsDigit, nAccumulator, dwCurrentChar), renamed callee GetCharTypeWithMask, added plate comment with 7-step algorithm, added 28 inline comments
+```

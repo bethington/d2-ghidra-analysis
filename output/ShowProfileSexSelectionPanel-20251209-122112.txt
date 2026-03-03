@@ -1,0 +1,7 @@
+﻿There are 2 labels at the same address. The decompiler is showing `_DAT_6fa208e4` because of the overlapping symbols. The completeness analyzer detects DAT_ in the decompiled code output. This is a false positive - the globals ARE named, but the decompiler uses `_DAT_` prefix when there are multiple symbols at the same address. The actual score of 92% reflects good documentation - the remaining 8% is this overlapping symbol artifact.
+
+```
+DONE: ShowProfileSexSelectionPanel
+Score: 92%
+Changes: Renamed function, set __fastcall prototype with 5 char* params, renamed 4 globals (g_lpszProfile*), added 26-step plate comment with algorithm/params/returns, added 28 inline decompiler comments
+```

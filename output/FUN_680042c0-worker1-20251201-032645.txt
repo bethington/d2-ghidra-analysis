@@ -1,0 +1,42 @@
+﻿## Function Documentation Complete: FormatCpuInfo
+
+**DOCUMENTATION SUMMARY:**
+
+Γ£à **Function successfully documented with 100% completeness score**
+
+**Changes Applied:**
+1. **Function renamed:** `FUN_680042c0` ΓåÆ `FormatCpuInfo`
+2. **Prototype updated:** `int FormatCpuInfo(char * lpszOutputBuffer)` with proper return type
+3. **All variables typed and renamed with Hungarian notation:**
+   - `local_20` ΓåÆ `dwVendorId1` (uint)
+   - `local_1c` ΓåÆ `dwVendorId2` (uint)  
+   - `local_18` ΓåÆ `dwVendorId3` (uint)
+   - `local_14` ΓåÆ `bVendorTerminator` (byte)
+   - `local_10` ΓåÆ `dwFeatureFlags` (uint)
+   - `local_c` ΓåÆ `dwVersionInfo` (uint)
+   - `local_8` ΓåÆ `dwBrandInfo` (uint)
+   - `iVar1` ΓåÆ `nCpuidResult` (int)
+   - `puVar2` ΓåÆ `pdwVersionData` (uint *)
+
+4. **Comprehensive plate comment added** with all required sections:
+   - Algorithm (12 numbered steps)
+   - Parameters documentation  
+   - Returns explanation
+   - Magic Numbers Reference
+   - Error Handling
+
+5. **Inline comments added:**
+   - 16 decompiler comments explaining algorithm steps
+   - 20 assembly comments documenting instruction purposes
+
+**Function Purpose:**
+This function executes CPUID instructions to gather CPU identification information (vendor string, type, family, model, stepping, brand index) and formats it into a human-readable string using sprintf.
+
+**Key Technical Details:**
+- Uses CPUID with EAX=0 for vendor identification
+- Uses CPUID with EAX=1 for version/feature information  
+- Extracts specific bit fields using bit shifts and masks
+- Always returns 1 (success)
+- Uses `__cdecl` calling convention
+
+The function is now fully documented and ready for use or further analysis.

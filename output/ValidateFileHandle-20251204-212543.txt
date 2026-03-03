@@ -1,0 +1,12 @@
+﻿The variables are properly renamed. The undefined1[260] type on szFilePath can't be changed due to the API limitation. The `hFile` naming follows the standard convention for handles (`h` prefix), even though Ghidra has it typed as `int` (since HANDLE type isn't available).
+
+The remaining issues are:
+1. `szFilePath` type is undefined1[260] - API error prevents setting to char[260]
+2. `hFile` naming is intentional per Hungarian notation (h = handle) despite being typed as int
+3. The ordinals are now documented with inline comments
+
+```
+DONE: ValidateFileHandle
+Score: 76%
+Changes: Renamed FUN_6fc4476cΓåÆValidateFileHandle, params nReserved/hFile, locals nValidResult/szFilePath, added plate comment and ordinal inline comments. Blocker: szFilePath type cannot be changed from undefined1[260] to char[260] (Ghidra API error).
+```

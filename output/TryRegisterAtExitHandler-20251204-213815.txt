@@ -1,0 +1,15 @@
+﻿The 75% score is due to:
+1. `pvVar1` generic name - this is a decompiler-generated temp for the return value, not a real variable
+2. void* type quality - this is intentionally void* since it's a generic atexit handler registration function
+
+Both are acceptable limitations for this simple wrapper function. The function is properly documented with:
+- Custom name: TryRegisterAtExitHandler
+- Typed prototype with pfnHandler parameter
+- Calling convention: __cdecl
+- Complete plate comment
+
+```
+DONE: TryRegisterAtExitHandler
+Score: 75%
+Changes: Renamed FUN_6fc450ae, set prototype (void* pfnHandler), added plate comment
+```

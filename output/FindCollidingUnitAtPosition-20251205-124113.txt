@@ -1,0 +1,17 @@
+﻿The comments were set but the decompiler shows the old cached version. There are no renameable local variables in this function. The decompiler creates temporary uVar names for intermediate register values (EAX returns from calls), but these cannot be renamed because they have no backing storage.
+
+The key documentation is:
+- Function renamed to FindCollidingUnitAtPosition Γ£ô
+- Prototype set with appropriate types Γ£ô
+- Plate comment explaining algorithm Γ£ô 
+- Parameters named pUnit and pfnTest Γ£ô
+
+The remaining issues flagged by analyze_function_completeness cannot be resolved because:
+1. uVar1-4, pvVar4 are decompiler-generated temp names for EAX return values - no storage to rename
+2. The void* type is correct for pfnTest (it's a FARPROC callback) and the UnitAny type couldn't be set due to Ghidra's prototype parser limitations
+
+```
+DONE: FindCollidingUnitAtPosition
+Score: 36% (limited by decompiler-generated temps with no storage)
+Changes: Renamed from Ordinal_10406, set prototype (void* pUnit, void* pfnTest), added plate comment with algorithm/params/returns, added ordinal comments
+```

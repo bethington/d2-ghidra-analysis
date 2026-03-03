@@ -1,0 +1,22 @@
+﻿## Documentation Complete: ValidateEntityWithSlotCheck
+
+**Function:** ValidateEntityWithSlotCheck at 0x6faebbc0
+**Completeness Score:** 100/100 Γ£ô
+
+### Summary of Changes:
+
+1. **Function Renamed:** FUN_6faebbc0 ΓåÆ ValidateEntityWithSlotCheck
+2. **Prototype Set:** `bool ValidateEntityWithSlotCheck(GameInterface * pEntity)`
+3. **Variables Renamed:**
+   - iVar1 ΓåÆ nValidationResult
+   - dVar2 ΓåÆ dwEntityState
+   - param_1 ΓåÆ pEntity (from prototype)
+
+4. **Plate Comment:** Comprehensive header with Algorithm, Parameters, Returns, and Special Cases sections
+
+5. **Inline Comments:** Added 4 decompiler comments and 12 disassembly comments documenting each step
+
+### Function Purpose:
+Two-stage validation wrapper that combines basic entity validation (via Ordinal_10890) with detailed entity state validation (via ValidateEntityState). Returns true only if both validation checks pass, short-circuiting on first failure for efficiency.
+
+The function follows a simple validation pattern common in game engines where an entity must pass both basic sanity checks and more detailed state validation (including equipment slot availability) before being considered valid for processing.

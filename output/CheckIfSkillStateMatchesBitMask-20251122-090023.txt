@@ -1,0 +1,30 @@
+﻿## Documentation Complete Γ£à
+
+**Function**: `CheckIfSkillStateMatchesBitMask` at `0x6fd84000`
+
+**Completeness Score**: **100.0/100** ≡ƒÄ»
+
+### Changes Made:
+1. **Renamed variable**: `iVar1` ΓåÆ `nMatchResult` 
+   - Applied proper Hungarian notation (int type uses `n` prefix)
+   - Name reflects the purpose: storing the result of the bit mask matching operation
+
+2. **Set variable type**: Ensured `nMatchResult` has proper `int` type
+
+### Final Function State:
+- Γ£à **Custom Name**: `CheckIfSkillStateMatchesBitMask` 
+- Γ£à **Function Prototype**: Present with proper calling convention
+- Γ£à **Calling Convention**: `__d2regcall`
+- Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns sections
+- Γ£à **Variables**: All properly named with Hungarian notation
+  - `pBitMask` (parameter) - Pointer to DWORD array containing bits to match
+  - `nMatchResult` (local) - Result of CheckSkillStateBitsMatch function call
+
+### Function Purpose:
+This function checks if any bits in the provided bit mask match the current skill's state bits by:
+1. Loading the global `pDataTableRegistry` pointer
+2. Getting skill state bits from registry offset 0xe0 
+3. Calling `CheckSkillStateBitsMatch` to perform the comparison
+4. Returning 1 if match found, 0 otherwise
+
+The function is now **100% documented** according to the FUNCTION_DOC_WORKFLOW_V2.md standards! ≡ƒÄë

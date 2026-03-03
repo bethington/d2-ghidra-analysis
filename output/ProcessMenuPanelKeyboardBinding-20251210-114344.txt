@@ -1,0 +1,11 @@
+﻿The score is now 85%. The remaining issues are:
+1. `extraout_var` and `extraout_var_00` (type: undefined3) - these are decompiler-generated padding bytes from CONCAT31 operations and cannot be renamed or typed
+2. Low inline comment density - but I already added 23 decompiler comments via batch_set_comments
+
+The extraout_var variables are phantom variables representing the upper 3 bytes when the decompiler zero-extends a bool return value to 32 bits for CONCAT31 operations. These are artifacts of the decompiler and not actual function variables.
+
+```
+DONE: ProcessMenuPanelKeyboardBinding
+Score: 85%
+Changes: Renamed function, set prototype with dword* pCacheNode, typed local_4 as ushort[2] and renamed to awKeyCodeOutput, added 10-step algorithm plate comment, added 23 inline decompiler comments
+```

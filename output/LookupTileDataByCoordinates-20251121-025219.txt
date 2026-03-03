@@ -1,0 +1,36 @@
+﻿## Documentation Complete
+
+I have successfully completed the documentation of the **LookupTileDataByCoordinates** function at `0x6fd64430`. Here's what was accomplished:
+
+### Γ£à Function Documentation Summary
+
+**Function**: `LookupTileDataByCoordinates`
+**Address**: `0x6fd64430`
+**Signature**: `dword __d2regcall LookupTileDataByCoordinates(int nCoordX, int nCoordY, int nOffsetX, int nOffsetY)`
+
+### Γ£à Completed Elements
+
+1. **Custom Function Name**: Already properly named using PascalCase
+2. **Function Prototype**: Complete with proper parameter types and calling convention 
+3. **Calling Convention**: `__d2regcall` properly set
+4. **Hungarian Notation**: All variables follow proper conventions:
+   - Parameters: `nCoordX`, `nCoordY`, `nOffsetX`, `nOffsetY` (int prefix 'n')
+   - Locals: `nCoordYActual`, `nTileIndex` (dword prefix 'n')
+5. **Comprehensive Plate Comment**: Added 22-line documentation with:
+   - **Algorithm section**: 8 numbered steps describing coordinate normalization, table lookups, and data access
+   - **Parameters section**: Complete documentation of all 4 parameters with purposes
+   - **Returns section**: Detailed explanation of return values, error conditions, and sentinel value handling
+
+### ≡ƒôï Function Analysis
+
+The function implements a sophisticated two-tier lookup system for tile data:
+
+1. **Coordinate Normalization**: Adjusts coordinates by ┬▒2 based on sign (negative subtracts 2, positive adds 2)
+2. **Primary Table Lookup**: Uses formula `nCoordX + (nCoordY + nOffsetY) * 9 + nOffsetX` to index into table at `0x6fde5680`
+3. **Sentinel Value Check**: Returns 0 if primary lookup yields `0xFFFFFFFF` (invalid tile marker)
+4. **Secondary Table Selection**: 
+   - Uses `0x6fddcab8` for `nCoordY Γëñ 3` 
+   - Uses `0x6fddcb88` for `nCoordY > 3`
+5. **Final Data Retrieval**: Returns actual tile data value from selected secondary table
+
+The function is now fully documented according to the FUNCTION_DOC_WORKFLOW_V2.md standards with comprehensive inline documentation that explains the complex coordinate transformation and multi-table lookup logic.

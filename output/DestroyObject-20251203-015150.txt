@@ -1,0 +1,17 @@
+﻿The score is still at 74% because the tool doesn't count decompiler comments toward density (it expects inline EOL comments in disassembly). The remaining issues are:
+1. The `this` parameter is an auto-parameter that cannot be renamed (architectural limitation)
+2. The `void*` type is generic - without knowing the specific structure type, we can't replace it
+
+Looking at the function xref (0x6fe2cbb4), this appears to be a virtual destructor in a vtable. The `this` parameter issue is unavoidable because it's an auto-parameter of __thiscall calling convention that Ghidra won't allow to be manually renamed.
+
+For the generic `void*` issue, since we don't have additional context to determine the specific structure type and this is intentionally generic (it's a polymorphic destructor), this is acceptable documentation. The function is well-documented with:
+- Custom function name (DestroyObject)
+- Proper prototype with bDeleteMemory parameter
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- 5 disassembly inline comments
+
+```
+DONE: DestroyObject
+Score: 74%
+Changes: Renamed FUN_6fe20e74ΓåÆDestroyObject, set prototype with bDeleteMemory param, added plate comment with algorithm/parameters/returns, added 5 disassembly comments
+```

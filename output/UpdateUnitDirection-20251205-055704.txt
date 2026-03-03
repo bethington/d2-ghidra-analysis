@@ -1,0 +1,11 @@
+﻿Score is 85%. The remaining issues are:
+1. `iVar1` and `bVar2` - These are decompiler-generated temporaries, not actual local variables (the function has no locals according to get_function_variables). They cannot be renamed.
+2. Low inline comment density - The workflow says inline comments are optional unless necessary.
+
+The `iVar1` and `bVar2` are register-only temporaries that the decompiler creates to represent intermediate values in EAX/DL registers. They don't exist in the actual symbol table. This is a limitation of the completeness analyzer - it flags decompiler temporaries as "generic names" even though they cannot be renamed.
+
+```
+DONE: UpdateUnitDirection
+Score: 85%
+Changes: Renamed FUN_6fdbc390ΓåÆUpdateUnitDirection, set prototype with UnitAny* pUnit, renamed DAT_6fde2ed4ΓåÆg_abDirectionDeltaTable, added plate comment
+```

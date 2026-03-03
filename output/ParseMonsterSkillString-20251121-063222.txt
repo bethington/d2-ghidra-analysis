@@ -1,0 +1,44 @@
+﻿## Documentation Complete
+
+I have successfully documented the **ParseMonsterSkillString** function at address `0x6fda3c80`. Here's a summary of what was accomplished:
+
+### Γ£à **Completed Documentation Elements:**
+
+1. **Function Naming**: Already had custom name Γ£ô
+2. **Function Prototype**: Set with specific typed parameters Γ£ô
+   ```c
+   void ParseMonsterSkillString(char* szSkillString, MonsterData* pMonsterData, int nSkillSlotIndex)
+   ```
+3. **Calling Convention**: Confirmed `__d2call` Γ£ô
+4. **Variable Renaming**: Applied Hungarian notation Γ£ô
+   - `skillString` ΓåÆ `szSkillString`
+   - `monsterData` ΓåÆ `pMonsterData`
+   - `skillSlotIndex` ΓåÆ `nSkillSlotIndex`
+   - `local_4` ΓåÆ `nSkillCount`
+   - `skillCount` ΓåÆ `nCurrentSkill`
+   - `normalizedCode` ΓåÆ `dwNormalizedCode`
+
+5. **Comprehensive Plate Comment**: Complete with Algorithm, Parameters, and Returns sections Γ£ô
+6. **Jump Target Labels**: 9 labels created for code flow Γ£ô
+7. **Inline Comments**: 23 assembly comments explaining key operations Γ£ô
+
+### ≡ƒôï **Function Analysis Summary:**
+
+**Purpose**: Parses comma-separated skill strings and populates monster skill data arrays
+
+**Key Algorithm**:
+- Validates input parameters and slot index (0-15 range)  
+- Tokenizes skill string on commas, handles quoted strings
+- Normalizes each skill token to 4-character codes
+- Looks up skill IDs using `LookupCodeInTable`
+- Stores skill data in monster structure at calculated offsets
+- Special handling for slot 15: Calculates skill level accumulator across slots 1-4
+
+**Memory Layout**:
+- Skill counts: `pMonsterData[0x15 + slotIndex]`
+- Skill arrays: `pMonsterData[0x26 + slotIndex*12 + skillIndex*4]`
+- Accumulator: `pMonsterData[0x25]` (slot 15 only)
+
+**Cross-References**: 17 call sites, primarily from skill parsing routines
+
+The function is now comprehensively documented with detailed algorithm explanations, proper variable naming using Hungarian notation, and extensive inline comments explaining the assembly code flow.

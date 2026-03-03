@@ -1,0 +1,55 @@
+﻿## Documentation Complete
+
+I have successfully documented the function `InitializeVideoPlaybackStrings` at address `0x6faf8d40`. Here's what was accomplished:
+
+### **Function Documentation Summary**
+
+**Function Name:** `InitializeVideoPlaybackStrings`  
+**Address:** `0x6faf8d40`  
+**Calling Convention:** `__stdcall`  
+**Prototype:** `void InitializeVideoPlaybackStrings(void)`
+
+### **Work Completed:**
+
+1. **Type Audit** Γ£ô - No state-based types detected
+2. **Function Renaming** Γ£ô - Renamed from `FUN_6faf8d40` to `InitializeVideoPlaybackStrings`
+3. **Prototype Definition** Γ£ô - Set with proper `__stdcall` convention
+4. **Variable Renaming** Γ£ô - All 10 variables renamed with Hungarian notation:
+   - `uVar5` ΓåÆ `dwStringId1`
+   - `uVar6` ΓåÆ `dwStringId2`
+   - `iVar4` ΓåÆ `nLoopResult`
+   - `pcVar1` ΓåÆ `lpszValidatedString`
+   - `pcVar2` ΓåÆ `lpszVideoFilename`
+   - `pUVar3` ΓåÆ `pUnicodeTemp`
+   - `local_98` ΓåÆ `wszLocalBuffer`
+   - `acStack_b4` ΓåÆ `szFormatBuffer`
+   - `unaff_ESI` ΓåÆ `lpszSourceString` (implicit register parameter)
+   - `unaff_EDI` ΓåÆ `lpszDestString` (implicit register parameter)
+
+5. **Global Data Renamed** Γ£ô - 6 global items documented:
+   - `DAT_6fbae740` ΓåÆ `g_szStringFormatSpecifier` ("%s")
+   - `DAT_6fbf42f8` ΓåÆ `g_dwVideoStringBufferPointer`
+   - Function pointers: `g_pfnUnicodeConstructor`, `g_pfnUnicodeStrcpy`, `g_pfnUnicodeToUnicode`, `g_pfnUnicodeStrcat`
+
+6. **Plate Comment** Γ£ô - Comprehensive header with:
+   - 7-step algorithm documentation
+   - Parameter documentation (including implicit ESI/EDI registers)
+   - Returns section
+   - Special cases
+   - Magic numbers reference (0x19, 0x32, 0x1055, 0x1056, 0x10, 0x4)
+
+7. **Inline Comments** Γ£ô - Added:
+   - 23 decompiler comments (PRE_COMMENT)
+   - 29 disassembly comments (EOL_COMMENT)
+
+### **Function Purpose:**
+
+This function initializes video playback Unicode string buffers by:
+1. Constructing local Unicode buffer arrays (52 and 100 elements)
+2. Retrieving validated global strings and video playback filenames
+3. Formatting strings using the "%s" specifier
+4. Converting ASCII strings to Unicode
+5. Allocating and writing formatted strings to video buffer memory
+6. Advancing buffer pointers for sequential storage
+
+The function handles two separate string processing paths with resource IDs 0x1055 and 0x1056 for localization support.

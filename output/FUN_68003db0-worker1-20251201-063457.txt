@@ -1,0 +1,43 @@
+﻿Perfect! I have successfully documented function FUN_68003db0 (now named `GetAntiCheatAddressPairs`) with a **100% completeness score**.
+
+## DOCUMENTATION SUMMARY
+
+**Function:** GetAntiCheatAddressPairs (0x68003db0)
+**Completeness Score:** 100.0/100
+
+### Key Accomplishments:
+
+1. **Type Audit & Resolution:** Γ£à
+   - Fixed all undefined types: `undefined4 *` ΓåÆ `uint *`
+   - Ensured proper return type specification
+
+2. **Function Naming & Prototype:** Γ£à
+   - Renamed from `FUN_68003db0` to `GetAntiCheatAddressPairs`
+   - Set complete prototype with proper Hungarian notation
+   - Confirmed `__cdecl` calling convention
+
+3. **Variable Documentation:** Γ£à
+   - Applied correct Hungarian notation:
+     - `param_1` ΓåÆ `dwTableIndex` (uint ΓåÆ dw prefix)
+     - `param_2-5` ΓåÆ `pFirstAddress`, `pSecondAddress`, `pFirstSize`, `pSecondSize` (uint * ΓåÆ p prefix)
+     - `iVar1` ΓåÆ `nRandomOffset` (int ΓåÆ n prefix)
+     - `uVar2` ΓåÆ `dwSecondIndex` (uint ΓåÆ dw prefix)
+
+4. **Control Flow Labeling:** Γ£à
+   - Created 2 descriptive labels for jump targets:
+     - `process_valid_index` (0x68003dc0)
+     - `store_second_pair` (0x68003e00)
+
+5. **Comprehensive Documentation:** Γ£à
+   - **Plate Comment:** Complete with Algorithm, Parameters, Returns, Special Cases, Structure Layout, and Magic Numbers sections
+   - **Inline Comments:** Added 25 comments (7 decompiler + 18 disassembly) explaining each operation
+   - **Algorithm Verification:** Each step verified against actual code implementation
+
+### Function Purpose:
+This anti-cheat function retrieves two pairs of addresses from a global protection table. It takes a base index and randomly selects a second pair to make anti-cheat monitoring unpredictable. The function performs bounds checking and uses modulo arithmetic to handle index wraparound.
+
+### Global Data Accessed:
+- `g_dwAntiCheatCount` (0x680131d0) - Number of entries in protection table
+- `g_adAntiCheatAddresses` (0x680135e0) - Array of address/size pairs (8-byte stride)
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for production analysis.

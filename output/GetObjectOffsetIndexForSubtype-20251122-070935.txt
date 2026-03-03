@@ -1,0 +1,24 @@
+﻿Perfect! ≡ƒÄë
+
+## DOCUMENTATION COMPLETE - 100/100 SCORE ACHIEVED
+
+**Function:** GetObjectOffsetIndexForSubtype  
+**Address:** 0x6fd90cc0  
+**Final Completeness Score:** **100.0/100**
+
+### Summary of Changes Made:
+
+1. **Function Prototype Enhancement**: 
+   - Changed parameter type from `void* pObject` to `UnitAny* pUnit`
+   - This provides proper type information for the object structure being accessed
+
+2. **Comprehensive Plate Comment**:
+   - Added detailed Algorithm section with 4 numbered steps
+   - Documented Parameters section explaining the UnitAny pointer requirement  
+   - Added Returns section detailing both possible return values (4 or 5)
+   - Included Special Cases section explaining the 0x75 constant and mapping behavior
+
+### Function Purpose:
+The function determines which offset index (4 or 5) should be used for object type conversion by examining a subtype indicator field at offset +0x1D0 in UnitAny objects. Objects with the special subtype value 0x75 return index 5, while all others return index 4. This index is used by ConvertObjectTypeToIndex to select the correct offset field from range mapping tables.
+
+The function is now fully documented with all required elements present and no quality issues remaining. The completeness analysis confirms **100% documentation completeness**.

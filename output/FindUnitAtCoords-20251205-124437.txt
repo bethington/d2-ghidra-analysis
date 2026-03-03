@@ -1,0 +1,15 @@
+﻿Let me do a final verification pass. The function has:
+- Γ£à Custom name: FindUnitAtCoords
+- Γ£à Prototype with typed params
+- Γ£à Calling convention: __stdcall  
+- Γ£à Plate comment with algorithm, params, returns, magic numbers
+- Γ£à Globals renamed: g_anCollisionPointCounts, g_anCollisionOffsets
+- Γ£à Inline comments for ordinals added (though may not show in decompilation due to how Ghidra handles PRE_COMMENT placement)
+
+The remaining issues flagged (undefined_variables like BVar1, pUVar2) are **decompiler pseudo-variables** that cannot be renamed - they exist only in the decompiled output, not as actual Ghidra variables.
+
+```
+DONE: FindUnitAtCoords
+Score: 32% (limited by decompiler pseudo-variables that cannot be renamed via MCP)
+Changes: Renamed function, set prototype (pRoom, nX, nY, pfnTest, nSearchMode), renamed globals (g_anCollisionPointCounts, g_anCollisionOffsets), added plate comment with algorithm/params/returns/magic numbers, added ordinal comments
+```

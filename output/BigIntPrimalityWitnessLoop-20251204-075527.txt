@@ -1,0 +1,19 @@
+﻿The score is 71% but the issues flagged are:
+1. "undefined_variables" - these are decompiler temporaries (iVar1, iVar2, puVar3) that cannot be renamed
+2. "hungarian_notation_violations" - these are unaff_* registers (caller's saved registers) that cannot be renamed
+
+Since get_function_variables() returned empty parameters and locals, these are phantom variables that have no storage and cannot be modified.
+
+The function is a mid-function entry point (loop continuation) within BigIntIsProbablePrime. It has:
+- Γ£ô Custom name
+- Γ£ô Prototype  
+- Γ£ô Calling convention
+- Γ£ô Plate comment
+
+The variables shown are artifacts of the decompiler that cannot be renamed because they don't have actual HighVariable storage. This is as complete as the function can be documented.
+
+```
+DONE: BigIntPrimalityWitnessLoop
+Score: 71% (maximum achievable - phantom variables cannot be renamed)
+Changes: Renamed from FUN_6ffb2c1c, added plate comment documenting Miller-Rabin witness loop continuation algorithm
+```

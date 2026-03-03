@@ -1,0 +1,12 @@
+﻿The `in_EAX` and `unaff_EBP` are phantom/implicit variables that Ghidra creates to represent register values passed into the function. These cannot be typed or renamed via the normal variable APIs - they are artifacts of Ghidra's analysis showing that the function uses EAX and EBP values that weren't explicitly passed as parameters.
+
+Since this is a specialized SEH helper function that uses implicit register passing (EAX as a value and EBP as the frame pointer), these phantom variables are expected and documented in the plate comment. The function is properly documented with:
+- Custom name: SaveUnwindContext
+- Plate comment explaining the implicit parameters
+- Global variables renamed with Hungarian notation
+
+```
+DONE: SaveUnwindContext
+Score: 87%
+Changes: Renamed function, added plate comment, renamed globals (g_UnwindContext, g_dwUnwindEAX, g_dwUnwindRetAddr, g_dwUnwindEBP)
+```

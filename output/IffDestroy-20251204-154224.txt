@@ -1,0 +1,12 @@
+﻿Score is 76%. The remaining issues are:
+1. Generic void* parameter - No IFF structure exists to use instead
+2. Undocumented ordinals - Per workflow: "Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments"
+3. Low inline comment density - Not a mandatory requirement for simple functions
+
+The function is simple (6 instructions, just passes param to memory free). Documentation is complete for what's meaningful. The void* is appropriate since there's no IFF struct defined.
+
+```
+DONE: IffDestroy
+Score: 76%
+Changes: Renamed Ordinal_10202ΓåÆIffDestroy, set prototype void __fastcall IffDestroy(void* pIffHandle), added plate comment with algorithm/params/returns
+```

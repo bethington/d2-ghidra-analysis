@@ -1,0 +1,15 @@
+﻿As expected, no variables visible because the function body is broken. The variables `pUVar1`, `this`, and `abStack_8` seen in the decompiler are actually NOT in the function's formal variable list since the body is only 1 byte.
+
+Given the function body is corrupted (only 1 instruction, when decompiler shows more), I've documented as much as possible:
+- Custom name: IncrementBnetMaxPlayers
+- Prototype: int __cdecl IncrementBnetMaxPlayers(void)
+- Calling convention: __cdecl
+- Full plate comment with Algorithm, Parameters, Returns, Globals, Special Cases sections
+
+The remaining completeness issues cannot be fixed through MCP tools because the function body needs to be recreated in Ghidra directly (script execution is failing due to bundle loading).
+
+```
+DONE: IncrementBnetMaxPlayers
+Score: 87%
+Changes: Renamed function, set prototype with __cdecl, added comprehensive plate comment with algorithm/params/returns/globals. Variables not renamable due to broken function body (1 byte instead of ~96 bytes).
+```

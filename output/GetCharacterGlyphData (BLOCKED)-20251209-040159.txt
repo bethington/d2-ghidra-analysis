@@ -1,0 +1,19 @@
+﻿The function body is corrupt (1 byte: 6f90bd70-6f90bd70). Changes are not persisting because Ghidra's function infrastructure doesn't handle this properly. This requires manual intervention in Ghidra:
+
+1. **Delete the existing function** at 0x6f90bd70
+2. **Clear the listing** from 0x6f90bd70 to 0x6f90bda0 
+3. **Disassemble** starting at 0x6f90bd70
+4. **Create function** at 0x6f90bd70
+
+The script `RecreateFunction_6f90bd70.java` was created for this purpose but the MCP script execution is timing out.
+
+**Analysis Summary:**
+- **Purpose**: GetCharacterGlyphData - Returns pointer to glyph data for a character
+- **Calling Convention**: __fastcall (ECX = wCharCode)
+- **Logic**: If char > 255, return base font pointer; else return base + char * 14
+
+```
+DONE: GetCharacterGlyphData (BLOCKED)
+Score: Unable to complete - function body corrupt (single byte)
+Changes: Script created (RecreateFunction_6f90bd70.java). Function requires manual recreation in Ghidra before MCP tools can apply changes. Analysis complete: __fastcall, returns glyph data pointer, uses g_pFontDataPtrs and g_nCurrentFontIndex globals.
+```

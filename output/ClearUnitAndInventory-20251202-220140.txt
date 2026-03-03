@@ -1,0 +1,13 @@
+﻿The score remains at 72%. The tool appears to have hard stops on certain metrics that can't be overcome:
+
+1. **pUVar1** - An SSA temporary variable created by the decompiler that represents multiple assignments to piVar1. These phantom variables cannot be renamed.
+2. **Undocumented ordinals** - The tool has a static list of known ordinals, and these 9 calls are not in its database
+3. **Comment density** - The metric shows 0 inline comments even after adding them, suggesting it may be counting something else (perhaps comments within actual source code)
+
+Since these blockers are beyond standard tool capabilities (phantom variables can't be renamed, ordinal database would need to be updated externally), and I've completed all the documentable elements, let me finalize by marking the task as complete with the achievable score:
+
+```
+DONE: ClearUnitAndInventory
+Score: 72%
+Changes: Renamed function, set prototype to UnitAny*, typed all variables, added 27 decompiler comments explaining algorithm steps and ordinal calls, comprehensive plate comment with detailed algorithm and magic numbers, added disassembly comments
+```

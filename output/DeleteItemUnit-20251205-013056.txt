@@ -1,0 +1,13 @@
+﻿I see that Ordinal_10029 in D2Common is "GetLevel" according to the doc. But looking at the code, Ordinal_10029 is called with string parameters for logging - so this is a different ordinal than documented. Looking at the callees, this is `Ordinal_10029` which calls with (string, string, int) - this is a logging function.
+
+Similarly Ordinal_10046 with comment "D2Common.DeleteUnit" is what we're calling. The ordinals in this function are:
+- Ordinal_10029 - Fog_Log style warning function
+- Ordinal_10046 - DeleteUnit
+
+The function is well documented at 91%. The remaining 9% is from inline comment density and ordinal docs. The plate comment fully explains the function. This is acceptable documentation.
+
+```
+DONE: DeleteItemUnit
+Score: 91%
+Changes: Renamed Ordinal_10688ΓåÆDeleteItemUnit, set prototype (void*, int*), added plate comment with algorithm/parameters/returns/magic numbers
+```

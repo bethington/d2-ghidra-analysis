@@ -1,0 +1,38 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+## Summary
+
+Successfully documented function **ProcessErrorConditionAndNotify** at address **0x6fae4e40** following the FUNCTION_DOC_WORKFLOW_V2 methodology.
+
+## Achievements
+
+Γ£à **100% Completeness Score** - All requirements met:
+- [Γ£ô] Custom function name with descriptive PascalCase
+- [Γ£ô] Complete function prototype with proper types and __fastcall calling convention  
+- [Γ£ô] Plate comment with all required sections (Algorithm, Parameters, Returns, Special Cases, Magic Numbers)
+- [Γ£ô] Hungarian notation compliance for all variables
+- [Γ£ô] Comprehensive inline comments for both decompiler and disassembly views
+- [Γ£ô] No undefined types or generic variable names remaining
+
+## Function Analysis Summary
+
+**Purpose:** Processes error conditions for game entities by validating the entity, accessing entity-specific context data, and sending dual error notifications before performing cleanup.
+
+**Key Characteristics:**
+- __fastcall convention (parameter in ECX)
+- Accesses structure field at offset +0xC for entity context data
+- Uses consecutive error codes 0x16af/0x16b0 for dual notifications
+- Conditional execution based on entity validation result
+
+**Variables Properly Documented:**
+- `dwEntityId` (uint): Entity identifier parameter with correct Hungarian prefix for uint type
+- `pErrorContext` (void *): Pointer to entity context structure returned from validation
+
+**Algorithm Flow:**
+1. Entity validation via function call
+2. Context pointer null-check
+3. Entity data access at structure offset +0xC
+4. Dual error notification dispatch
+5. Entity cleanup operation
+
+The function is now fully documented and ready for reverse engineering analysis with complete algorithmic understanding, proper type information, and comprehensive commenting throughout both high-level and assembly views.

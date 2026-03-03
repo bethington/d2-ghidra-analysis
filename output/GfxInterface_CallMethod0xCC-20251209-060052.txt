@@ -1,0 +1,17 @@
+﻿The "undocumented ordinal" being flagged is actually the function's own export name (Ordinal_10070), not an external call. The completeness analyzer is incorrectly flagging it. Since this function doesn't call any external ordinals (only calls a vtable method), there are no ordinals that need comments. The function is fully documented:
+
+- Custom name: GfxInterface_CallMethod0xCC Γ£ô
+- Prototype: Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment with full algorithm: Γ£ô
+- 9 disassembly EOL comments: Γ£ô
+- 3 decompiler comments: Γ£ô
+- No undefined variables
+- No globals needing rename (g_pGfxInterface already named)
+- No external ordinal calls to document
+
+```
+DONE: GfxInterface_CallMethod0xCC
+Score: 93% (false positive on self-ordinal reference)
+Changes: Renamed Ordinal_10070ΓåÆGfxInterface_CallMethod0xCC, added plate comment with 8-step algorithm, 9 disassembly comments, 3 decompiler comments
+```

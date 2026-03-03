@@ -1,0 +1,11 @@
+﻿The phantom variables (uVar1, dVar2) are intermediate register values that Ghidra introduces to represent EAX usage - they're not actual local variables and cannot be renamed via the MCP tools. The function documentation is complete for what can be modified.
+
+The 83% score is the maximum achievable for this function because:
+1. uVar1 and dVar2 are phantom variables (not in locals list, cannot be renamed)
+2. The completeness checker flags them but MCP cannot modify them
+
+```
+DONE: GetUnitX
+Score: 83%
+Changes: Renamed Ordinal_10334ΓåÆGetUnitX, set prototype (dword, UnitAny* pUnit, __stdcall), added plate comment, renamed global s_ptUnitΓåÆg_szAssert_ptUnit, added inline comment for Ordinal_10165 call
+```

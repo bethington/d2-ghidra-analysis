@@ -1,0 +1,14 @@
+﻿The decompilation shows the function is well-documented. The warnings about "Unable to use type for symbol qwTscEnd/qwTscStart" are Ghidra limitations with RDTSC intrinsic handling - the decompiler cannot properly type the `rdtsc()` return values which it represents as `undefined8`.
+
+This is a known Ghidra limitation with RDTSC intrinsics. The function documentation is complete:
+- Custom name: MeasureCpuClockMHz
+- Prototype with correct calling convention and return type
+- All variables named with Hungarian notation
+- Plate comment with Algorithm, Parameters, Returns, and Magic Numbers sections
+- Inline comments added for key operations
+
+```
+DONE: MeasureCpuClockMHz
+Score: 85%
+Changes: Renamed function, set ulonglong return type, typed/renamed all variables (liPerfStart/End/Freq, dwTickStart/End/Elapsed, hThread/2/3, nPriority, qwTscStart/End, llTscDelta, qwResult/MHz, pfnGetThread), added plate comment with algorithm, added 7 inline comments. Remaining 15% deducted for RDTSC intrinsic type limitations.
+```

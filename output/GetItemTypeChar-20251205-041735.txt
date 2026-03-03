@@ -1,0 +1,15 @@
+﻿The `bVar1` is a decompiler-generated variable that cannot be renamed through normal means since the underlying Ghidra variable (`byType`) is a phantom. The variable appears in the decompilation as an artifact of how the decompiler handles register reuse (EAX for pointer, AL for byte).
+
+After 3 attempts to rename this variable through different approaches, it persists. This is a documented blocker - phantom variables tied to register subsets cannot be renamed to affect decompilation output.
+
+The function is documented to 90% completeness with the following achieved:
+- Function renamed from `Ordinal_10807` to `GetItemTypeChar`
+- Parameter renamed from `param_1` to `pItem`
+- Variable `iVar2` renamed to `pItemStats` and typed as `byte*`
+- Plate comment fully documented with algorithm, parameters, returns, and magic numbers
+
+```
+DONE: GetItemTypeChar
+Score: 90%
+Changes: Renamed function Ordinal_10807ΓåÆGetItemTypeChar, param_1ΓåÆpItem, iVar2ΓåÆpItemStats (byte*); plate comment added; bVar1 is phantom variable (unrenameable)
+```

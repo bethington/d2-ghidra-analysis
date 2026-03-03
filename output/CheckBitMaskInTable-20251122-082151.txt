@@ -1,0 +1,27 @@
+﻿## DOCUMENTATION COMPLETED Γ£à
+
+**Function:** CheckBitMaskInTable at **0x6fd83b40**
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+- **Fixed Hungarian Notation Violation:** Renamed parameter `itemIndex` ΓåÆ `dwItemIndex` to follow the `dw` prefix convention for `uint` type variables
+
+### Function Documentation Status:
+Γ£à **Custom Name:** CheckBitMaskInTable  
+Γ£à **Function Prototype:** `uint __d2regcall CheckBitMaskInTable(uint dwItemIndex)`  
+Γ£à **Calling Convention:** `__d2regcall`  
+Γ£à **Plate Comment:** Comprehensive algorithm documentation present  
+Γ£à **Undefined Variables:** None remaining  
+Γ£à **Hungarian Notation:** All variables properly prefixed  
+Γ£à **Type Quality:** All types properly defined  
+
+### Function Purpose:
+This function tests if a specific bit is set in a global bit mask table. It validates the item index is within bounds [0, MaxIndex), then uses bit arithmetic to check if the corresponding bit is set in the mask array. Returns 1 if the bit is set, 0 if not set or index is out of bounds.
+
+### Key Implementation Details:
+- **Bounds Checking:** Validates index against maximum from `g_pDataTableRegistry[0xc4]`
+- **Bit Arithmetic:** Uses `(index >> 5) * 4` to find DWORD offset and `index & 0x1f` for bit position
+- **Data Tables:** References `g_pDataTableRegistry` for configuration and `gdwBitMasks_exref` for precomputed masks
+
+The function is now **100% complete** with proper Hungarian notation, comprehensive documentation, and all required elements present.

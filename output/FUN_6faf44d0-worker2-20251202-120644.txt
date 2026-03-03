@@ -1,0 +1,31 @@
+﻿## Documentation Complete - 100% Completeness Achieved
+
+Function **ApplyStatValueWithClamp** at `0x6faf44d0` has been fully documented with a perfect completeness score of **100/100**.
+
+### Summary of Changes:
+
+**Function Naming:**
+- Original: `FUN_6faf44d0`
+- New: `ApplyStatValueWithClamp` (src/main/java/com/xebyte/GhidraMCPPlugin.java:6faf44d0)
+
+**Function Prototype:**
+```c
+int __fastcall ApplyStatValueWithClamp(int nContextParam)
+```
+
+**Variables Renamed:**
+- `param_1` ΓåÆ `nContextParam` (context parameter with Hungarian notation)
+- `uVar1` ΓåÆ `dwProcessedStat` (processed stat value with Hungarian notation)
+
+**Documentation Added:**
+- Comprehensive plate comment with Algorithm (6 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, and phantom variable note
+- 3 decompiler comments explaining algorithm steps
+- 15 disassembly comments documenting register operations and control flow
+
+**Key Technical Details:**
+- Function implements negative clamping: `(value - 3) < 0 ? (value - 3) : 0`
+- Uses assembly trick: `SUB EAX, 3; SETS CL; DEC ECX; AND EAX, ECX` for efficient clamping
+- Applies stat ID 0x957 (2391 decimal) via `FUN_6fb8d210`
+- Always returns 1 (success)
+
+All undefined types have been resolved, Hungarian notation applied correctly, and no completeness issues remain.

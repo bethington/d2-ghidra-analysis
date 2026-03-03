@@ -1,0 +1,16 @@
+﻿The remaining variables appear to be SSA temporaries and phantom variables that cannot be reliably renamed. The score is at 77%, with the remaining issues being:
+- SSA temporaries (piVar1, ppuVar2) that are compiler-generated 
+- One temp variable (temp_79f787c44f1) that is an internal SSA form
+
+These are beyond the scope of normal variable documentation as they're optimized away or exist only in SSA form. The function has been substantially documented with:
+- Custom function name (AllocateFromMemoryPool)
+- Complete prototype with proper typing
+- Comprehensive plate comment with Algorithm, Parameters, Returns sections
+- 13 assembly-level comments on key instructions
+- Types set and variables renamed where possible
+
+```
+DONE: AllocateFromMemoryPool
+Score: 77%
+Changes: Renamed to AllocateFromMemoryPool; set prototype; documented algorithm with 12 steps; added parameter/return/special cases documentation; renamed variables (dwSize, pPoolAlloc, pAllocInfo, pbMemBlock, pbPoolData, ppMemNode, ppFreeSlot, ppBlockSlots); added 13 assembly comments
+```

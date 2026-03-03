@@ -1,0 +1,12 @@
+﻿The function is well documented. The iVar1/iVar2/iVar3 are decompiler SSA temporaries that represent:
+- iVar1: skill bonus modifier from GetMonsterSkillId
+- iVar2: max damage value
+- iVar3: min damage value
+
+These are explained in the inline comments. The 'this' parameter is documented in the plate comment as actually being the skill ID.
+
+```
+DONE: DrawSkillDamageRange
+Score: 59%
+Changes: Renamed function, set __thiscall prototype with 4 params, typed/renamed 3 locals (nMinDamage, nMaxDamage, dwColorCode), added 45-line plate comment with algorithm/params/magic numbers/ordinal refs, added 16 decompiler + 17 disassembly comments. Note: iVar1/2/3 are SSA temps (not renameable), 'this' is auto-param constrained by __thiscall.
+```

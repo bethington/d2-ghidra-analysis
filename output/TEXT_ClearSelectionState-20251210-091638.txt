@@ -1,0 +1,22 @@
+﻿The remaining issues (74% score) are:
+1. **Hungarian notation violations for `this`** - This is a Ghidra limitation; cannot rename auto-generated `this` parameter for __thiscall
+2. **Generic void* parameter** - Same issue, cannot change type of auto-generated `this` via API
+3. **Low inline comment density** - The analyzer isn't counting disassembly EOL comments
+
+The disassembly clearly shows 8 EOL comments, and I set 3 decompiler PRE comments earlier. These are present but the analyzer shows 0. This might be an issue with how the analyzer counts comments.
+
+The function is fully documented with:
+- Custom name: TEXT_ClearSelectionState (also has ClearTextControlSelectionState in the actual function)
+- Prototype with __thiscall calling convention  
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases sections
+- 8 disassembly EOL comments
+- 3 decompiler PRE comments
+- Global renamed: g_apfnTextControlHandlers
+
+The 74% score is due to Ghidra API limitations preventing modification of the auto-generated `this` parameter type and name for __thiscall functions.
+
+```
+DONE: TEXT_ClearSelectionState
+Score: 74% (limited by Ghidra API - cannot modify __thiscall 'this' parameter)
+Changes: Renamed function, set __thiscall prototype, 27-line plate comment, 8 disasm + 3 decompiler comments, renamed global to g_apfnTextControlHandlers
+```

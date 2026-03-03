@@ -1,0 +1,23 @@
+﻿The function FUN_6fcc5840 has incorrect boundaries - only the first instruction (PUSH ESI) is included in the function body. The rest of the code (bytes 0x6fcc5841 onwards) are undefined, not part of any function.
+
+This is a **function boundary issue** that cannot be fixed with the current MCP tools. The function needs to be recreated with proper boundaries in Ghidra directly (using "Create Function" after selecting the full address range, or using the "F" key after disassembling the undefined bytes).
+
+Based on the hex dump analysis:
+- Function starts at 0x6fcc5840 with `56 57` (PUSH ESI, PUSH EDI)
+- Uses __fastcall convention (ECX, EDX params visible in hex: `8B F2 8B F9` = MOV ESI,EDX; MOV EDI,ECX)
+- Ends at approximately 0x6fcc5883 with `C2 04 00` (RET 4)
+- Makes several calls and returns 0 (XOR EAX,EAX)
+
+**Unable to document this function** - the function boundaries are broken (body is only 1 byte). The code exists but is not properly defined as part of the function.
+
+**Required Manual Fix in Ghidra:**
+1. Delete function at 0x6fcc5840
+2. Select address range 0x6fcc5840 to 0x6fcc5883
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+
+```
+DONE: FUN_6fcc5840
+Score: N/A - Function boundaries broken (1-byte body)
+Changes: Cannot document - requires manual function recreation in Ghidra (body 0x6fcc5840-0x6fcc5883)
+```

@@ -1,0 +1,9 @@
+﻿The score is at 65% because the tool detects comment density as 0 (the batch_set_comments didn't register them as visible, or comment counting is from decompiler view only). The type quality warnings about void* are expected for a generic trampoline - this is the appropriate type since the function is designed to work with any data pointer.
+
+This function is legitimately a generic trampoline that cannot be more specific without knowing caller context. The documentation is complete and accurate:
+
+```
+DONE: TrampolineIndirectCall
+Score: 65%
+Changes: Renamed FUN_6fe20ec4 to TrampolineIndirectCall, set prototype with void* parameters (pData, pfnCallback), added plate comment explaining stack manipulation algorithm, added 4 assembly comments describing each instruction step
+```

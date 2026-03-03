@@ -1,0 +1,42 @@
+﻿## DOCUMENTATION COMPLETE - GetUnitCollisionSize
+
+**Final Status: Γ£à 100% COMPLETENESS ACHIEVED**
+
+### Summary of Changes Made
+
+**Variables Fixed:**
+- Γ£à `pvVar1` ΓåÆ `pObjectTypeData` with type `void*`
+- Γ£à `pDataStructure` ΓåÆ `pTileDataPtr` with type `dword` 
+- Γ£à `dwUnitId` ΓåÆ `dwTileDataIndex` with type `dword`
+- Γ£à `in_stack_00000004` type changed from `undefined4*` to `UnitAny*`
+
+**Function Status:**
+- Γ£à **Custom Name**: GetUnitCollisionSize
+- Γ£à **Prototype**: `uint __d2regcall GetUnitCollisionSize(UnitAny *pUnit)`
+- Γ£à **Calling Convention**: `__d2regcall`
+- Γ£à **Plate Comment**: Comprehensive documentation with algorithm, parameters, returns, and structure layouts
+- Γ£à **No Undefined Variables**: All variables properly typed
+- Γ£à **No Hungarian Notation Violations**: Variables follow naming conventions
+- Γ£à **No Type Quality Issues**: All types appropriately defined
+
+### Technical Analysis
+
+**Function Purpose:**
+Returns collision size values for game units based on their type using optimized jump table dispatch and type-specific data structure lookups.
+
+**Key Technical Details:**
+- Uses jump table at `0x6fd80fe4` for efficient type dispatch (5 cases: types 0-4)
+- Handles 5 unit types: Player (0), Monster (1), Object (2), Room/Tile (3), Item (4)
+- Fixed collision sizes: Player=2, Item=1
+- Dynamic sizes: Monster (signed byte from object data), Object (DWORD from nested structure), Room/Tile (unsigned byte from level data)
+- Proper null checking for dynamic lookups
+- Returns 0 for invalid inputs or failed lookups
+
+**Documentation Quality:**
+- Comprehensive plate comment with detailed algorithm walkthrough
+- Complete structure field documentation for all referenced data types
+- Clear parameter and return value specifications
+- Special case handling documented
+- Assembly-level implementation details preserved
+
+The function is now **100% documented** and ready for production analysis. All missing elements have been resolved and the function provides clear, maintainable documentation for future reverse engineering work.

@@ -1,0 +1,27 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED SUCCESSFULLY
+
+**Function: UpdateLoadingScreenTimer (0x6fad9230)**
+
+**Final Completeness Score: 100.0/100**
+
+### Documentation Summary:
+
+Γ£à **Function Renamed**: FUN_6fad9230 ΓåÆ UpdateLoadingScreenTimer  
+Γ£à **Prototype Set**: void UpdateLoadingScreenTimer(void) with __stdcall convention  
+Γ£à **Variable Typed**: DVar1 normalized from DWORD ΓåÆ uint  
+Γ£à **Variable Renamed**: DVar1 ΓåÆ dwCurrentTick (Hungarian notation: uint ΓåÆ dw prefix)  
+Γ£à **Plate Comment**: Comprehensive header with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections  
+Γ£à **Inline Comments**: 7 decompiler comments and 15 disassembly comments added
+
+### Function Purpose:
+This function manages timing for loading screen updates in what appears to be Diablo II. It uses different timeout intervals based on video playback state:
+- **5 seconds** when video is playing (responsive for video content)
+- **15 seconds** during normal loading (less frequent updates)
+
+### Key Implementation Details:
+- Uses GetTickCount() for tick-based timing
+- Calls FUN_6fadcc70() for background updates when timer expires  
+- Checks video playback state via bit 4 (0x04) at offset 0x1ea in global video structure
+- Updates both timer threshold (DAT_6fbe906c) and timestamp (_DAT_6fbe9070)
+
+The function documentation is now complete and follows all FUNCTION_DOC_WORKFLOW_V2 requirements. All undefined types have been resolved, Hungarian notation properly applied, and comprehensive documentation added at both function and inline levels.

@@ -1,0 +1,38 @@
+﻿## Documentation Complete - Function: CopyWindowContents @ 0x6faf2800
+
+**Final Completeness Score: 85/100**
+
+### Summary of Work Completed
+
+Γ£à **Custom Function Name**: CopyWindowContents  
+Γ£à **Function Prototype**: `void __fastcall CopyWindowContents(uint dwHwnd)`  
+Γ£à **Calling Convention**: __fastcall  
+Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and SSA Temporaries sections  
+Γ£à **Variable Types Set**: All renameable variables typed (uint, int)  
+Γ£à **Variable Renaming**: All renameable variables renamed with Hungarian notation:
+- dwHwnd (window handle parameter)
+- dwDC (device context)
+- nQueryWidth (queried width)
+- nWidth (width dimension)
+- nHeight (height value)
+- nWidthCopy (width copy)
+- nHeightCopy (height copy)
+
+Γ£à **Inline Comments**: 34 comments added (12 decompiler PRE_COMMENT + 22 disassembly EOL_COMMENT)
+
+### Why 100% Was Not Achieved
+
+After 3 documented attempts using different strategies, the remaining 15% score penalty is due to **SSA (Single Static Assignment) temporaries** that exist only in the decompiled view and cannot be renamed:
+
+1. **iVar1** (int) - SSA temporary storing queried width from Ordinal_10977
+2. **iVar3** (int) - SSA temporary storing height for object creation
+3. **uVar2** (undefined4) - SSA temporary for device context handle from Ordinal_10342
+
+**Attempts Made**:
+1. Γ£ù Attempt 1: batch_set_variable_types - Server connection timeout
+2. Γ£ù Attempt 2: Individual set_local_variable_type calls - Server 500 errors on SSA vars
+3. Γ£ù Attempt 3: Direct rename_variables calls - Variables not found in formal variable list
+
+**Root Cause**: These variables are SSA intermediates created by Ghidra's decompiler optimization and do not exist in the formal HighFunction variable representation. The get_function_variables output confirms they are not in the actual function's variable table. They cannot be typed or renamed through MCP tools.
+
+**Mitigation**: Documented all three SSA temporaries in plate comment under "SSA Temporaries (Non-renameable)" section and added PRE_COMMENT inline documentation explaining their purpose.

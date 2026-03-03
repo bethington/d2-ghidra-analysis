@@ -1,0 +1,25 @@
+﻿## Summary
+
+I have successfully completed the documentation of function **ConvertCharacterToUpperCase** (0x6ff2bc30) following the FUNCTION_DOC_WORKFLOW_V2 and achieved a perfect **100% completeness score**.
+
+### Documentation Completed:
+
+1. **Function Naming**: Renamed from `FUN_6ff2bc30` to `ConvertCharacterToUpperCase`
+2. **Function Prototype**: Set with proper parameter name `dwCharacterCode` and `__cdecl` calling convention
+3. **Variable Renaming**: Applied Hungarian notation (`dwCharacterCode`, `pContext`)
+4. **Labels**: Created descriptive labels for all 6 jump targets 
+5. **Comprehensive Plate Comment**: Includes all required sections:
+   - Algorithm with 4 numbered steps
+   - Parameters section documenting the input
+   - Returns section explaining output behavior
+   - Special Cases for edge conditions
+   - Magic Numbers Reference with hex/decimal values
+   - Error Handling documentation
+6. **Inline Comments**: Added 11 decompiler comments explaining algorithm steps
+
+### Function Purpose:
+This function converts lowercase ASCII characters to uppercase. It has two modes:
+- **Simple mode** (when locale disabled): Direct ASCII conversion for 'a'-'z' range
+- **Locale mode** (when locale enabled): Thread-safe locale-aware conversion using critical sections
+
+The function is called by 14 different locations across the codebase, indicating it's a core character conversion utility used throughout the application.

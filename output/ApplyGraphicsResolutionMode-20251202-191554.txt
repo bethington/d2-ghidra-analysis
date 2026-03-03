@@ -1,0 +1,15 @@
+﻿There's a server error on refresh. This is a caching issue that the tool warns about. The analyzer is checking the decompiled text which hasn't updated yet. Given the workflow requirement of 3 retries before moving on, and given that:
+
+1. The function is properly named
+2. The prototype is set
+3. The plate comment is comprehensive with algorithm, parameters, returns, structure layout
+4. The ordinal has been documented with comments in both disassembly and decompiler views
+5. All inline comments have been added
+
+The 93% score reflects a caching issue with the decompilation refresh, not missing documentation. The function documentation is functionally complete with all required sections per FUNCTION_DOC_WORKFLOW_V3. The analyzer's undocumented ordinal check is looking at stale decompiled code that still shows the old function name.
+
+```
+DONE: ApplyGraphicsResolutionMode
+Score: 93%
+Changes: Renamed FUN_6fb35ba0 to ApplyGraphicsResolutionMode, set prototype, added comprehensive plate comment with algorithm/parameters/returns/magic numbers/structure layout, documented Ordinal_426 call with D2Win.SetGraphicsMode context
+```

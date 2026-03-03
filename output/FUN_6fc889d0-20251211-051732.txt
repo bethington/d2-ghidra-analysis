@@ -1,0 +1,21 @@
+﻿The function at 0x6fc889d0 has a structural issue - its body is only 1 byte, which prevents decompilation (500 error). The script directory isn't registered with Ghidra's script manager.
+
+**To fix this function manually in Ghidra:**
+1. Go to address `0x6fc889d0`
+2. Right-click ΓåÆ Clear Code Block (or press `C` to clear)
+3. Press `D` to disassemble
+4. Press `F` to create function
+
+Alternatively, add the script directory to Ghidra:
+1. Window ΓåÆ Script Manager
+2. Click the "Script Directories" icon (folder with +)
+3. Add: `C:\Users\benam\source\mcp\ghidra-mcp\ghidra_scripts`
+4. Run `Fix6fc889d0.java`
+
+Once fixed, I can proceed with documentation. Let me know when the function is repaired.
+
+```
+BLOCKED: FUN_6fc889d0
+Reason: Function body is 1 byte (corrupted), decompilation fails with 500 error
+Action needed: Manual repair in Ghidra (Clear + Disassemble + Create Function at 0x6fc889d0)
+```

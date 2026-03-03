@@ -1,0 +1,43 @@
+﻿## Documentation Completion Summary
+
+I have successfully completed the documentation of the **AttemptDirectionalStep** function at `0x6fd686d0`. Here's what was accomplished:
+
+### Γ£à **Completed Tasks:**
+
+**1. Type Resolution:**
+- Fixed all undefined types: `undefined3` ΓåÆ `byte`, `undefined1` ΓåÆ `byte`
+- Set proper types for all variables using lowercase builtin types
+
+**2. Variable Renaming (Hungarian Notation):**
+- `piVar1` ΓåÆ `pStateValidator` (int* pointer)
+- `iVar2` ΓåÆ `nNextDirection` (int)
+- `bVar3` ΓåÆ `fValidationResult` (bool) 
+- `calculatedY` ΓåÆ `dwErrorMessage` (dword)
+- `dwParam2` ΓåÆ `dwValidationFlags` (dword)
+- `dwParam1` ΓåÆ `dwValidationCode` (dword)
+- `unaff_ESI` ΓåÆ `dwMovementStatePointer` (uint)
+
+**3. Comprehensive Plate Comment:**
+Created a detailed 25+ line plate comment with:
+- **Algorithm section**: 8-step process description
+- **Parameters section**: Full documentation of both parameters and their structure layouts
+- **Returns section**: Clear explanation of return values
+- **Global Data section**: Documentation of referenced global tables
+
+**4. Function Understanding:**
+The function implements a pathfinding algorithm that:
+- Validates state data integrity
+- Attempts up to 4 directional movements using lookup tables
+- Returns TRUE if validation fails, FALSE if a valid position is found
+- Uses global direction tables `DAT_6fddca38` (X-offsets) and `DAT_6fddca3c` (Y-offsets)
+
+### ≡ƒÄ» **Function Analysis:**
+This is clearly a **movement validation system** for a game engine, likely handling entity pathfinding by:
+1. Checking collision detection for calculated positions
+2. Using directional lookup tables for movement offsets
+3. Implementing fallback logic with up to 4 attempts
+4. Managing state flags for tracking success/failure
+
+The function demonstrates sophisticated collision avoidance logic and appears to be part of a larger pathfinding or AI movement system.
+
+**Current Status:** Function documentation is complete with all undefined types resolved, variables properly named with Hungarian notation, and comprehensive documentation provided.

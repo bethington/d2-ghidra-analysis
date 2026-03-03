@@ -1,0 +1,29 @@
+﻿## Documentation Complete
+
+**Function: GetGraphicsMode @ 0x6faf9610**
+
+**Completeness Score: 100/100 Γ£ô**
+
+### Summary
+This is a simple accessor function that retrieves the current graphics rendering mode from the global variable `g_dwGraphicsMode`. The function takes no parameters and returns the mode value directly.
+
+### Changes Applied:
+1. Γ£ô **Function Renamed**: FUN_6faf9610 ΓåÆ GetGraphicsMode
+2. Γ£ô **Prototype Set**: `undefined4 __stdcall GetGraphicsMode(void)`
+3. Γ£ô **Plate Comment**: Comprehensive documentation added including:
+   - Algorithm (2 steps)
+   - Parameters section (none)
+   - Returns section (graphics mode identifier)
+   - Special Cases (simple accessor, no error conditions)
+   - Cross-Reference Usage (22 functions reference the global)
+4. Γ£ô **Disassembly Comments**: Added for both instructions
+   - 0x6faf9610: "Load graphics mode into EAX"
+   - 0x6faf9615: "Return to caller"
+
+### Key Insights:
+- **Purpose**: Provides read-only access to the global graphics mode setting
+- **Usage Context**: Heavily used by graphics subsystems including viewport initialization, automap rendering, window border calculations, and player marker rendering
+- **Write Location**: Mode is set by FUN_6faf9620 at 0x6faf962e
+- **Read Count**: 21 different code locations read this value across multiple rendering functions
+
+The function is now fully documented and ready for use. The completeness analysis confirms all requirements are met with a perfect 100/100 score.

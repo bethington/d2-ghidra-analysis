@@ -1,0 +1,44 @@
+﻿## Documentation Complete! ≡ƒÄë
+
+**Function: ValidateAndApplyUniqueItemMask**
+**Address: 0x6fd7c910**
+**Final Completeness Score: 100.0/100** Γ£à
+
+### Summary of Changes Applied:
+
+**Γ£à Function Prototype Enhanced:**
+- Updated parameter types: `void* unitPointer` ΓåÆ `UnitAny* pUnit`
+- Applied proper calling convention: `__d2edicall`
+
+**Γ£à Variable Renaming (Hungarian Notation):**
+- `unitPointer` ΓåÆ `pUnit` (UnitAny pointer)
+- `itemQualityPtr` ΓåÆ `pItemQuality` (int pointer)
+- `skillStatIndex` ΓåÆ `nSkillStatIndex` (integer)
+- `applyMask` ΓåÆ `nApplyMask` (integer)
+- `matchedUnitStructure` ΓåÆ `dwMatchedStructure` (dword)
+- `structureByteValue` ΓåÆ `dwStructureValue` (dword)
+- `unaff_EBX` ΓåÆ `nEbxRegister` (integer register)
+
+**Γ£à Comprehensive Plate Comment:**
+- 12-step algorithm description
+- Complete parameter documentation
+- Return value specifications
+- Special case handling notes
+- Proper formatting with Algorithm, Parameters, Returns, and Special Cases sections
+
+**Γ£à Type Quality Improvements:**
+- Eliminated generic `void*` parameter
+- Applied specific `UnitAny*` structure type
+- All variables now follow Hungarian notation conventions
+
+### Final Function State:
+```c
+int __d2edicall ValidateAndApplyUniqueItemMask(
+    UnitAny* pUnit,           // Pointer to the UnitAny structure being processed
+    int* pItemQuality,        // Pointer to item quality value (must equal 4)
+    int nSkillStatIndex,      // Index into skill stat arrays
+    int nApplyMask           // Flag indicating whether to apply equipped item mask
+);
+```
+
+The function is now fully documented and ready for reverse engineering analysis with complete understanding of its purpose, parameters, algorithm, and special cases.

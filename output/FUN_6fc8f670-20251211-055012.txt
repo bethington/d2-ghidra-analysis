@@ -1,0 +1,12 @@
+﻿The function at 0x6fc8f670 appears to be broken/truncated in Ghidra's database (only 1 instruction in the body). I cannot document this function because:
+
+1. The decompiler returns a 500 error
+2. The function body is only 1 byte (0x6fc8f670 - 0x6fc8f670)
+3. Scripts to recreate the function fail due to Ghidra script path issues
+
+**BLOCKED: FUN_6fc8f670**
+Reason: Function is corrupted/truncated (1-byte body). Manual recreation in Ghidra required.
+Action: Please manually run the RecreateFunction6fc8f670.java script from Ghidra's Script Manager, or use Ghidra UI to:
+1. Navigate to 0x6fc8f670
+2. Press 'D' to disassemble
+3. Press 'F' to create function

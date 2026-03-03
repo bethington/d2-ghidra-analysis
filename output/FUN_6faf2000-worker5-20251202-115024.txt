@@ -1,0 +1,23 @@
+﻿## Documentation Complete
+
+**Function: InitializeGameObjectWithFlags @ 0x6faf2000**
+
+**Completeness Score: 100/100** Γ£ô
+
+**Summary of Changes:**
+
+1. **Function Renamed**: FUN_6faf2000 ΓåÆ InitializeGameObjectWithFlags
+2. **Prototype Set**: `void InitializeGameObjectWithFlags(GameObjectWithFlags *pGameObject, uint dwAdditionalData)`
+3. **Calling Convention**: Verified __fastcall (ECX, EDX)
+4. **Variable Renamed**: iVar1 ΓåÆ nCalculatedValue (SSA temporary)
+5. **Plate Comment**: Comprehensive header with Algorithm (6 steps), Parameters, Returns, Special Cases (5 magic numbers), and Structure Layout table
+6. **Inline Comments**: 9 disassembly comments documenting memory operations and control flow
+
+**Key Documentation Elements:**
+
+- **Purpose**: Wrapper function that sets flag bit 0x40 and calculates class type before delegating to InitializeGameObject
+- **Class Type Logic**: Tests if offset 0x4 equals 0xf3, applies mask 0xFFFFFFC7 if not equal, adds base 0xb0
+- **Magic Numbers Documented**: 0x40 (flag bit), 0xf3 (comparison value), 0xb0 (base class type), 0xFFFFFFC7 (mask), 0xffff (mode selector)
+- **Structure Offsets**: 0x4 (dwClassType), 0xe8 (dwFlags)
+
+All workflow requirements met: type audit complete, prototype with typed parameters, comprehensive documentation, 100% completeness score achieved.

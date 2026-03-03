@@ -1,0 +1,22 @@
+﻿## Documentation Complete Γ£à
+
+I have successfully documented function `FUN_6fade1e0` at address `0x6fade1e0` with **100% completeness score**. Here's a summary of what was accomplished:
+
+### Function Analysis
+- **Purpose**: Simple getter function that returns a pointer to the green blood data buffer for monster rendering
+- **Context**: Part of Diablo II's monster data management system, used by monster palette/rendering functions
+
+### Changes Made
+1. **Function Name**: `FUN_6fade1e0` ΓåÆ `GetGreenBloodDataPointer`
+2. **Function Prototype**: `undefined4 __stdcall FUN_6fade1e0(void)` ΓåÆ `void * GetGreenBloodDataPointer(void)`
+3. **Global Data**: `DAT_6fbec30c` ΓåÆ `g_pGreenBloodData` 
+4. **Comprehensive plate comment** with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+5. **Inline comments** for both decompiled code and assembly instructions
+
+### Key Insights
+- This function provides access to a 256-byte green blood data buffer allocated during `InitializeMonsterData`
+- The buffer is loaded from `GreenBlood.dat` file during game initialization  
+- Returns NULL if the file failed to load or memory allocation failed
+- Used by functions like `LoadMonsterPaletteShift` for monster rendering effects
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for use in reverse engineering analysis.

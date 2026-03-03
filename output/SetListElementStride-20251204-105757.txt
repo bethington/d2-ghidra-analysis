@@ -1,0 +1,12 @@
+﻿The remaining issues are:
+1. `uVar1` - SSA-generated variable that cannot be persistently renamed
+2. `this` parameter - cannot rename auto-parameter in __thiscall
+3. void* `this` parameter - no specific structure type exists for this list
+
+These are Ghidra limitations. The score of 69% reflects these constraints. Per the workflow: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+```
+DONE: SetListElementStride
+Score: 69%
+Changes: Renamed function, set prototype (void __thiscall, int nStride), renamed variables (pnCurElement, pnTargetElement, dwLinkOffset), set types (int*, int*, uint), added plate comment with Algorithm/Parameters/Returns/Magic Numbers. Blockers: uVar1 is SSA-regenerated, this param cannot be renamed.
+```

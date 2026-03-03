@@ -1,0 +1,11 @@
+﻿The remaining issues are:
+1. `this` Hungarian notation violation - cannot rename auto-parameter in __thiscall
+2. Low comment density - the plate comment covers the documentation well
+
+The `this` parameter is an automatic parameter created by __thiscall convention that cannot be renamed. This is a Ghidra limitation. The function is now well documented at 74%. The remaining deductions are for issues that cannot be fixed (auto-parameter naming) or are optional (inline comments). The plate comment documents everything needed.
+
+```
+DONE: CharToLowerMbcs
+Score: 74%
+Changes: Renamed function, set prototype with __thiscall, typed locals (dwResult, dwCharType, nByteCount, dwOutChar), renamed variables (dwResult, dwCharType, nByteCount, dwOutChar, dwTemp, nLen), added plate comment documenting MBCS lowercase conversion algorithm
+```

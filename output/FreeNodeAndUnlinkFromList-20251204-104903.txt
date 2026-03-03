@@ -1,0 +1,15 @@
+﻿The function has no locals per get_function_variables(), which confirms the flagged variables are phantom/decompiler-generated and cannot be renamed. The void* parameter could be typed to a specific structure, but since this is a generic cleanup function that works with multiple type identifiers (AU_SOURCE, AU_FOUNDPARAM, AURECTF), using void* is intentional.
+
+The 60% score reflects:
+- Γ£ô Custom name
+- Γ£ô Prototype  
+- Γ£ô Calling convention
+- Γ£ô Plate comment
+- Phantom variables (cannot fix - no real locals)
+- void* parameter (appropriate for this generic cleanup function)
+
+```
+DONE: FreeNodeAndUnlinkFromList
+Score: 60%
+Changes: Renamed FUN_6ffd9990ΓåÆFreeNodeAndUnlinkFromList, set prototype void __fastcall(void* pNode), added plate comment with algorithm/structure layout. Remaining issues are phantom decompiler variables (no real locals) and generic void* param which is appropriate for this polymorphic cleanup function.
+```

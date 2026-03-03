@@ -1,0 +1,13 @@
+﻿The inline comments were set but aren't being detected. The score remains at 31%. Looking at the remaining issues, they are all decompiler-generated temporaries that cannot be renamed via the Ghidra API.
+
+The `undefined_variables` listed (uVar2, pvVar1, bVar5, etc.) are NOT local variables - they are decompiler-assigned names for register contents and intermediate values. They don't appear in `get_function_variables()` output and cannot be renamed.
+
+The `this` parameter violation is inherent to the __thiscall convention - it's automatically named "this" by Ghidra.
+
+This function has been documented to the maximum extent possible with the available tools. The 31% score reflects limitations of the completeness analyzer recognizing decompiler temporaries as non-modifiable artifacts rather than actual undocumented variables.
+
+```
+DONE: ConvertStringToLong
+Score: 31%
+Changes: Renamed FUN_6fc49993ΓåÆConvertStringToLong, set prototype with typed params (pbInput, pnEndPtr, nBase, dwFlags), typed locals (pbCursor:byte*, lResult:long), added 27-line plate comment with Algorithm/Parameters/Returns/Magic Numbers, added 9 inline comments
+```

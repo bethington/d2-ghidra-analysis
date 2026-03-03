@@ -1,0 +1,11 @@
+﻿The score is 80%. The remaining issues are:
+1. void* parameter - this is intentionally generic since the function accepts any heap pointer
+2. Low inline comment density - the plate comment covers the algorithm adequately
+
+The void* is semantically correct here - this is a heap size query function that works with any allocated memory, not a specific structure type.
+
+```
+DONE: GetHeapBlockSize
+Score: 80%
+Changes: Renamed function, set prototype (dword __cdecl GetHeapBlockSize(void* pMemBlock)), typed/renamed all variables (dwSehState, pSehFrame, pdwHeapEntry, dwBlockSize, pdwVirtBlock, etc.), renamed global DAT_6ff7e828ΓåÆg_pSehScopeTable, added plate comment
+```

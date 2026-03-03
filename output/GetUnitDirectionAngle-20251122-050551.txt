@@ -1,0 +1,27 @@
+﻿## Documentation Complete! Γ£à
+
+**Function: GetUnitDirectionAngle**
+**Address: 0x6fd7f910**
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made:
+
+1. **Variable Renaming** - Renamed generic variables with proper Hungarian notation:
+   - `dVar2` ΓåÆ `pUnitData` (pointer to unit data structures)
+   - `uVar1` ΓåÆ `dwUnitY` (DWORD Y coordinate value)
+
+2. **Function Prototype** - Updated to include missing parameters:
+   - **Before:** `BYTE GetUnitDirectionAngle(UnitAny *pUnit)`
+   - **After:** `byte GetUnitDirectionAngle(UnitAny *pUnit, int nTargetX, int nTargetY)`
+
+3. **Plate Comment** - Expanded to comprehensive 18-line documentation including:
+   - **Algorithm:** 6-step detailed process description
+   - **Parameters:** Full documentation of all 3 parameters
+   - **Returns:** Complete explanation of return value and meaning
+
+### Function Purpose:
+This function calculates the directional angle from a unit's current position to a target position. It intelligently handles different unit types (objects, missiles/items vs players/monsters) by extracting coordinates from the appropriate data structures and using different precision levels (DWORD vs USHORT coordinates).
+
+The function converts coordinates to fixed-point format and delegates the actual angle calculation to `CalculateDirectionAndAngle`, returning a byte value representing the computed direction angle.
+
+**All documentation standards have been met and the function is now 100% complete!**

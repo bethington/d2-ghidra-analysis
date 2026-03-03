@@ -1,0 +1,31 @@
+﻿Even though port 8089 shows as listening in netstat, the connection is being refused. This suggests that Ghidra is not running or the MCP plugin is not loaded. I need to start Ghidra and load the correct project with the MCP plugin enabled.
+
+Since I cannot document the function without access to Ghidra, I'll provide instructions for what needs to be done:
+
+## To document function FUN_100202f7 at address 0x100202f7:
+
+### Required Setup
+1. **Start Ghidra** and load the project containing the binary with function FUN_100202f7
+2. **Load the MCP plugin** - ensure the GhidraMCP plugin is installed and active
+3. **Navigate to function** FUN_100202f7 at address 0x100202f7
+4. **Start the MCP server** - verify the plugin is listening on port 8089
+
+### Documentation Workflow 
+Once Ghidra is running with the MCP plugin active, I will:
+
+1. **Initialize and Analyze** - Use `analyze_function_complete` to gather decompiled code, cross-references, callees, callers, disassembly, and variables
+2. **Type Audit** - Run `analyze_function_completeness` to identify state-based types and undefined variables
+3. **Structure Identification** - Analyze memory access patterns to identify structures, create them if needed
+4. **Function Naming** - Use `rename_function_by_address` with descriptive PascalCase name based on purpose
+5. **Prototype Setting** - Use `set_function_prototype` with correct return type, parameters, and calling convention
+6. **Variable Typing** - Use `set_local_variable_type` to normalize all undefined types before renaming
+7. **Hungarian Notation** - Use `rename_variables` to apply proper prefixes matching data types
+8. **Plate Comment** - Use `set_plate_comment` with comprehensive documentation including Algorithm, Parameters, Returns, Special Cases
+9. **Inline Comments** - Use `batch_set_comments` for decompiler and disassembly comments
+10. **Verification** - Use `analyze_function_completeness` iteratively until 100% score is achieved
+
+### Current Status
+- Ghidra connection is not established (port 8089 connection refused)
+- Need to start Ghidra with the MCP plugin before proceeding with documentation
+
+Please start Ghidra and ensure the MCP plugin is loaded and listening on port 8089, then I can proceed with the complete documentation workflow for function FUN_100202f7.

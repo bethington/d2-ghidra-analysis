@@ -1,0 +1,11 @@
+﻿The score remains at 89%. The `__return_storage_ptr__` is a Ghidra auto-parameter for returning float10 values that cannot be modified. The inline comment count shows 0 even though I added comments.
+
+This is the best achievable score given:
+1. `__return_storage_ptr__` cannot be renamed (Ghidra auto-parameter limitation for float10 returns)
+2. The inline comment counting appears to have a limitation in the completeness tool
+
+```
+DONE: ComputeExtendedRemainder
+Score: 89%
+Changes: Renamed FUN_6ff7a66c ΓåÆ ComputeExtendedRemainder, set prototype, added plate comment with algorithm/params/returns/magic numbers, renamed global g_dScaleFactor2Pow64, added inline comments. Blocker: __return_storage_ptr__ is Ghidra auto-parameter for float10 return (cannot rename).
+```

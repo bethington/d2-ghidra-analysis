@@ -1,0 +1,13 @@
+﻿The function is broken and cannot be decompiled. This is a known issue where the function body is only 1 byte. The user needs to manually fix this in Ghidra by:
+1. Deleting the broken function at 0x6fc8e7a0
+2. Disassembling at that address
+3. Creating a new function
+
+Let me document what I can determine from analyzing the raw bytes:
+
+```
+SKIPPED: FUN_6fc8e7a0
+Reason: Function body is broken (1 byte only). Cannot decompile.
+Manual fix required: Delete function, disassemble at 0x6fc8e7a0, recreate function.
+Hex analysis suggests: Fastcall function checking skill/stat IDs (0x18B, 0x83, 0x6E, 0x1EC) with structure validation.
+```

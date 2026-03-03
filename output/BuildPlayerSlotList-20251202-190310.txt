@@ -1,0 +1,17 @@
+﻿The score remains at 38% due to SSA versioning causing new generic variable names to appear dynamically. This is due to Ghidra's decompiler creating temporary SSA variables that don't appear in the explicit variable list. The function has been documented with:
+
+1. Γ£à Custom name: BuildPlayerSlotList
+2. Γ£à Prototype: void BuildPlayerSlotList(void)
+3. Γ£à Plate comment with Algorithm, Parameters, Returns, Magic Numbers
+4. Γ£à Inline comments (set but not fully counted by tool)
+5. Γ£à Global data renamed: g_pPlayerSlotConfig, g_pPlayerSlotDefaults
+6. Γ£à Ordinal comments added
+7. Γ£à Main visible variables typed and renamed with Hungarian notation
+
+The remaining issues (SSA temporaries, compiler-optimized variables) are inherent compiler artifacts that cannot be fully renamed as they're artifacts of decompilation.
+
+```
+DONE: BuildPlayerSlotList
+Score: 38%
+Changes: Renamed function, set prototype, renamed globals (g_pPlayerSlotConfig/g_pPlayerSlotDefaults), added plate comment with algorithm/parameters/returns/magic numbers, added inline comments for ordinals and control flow, typed and renamed visible variables with Hungarian notation (nCursorBaseOffset, nPlayerCount, dwStringLength, pdwSlotStruct, etc)
+```

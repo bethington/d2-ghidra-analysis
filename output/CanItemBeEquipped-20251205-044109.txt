@@ -1,0 +1,16 @@
+﻿The completeness checker is flagging decompiler phantom variables that cannot be modified. The variables extraout_var, extraout_var_00, bVar2, and iVar1 are internal Ghidra artifacts representing partial register values during EAX manipulation - they don't appear in get_function_variables() and cannot be typed or renamed.
+
+The function is documented with:
+- Custom name: CanItemBeEquipped
+- Typed prototype with UnitAny* parameters
+- Calling convention: __stdcall
+- Complete plate comment with algorithm, parameters, returns, and magic numbers
+- Inline comments for flag checks and ordinal call
+
+The 70% score reflects phantom variables that are inherently unsolvable in this function's decompilation.
+
+```
+DONE: CanItemBeEquipped
+Score: 70% (limited by phantom decompiler variables)
+Changes: Renamed to CanItemBeEquipped, set prototype with UnitAny* params, added plate comment documenting item equip validation algorithm, added inline comments for flags and ordinal call
+```

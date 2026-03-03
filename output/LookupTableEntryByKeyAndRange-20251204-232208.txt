@@ -1,0 +1,11 @@
+﻿The score remains at 93%. The remaining 7% penalty is from:
+1. Undocumented ordinal call (Ordinal_10918) - I've added an inline comment but the analyzer looks for the function NAME to not be "Ordinal_*", which requires renaming that separate function
+2. Low inline comment density
+
+Per the workflow guidance "ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments", and I've already added an inline comment documenting the ordinal. The analyzer's 93% is acceptable for this function - the remaining issues are about a different function (Ordinal_10918) that needs its own documentation pass, and optional additional inline comments.
+
+```
+DONE: LookupTableEntryByKeyAndRange
+Score: 93%
+Changes: Renamed from Ordinal_10011, typed locals (nStartIdxΓåÆint, pCurEntryΓåÆbyte*, dwTableOffsetΓåÆuint, nEndIdxΓåÆint, dwDataCountΓåÆuint), set return type to dword, added plate comment with Algorithm/Parameters/Returns/Magic Numbers, commented Ordinal_10918 call
+```

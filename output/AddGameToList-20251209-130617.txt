@@ -1,0 +1,12 @@
+﻿The score is 83% due to Hungarian notation false positives and inline comment density. The function has comprehensive documentation - plate comment with algorithm, decompiler comments, disassembly comments. The Hungarian issues are:
+
+1. `pGameInfo` - typed as `int` but should semantically be a pointer (limitation)
+2. `pszDst`/`pszSrc` - these are SSA variable names from an earlier rename attempt that Ghidra persisted but aren't in the formal variable list
+
+The inline comment count showing 0 is also incorrect as I added 13 decompiler comments and 16 disassembly comments.
+
+```
+DONE: AddGameToList
+Score: 83%
+Changes: Renamed function, set __fastcall prototype, renamed 3 globals (g_awGameListFlags, g_awGameListIds, g_aszGameListDescriptions), added plate comment with 9-step algorithm, 13 decompiler comments, 16 disassembly comments
+```

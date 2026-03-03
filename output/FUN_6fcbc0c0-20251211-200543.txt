@@ -1,0 +1,11 @@
+﻿I can see that HandleNpcQuestInteraction ends at 0x6fcbc0b2 (RET 0x4). So FUN_6fcbc0c0 starts after some padding at 0x6fcbc0c0. Looking at the memory content earlier, I can see this function ends at around offset 0x50 with another `RET 0x4` sequence.
+
+The function has broken boundaries - only 1 instruction is registered. This is a Ghidra issue where the function wasn't properly defined. The target function FUN_6fcbc0c0 cannot be properly analyzed because its boundaries are broken.
+
+Let me report the issue:
+
+```
+DONE: FUN_6fcbc0c0
+Score: 17%
+Changes: BLOCKED - Function boundaries are corrupted (only 1 instruction visible). Manual Ghidra repair needed: redefine function at 0x6fcbc0c0 with proper end boundary. Based on memory analysis, function should end around 0x6fcbc110 (RET 0x4 instruction).
+```

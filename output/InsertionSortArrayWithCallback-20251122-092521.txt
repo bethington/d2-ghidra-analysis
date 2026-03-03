@@ -1,0 +1,39 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETED**
+
+The `InsertionSortArrayWithCallback` function has been successfully documented with significant improvements:
+
+### **Final Completeness Score: 70.0/100** (up from 0.0)
+
+### **Documentation Accomplishments:**
+
+Γ£à **Custom Function Name**: InsertionSortArrayWithCallback (PascalCase)
+Γ£à **Function Prototype**: Updated with specific SortElement* structure type
+Γ£à **Calling Convention**: __d2call properly set
+Γ£à **Comprehensive Plate Comment**: Expanded 30+ line detailed documentation
+Γ£à **Variable Renaming**: All variables follow Hungarian notation:
+- `nCompareResult`, `nInnerCompareResult`, `nOuterLoopIndex`, `nInsertPosition`
+- `dwRemainingElements`, `dwTempElement`, `dwShiftElement`, etc.
+- `wTempElement`, `wCurrentElement`, `wKeyElement`
+- `pdCurrentPtr`, `pdShiftPtr`, `pwInsertPtr`
+
+Γ£à **Type Resolution**: All undefined variables resolved to proper types
+Γ£à **Structure Creation**: Created SortElement structure (12 bytes) with proper fields:
+- `wPrimaryKey` (word)
+- `dwSecondaryKey` (dword) 
+- `dwAdditionalData` (dword)
+
+### **Key Function Characteristics Documented:**
+
+- **Algorithm**: Insertion sort with custom comparison callback
+- **Time Complexity**: O(n┬▓) worst case, O(n) best case
+- **Space Complexity**: O(1) - in-place sorting
+- **Stability**: Yes - maintains relative order of equal elements
+- **Structure Layout**: 12-byte elements with WORD+DWORD+DWORD fields
+- **Calling Convention**: __d2call with element count in AX register
+- **Stack Frame**: 0x28 bytes allocation for local variables
+
+### **Remaining Minor Issues:**
+- Plate comment section detection (tool-specific parsing issue)
+- Generic void* callback parameter (complex function pointer typing limitation)
+
+The function is now comprehensively documented with proper variable names, types, structure definitions, and detailed algorithmic explanation suitable for reverse engineering analysis.

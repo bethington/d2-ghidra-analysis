@@ -1,0 +1,39 @@
+﻿The connection is still being refused. This means that although Ghidra is running, the MCP plugin hasn't been started yet. I need to manually start the MCP server within Ghidra. 
+
+Based on the workflow requirements, I need to have Ghidra running with the MCP plugin active before I can document function FUN_1001eea9. Let me provide instructions for starting the MCP server:
+
+## Ghidra MCP Server Setup Required
+
+I've successfully built and deployed the GhidraMCP plugin v1.9.3, and Ghidra has been started. However, the MCP server within Ghidra needs to be manually activated before I can document function **FUN_1001eea9**.
+
+**To complete the setup:**
+
+1. **Open your project in Ghidra** (ensure the binary containing function FUN_1001eea9 at address 0x1001eea9 is loaded)
+
+2. **Enable the MCP plugin** (if not already enabled):
+   - Go to `File ΓåÆ Configure...`
+   - Navigate to `Miscellaneous ΓåÆ GhidraMCP`
+   - Check the checkbox to enable
+   - Click OK and restart Ghidra if prompted
+
+3. **Start the MCP Server**:
+   - In Ghidra, go to `Tools ΓåÆ GhidraMCP ΓåÆ Start MCP Server`
+   - The server should start on `http://127.0.0.1:8089`
+
+4. **Navigate to function FUN_1001eea9**:
+   - Use `Navigation ΓåÆ Go To...` and enter address `0x1001eea9`
+   - Ensure the cursor is positioned on this function
+
+Once the MCP server is running and you're positioned at function FUN_1001eea9, I'll be able to proceed with the complete documentation workflow according to FUNCTION_DOC_WORKFLOW_V2, which includes:
+
+- Mandatory type audit and undefined type resolution
+- Complete function analysis (decompiled code, xrefs, variables)
+- Structure identification and creation
+- Function renaming with descriptive PascalCase name
+- Accurate prototype setting with calling convention
+- Hungarian notation variable renaming
+- Comprehensive plate comment creation
+- Inline comment documentation
+- 100% completeness verification
+
+Please start the MCP server in Ghidra and navigate to function FUN_1001eea9, then let me know when ready to proceed with the documentation.

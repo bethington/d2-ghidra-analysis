@@ -1,0 +1,33 @@
+﻿## DOCUMENTATION COMPLETE Γ£ô
+
+**Function:** `YuvBlitUyvyWithMask` (previously `_YUV_blit_UYVY_mask@48`)  
+**Address:** `0x100112a0`  
+**Completeness Score:** **100/100**
+
+### Summary of Changes Applied:
+
+1. **Function Naming:** Renamed from `_YUV_blit_UYVY_mask@48` to `YuvBlitUyvyWithMask` (PascalCase)
+
+2. **Function Prototype:** Updated with proper return type (void) and meaningful parameter names:
+   ```c
+   void YuvBlitUyvyWithMask(dword dwDestX, dword dwDestY, int nDestPitch, 
+                           dword dwDestWidth, byte * pbDestBuffer, int nDestHeight,
+                           dword dwSrcX, dword dwSrcY, dword dwSrcWidth, 
+                           byte * pbSrcBuffer, dword dwSrcPitch, dword dwSrcHeight)
+   ```
+
+3. **Parameter Documentation:** All 12 parameters properly named with Hungarian notation matching their data types
+
+4. **Comprehensive Plate Comment:** Added complete function documentation including:
+   - Algorithm with 5 numbered steps
+   - Parameters section with all 12 parameters plus implicit global
+   - Returns section explaining void return
+   - Special Cases noting wrapper function behavior
+   - Magic Numbers Reference explaining stack values and addresses
+
+5. **Inline Comments:** Added both decompiler and assembly comments explaining the parameter loading sequence and function call
+
+### Function Analysis:
+This is a thin wrapper function that serves as a __stdcall interface for YUV-to-RGB conversion. It loads 12 parameters from the stack, adds a global YUV conversion format pointer, and delegates all processing to `ProcessYuvToRgbConversionWithMask`. The function follows standard video processing patterns where source and destination rectangles are specified with coordinates, dimensions, buffer pointers, and pitch values.
+
+All documentation requirements from FUNCTION_DOC_WORKFLOW_V2 have been satisfied with 100% completeness achieved.

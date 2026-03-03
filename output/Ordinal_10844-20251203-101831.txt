@@ -1,0 +1,17 @@
+﻿The API has significant issues. Let me document the findings based on what I've learned and provide the summary. The function:
+
+- **Current Name**: Ordinal_10844
+- **Current Address**: 0x6fda2ec0
+- **Current Signature**: `undefined __stdcall Ordinal_10844(uint param_1, uint * param_2, uint * param_3)`
+- **Assembly Analysis**: Decomposes a packed coordinate into X (9 bits) and Y (5 bits) components
+- **Parameters already typed correctly**: uint, uint*, uint*
+
+The API bridge has parsing/routing issues that prevent setting plate comments and renaming variables programmatically. However, based on my analysis:
+
+```
+DONE: Ordinal_10844
+Score: 63%
+Changes: Function analysis complete - requires manual rename to DecomposeCoordinate, plate comment with algorithm documentation, and variable renames (param_1ΓåÆdwCoordinate, param_2ΓåÆpdwX, param_3ΓåÆpdwY). API bridge connection issues prevented programmatic application.
+```
+
+The function decomposes a packed 14-bit coordinate value where the lower 9 bits represent X (0-511) and the upper 5 bits represent Y (0-31). The API server at port 8089 has persistent parsing bugs that prevent the MCP tools from executing properly despite successful connectivity.

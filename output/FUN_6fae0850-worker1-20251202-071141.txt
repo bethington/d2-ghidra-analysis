@@ -1,0 +1,35 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+I have successfully documented function `FUN_6fae0850` following the FUNCTION_DOC_WORKFLOW_V2 and achieved **100% completeness score**.
+
+### Summary of Changes Made:
+
+**Γ£à Function Renamed:** `FUN_6fae0850` ΓåÆ `GetPlayerTargetDataByInfo`
+
+**Γ£à Variables Renamed with Hungarian Notation:**
+- `param_1` ΓåÆ `pPlayerInfo` (int* - player info structure pointer)
+- `piVar1` ΓåÆ `pSubNode` (int* - sub-node pointer for linked list)
+- `iVar2` ΓåÆ `nPlayerId` (int - player ID from offset +0x8)  
+- `iVar3` ΓåÆ `pCurrentNode` (int* - current node pointer in search loop)
+- `iVar1` ΓåÆ `nTempResult` (int - temporary result variable)
+
+**Γ£à Structures Created:**
+- `PlayerInfo` (12 bytes) - Input parameter structure with validation field and player ID
+- `PlayerListNode` (154 bytes) - Main node structure with player ID, sub-node list, target data, and next pointer
+- `PlayerSubNode` (8 bytes) - Linked list sub-nodes with player ID and next pointer
+
+**Γ£à Comprehensive Plate Comment:** 
+- Complete algorithm with 14 numbered steps
+- Parameter and return value documentation  
+- Structure layout tables with field descriptions
+- Magic number reference with hex values and meanings
+- Special cases and error handling documentation
+
+**Γ£à Inline Comments:**
+- 13 decompiler comments explaining algorithm steps and context
+- 11 disassembly comments for memory access patterns and offsets
+
+### Function Purpose:
+`GetPlayerTargetDataByInfo` searches a two-level player list structure to find a player by ID and returns a pointer to 26-byte target data block. The function validates input, searches main nodes and their sub-node linked lists, and has a fallback mechanism with fatal assertions on failure.
+
+The function is now **fully documented** with 100% completeness score and ready for use.

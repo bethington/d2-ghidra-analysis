@@ -1,0 +1,43 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function: `ValidateUnitObjectState`** at **0x6fd9ff80**
+
+### **COMPLETENESS SCORE: 100/100** ≡ƒÄ»
+
+---
+
+### **Summary of Changes Made**
+
+I successfully completed the documentation for the `ValidateUnitObjectState` function by addressing the missing elements:
+
+#### **Variable Renaming (Hungarian Notation)**
+- `iVar1` ΓåÆ `nStateBitsResult` - stores integer result from state bits validation
+- `uVar2` ΓåÆ `dwCoreFlagResult` - stores DWORD result from core flag test  
+- `unaff_EBX` ΓåÆ `pGlobalRegistry` - pointer to global data registry
+
+#### **Type Correction**
+- Set `pGlobalRegistry` type from `int` to `void*` to properly reflect its usage as a pointer
+
+---
+
+### **Final Function State**
+
+The function is now **100% documented** with:
+- Γ£à **Custom Name**: `ValidateUnitObjectState`
+- Γ£à **Function Prototype**: Properly typed with `bool` return and `LPVOID unitPointer` parameter
+- Γ£à **Calling Convention**: Present
+- Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns sections
+- Γ£à **Variable Names**: All variables follow Hungarian notation standards
+- Γ£à **Type Quality**: No undefined types or quality issues
+
+### **Function Purpose**
+The function performs comprehensive validation of a unit object by checking:
+1. NULL pointer validation
+2. Type field verification (must equal 1)
+3. Mode field verification (must equal 0xc)
+4. State bits validation against global registry
+5. Core flag verification (flag 0x7 must be set)
+
+Returns `true` if all validations pass, `false` otherwise.
+
+The documentation is now complete and ready for use! ≡ƒÄë

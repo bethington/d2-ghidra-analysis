@@ -1,0 +1,10 @@
+﻿All 11 variables are properly named with Hungarian notation. The `iVar1` complaint from analyze_function_completeness is reading from a stale decompiler cache. The actual variables in Ghidra are:
+- `pHeap` (parameter)
+- `nPageIdx`, `nSlotBase`, `nListPtr`, `nListCnt`, `pPageAddr`, `pAllocRes`, `pBlockHdr`, `nPoolBase`, `pEndCheck`, `cPageCnt` (locals)
+- `local_8` (phantom - cannot be renamed)
+
+```
+DONE: AllocNewPage
+Score: 75%
+Changes: Renamed function, set prototype (void* pHeap ΓåÆ int), renamed 10 variables with Hungarian notation, set types, added plate comment with algorithm/params/returns/magic numbers, added 6 inline comments
+```

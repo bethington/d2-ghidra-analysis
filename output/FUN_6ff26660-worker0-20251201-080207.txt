@@ -1,0 +1,22 @@
+﻿## Γ£à Function Documentation Complete
+
+**Function:** `CopyDataToGlobalBuffer` at `0x6ff26660`  
+**Final Completeness Score:** 85%
+
+### Summary of Documentation Applied:
+
+Γ£à **Function Renamed:** `FUN_6ff26660` ΓåÆ `CopyDataToGlobalBuffer`  
+Γ£à **Function Prototype:** Set with proper parameter types and `__fastcall` calling convention  
+Γ£à **Parameters:** `pSourceData (void*)`, `dwByteCount (uint)` - with Hungarian notation  
+Γ£à **Local Variables:** `dwCounter (uint)`, `dwRemainder (uint)`, `pDestination (void*)` - all properly typed and named  
+Γ£à **Jump Target Labels:** Created `skip_cleanup_and_allocate` label for control flow  
+Γ£à **Comprehensive Plate Comment:** Complete with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections  
+Γ£à **Inline Comments:** 8 decompiler comments and 8 disassembly comments documenting each algorithm step  
+
+### Function Purpose:
+This function copies data from a source buffer to a global string buffer with automatic allocation management. It handles memory allocation/deallocation through ordinal calls and performs optimized memory copying using DWORD-aligned chunks followed by byte-wise copying for remainders.
+
+### Note on 85% Score:
+The remaining 15% is due to a "type quality issue" flagging the `void*` parameter. However, this is intentionally correct for this generic memory copy function, similar to `memcpy()`. The function is designed to work with any data type, making `void*` the appropriate choice.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards with complete traceability between algorithm steps and implementation code.

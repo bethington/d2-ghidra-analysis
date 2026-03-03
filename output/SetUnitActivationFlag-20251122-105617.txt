@@ -1,0 +1,28 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**SetUnitActivationFlag** function at address **0x6fd84ee0** has been successfully documented and now achieves a **100/100 completeness score**!
+
+### Summary of Changes Made:
+
+1. **Fixed Hungarian Notation Violation**: 
+   - Changed parameter `fActivate` from type `int` to `bool` to match the `f` prefix convention
+   - Updated function prototype: `void SetUnitActivationFlag(UnitAny * pUnit, bool fActivate)`
+
+2. **Applied Proper Variable Naming**:
+   - Renamed `errorMessage` ΓåÆ `dwErrorMessage` (dword type, dw prefix)
+   - Renamed `pValidatedPointer` ΓåÆ `pValidatedStruct` (more descriptive pointer name)
+
+3. **Created Comprehensive Plate Comment**:
+   - Detailed algorithm with 7 numbered steps
+   - Complete parameter documentation with types and purposes
+   - Return value and error handling documentation
+   - Specific flag values and memory offsets documented
+
+### Function Analysis:
+- **Purpose**: Sets or clears activation flag 0x2000 on UnitAny structures
+- **Validation**: Requires valid pointer at offset 0x2c, exits process on failure
+- **Flag Location**: Uses offset 0xc8 (200 bytes) for activation flags
+- **Side Effect**: Always zeros offset 0x38 in validation structure
+- **Error Handling**: Uses error code 0x9a2 for validation failures
+
+The function is now fully documented with proper Hungarian notation, comprehensive comments, and achieves maximum completeness score.

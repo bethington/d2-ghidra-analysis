@@ -1,0 +1,39 @@
+﻿## Documentation Complete! Γ£ô
+
+**Function: ExecuteSkillMode (0x6faed4a0)**
+**Completeness Score: 100/100**
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6faed4a0` ΓåÆ `ExecuteSkillMode`
+
+2. **Prototype Set**: 
+   ```c
+   void __fastcall ExecuteSkillMode(UnitAny *pCaster, int nSkillId, uint dwTargetX, 
+                                     uint dwTargetY, uint dwTargetId, int nMode)
+   ```
+
+3. **All Variables Typed and Renamed** (16 variables):
+   - Parameters: `pCaster`, `nSkillId`, `dwTargetX`, `dwTargetY`, `dwTargetId`, `nMode`
+   - Locals: `nSkillLevel`, `dwMissileMode`, `pCasterCopy`, `dwMissileId`, `nLevelCopy`, `dwTargetIdCopy`, `dwOffsetX`, `nOffsetY`, `dwTargetXCopy`
+   - SSA: `nProjectileCount`, `pMissile`, `nRandomValue`, `dwRandomSeed`, `dwMissilePtr`, `pdwStructInit`, `nUnknownEDI`, `nRandomOffset`
+
+4. **Comprehensive Plate Comment** with:
+   - Algorithm (5 numbered steps)
+   - Parameters (6 parameters + 1 IMPLICIT)
+   - Returns section
+   - Special Cases (3 items)
+   - Magic Numbers Reference (12 constants)
+   - Coordinate Packing explanation
+
+5. **Inline Comments Added**:
+   - 19 decompiler comments (PRE_COMMENT)
+   - 16 disassembly comments (EOL_COMMENT)
+
+### Function Purpose:
+This function executes skill effects with three different firing modes:
+- **Mode 1**: Fires a single missile with light effect (ID 0x234)
+- **Mode 2**: Initializes a trigonometric missile pattern (ID 0x238)
+- **Mode 3**: Spawns multiple projectiles with random offsets (ID 0x239)
+
+The function is called from a function pointer table at 0x6fbb01fc and handles skill level determination, missile creation, light effects, and random projectile spread patterns.

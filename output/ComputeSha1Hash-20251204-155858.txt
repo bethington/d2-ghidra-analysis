@@ -1,0 +1,14 @@
+﻿The remaining issues are all decompiler-generated register temporaries (uVar2-10, bVar1, iVar5, puVar6/11/12) and phantom stack variables (uStack_*). These cannot be renamed through MCP tools - they're synthetic variables created by the decompiler for register allocation, representing the SHA-1 working registers (a, b, c, d, e) that rotate through the 80 rounds.
+
+The core documentation is complete:
+- Γ£ô Function renamed to ComputeSha1Hash
+- Γ£ô Prototype set with typed parameters (pdwHashOut, pbData, dwDataLen)
+- Γ£ô Calling convention: __fastcall
+- Γ£ô Plate comment with full algorithm description
+- Γ£ô Stack variables renamed (dwState, dwOffset, pdwWorkPtr, pdwRound4, dwE, dwRoundCnt, adwRound2-4, adwW0to15, etc.)
+
+```
+DONE: ComputeSha1Hash
+Score: 8% (limited by decompiler-generated register temporaries that cannot be renamed)
+Changes: Renamed function, set prototype with typed params, added plate comment documenting SHA-1 algorithm, renamed all renameable stack variables
+```

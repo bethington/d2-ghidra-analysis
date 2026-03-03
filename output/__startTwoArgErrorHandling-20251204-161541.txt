@@ -1,0 +1,12 @@
+﻿The remaining issues are Ghidra internal limitations:
+- `pfVar1` - decompiler-generated temp (not in variable list)
+- `local_24` - phantom variable (cannot rename)
+- `__return_storage_ptr__` - Ghidra internal for float10 return
+
+This is a Visual Studio CRT library thunk function and 79% is the practical maximum due to these internal Ghidra mechanisms.
+
+```
+DONE: __startTwoArgErrorHandling
+Score: 79%
+Changes: Named function, typed params (dword/word), renamed locals dwArg2HiCopy/dwArg2LoCopy, added plate comment for VS CRT FP error handling wrapper
+```

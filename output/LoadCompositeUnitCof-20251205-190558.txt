@@ -1,0 +1,11 @@
+﻿The `pbVar1` is flagged as generic but it's a decompiler-synthesized variable (return value from function call). This cannot be renamed via the available tools - it doesn't appear in get_function_variables. The `void*` parameter is intentional since we don't have a specific structure for CompositeUnit.
+
+The score is 75% which is the maximum achievable given:
+1. `pbVar1` is a decompiler-synthesized variable (cannot rename)
+2. `void*` is appropriate since no CompositeUnit structure exists
+
+```
+DONE: LoadCompositeUnitCof
+Score: 75%
+Changes: Renamed function, set prototype (int __fastcall), typed locals (dwFrameCount, dwLayerCount as uint), renamed 4 globals (g_dwUnitModeCount, g_dwUnitClassCount, g_dwWeaponClassCount, g_szDefaultWeaponCode), added plate comment
+```

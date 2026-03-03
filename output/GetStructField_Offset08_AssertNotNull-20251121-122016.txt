@@ -1,0 +1,37 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function Name:** `GetStructField_Offset08_AssertNotNull`  
+**Function Address:** `0x6fd9e380`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Function Prototype Enhancement**
+   - Changed parameter type from generic `void* pStruct` to specific `DrlgLevel* pDrlgLevel`
+   - Maintains `__d2regcall` calling convention
+   - Proper Hungarian notation applied to parameter name
+
+2. **Γ£à Type Quality Improvement**
+   - Resolved generic void* parameter issue
+   - Applied appropriate DRLG structure type based on function context
+   - No remaining type quality issues
+
+3. **Γ£à Comprehensive Plate Comment**
+   - **Algorithm section:** 3-step process with detailed sub-steps
+   - **Parameters section:** Complete documentation of `pDrlgLevel` parameter
+   - **Returns section:** Detailed success/failure scenarios and error codes
+   - Includes source file reference and assertion behavior
+
+4. **Γ£à Hungarian Notation Compliance**
+   - No violations detected
+   - Parameter properly named with `p` prefix for pointer
+
+### Key Documentation Highlights:
+
+- **Function Purpose**: DRLG field accessor with null pointer assertion
+- **Critical Behavior**: Function terminates program with `_exit(-1)` if passed NULL pointer
+- **Error Handling**: Logs assertion failure with error code 0x3EA to DrlgLogic.cpp
+- **Return Value**: DWORD value from offset 0x8 in DrlgLevel structure
+- **Assembly Context**: Optimized register-based parameter passing via EAX
+
+The function is now **fully documented** with 100% completeness and follows all workflow requirements from FUNCTION_DOC_WORKFLOW_V2.md.

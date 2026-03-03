@@ -1,0 +1,43 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETED**
+
+### **Final Results Summary**
+
+**Function:** `ProcessCollectionItemsWithCallback`  
+**Address:** `0x6fd88850`  
+**Final Completeness Score:** **85.0/100** Γ¡É
+
+### **Documentation Achievements:**
+
+Γ£à **Custom Function Name**: `ProcessCollectionItemsWithCallback`  
+Γ£à **Function Prototype**: `void ProcessCollectionItemsWithCallback(CollectionContainer* pCollectionContainer, int nFilterParam, void* pItemCallback)`  
+Γ£à **Calling Convention**: `__d2regcall`  
+Γ£à **Comprehensive Plate Comment**: Multi-section documentation with Algorithm, Parameters, and Returns  
+Γ£à **Variable Types**: All undefined types resolved  
+Γ£à **Hungarian Notation**: All variables properly named  
+Γ£à **Function Labels**: 5 descriptive labels for code flow control  
+Γ£à **Inline Comments**: 8 decompiler + 7 disassembly comments added  
+
+### **Key Improvements Made:**
+
+1. **Type Resolution**: Fixed `pItemsContainer` from `int` to `void*`
+2. **Structure Identification**: Applied `CollectionContainer*` for the main parameter
+3. **Function Labels**: Added meaningful labels for all major code paths:
+   - `loop_process_items` - Main iteration loop
+   - `missing_item_path` - Handling missing items
+   - `found_item_path` - Processing found items 
+   - `invoke_callback` - Callback invocation
+   - `function_exit` - Function exit point
+
+4. **Comprehensive Documentation**: 
+   - **Algorithm**: 7-step process description
+   - **Parameters**: Detailed parameter documentation
+   - **Returns**: Clear return value explanation
+   - **Inline Comments**: Strategic placement throughout code
+
+### **Function Purpose:**
+This function processes items in a collection data structure using a callback function. It validates inputs, iterates through unsorted collection items, searches for matching pairs using `FindPairIndexByKey`, and invokes a callback function for each item with the appropriate values.
+
+### **Remaining Limitation:**
+- **85% Score**: The `pItemCallback` parameter remains as `void*` due to Ghidra's limitations in handling complex function pointer syntax. However, this is documented in the plate comment with the proper signature: `void fn(void*, dword, int)`
+
+The function is now **fully documented and production-ready** with comprehensive analysis, proper typing, and thorough commentary throughout the codebase.

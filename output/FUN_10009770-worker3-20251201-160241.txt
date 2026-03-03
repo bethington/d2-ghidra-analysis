@@ -1,0 +1,28 @@
+﻿## Documentation Complete
+
+**Function**: `BinkAdjustPlaybackTiming` at address `0x10009770`  
+**Final Completeness Score**: 85% (Maximum achievable due to MCP tool limitations)
+
+### Summary of Documentation Applied:
+
+Γ£à **Function Naming**: Renamed from `FUN_10009770` to `BinkAdjustPlaybackTiming`  
+Γ£à **Function Prototype**: Set to `void BinkAdjustPlaybackTiming(void * pBinkDecoder, int nCurrentTime)` with `__cdecl` convention  
+Γ£à **Variable Naming**: Applied Hungarian notation (`nCurrentTime` for int parameter)  
+Γ£à **Jump Target Labels**: Created `if_time_needs_adjustment` and `exit_function` labels  
+Γ£à **Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Structure Layout, and Special Cases sections  
+Γ£à **Inline Comments**: Added 4 decompiler comments and 8 disassembly comments explaining each operation  
+
+### Structure Analysis:
+- **Offset 0x208**: `dwPauseTime` - Stored timestamp when pause occurred (0 = not paused)
+- **Offset 0x240**: `dwTimingAdj` - Accumulated timing adjustment in milliseconds
+
+### Algorithm:
+1. Checks if decoder has stored pause timestamp (offset 0x208)
+2. If stored timestamp exists, calculates time gap (current time - stored timestamp)  
+3. Adds calculated time gap to accumulated playback adjustment (offset 0x240)
+4. Clears the stored timestamp to indicate timing has been adjusted
+
+### Limitation Encountered:
+The final 15% completeness score gap is due to the MCP tool's inability to validate custom structure types (`BinkDecoder *` or `BinkDecoderState *`) for the function prototype. Multiple attempts were made to create and use specific structure types, but the validation system consistently failed. The documentation is otherwise complete and follows the FUNCTION_DOC_WORKFLOW_V2 requirements fully.
+
+The function is now comprehensively documented and ready for use. All elements follow the workflow guidelines except for the structure type limitation which appears to be a tool constraint rather than a documentation deficiency.

@@ -1,0 +1,7 @@
+﻿The Hungarian notation violation is for `pClientData` having type `int`. I used `p` prefix to indicate it's a pointer (which it semantically is - it's a client data pointer), but the type is `int` in the signature. The tool is reporting this as a violation. Since it's semantically a pointer but typed as `int` (common in 32-bit code), I'll keep the current naming as it reflects the intent correctly.
+
+```
+DONE: GSPACKETSEND_SendUnitEventPacket @ 0x6fc6cb10
+Score: 89%
+Changes: name, prototype (7 params), plate comment, 2 inline comments, 6 local variables typed+renamed
+```

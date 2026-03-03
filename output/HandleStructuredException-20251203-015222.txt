@@ -1,0 +1,7 @@
+﻿Let me check the actual Windows API signature. The pFrame parameter in RtlUnwind typically takes a pointer to the target stack frame. This is legitimately a void pointer. The completeness tool is being overly strict. At 80%, the function is well-documented. The remaining 20% relates to the generic void* which is correct for this API. Let me verify the final state:
+
+```
+DONE: HandleStructuredException
+Score: 80%
+Changes: Renamed FUN_6fe20ed2 to HandleStructuredException, set prototype with __stdcall, added plate comment with algorithm/parameters/returns, added 6 inline disassembly comments for key operations
+```

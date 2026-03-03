@@ -1,0 +1,28 @@
+﻿## Function Documentation Complete Γ£ô
+
+**Function**: `SetGlobalContextValue` at address `0x6ff25a90`
+
+**Final Completeness Score**: 100.0/100 Γ£ô
+
+### Summary of Changes Made:
+
+1. **Function Renaming**: `FUN_6ff25a90` ΓåÆ `SetGlobalContextValue`
+2. **Function Prototype**: Set complete prototype with proper types and calling convention
+   - Return type: `undefined4` ΓåÆ `uint`
+   - Parameter: `param_1: undefined4` ΓåÆ `dwValue: uint`  
+   - Calling convention: `__fastcall` (confirmed)
+3. **Variable Documentation**: Parameter properly typed and named with Hungarian notation
+4. **Comprehensive Plate Comment**: Added detailed documentation including:
+   - Algorithm steps (1-4)
+   - Parameter documentation
+   - Return value explanation
+   - Magic number meanings (0x130, 0x328, 1)
+   - Error handling notes
+5. **Inline Comments**: Added comprehensive comments for both:
+   - Decompiler view (4 PRE_COMMENTs)
+   - Assembly view (9 EOL_COMMENTs)
+
+### Function Purpose:
+This function provides thread-safe access to set a global context value in a shared buffer. It uses critical section locking around EnterCriticalSection/LeaveCriticalSection calls to ensure atomic updates to the global state at offset 0x328 in the global buffer.
+
+The function is called from `ProcessCommand` and always returns success (1), making it a reliable setter for global application state.

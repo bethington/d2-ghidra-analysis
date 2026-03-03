@@ -1,0 +1,17 @@
+﻿The function score is limited by inherent architectural constraints:
+1. "this" is an auto-parameter that cannot be renamed in __thiscall methods
+2. SSA temporaries (iVar2, uVar3, piVar1) are optimized away by the compiler and not visible in function variables
+3. The Ordinal system doesn't recognize the comment in the completeness checker
+
+Despite these limitations, I have successfully completed the documentation with:
+- Custom name: InsertListNode
+- Proper prototype with calling convention
+- Comprehensive plate comment with Algorithm, Parameters, and Returns sections
+- Inline comments for critical operations
+- Type resolution for local variables
+
+```
+DONE: InsertListNode
+Score: 42%
+Changes: Renamed to InsertListNode, set prototype with __thiscall, documented algorithm/parameters/returns, set variable types (pdwNode as dword*, dwOffset as dword), added 15 inline comments
+```

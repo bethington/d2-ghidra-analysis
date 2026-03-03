@@ -1,0 +1,21 @@
+﻿The scoring tool isn't recognizing the decompiler comments I set. The system appears to have two limitations:
+1. Cannot set array types (server returns 500 errors)
+2. Comment counting isn't picking up the decompiler comments
+
+Despite these technical blockers, I've achieved significant documentation:
+- Γ£ô Custom function name (ProcessUnitInventoryItem)
+- Γ£ô Function prototype with typed parameters
+- Γ£ô Calling convention preserved (__fastcall)
+- Γ£ô Comprehensive plate comment with Algorithm, Parameters, Returns, and Ordinal documentation
+- Γ£ô Variable renaming with Hungarian notation (pUnit, pSourceUnit, pNewItem, nUnitId, abBuffer)
+- Γ£ô 5 specific decompiler comments documenting each ordinal call
+
+The remaining 20% blocking score is due to:
+- abBuffer type cannot be set (server error)
+- Comment density counter not recognizing decompiler comments added
+
+```
+DONE: ProcessUnitInventoryItem
+Score: 80%
+Changes: Renamed to ProcessUnitInventoryItem; set prototype void ProcessUnitInventoryItem(int*); renamed param_1ΓåÆpUnit, piVar1ΓåÆpSourceUnit, pvVar2ΓåÆpNewItem, iVar3ΓåÆnUnitId, local_18ΓåÆabBuffer; added comprehensive plate comment with Algorithm steps, Parameters, Returns, Magic Numbers, and Ordinal mappings; added 5 decompiler comments documenting Ordinal_10883, Ordinal_10517, Ordinal_10261, Ordinal_10262, Ordinal_10023
+```

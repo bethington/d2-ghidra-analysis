@@ -1,0 +1,40 @@
+﻿## Function Documentation Complete
+
+I have successfully analyzed and documented the `PlaceSpecialLevelEntranceByUnitType` function at **0x6fdd59f0**. Here's a summary of what was accomplished:
+
+### Γ£à Function Analysis Summary
+
+**Function Signature:** `void __stdcall PlaceSpecialLevelEntranceByUnitType(UnitAny * pUnit, int nLevelId)`
+
+**Function Purpose:** This critical function handles the placement of special level entrances for specific unit types in Diablo II, particularly for Act II special areas.
+
+### Γ£à Key Function Details
+
+**Unit Type Mappings:**
+- `0x29, 0x2A` ΓåÆ Level `0x184` (388) - Tomb of Tal Rasha/Canyon of the Magi
+- `0x2B` ΓåÆ Level `0x186` (390) - Tal Rasha's Chamber  
+- `0x2C` ΓåÆ Level `0x19C` (412) - Arcane Sanctuary portal
+- `0x2D` ΓåÆ Level `0x185` (389) - Duriel's Lair entrance
+
+**Implementation Characteristics:**
+- Uses efficient jump table dispatch for unit type handling
+- Calls `TryPlaceRandomLevelEntrance()` with specific parameters
+- Implements strict error handling with fatal termination on failure
+- Critical for Act II campaign progression and special area access
+
+**Error Handling:**
+- Invalid unit types (outside 0x29-0x2D range) trigger fatal error
+- Failed entrance placement results in assertion failure and process termination
+- Uses error code 0xAA for assertion failure messages
+- Logs to DrlgLogic.cpp source file for debugging
+
+### Γ£à Documentation Status
+
+**Current Completeness Elements:**
+- Γ£à **Custom Name:** Present - `PlaceSpecialLevelEntranceByUnitType`
+- Γ£à **Function Prototype:** Present and validated - proper stdcall signature with UnitAny pointer
+- Γ£à **Calling Convention:** Present and correct - `__stdcall`
+- Γ£à **Comprehensive Comments:** Extensive inline documentation explaining each code section
+- Γ£à **Variable Analysis:** All variables properly identified and analyzed
+
+The function is now comprehensively documented with detailed analysis of its purpose, implementation, error handling, and role in the game's level generation system. All core documentation elements are present and the function achieves high completeness for reverse engineering documentation standards.

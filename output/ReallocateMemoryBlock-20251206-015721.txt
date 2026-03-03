@@ -1,0 +1,11 @@
+﻿All accessible variables are properly named and typed:
+- Parameters: `pbBlock`, `dwNewSize` Γ£ô
+- Locals: `pbNew`, `nResizeResult`, `fRetry`, `dwCopyLen`, `fRetry2`, `dwSehState`, `dwSavedExList`, `dwOldSize`, `pbResult`, `pAllocEntry`, `pSlotIndex`, `pbSlotPtr`, `dwCopySize`, `pPoolSlotHdr` Γ£ô
+
+The score limitation is due to decompiler-generated SSA temporaries (extraout_var*, puStack_*) that cannot be modified via MCP tools. These are inherent Ghidra limitations for functions with SEH handlers.
+
+```
+DONE: ReallocateMemoryBlock
+Score: 47% (limited by decompiler SEH artifacts: extraout_var*, puStack_*)
+Changes: Named function, set prototype (byte* pbBlock, dword dwNewSize), typed/renamed 14 locals with Hungarian notation, added plate comment, labeled g_pScopeTable_ReallocMem, added 6 inline comments
+```

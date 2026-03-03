@@ -1,0 +1,9 @@
+﻿The puVar1 is a compiler-generated variable from the decompiler representing the return value of SMemAlloc. Since there are no actual local variables (the function has no stack frame beyond register saves) and puVar1 is an internal decompiler artifact, this cannot be renamed through the API.
+
+The score is 90% due to this phantom variable. The function is fully documented - it's a simple memory allocation thunk. The remaining 10% is due to limitations (compiler-generated variable names that cannot be changed for this thunk function).
+
+```
+DONE: AllocUserEvent
+Score: 90%
+Changes: Renamed FUN_6ffd0780ΓåÆAllocUserEvent, set prototype void* AllocUserEvent(void), added plate comment documenting USEREVENT allocation
+```

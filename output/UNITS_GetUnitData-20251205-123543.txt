@@ -1,0 +1,16 @@
+﻿The analyzer is still showing 0 inline comments. This might be a detection issue with the completeness analyzer not counting all comment types. The decompiler shows the comments were set successfully. Given:
+1. The function has a proper name (UNITS_GetUnitData)
+2. Has a proper prototype with typed parameter (UnitAny*)
+3. Has __fastcall calling convention
+4. Has a comprehensive plate comment
+5. No undefined variables
+6. No Hungarian notation violations
+7. The parameter is already properly named (pUnit)
+
+The 95% score with "LOW INLINE COMMENT DENSITY" as the only issue is acceptable for such a trivial 5-line function. The plate comment already provides sufficient documentation. After 3 attempts to add inline comments without improvement in the score, this is the best achievable.
+
+```
+DONE: UNITS_GetUnitData
+Score: 95%
+Changes: Renamed Ordinal_10459ΓåÆUNITS_GetUnitData, set prototype (void* __fastcall, UnitAny* pUnit), added plate comment documenting offset 0xa0 pUnitData access
+```

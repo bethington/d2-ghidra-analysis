@@ -1,0 +1,11 @@
+﻿The function has only a single byte boundary (0x6fcbdd50 - 0x6fcbdd50). This is a broken function. I've saved a script to fix it. Since I can't run scripts through MCP, I'll note this for the user.
+
+Looking at the hex dump, I can see this is valid code starting with PUSH ECX, PUSH EBX, PUSH EBP, PUSH ESI, PUSH EDI (51 53 55 56 57) - a standard prologue pattern. The function appears to be checking quest status with string comparison "tr1 " (likely "tr1 " related to Tristram), and involves multiple conditional checks.
+
+This function's boundaries are broken - it only has 1 byte. The script `RecreateFunctionAt6fcbdd50` needs to be run in Ghidra to fix the function before it can be properly documented.
+
+```
+DONE: FUN_6fcbdd50
+Score: 0%
+Changes: Function has broken boundaries (1 byte). Run RecreateFunctionAt6fcbdd50.java in Ghidra Script Manager to fix.
+```

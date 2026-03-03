@@ -1,0 +1,11 @@
+﻿The 85% score is due to:
+1. `uVar1` and `uVar2` flagged as "generic names" - these are compiler-generated temporaries, not actual local variables (locals list is empty)
+2. Low inline comment density - but the function is straightforward bit manipulation and the plate comment already explains everything
+
+The `uVar1` and `uVar2` are register-allocated temporaries the decompiler introduces to hold `*pValue` and `pValue[1]` - they don't exist in actual variable storage and cannot be renamed. This is as complete as the function can be.
+
+```
+DONE: ShiftLeft96Bit
+Score: 85% (compiler temporaries uVar1/uVar2 cannot be renamed - not actual locals)
+Changes: Renamed FUN_6fddd261ΓåÆShiftLeft96Bit, set prototype with pValue param, added plate comment
+```

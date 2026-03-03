@@ -1,0 +1,7 @@
+﻿The score is still low due to decompiler-generated temporaries (uVar4, pcVar1, etc.) that cannot be renamed - these are compiler artifacts not actual variables. The "hungarian_notation_violations" for `uMsg` is a false positive since `uMsg` is the standard Windows naming convention for dialog proc message parameters. The remaining issues are decompiler artifacts that cannot be fixed via the API.
+
+```
+DONE: NetworkProviderDialogProc
+Score: 14% (limited by decompiler temporaries that cannot be renamed)
+Changes: Renamed function, set prototype with HWND/uint/WPARAM/LPARAM params, typed 2 byte arrays, renamed 10 locals with Hungarian notation, renamed 3 globals, added plate comment with algorithm/params/returns, added 2 ordinal comments
+```

@@ -1,0 +1,17 @@
+﻿The function cannot be decompiled. This is a broken function in Ghidra. The user needs to manually repair it in Ghidra by:
+
+1. Clear the listing at 0x6fc8f600 - 0x6fc8f61d
+2. Disassemble starting at 0x6fc8f600
+3. Create function at 0x6fc8f600
+
+Since this function is fundamentally broken and cannot be documented through MCP tools, I should inform the user:
+
+```
+BLOCKED: FUN_6fc8f600
+Score: N/A
+Reason: Function body corrupted (1 byte only). Decompilation fails with 500 error.
+Manual fix required in Ghidra:
+1. Clear listing at 0x6fc8f600-0x6fc8f61d
+2. Disassemble at 0x6fc8f600
+3. Create function at 0x6fc8f600
+```

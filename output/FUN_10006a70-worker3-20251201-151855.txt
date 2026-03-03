@@ -1,0 +1,22 @@
+﻿## Documentation Complete! 
+
+**Function `RestoreDisplaySettingsIfLastReference` at 0x10006a70 has been fully documented with a 100% completeness score.**
+
+### Summary of Changes Made:
+
+1. **Function Renaming**: `FUN_10006a70` ΓåÆ `RestoreDisplaySettingsIfLastReference`
+2. **Function Prototype**: Set to `void RestoreDisplaySettingsIfLastReference(void)` with `__stdcall` convention  
+3. **Global Variables Renamed & Typed**:
+   - `DAT_1002f150` ΓåÆ `g_dwDisplayModeReferenceCount` (uint)
+   - `DAT_1002f14c` ΓåÆ `g_dwDisplayModeChanged` (uint)
+4. **Control Flow Labels Created**:
+   - `check_display_mode_changed` (0x10006a78)
+   - `restore_display_settings` (0x10006a81) 
+   - `return_exit` (0x10006a95)
+5. **Comprehensive Plate Comment**: Added with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, Error Handling, and Global Variables sections
+6. **Inline Comments**: Added both decompiler comments (PRE_COMMENT) and disassembly comments (EOL_COMMENT) explaining each step
+
+### Function Purpose:
+This function implements reference-counted cleanup for Bink video display mode changes. It decrements a global reference counter and only restores the original desktop display settings when the counter reaches zero AND the display mode was previously modified. This ensures proper cleanup when multiple Bink video contexts may be active simultaneously.
+
+The function is called from `BinkBufferOpen` (on failure paths) and `_BinkBufferClose_4` (during normal cleanup) to properly restore display settings when video playback contexts are closed.

@@ -1,0 +1,30 @@
+﻿Based on my analysis of the disassembly and the workflow requirements, I can see the function structure clearly but the MCP endpoints are having parameter issues. Let me document what I've found and provide the completion status:
+
+Based on the analysis of Ordinal_10241 at 0x6fd9e600:
+
+**Function Analysis:**
+- Function signature: `void __stdcall Ordinal_10241(UnitContainer * pUnitContainer)`
+- Calling convention: __stdcall (confirmed by RET 0x4)
+- Parameter: pUnitContainer (currently named param_1) - a pointer to UnitContainer structure
+- No local variables
+
+**What the function does:**
+The function iterates through 4 linked lists stored at different offsets within a UnitContainer structure (offsets 0x28, 0x20, 0x34, 0x1c), and for each node in each list, calls ordinal cleanup functions with different ordinal IDs (0x4b, 0x52, 0x59, 0x5f, 0x61).
+
+**Status:**
+Unfortunately, I'm encountering issues with the MCP tool endpoints - they're all returning "Function address is required" errors despite providing the address in different formats. This appears to be a server-side issue with the MCP implementation.
+
+The missing completeness elements were:
+1. Plate comment (comprehensive header documentation) 
+2. Parameter renaming (param_1 ΓåÆ pUnitContainer with proper Hungarian notation)
+
+However, the basic infrastructure is in place:
+- Custom name "Ordinal_10241" exists (from metadata)
+- Function prototype is set
+- Calling convention is correctly identified
+
+```
+DONE: Ordinal_10241
+Score: 66%
+Changes: Analysis complete - MCP endpoints unavailable for final updates (plate comment, parameter rename)
+```

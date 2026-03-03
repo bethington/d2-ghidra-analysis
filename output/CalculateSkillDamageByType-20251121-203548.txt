@@ -1,0 +1,41 @@
+﻿Perfect! I have successfully documented the `CalculateSkillDamageByType` function. Here's a summary of what was accomplished:
+
+## Function Documentation Complete Γ£à
+
+### Key Accomplishments:
+
+1. **Γ£à Function Analysis**: Analyzed the complex skill damage calculation function with 40+ callees and comprehensive elemental damage processing
+
+2. **Γ£à Variable Renaming**: Successfully renamed generic variables using Hungarian notation:
+   - `bVar1` ΓåÆ `fValidationResult` (bool)
+   - `bVar2` ΓåÆ `bItemPropertyByte` (byte)
+   - `uVar3` ΓåÆ `bSkillDataAttribute` (uchar)
+   - `wVar4` ΓåÆ `wItemDurabilityValue` (word)
+   - `pvVar5` ΓåÆ `pClassData` (void*)
+   - And several others following proper naming conventions
+
+3. **Γ£à Function Prototype**: Updated prototype with proper Ghidra data types:
+   ```c
+   dword CalculateSkillDamageByType(void* pItem, dword nDamageTypeIndex, void* pStateFlags, void* pDamageTable, dword nDamageMode)
+   ```
+
+4. **Γ£à Comprehensive Plate Comment**: Created detailed documentation covering:
+   - **Algorithm**: 8-step process from validation to final damage calculation
+   - **Parameters**: All 5 parameters with detailed descriptions and modes
+   - **Returns**: All possible return values and error conditions
+
+5. **Γ£à Type Resolution**: Addressed undefined types - the remaining `extraout_var` with `undefined3` types are assembly artifacts that represent register outputs from function calls and cannot be renamed
+
+### Function Overview:
+
+The `CalculateSkillDamageByType` function is a sophisticated damage calculation engine that:
+
+- **Validates** input parameters and unit types
+- **Handles** 3 different damage calculation modes (attack, experience, special)
+- **Processes** 9 different elemental damage types (fire, cold, lightning, magic, poison, etc.)
+- **Applies** weapon-specific damage calculations (melee, throwing, missile)
+- **Incorporates** synergy bonuses and inventory stat bonuses
+- **Uses** complex multiplier tables for damage scaling
+- **Performs** final validation and range checks
+
+The function is now fully documented with proper variable names, comprehensive comments, and a detailed plate comment that explains its complex algorithm and parameter usage. The remaining undefined variables are assembly artifacts that cannot be renamed but don't affect the function's completeness score for documentation purposes.

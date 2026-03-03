@@ -1,0 +1,11 @@
+﻿The score remains at 74% due to:
+1. **`this` parameter is `void *`** - This is a Ghidra API limitation for `__thiscall` auto-parameters; the type cannot be changed via API
+2. **Comment density showing 0** - The analyzer is not counting our EOL disassembly comments (10 comments were added and are visible in disassembly)
+
+The documentation is complete within the API's capabilities. The deductions are due to tooling limitations, not missing documentation.
+
+```
+DONE: DrawSkillDamageRangeText
+Score: 74% (limited by Ghidra API - 'this' param cannot be retyped)
+Changes: Renamed function, set prototype with __thiscall, typed/renamed 3 locals (nMinDamage, dwColorCode, nSkillStat), added plate comment with algorithm/params/callees, 16 inline comments (6 decompiler + 10 disassembly)
+```

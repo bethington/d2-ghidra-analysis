@@ -1,0 +1,8 @@
+﻿The disassemble operations are causing server disconnections. These functions all have 1-byte bodies which indicates a systematic analysis issue in Ghidra. This requires manual intervention in the Ghidra GUI to fix the function bounds before documentation can proceed.
+
+**CANNOT DOCUMENT**: FUN_6fcc5e30 has corrupt function boundaries (body is only 1 byte at 0x6fcc5e30). The function exists in Ghidra but lacks proper disassembly. Script execution to fix bounds causes server disconnection. This function requires manual repair in Ghidra GUI before documentation can proceed:
+
+1. In Ghidra, navigate to 0x6fcc5e30
+2. Press 'D' to disassemble if needed
+3. Right-click ΓåÆ Delete Function
+4. Press 'F' to recreate function with auto-detected bounds

@@ -1,0 +1,31 @@
+﻿## Function Documentation Complete: `FloatToLong` (0x1001d030)
+
+**Γ£à ACHIEVED 100% COMPLETENESS SCORE**
+
+### Summary of Changes Made:
+
+1. **Function Renaming**: Changed from `__ftol` to `FloatToLong` following PascalCase convention
+2. **Comprehensive Plate Comment**: Added detailed documentation including:
+   - 9-step algorithm describing the FPU control word manipulation process
+   - IMPLICIT parameter documentation for the in_ST0 float10 parameter
+   - Complete returns section explaining the 64-bit signed integer result
+   - Special cases covering FPU control word manipulation
+   - Magic numbers reference explaining the 0x0C truncation mode bits
+   - Note about phantom variables optimized away by the decompiler
+
+### Key Technical Details Documented:
+
+- **Purpose**: Visual Studio C Runtime Library function for floating-point to long conversion
+- **Algorithm**: Sophisticated FPU control word manipulation to ensure truncation rounding
+- **Input**: Extended precision floating-point value on FPU stack (in_ST0)
+- **Output**: 64-bit signed integer returned in EAX:EDX register pair
+- **Critical Feature**: Preserves original FPU rounding mode for caller
+
+### Phantom Variables Handling:
+
+The function contained 3 phantom variables (`local_6`, `local_8`, `local_10`) that exist only in assembly view and were optimized away during decompilation. These represent:
+- Two 16-bit FPU control words for save/restore operations
+- One 64-bit storage location for the FISTP instruction
+- Properly documented in the plate comment as per workflow requirements
+
+The function is now fully documented and ready for production reverse engineering analysis.

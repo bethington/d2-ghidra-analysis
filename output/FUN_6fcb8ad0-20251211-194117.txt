@@ -1,0 +1,16 @@
+﻿This is quest 4 (Search for Cain) interaction handler. The function at 0x6fcb8ad0 has broken boundaries like 0x6fcb8040. Both need Ghidra script to recreate. 
+
+Since I cannot directly fix the function boundaries without the user running a script in Ghidra manually, let me document what I can determine from the raw bytes and context:
+
+The function at 0x6fcb8ad0:
+1. Starts with PUSH EBX, PUSH EBP, MOV EBP, xxx (saving registers)
+2. Contains multiple function pointer assignments (0x6fcb9310, 0x6fcb97a0, 0x6fcb97e0, etc.)
+3. Is likely a quest initialization function that sets up callback handlers
+
+Given that the function cannot be decompiled due to broken boundaries and I cannot fix those boundaries without filesystem access to the Ghidra scripts folder, I need to report this limitation.
+
+```
+SKIPPED: FUN_6fcb8ad0
+Reason: Function has broken boundaries (body: 6fcb8ad0-6fcb8ad0, only 1 byte). 
+Action Required: Run RecreateFunction script in Ghidra with address 0x6fcb8ad0 to fix boundaries before documentation.
+```

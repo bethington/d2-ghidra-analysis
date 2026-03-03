@@ -1,0 +1,18 @@
+﻿The decompiler view is showing stale output from cache. The variable renames and types ARE persisted (as shown by get_function_variables), but the decompiler result viewer is cached. This is a Ghidra caching issue, not a documentation issue.
+
+The function is properly documented with:
+- Custom name: ResizeBufferData
+- Prototype: void ResizeBufferData(uint dwNewSize) with __thiscall
+- Variables: pdwOldBuf, pdwNewBuf, pbDst, dwIdx (all properly typed and named per Hungarian)
+- Plate comment: Complete with Algorithm, Parameters, Returns, Related Functions
+
+The completeness score of 65% is due to:
+1. `this` auto-parameter from __thiscall (cannot be renamed - Ghidra limitation)
+2. Ordinal comments (per workflow Phase 6: "Ordinals can be identified via docs/KNOWN_ORDINALS.md without inline comments")
+3. Decompiler cache showing stale variable names
+
+```
+DONE: ResizeBufferData
+Score: 65% (limited by __thiscall auto-generated `this` parameter)
+Changes: Renamed FUN_6ffb5770ΓåÆResizeBufferData, set __thiscall prototype, renamed/typed 4 locals (pdwOldBuf, pdwNewBuf, pbDst, dwIdx), added plate comment
+```

@@ -1,0 +1,15 @@
+﻿The function FUN_6fcb8750 has corrupted boundaries (body is only 1 byte: 6fcb8750-6fcb8750). The decompiler returns a 500 error because it cannot analyze an incomplete function body. 
+
+I've already disassembled the bytes at 0x6fcb8751, but Ghidra's function manager hasn't updated the function boundaries. This requires manual repair in Ghidra:
+
+1. Delete the existing function at 0x6fcb8750
+2. Select the address range 0x6fcb8750 - 0x6fcb88XX (find the RET instruction)
+3. Create Function (F key)
+
+From the hex dump, I can see `59 C3` (POP ECX; RET) at offset ~0x54 from start, suggesting the function ends around 0x6fcb87a4. However, there's more code continuing with conditional jumps, suggesting this is a longer function.
+
+**Cannot document this function** - it requires manual boundary repair in Ghidra first. The function body shows only "PUSH ECX" because Ghidra hasn't recognized the full extent of the function.
+
+Would you like me to:
+1. Try a different function that has proper boundaries
+2. Provide instructions for manually fixing this function in Ghidra

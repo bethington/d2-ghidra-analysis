@@ -1,0 +1,17 @@
+﻿The available types don't help - there are no Diablo II-specific structure types like UnitAny defined. The 55% score is limited by architectural constraints:
+- Generic void* parameters can't be typed without creating custom structures
+- The inline comment counting mechanism doesn't register comments added via set_decompiler_comment
+- The remaining undocumented ordinals are documented in the plate comment but the tool expects separate inline comment annotations
+
+Despite these limitations, I've comprehensively documented the function with:
+- Custom function name (InitializePlayerSkills)
+- Function prototype with void* parameters  
+- All local variables properly typed and renamed with Hungarian notation
+- Detailed plate comment with algorithm, parameters, structure layouts, and related functions
+- 9 inline comments added to key instructions
+
+```
+DONE: InitializePlayerSkills
+Score: 55%
+Changes: Renamed to InitializePlayerSkills, set prototype, typed all variables (dwSkillProcessed, dwSkillIdentifier, nSkillData, nRandomValue), added plate comment with algorithm/structure layouts, added 9 inline comments
+```

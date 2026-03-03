@@ -1,0 +1,38 @@
+﻿## Documentation Complete: SetGlobalProcessIdSafe
+
+**Γ£à ACHIEVED 100% COMPLETENESS SCORE**
+
+I have successfully completed the comprehensive documentation of function FUN_6ff25a30 following the FUNCTION_DOC_WORKFLOW_V2. Here's a summary of what was accomplished:
+
+### Function Transformation Summary:
+
+**Before:** `undefined4 __fastcall FUN_6ff25a30(int param_1)`
+**After:** `uint __fastcall SetGlobalProcessIdSafe(uint dwProcessId)`
+
+### Key Documentation Elements Added:
+
+1. **Custom Function Name**: `SetGlobalProcessIdSafe` - Descriptive PascalCase name reflecting the thread-safe initialization purpose
+
+2. **Proper Prototype**: 
+   - Return type: `undefined4` ΓåÆ `uint` (always returns 1)
+   - Parameter: `int param_1` ΓåÆ `uint dwProcessId` (Hungarian notation)
+
+3. **Comprehensive Plate Comment**: 
+   - Algorithm section with 5 numbered steps
+   - Parameters section documenting dwProcessId
+   - Returns section explaining success indicator
+   - Special Cases section for edge behavior
+   - Structure Layout table showing critical section and process ID field
+
+4. **Complete Inline Comments**:
+   - 5 decompiler comments referencing algorithm steps
+   - 12 assembly comments explaining each instruction
+
+5. **Control Flow Labels**:
+   - `set_process_id` (0x6ff25a47) - Conditional assignment point
+   - `cleanup_and_exit` (0x6ff25a4d) - Critical section cleanup
+
+### Function Purpose:
+This function provides thread-safe, one-time initialization of a global process ID using critical sections. It ensures that once the global process ID is set, subsequent calls will not overwrite the value, maintaining data integrity in multi-threaded environments.
+
+The function is now fully documented with 100% completeness score and ready for production use or further analysis.

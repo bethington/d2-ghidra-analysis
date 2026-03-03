@@ -1,0 +1,20 @@
+﻿Looking at address 0x6fb62c48-0x6fb62c4a in the calling function:
+```
+6fb62c46: MOV EDX,ESI       ; ESI is a unit pointer (int *param_1)
+6fb62c48: MOV ECX,EBX       ; EBX is game context
+6fb62c4a: CALL EAX          ; Call indirect through register
+```
+
+So when calling ProcessUnitCoordinateData:
+- ECX (param_1) = game context (void*)
+- EDX (param_2) = unit pointer (int*)
+
+But the function doesn't use param_1. The void* parameter is correct. The scoring is limiting because Ordinal_11021 is unknown and the tool can't recognize the inline comment. Since this is a simple 3-line wrapper with an unknown ordinal, 78% is acceptable. The void* parameter is genuinely part of the calling convention even if unused.
+
+Let me create a summary:
+
+```
+DONE: ProcessUnitCoordinateData
+Score: 78%
+Changes: Renamed FUN_6fb62a30 to ProcessUnitCoordinateData, set prototype with dword parameters, added plate comment with Algorithm/Parameters/Returns sections, documented Ordinal_11021 call
+```

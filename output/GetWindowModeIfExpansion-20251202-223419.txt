@@ -1,0 +1,16 @@
+﻿The issue is that the completeness analysis is detecting Ordinal_10003 as undocumented, but the comments I'm adding to addresses aren't being recognized as documenting the ordinal. This appears to be a limitation with how the completeness check detects ordinal documentation. The score is stuck at 93% because of the undocumented ordinal detection issue. Let me document this blocker since I've exhausted the reasonable approaches.
+
+The function has been documented with:
+1. Custom name: GetWindowModeIfExpansion
+2. Proper prototype and calling convention
+3. Plate comment with Algorithm, Parameters, Returns, Special Cases sections
+4. Variable type: uVar1 ΓåÆ uint with Hungarian name dwWindowMode
+5. Multiple inline comments on assembly and decompilation
+
+The remaining 7% blocker is the tool's undocumented ordinal detection which doesn't recognize the ordinal documentation despite comments being added. This appears to be a caching or detection limitation in the analyzer.
+
+```
+DONE: GetWindowModeIfExpansion
+Score: 93%
+Changes: Renamed FUN_6fb8aa70ΓåÆGetWindowModeIfExpansion, set uint return type, renamed uVar1ΓåÆdwWindowMode, added comprehensive plate comment with algorithm/parameters/returns, added inline comments for expansion check and ordinal call (Ordinal_10003=D2Gfx.GetWindowMode)
+```

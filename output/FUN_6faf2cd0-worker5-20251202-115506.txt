@@ -1,0 +1,38 @@
+﻿## Documentation Complete - Summary
+
+**Function: CheckUnitStateAndTriggerEffect (0x6faf2cd0)**
+
+**Completeness Score: 100/100** Γ£ô
+
+### Documentation Applied:
+
+1. **Function Naming**: Renamed from `FUN_6faf2cd0` to `CheckUnitStateAndTriggerEffect`
+   - Location: C:\Users\benam\source\mcp\ghidra-mcp:6faf2cd0
+
+2. **Function Prototype**: 
+   ```c
+   void __fastcall CheckUnitStateAndTriggerEffect(UnitAny *pUnit)
+   ```
+   - Calling convention: `__fastcall` (ECX register for first parameter)
+   - Parameter: `pUnit` typed as `UnitAny *` pointer
+
+3. **Variable Typing and Naming**:
+   - `param_1` ΓåÆ `pUnit` (UnitAny *)
+   - `iVar1` ΓåÆ `dwStatValue` (uint)
+
+4. **Plate Comment**: Comprehensive header documentation including:
+   - One-line summary
+   - Algorithm section with 5 numbered steps
+   - Parameters section documenting pUnit
+   - Returns section explaining void return
+   - Special Cases describing stat threshold behavior
+   - Magic Numbers Reference with all constants explained
+
+5. **Inline Comments**:
+   - 4 decompiler comments mapping algorithm steps
+   - 17 disassembly comments documenting each assembly instruction
+
+### Function Purpose:
+Checks if a game unit has a specific stat/mode value (0x1fa/506), and if so, triggers a sound/visual effect (0x130/304) and sets a state flag bit (0x40) at offset 0xe8 in the UnitAny structure. This appears to be part of the game's state feedback system for unit conditions or status effects.
+
+All requirements from FUNCTION_DOC_WORKFLOW_V2 have been met with 100% completeness verification.

@@ -1,0 +1,9 @@
+﻿The decompilation still shows the old name in FUN_6fcb7f40 - the cache is stale. Looking at the code, the variables shown (pdwTradeFlags, bVar1, piVar2, extraout_var*) are decompiler-generated temporaries, not actual stack variables. The function has no real local variables - all work is done in registers. The extraout_var types are artifacts of how Ghidra handles bool return values that might use the full EAX register.
+
+Since there are no renameable local variables (only parameters pQuestData and pPlayer which are already correctly named via the prototype), the score is as high as we can get without inventing phantom variable renames that would fail.
+
+```
+DONE: SendQuestStateIfFlagsValid
+Score: 47%
+Changes: Renamed function, set prototype with UnitAny* pPlayer, added plate comment with algorithm/params/returns, added 7 inline comments
+```

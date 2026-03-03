@@ -1,0 +1,11 @@
+﻿The score remains at 75%. The remaining undefined variables are SEH (Structured Exception Handling) constructs that are assembly-only and cannot be properly typed through Ghidra's type system. These are:
+- `puStack_10` and `puStack_c`: SEH exception record metadata
+- `piVar1` and `pvVar2`: Decompiler-generated temporaries for intermediate values
+
+These are acceptable limitations - the SEH variables exist only in the assembly frame setup and don't appear in the decompiled code as assignable variables. The remaining score penalty is for components that cannot be resolved.
+
+```
+DONE: AllocMemoryWithCleanup
+Score: 75%
+Changes: Renamed function, set prototype (void * with uint param), renamed params/locals (dwSize, nExceptionState, pExceptionList), renamed globals (g_dwMode3AllocLimit, g_dwMode2AllocLimit, g_pExceptionRecord), added plate comment with algorithm/parameters/returns, added 12 inline comments
+```

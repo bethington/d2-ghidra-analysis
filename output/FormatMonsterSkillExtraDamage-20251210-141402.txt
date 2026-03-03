@@ -1,0 +1,12 @@
+﻿The score is 74% due to:
+1. **unaff_ESI/unaff_EDI** - These are Ghidra's "unaffected register" variables representing implicit register state. They cannot be renamed because they're compiler-generated artifacts representing preserved register values. They ARE documented as IMPLICIT parameters in the plate comment.
+2. **void* pSkillDesc** - No specific structure type exists in the database for skill descriptors. The structure layout is documented in the plate comment.
+3. **inline_comment_count: 0** - The completeness analyzer isn't detecting the comments I added via batch_set_comments (they appear in the decompiled output but the counter shows 0).
+
+The function is fully documented - all the inline comments appear in the decompiled code output above. The remaining "issues" are either Ghidra limitations or analysis tool limitations.
+
+```
+DONE: FormatMonsterSkillExtraDamage
+Score: 74% (unaff_* registers and void* are Ghidra limitations)
+Changes: Renamed function, set prototype with void* pSkillDesc, renamed 6 variables (nScaledDamage, dwFormatResult, nLoopCounter, pUnicodeIter, szAnsiBuffer, awUnicodeBuffer), added 47-line plate comment with Algorithm/Parameters/Returns/Special Cases/String IDs, added 10 decompiler inline comments, 7 disassembly EOL comments
+```

@@ -1,0 +1,20 @@
+﻿This function at 0x6fc853c0 has:
+1. No cross-references (orphaned)
+2. Broken function body (only 1 byte)
+3. Cannot be decompiled (500 error)
+
+This is a **broken/corrupt function definition** in Ghidra that needs manual repair in the Ghidra UI. The function body needs to be extended to include the full code range (approximately 0x6fc853c0 - 0x6fc8546d based on the memory inspection).
+
+**CANNOT DOCUMENT**: This function requires manual Ghidra repair before it can be documented via MCP:
+1. In Ghidra, delete the function at 0x6fc853c0
+2. Select the address range 0x6fc853c0 to 0x6fc8546d
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+
+Once the function body is properly defined, re-run the documentation workflow.
+
+```
+SKIPPED: FUN_6fc853c0 @ 0x6fc853c0
+Reason: Broken function body (1 byte), cannot decompile (500 error), no xrefs
+Action Required: Manual repair in Ghidra UI - delete and recreate function with proper boundaries (0x6fc853c0 - 0x6fc8546d)
+```

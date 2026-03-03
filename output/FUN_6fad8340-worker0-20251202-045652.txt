@@ -1,0 +1,23 @@
+﻿## DOCUMENTATION COMPLETE
+
+**Function `GetSystemStateFlags` at 0x6fad8340 has been fully documented with 100% completeness score.**
+
+### Summary of Changes Made:
+
+1. Γ£à **Function Renamed**: `FUN_6fad8340` ΓåÆ `GetSystemStateFlags`
+2. Γ£à **Variable Renamed**: `uVar1` ΓåÆ `dwFlags` (with proper uint type and Hungarian notation)
+3. Γ£à **Global Variables Renamed**: 
+   - `DAT_6fbe92b8` ΓåÆ `g_dwAlwaysRunFlag`
+   - `DAT_6fbe92bc` ΓåÆ `g_dwDebugModeFlag`
+4. Γ£à **Plate Comment**: Complete header with Algorithm, Parameters, Returns, Special Cases, and Flag Bits sections
+5. Γ£à **Inline Comments**: 7 decompiler comments and 7 disassembly comments added
+6. Γ£à **Type Audit**: All undefined types resolved
+
+### Function Purpose:
+This function evaluates system state conditions by checking three global variables and returns a bitwise combination of flags:
+- **Bit 2 (0x04)**: Debug mode enabled
+- **Bit 3 (0x08)**: Global state active OR always-run enabled
+
+The function is used by error handling code to determine appropriate error codes (2 vs 4) based on system state.
+
+The documentation follows all requirements from FUNCTION_DOC_WORKFLOW_V2.md and achieves the required 100% completeness score.

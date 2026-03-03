@@ -1,0 +1,17 @@
+﻿The function has **no locals** - `iVar1` is a decompiler-generated phantom (the return value of Ordinal_10424 stored in EAX). Since it's not in the actual variable list, it cannot be renamed. This is a limitation of the completeness checker.
+
+The function is properly documented:
+- Name: GetPlayerMonsterClassData Γ£ô
+- Prototype: `uint __stdcall GetPlayerMonsterClassData(UnitAny * pPlayer, int nMonsterClassId)` Γ£ô
+- Parameters properly typed and named Γ£ô
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers Γ£ô
+
+The 88% score is due to:
+1. `iVar1` phantom variable (cannot be fixed - it's EAX from function call)
+2. Undocumented Ordinal_10424 call (not part of THIS function's documentation scope)
+
+```
+DONE: GetPlayerMonsterClassData
+Score: 88%
+Changes: Renamed from Ordinal_11078, set prototype with UnitAny*/int params, added plate comment with algorithm/params/returns/magic numbers
+```

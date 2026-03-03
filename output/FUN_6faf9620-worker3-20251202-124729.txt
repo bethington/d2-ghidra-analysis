@@ -1,0 +1,32 @@
+﻿## Documentation Complete
+
+**Function:** `SetAutomapGraphicsMode` at `0x6faf9620`
+
+**Completeness Score:** 100.0/100 Γ£ô
+
+**Summary of Changes:**
+
+1. Γ£à **Function Renamed**: `FUN_6faf9620` ΓåÆ `SetAutomapGraphicsMode`
+2. Γ£à **Prototype Set**: `int __fastcall SetAutomapGraphicsMode(int nGraphicsMode)`
+3. Γ£à **Parameter Named**: `param_1` ΓåÆ `nGraphicsMode` with Hungarian notation prefix `n` for `int` type
+4. Γ£à **Plate Comment Created**: Comprehensive header with:
+   - One-line summary
+   - Algorithm section with 7 numbered steps
+   - Parameters section documenting the graphics mode parameter
+   - Returns section explaining return values
+   - Special Cases section noting edge case behaviors
+   - Magic Numbers Reference explaining 0xA, 0x14, 0x55555556, and 0x10
+
+5. Γ£à **Inline Comments Added**:
+   - 26 decompiler comments (PRE_COMMENT) mapping algorithm steps to code
+   - 37 disassembly comments (EOL_COMMENT) documenting assembly operations
+
+**Function Purpose:**
+
+This function configures the automap graphics mode (normal vs high-resolution) and recalculates window border offsets based on screen dimensions. It:
+- Sets the subtile divisor (10 for normal, 20 for high-res)
+- Reloads automap sprite resources for the selected resolution
+- Reinitializes viewport coordinates
+- Calculates window borders using division-by-3 optimization (via magic number 0x55555556)
+
+The function is called by `FUN_6fb35f50:1359` when the automap mode changes.

@@ -1,0 +1,59 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Successfully documented function `FUN_6ff2bfe4` ΓåÆ `SnprintfWithOverflowHandling`**
+
+**Completeness Score: 100.0/100** Γ£à
+
+### Summary of Changes:
+
+1. **Γ£à Function Renaming**: `FUN_6ff2bfe4` ΓåÆ `SnprintfWithOverflowHandling` (descriptive PascalCase name)
+
+2. **Γ£à Function Prototype**: Set accurate prototype with proper parameter types:
+   ```c
+   int SnprintfWithOverflowHandling(byte * pbBuffer, int nBufferSize, byte * pFormat, byte * * ppArgs)
+   ```
+
+3. **Γ£à Variable Type Audit & Setting**: Resolved all undefined types:
+   - `local_18` (undefined4) ΓåÆ `byMagicNumber` (byte) 
+   - `local_1c` (undefined4) ΓåÆ `nBufferPtr` (int)
+   - `local_20` (undefined4) ΓåÆ `nSizeRemaining` (int) 
+   - `local_24` (undefined4) ΓåÆ `pbBufferCopy` (byte *)
+   - `nResult` (undefined4) ΓåÆ `nResult` (int)
+
+4. **Γ£à Hungarian Notation**: All variables renamed with proper Hungarian notation:
+   - `pbBuffer` - byte pointer for buffer
+   - `nBufferSize` - integer size parameter  
+   - `pFormat` - pointer to format string
+   - `ppArgs` - pointer to pointer arguments
+   - `byMagicNumber` - byte magic number (0x42)
+   - `nBufferPtr` - integer buffer pointer value
+   - `nSizeRemaining` - integer size remaining
+   - `pbBufferCopy` - byte pointer buffer copy
+   - `nResult` - integer return result
+
+5. **Γ£à Jump Target Labels**: Created descriptive labels for control flow:
+   - `cleanup_on_overflow` (0x6ff2c022)
+   - `no_overflow_path` (0x6ff2c01a)
+
+6. **Γ£à Comprehensive Plate Comment**: Complete header documentation with:
+   - One-line summary
+   - Algorithm section with 8 numbered steps
+   - Parameters section documenting all 4 parameters  
+   - Returns section explaining return values
+   - Special Cases section for edge conditions
+   - Magic Numbers Reference for 0x42
+
+7. **Γ£à Inline Comments**: Added 25 comments total:
+   - 12 decompiler comments (PRE_COMMENT) explaining algorithm steps
+   - 13 disassembly comments (EOL_COMMENT) for assembly instructions
+
+### Function Purpose:
+This function implements a safe sprintf variant that prevents buffer overflow by:
+- Taking a destination buffer, size limit, format string, and variadic arguments
+- Calling an internal printf-style formatter with overflow checking
+- Either null-terminating the buffer on success or calling cleanup on overflow
+- Returning the formatting result while ensuring buffer integrity
+
+The function is called from `FUN_6ff295e0` in a thread-safe context with critical section protection and appears to be part of a string formatting system with global buffer management.
+
+**Status: Ready for production use** - This function has been completely documented according to FUNCTION_DOC_WORKFLOW_V2.md requirements and achieved a perfect 100% completeness score.

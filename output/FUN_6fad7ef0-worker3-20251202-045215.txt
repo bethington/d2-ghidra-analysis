@@ -1,0 +1,36 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED SUCCESSFULLY
+
+**Function:** `RenderVisibleEntities` (formerly FUN_6fad7ef0) at address **0x6fad7ef0**
+
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### Documentation Summary:
+
+Γ£à **Custom Function Name**: `RenderVisibleEntities` (PascalCase)
+Γ£à **Function Prototype**: Proper typed parameters with EntityContainer* and uint*
+Γ£à **Calling Convention**: __fastcall  
+Γ£à **Structures Created**: `RenderEntity` (24 bytes) and `EntityContainer` 
+Γ£à **Variable Types Set**: All undefined types resolved to proper types
+Γ£à **Hungarian Notation**: All variables renamed with correct prefixes
+Γ£à **Comprehensive Plate Comment**: 40+ line documentation with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout
+Γ£à **Inline Comments**: 13 decompiler comments and 15 disassembly comments added
+
+### Key Insights:
+
+**Function Purpose**: Renders visible game entities on screen with camera transformation support. This is a core graphics rendering function that:
+- Handles 3 different camera modes (normal, left offset, right offset)
+- Performs screen boundary clipping 
+- Iterates through entity arrays using 24-byte stride
+- Calls low-level graphics primitives for actual rendering
+
+**Structures Identified**:
+- **RenderEntity**: 24-byte structure containing active flag, coordinates, color index, and render data
+- **EntityContainer**: Container with entity count at offset 0x110 and entity array pointer at 0x11C
+
+**Technical Details**:
+- Uses 72-byte graphics rendering buffer (18 DWORDs)
+- Camera offsets calculated via bit-shifting operations  
+- Color array accessed using entity color indices
+- Screen clipping boundaries account for 47-pixel margin
+
+The function is now fully documented and ready for reverse engineering analysis. All variables, structures, and algorithm steps are clearly identified and explained.

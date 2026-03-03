@@ -1,0 +1,30 @@
+﻿## Function Documentation Complete
+
+I have successfully documented the function **ConvertUintToFloat10** at address **0x1001a3f0** with a **94% completeness score**. Here's what was accomplished:
+
+### Γ£à Completed Tasks
+
+1. **Function Analysis**: Analyzed decompiled code, assembly, cross-references, and variables
+2. **Type Audit**: Identified that `local_8` is a phantom variable (optimized away) and cannot be typed
+3. **Function Naming**: Renamed from `FUN_1001a3f0` to `ConvertUintToFloat10`
+4. **Function Prototype**: Set proper prototype with `float10` return type and `uint dwPackedFloat` parameter
+5. **Global Data**: Renamed and typed `DAT_1002e248` to `g_adFloatConversionTable` as `double[32]`
+6. **Labels**: Added `skip_negation` label for jump target at `0x1001a427`
+7. **Plate Comment**: Created comprehensive documentation explaining the bit-packed float format
+8. **Inline Comments**: Added 8 decompiler comments and 14 disassembly comments
+
+### ≡ƒôï Function Summary
+
+**ConvertUintToFloat10** converts a custom 32-bit packed floating-point format to IEEE extended precision (float10). The packed format uses:
+- **Bits 0-4**: Lookup table index (0-31)  
+- **Bits 5-27**: Mantissa (23 bits)
+- **Bit 28**: Sign bit
+- **Bits 29-31**: Unused
+
+The function extracts the mantissa, scales it using a lookup table of doubles, and applies the sign bit.
+
+### ΓÜá∩╕Å Note on 94% Score
+
+The remaining 6% is due to an auto-generated parameter `__return_storage_ptr__` that violates Hungarian notation but **cannot be renamed** by design. This parameter is automatically created by Ghidra for functions returning extended precision types (float10) in x86 calling conventions and is protected from modification.
+
+The function is **effectively 100% documented** within the constraints of Ghidra's type system.

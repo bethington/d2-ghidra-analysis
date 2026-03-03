@@ -1,0 +1,37 @@
+﻿## Documentation Summary for `AmsgExit` Function
+
+I have successfully documented the `AmsgExit` function following the FUNCTION_DOC_WORKFLOW_V2 guidelines. Here's what was accomplished:
+
+### **Completed Actions:**
+
+1. Γ£à **Type Audit**: No state-based types detected
+2. Γ£à **Function Analysis**: Gathered comprehensive function information using `analyze_function_complete`
+3. Γ£à **Mandatory Undefined Type Audit**: No undefined types found in variables
+4. Γ£à **Structure Identification**: No structures accessed by this function
+5. Γ£à **Function Renaming**: Renamed from `__amsg_exit` to `AmsgExit` (PascalCase)
+6. Γ£à **Variable Renaming**: Renamed `param_1` to `nExitCode` (Hungarian notation for `int` type)
+7. Γ£à **Comprehensive Plate Comment**: Created detailed documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+8. Γ£à **Inline Comments**: Added 4 decompiler comments and 12 disassembly comments
+9. Γ£à **Jump Target Labels**: Created 2 labels (`show_console_message`, `cleanup_and_exit`)
+
+### **Function Purpose:**
+`AmsgExit` is a Visual Studio 2003 library function that handles application exit with optional console message display. It checks global flags to determine whether to display a console message, performs cleanup operations, and terminates the process.
+
+### **Achieved Completeness Score:**
+**91.0/100** - The remaining 9 points are due to global variable naming issues that require server connectivity to resolve.
+
+### **Outstanding Issues (Server Connectivity Required):**
+The final 9 points require renaming 3 global variables:
+- `DAT_1003c8bc` ΓåÆ `g_dwConsoleDisplayFlag`  
+- `DAT_1003c8c0` ΓåÆ `g_dwSecondaryConsoleFlag`
+- `PTR___exit_1002e48c` ΓåÆ Need proper typing and renaming
+
+### **Documentation Quality:**
+The function is now thoroughly documented with:
+- Descriptive function name following PascalCase conventions
+- Hungarian notation for parameter (`nExitCode`)
+- Comprehensive plate comment explaining the algorithm flow
+- Inline comments for both decompiled and assembly views
+- Labeled jump targets for better code navigation
+
+This represents a substantial improvement from the initial 51.0/100 completeness score, achieving professional-grade documentation standards for the core function elements.

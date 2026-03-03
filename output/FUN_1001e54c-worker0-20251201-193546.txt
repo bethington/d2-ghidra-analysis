@@ -1,0 +1,38 @@
+﻿## Ghidra MCP Connection Issue
+
+The Ghidra MCP server is not responding to requests, even though port 8089 is listening. To proceed with documenting function **FUN_1001e54c** at address **0x1001e54c**, you need to:
+
+### Required Steps to Fix Connection:
+
+1. **Ensure Ghidra is running** with a project loaded containing the target binary
+2. **Verify the GhidraMCP plugin is active**:
+   - In Ghidra, go to **Window ΓåÆ Script Manager**
+   - Look for **GhidraMCP** in the plugin list
+   - If not visible, the plugin may not be installed or enabled
+3. **Check plugin status**:
+   - Look for MCP server status messages in Ghidra's console
+   - The plugin should show "GhidraMCP server started on port 8089" when active
+4. **Restart the plugin if needed**:
+   - In Script Manager, find and run the GhidraMCP script to restart the server
+   - Or restart Ghidra entirely with the project loaded
+
+### Alternative: Build and Deploy Plugin
+
+If the plugin isn't installed, build and deploy it:
+
+```bash
+# Build the plugin
+mvn clean package assembly:single -DskipTests
+
+# Deploy using the PowerShell script
+./deploy-to-ghidra.ps1
+```
+
+### Verification
+
+Once the server is running properly, you should see:
+- Ghidra console showing "GhidraMCP server started on port 8089"
+- `curl http://127.0.0.1:8089/check_connection` returning a success message
+- MCP tools responding with function data instead of connection errors
+
+**The function documentation workflow is ready to proceed once the Ghidra MCP connection is established.** The systematic approach outlined in the workflow will ensure complete documentation of function FUN_1001e54c with proper type analysis, Hungarian notation, structure identification, and comprehensive comments.

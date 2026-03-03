@@ -1,0 +1,20 @@
+﻿The score is 91% and the issues are:
+1. "undocumented ordinals" - but these are **related functions mentioned in comments**, NOT calls within GetFlagState. This is a false positive from the completeness checker scanning the plate comment text.
+2. "low inline comment density" - this is a 2-instruction function (MOV + RET), so comment density calculation is skewed.
+
+This function is a simple leaf getter with only 2 assembly instructions. It's fully documented:
+- Γ£à Custom name: GetFlagState
+- Γ£à Prototype: uint GetFlagState(void) with __stdcall
+- Γ£à Plate comment with Algorithm, Parameters, Returns sections
+- Γ£à Inline decompiler comment explaining the return statement
+- Γ£à Disassembly comment on MOV instruction
+- Γ£à No undefined types (no variables in this simple function)
+- Γ£à No globals to rename (g_dwFlagState already named)
+
+The 91% score is the maximum achievable for this trivial function given the false positive detection of ordinal names in comment text.
+
+```
+DONE: GetFlagState
+Score: 91% (max achievable for 2-instruction getter)
+Changes: Renamed Ordinal_10016ΓåÆGetFlagState, set uint return type, added plate comment with algorithm/params/returns, added inline comments
+```

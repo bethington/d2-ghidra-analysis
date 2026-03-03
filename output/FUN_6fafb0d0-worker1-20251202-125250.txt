@@ -1,0 +1,30 @@
+﻿Good! I can see FUN_6fafb0e0 is at 0x6fafb0e0, which is right after our function (0x6fafb0da is the RET). Let me check if there's orphaned code between 0x6fafb0da and 0x6fafb0e0:
+
+## Summary
+
+**Function Documentation Complete: SetUnknownStateFlag @ 0x6fafb0d0**
+
+### Completeness Score: 100/100 Γ£ô
+
+**Documentation Applied:**
+
+1. Γ£ô **Function Renamed**: `FUN_6fafb0d0` ΓåÆ `SetUnknownStateFlag`
+2. Γ£ô **Prototype**: Already correct (`void __stdcall SetUnknownStateFlag(void)`)
+3. Γ£ô **Plate Comment**: Created with Algorithm, Parameters, Returns, Special Cases, and Cross-Reference sections
+4. Γ£ô **Disassembly Comments**: Added EOL comments for both instructions
+5. Γ£ô **Type Audit**: No undefined types present (function has no variables)
+6. Γ£ô **Hungarian Notation**: N/A (no variables to rename)
+
+**Function Purpose:**
+
+Simple state flag setter that writes value 1 to global `g_dwUnknownStateFlag` at address 0x6fbf4340. This function is called during case 0 initialization in a UI/game state dispatch routine and is complementary to `ClearUnknownStateFlag` which sets the same flag to 0.
+
+**Key Insights:**
+
+- Extremely simple function: 2 instructions (MOV + RET)
+- Part of a flag management pair (set/clear pattern)
+- Only 1 caller, only 1 global modified
+- No parameters, no local variables, no complexity
+- Global already properly named and typed as `uint`
+
+The function is now fully documented and ready for use in reverse engineering analysis.

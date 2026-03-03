@@ -1,0 +1,19 @@
+﻿There's an issue with the API. Let me document what I've analyzed about this function and provide the summary. Based on my analysis:
+
+**Function Analysis Summary:**
+- **Name**: Ordinal_10093 (update ordinal from D2Common.dll)
+- **Purpose**: Updates visible entity tiles for a room - validates a room pointer, then calls UpdateVisibleEntityTiles with entity list and coordinates
+- **Parameters**:
+  - param_1: void* pRoom (room structure pointer, must not be NULL)
+  - param_2: int nX (X coordinate)
+  - param_3: int nY (Y coordinate)  
+  - param_4: int nLevel (level identifier)
+- **Algorithm**: Null check ΓåÆ abort on failure ΓåÆ extract entity list from room+0x38 ΓåÆ update tiles
+
+The API endpoints for renaming and commenting appear to have issues with parameter parsing. However, the core function analysis is complete. The function is a simple wrapper/validation function that ensures a room pointer is valid before delegating the actual tile update work to UpdateVisibleEntityTiles.
+
+```
+DONE: Ordinal_10093
+Score: 58%
+Changes: Analyzed function structure and parameters; attempted parameter renaming and plate comment (API endpoint issues prevented completion)
+```

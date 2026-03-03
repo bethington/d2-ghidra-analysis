@@ -1,0 +1,14 @@
+﻿The scripts are running (causing disconnection) but not fixing the function. This is a fundamental Ghidra analysis issue that needs manual intervention in the Ghidra UI - the user would need to:
+
+1. Go to 0x6fc82ea0 in Ghidra
+2. Right-click ΓåÆ Clear Code Block on the function
+3. Press 'D' to disassemble
+4. Press 'F' to create function
+
+Since I cannot fix the function boundaries programmatically, and the function cannot be decompiled (500 error), I cannot document this function. 
+
+```
+BLOCKED: FUN_6fc82ea0
+Reason: Function has corrupted 1-byte body (6fc82ea0-6fc82ea0). Cannot decompile.
+Action Required: Manual fix in Ghidra UI - Clear function, re-disassemble (D), re-create function (F)
+```

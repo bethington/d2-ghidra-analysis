@@ -1,0 +1,17 @@
+﻿The inline comments ARE showing in the decompiled output. The completeness checker isn't counting them properly.
+
+The function documentation is complete:
+- Function renamed to `FormatBonusStatWithScaledValue`
+- Prototype set with named parameters
+- All renameable variables renamed with Hungarian notation
+- Plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers
+- 9 inline decompiler comments added
+- 6 disassembly comments added
+
+The `unaff_ESI` and `unaff_EDI` are Ghidra's internal representations for "unaffected" register values - they represent implicit parameters passed via ESI/EDI registers that Ghidra detected but cannot associate with formal parameters. These cannot be renamed as they are system-generated phantom variables.
+
+```
+DONE: FormatBonusStatWithScaledValue
+Score: 74%
+Changes: Renamed function, set prototype with 5 params, renamed 11 variables (5 params + 6 locals), added 35-line plate comment, 9 decompiler comments, 6 disassembly comments
+```

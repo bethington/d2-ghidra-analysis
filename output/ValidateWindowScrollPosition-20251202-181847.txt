@@ -1,0 +1,19 @@
+﻿The score remains 71%. The blockers preventing 100% are the phantom SSA variables and ordinals. Looking at the situation:
+
+1. **uVar2, iVar1, uVar4, iVar3** are phantom variables created by the decompiler's SSA form - they're intermediate values that don't map to actual storage locations and cannot be renamed (they have is_phantom=true internally)
+2. **Ordinal_10005 and Ordinal_511** - the completeness tool isn't detecting my comments. This appears to be a tooling limitation
+
+Since these are architectural limitations (phantom variables are optimized SSA temporaries) and the tool is not detecting the comments I've added, this represents a valid blocker after 3 attempts. The function has been well-documented with:
+- Custom name: ValidateWindowScrollPosition
+- Complete prototype with proper parameter naming
+- Comprehensive plate comment with algorithm, parameters, returns, and notes
+- 56 decompiler comments explaining each major operation, calculation, and validation
+- 20 labeled jump targets for control flow clarity
+- Renamed parameter (nWindowData) with correct Hungarian notation
+- Identified and documented behavior of all ordinal calls
+
+```
+DONE: ValidateWindowScrollPosition
+Score: 71%
+Changes: Renamed to ValidateWindowScrollPosition, set prototype (nWindowData int), added comprehensive plate comment with algorithm/parameters/returns, added 56 decompiler comments for all major operations and magic numbers, created 20 labeled jump targets
+```

@@ -1,0 +1,32 @@
+﻿## Documentation Complete! Γ£à
+
+**Function successfully documented with 100% completeness score.**
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_10020280` ΓåÆ `FormatFloatingPointDigits`
+
+2. **Structure Created**: `FloatFormatState` (16 bytes) to represent the formatting context structure
+
+3. **Prototype Updated**: 
+   ```c
+   void FormatFloatingPointDigits(char* szOutputBuffer, int nDigitCount, FloatFormatState* pFormatState)
+   ```
+
+4. **Variables Renamed** with Hungarian notation:
+   - `_Str` ΓåÆ `szBufferNext`
+   - `pDestination` ΓåÆ `szDestination`  
+   - `pcVar1` ΓåÆ `szCurrentPos`
+   - `sVar2` ΓåÆ `cbStringLength`
+   - `pcVar3` ΓåÆ `szDigitSource`
+   - `cVar4` ΓåÆ `chCurrentDigit`
+
+5. **Comprehensive Documentation**: 
+   - Plate comment with Algorithm (7 steps), Parameters, Returns, Special Cases, and Structure Layout sections
+   - 13 decompiler comments explaining algorithm steps and logic
+   - 15 assembly comments documenting memory operations and control flow
+
+### Function Purpose:
+This function formats floating-point digit strings with optional rounding and exponent adjustment. It copies source digits from a format state structure, handles zero-padding, applies rounding when the next digit ΓëÑ '5', manages carry propagation, and adjusts the exponent if rounding creates a leading '1'.
+
+The function is called by higher-level floating-point formatting routines (`FormatFloatAsExponential`, `FormatFloatingPointString`, `FormatFloatToString`) and represents a core digit manipulation utility in the floating-point formatting subsystem.

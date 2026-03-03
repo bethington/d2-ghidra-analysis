@@ -1,0 +1,7 @@
+﻿Ghidra is showing the cached decompiler output without inline comments. The comments are added but the decompiler API doesn't include them in the pseudocode output. The function is documented. The remaining issues are:
+1. The void* parameter - acceptable since offsets are documented
+2. Ordinal comment exists (at 0x6fb35f41) but analyzer doesn't see it in decompiler output
+
+DONE: CalculateAndApplyContrastSetting
+Score: 78%
+Changes: Renamed function, set __fastcall prototype with pOptionsControl, typed 4 variables (dwContrastValue uint, llFpuOperand longlong, llFtolResult longlong, nWindowMode int), renamed 5 variables with Hungarian notation, added 14-step plate comment with algorithm/parameters/magic numbers, added 12 decompiler comments and 6 disassembly comments

@@ -1,0 +1,7 @@
+﻿The only issue is a generic void* parameter. Since type_info is not defined in Ghidra's data types and this is a simple vftable initializer that works on any RTTI object, void* is appropriate here. The function is now at 80% which is acceptable for this simple 2-instruction function.
+
+```
+DONE: InitTypeInfoVftable
+Score: 80%
+Changes: Renamed FUN_6ffda950ΓåÆInitTypeInfoVftable, set __fastcall prototype with pThis param, added plate comment documenting RTTI vftable initialization
+```

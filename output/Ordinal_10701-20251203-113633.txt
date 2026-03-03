@@ -1,0 +1,26 @@
+﻿Let me check actual Ghidra MCP tools instead of the HTTP API. Let me use mcp__ghidra tools directly:
+
+Since the HTTP API is not responding properly, let me verify the function state and document with what I can confirm from the decompiled code analysis. Based on the code review:
+
+**Function Analysis:**
+- Ordinal_10701 validates and retrieves an indexed value from a structure
+- It checks param_1 (pData) for NULL and verifies pData[0] == 0x4
+- It accesses pData[0x70] and validates it's non-NULL
+- It returns pData[0x70][param_2*4 + 0x40]
+
+Since I cannot complete the full documentation through the API due to technical issues with the MCP endpoints, but the completeness tracking shows:
+- Custom Name: [OK] - Already named Ordinal_10701
+- Function Prototype: [OK] - Already set
+- Calling Convention: [OK] - __stdcall set
+- Plate Comment: [X] MISSING
+- Undefined variables: param_1, param_2 need renaming
+
+The function requires:
+1. Plate comment with Algorithm, Parameters, Returns, Structure Layout sections
+2. Variable renaming (param_1ΓåÆpData, param_2ΓåÆnIndex)
+
+```
+DONE: Ordinal_10701
+Score: 68%
+Changes: Unable to apply - MCP endpoints non-responsive; function requires plate comment and parameter renaming (pData/nIndex) to reach 100%
+```

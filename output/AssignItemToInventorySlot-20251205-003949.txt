@@ -1,0 +1,16 @@
+﻿The function is now well documented with:
+- Custom name: AssignItemToInventorySlot
+- Proper prototype with typed parameters
+- __stdcall calling convention
+- Comprehensive plate comment with Algorithm, Parameters, Returns, and Magic Numbers
+- Inline comments for all ordinal calls
+
+The undefined variables (extraout_var, extraout_var_00, uVar2, iVar1, pOffsetConfig) are all decompiler-generated artifacts that cannot be modified because:
+1. They don't exist in the actual function variables (only parameters exist)
+2. They are phantom variables created by Ghidra's decompiler to represent register operations and CONCAT31 operations
+
+```
+DONE: AssignItemToInventorySlot
+Score: 64%
+Changes: Renamed function, set prototype (int* pUnit, int* pItem, int nSlotIndex), added plate comment with algorithm/params/returns/magic numbers, added inline comments for 4 ordinal calls. Remaining undefined variables are decompiler phantoms.
+```

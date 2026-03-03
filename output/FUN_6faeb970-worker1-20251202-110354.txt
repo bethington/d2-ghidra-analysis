@@ -1,0 +1,26 @@
+﻿## Documentation Complete - Summary
+
+**Function:** `ValidateSkillTargetPosition` at address `0x6faeb970`
+
+**Final Completeness Score: 100.0/100**
+
+### Changes Applied:
+
+1. Γ£à **Type Audit**: Normalized all undefined types (undefined4 ΓåÆ typed, undefined2 ΓåÆ ushort)
+2. Γ£à **Function Renamed**: `FUN_6faeb970` ΓåÆ `ValidateSkillTargetPosition`
+3. Γ£à **Prototype Set**: `bool __fastcall ValidateSkillTargetPosition(UnitAny *pUnit, word wSkillId)`
+4. Γ£à **All Variables Renamed with Hungarian Notation**:
+   - Parameters: `pUnit`, `wSkillId`, `wSkillIdHigh`
+   - Locals: `pSkillParams`, `pUnitStats`, `pPathData`, `nTargetX`, `nTargetY`, `dwDirection`, `sLosResult`, `dwTempFlags`, `anDirectionOffsets[16]`
+5. Γ£à **Comprehensive Plate Comment**: Includes algorithm steps, parameters, returns, special cases, direction offset table, magic numbers reference, and error handling
+6. Γ£à **Inline Comments**: 22 decompiler comments + 41 disassembly comments mapping algorithm steps to code
+
+### Function Purpose:
+Validates whether a skill can be cast at a target position by performing line-of-sight checking. Handles three coordinate resolution methods: path data, unit memory pool, or directional offset calculation based on unit facing. Returns true if LOS is clear, false otherwise.
+
+### Key Features Documented:
+- 8-direction offset lookup table for cardinal/ordinal directions
+- Fatal error handling for null skill parameters
+- Fallback coordinate calculation from unit facing direction
+- Line-of-sight validation with skill-specific parameters
+- Magic number explanations (0x38, 0x6d, 0x5e8, etc.)

@@ -1,0 +1,34 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**GetBaseStatValue** function at address **0x6fd88b00** has been successfully documented and achieved **100/100 completeness score**!
+
+### Summary of Improvements Made:
+
+1. **Γ£à Variable Renaming & Types:**
+   - `dVar2` ΓåÆ `dwStatValue` (proper Hungarian notation for dword)
+   - `iVar1` ΓåÆ `nStatIndex` (proper Hungarian notation for int index)
+   - `unaff_ESI` ΓåÆ `pStatArrayDescriptor` (typed pointer)
+   - `unaff_EBP` ΓåÆ `dwStatKey` (dword stat identifier)
+   - `unaff_EBX` ΓåÆ `pUnitData` (void pointer, properly typed)
+
+2. **Γ£à Function Prototype Enhancement:**
+   - Changed `void* pStatDescriptor` ΓåÆ `StatDescriptor* pStatDescriptor`
+   - Uses specific structure type instead of generic void pointer
+
+3. **Γ£à Comprehensive Plate Comment:**
+   - **Algorithm section**: 8 detailed steps explaining the function logic
+   - **Parameters section**: Documents explicit and IMPLICIT parameters
+   - **Returns section**: Success, error, and edge case return values
+   - **Note**: Explains relationship to complementary GetStatValue function
+
+4. **Γ£à Inline Comments:**
+   - **11 decompiler comments**: Key operations explained in pseudocode
+   - **13 disassembly comments**: Assembly instruction context provided
+   - Covers all major code paths and logic branches
+
+### Final Function Signature:
+```c
+dword GetBaseStatValue(StatDescriptor* pStatDescriptor)
+```
+
+The function is now fully documented with clear variable names, comprehensive comments, and proper type usage, making it easy to understand its role in the stat system as a base value retriever that complements the conditional stat selection logic in other functions.

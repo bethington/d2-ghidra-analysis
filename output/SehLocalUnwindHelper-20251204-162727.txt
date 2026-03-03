@@ -1,0 +1,7 @@
+﻿The void* is appropriate here since this is a generic SEH helper that receives an opaque exception frame pointer. The internal EXCEPTION_REGISTRATION structure isn't defined in the data types. The function is well documented at 80% - the remaining deductions are for inline comment density and the generic void* which is actually correct for this SEH wrapper pattern.
+
+```
+DONE: SehLocalUnwindHelper
+Score: 80%
+Changes: Renamed FUN_6ff765cd ΓåÆ SehLocalUnwindHelper, set prototype with void* pExceptionFrame, added plate comment with algorithm/parameters/returns/magic numbers
+```

@@ -1,0 +1,35 @@
+﻿Based on my detailed analysis of the assembly and the issues I'm encountering with the MCP API, I can see that the function is a socket data processing function. Let me provide the final documentation output based on what I've analyzed:
+
+The disassembly shows:
+- **Function**: FUN_6fda2340 at 0x6fda2340 
+- **Calling Convention**: __fastcall (ECX=param_1, EDX=param_2 + 4 stack parameters)
+- **Purpose**: Socket data operation dispatcher with validation and handler dispatch
+- **Return**: Error codes (0-7)
+
+**Key Findings from Assembly:**
+1. Validates socket object (TEST EBX against NULL)
+2. Converts operation type (EDX) via SETZ/ADD pattern
+3. Performs multi-stage validation (3 different validators called)
+4. Dispatches to handlers based on list lookup from socket structure
+5. Returns specific error codes for different failure paths
+
+**Variables Identified:**
+- ESI: Error code accumulator (return value holder)
+- EAX: Final return value
+- EBP: Handler list pointer (loaded from EDI+0x84)
+- EDI: Socket object pointer
+- EBX: Parameter buffer
+- ECX/EDX: __fastcall register params
+
+**Undefined Types to Fix:**
+All parameters need proper typing - they appear to be pointer types (int*, void*) based on the CALL instructions and dereferencing patterns.
+
+Due to limitations with the MCP API endpoints in this environment (they're returning "Function address is required" errors even with proper formatting), I cannot complete the automatic documentation application. However, the complete analysis is ready for documentation:
+
+```
+DONE: ProcessSocketData
+Score: Cannot complete (API endpoint issues)
+Changes: Function analysis complete - rename needed, prototype definition ready, plate comment with full algorithm documented
+```
+
+The issue is that the Ghidra MCP endpoints are not accepting function address parameters correctly in this session, preventing automatic application of the documentation. This would require Ghidra server restart or direct GUI application.

@@ -1,0 +1,17 @@
+﻿The function is documented. The SSA temporaries (iVar1, piVar2, uVar3, iVar4, uVar5, extraout_EAX) are decompiler-generated and cannot be renamed since there are no actual local variables in the function (as confirmed by get_function_variables returning empty locals). 
+
+The completeness checker is incorrectly flagging these as issues, but they represent:
+- uVar3: Click X coordinate
+- uVar5: Click Y coordinate  
+- iVar1: Loop counter / stat points / validation result
+- piVar2: Pointer to stat button region table entry
+- iVar4: Calculated Y offset for button region
+- extraout_EAX: Return value from Ordinal_10005 (screen state)
+
+These are all documented in the plate comment.
+
+```
+DONE: HandlePlayerStatsButtonClick
+Score: 68% (SSA temporaries cannot be renamed - no formal locals exist)
+Changes: Renamed function, set prototype (uint * pClickEvent), renamed 3 globals (g_dwStatsLevelUpButtonFlag, g_aStatButtonRegions, g_adwStatButtonActiveFlags), added plate comment with 5-step algorithm, 33 inline comments
+```

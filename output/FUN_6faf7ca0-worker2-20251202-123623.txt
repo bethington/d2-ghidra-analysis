@@ -1,0 +1,42 @@
+﻿## Documentation Complete
+
+Successfully documented function **UpdateAutomapRenderingAndCamera** at address **0x6faf7ca0** with **100% completeness score**.
+
+### Summary of Changes:
+
+**Function Naming:**
+- Renamed from `FUN_6faf7ca0` to `UpdateAutomapRenderingAndCamera`
+- Set prototype: `void UpdateAutomapRenderingAndCamera(void)` with `__stdcall` convention
+
+**Variable Type Resolution:**
+- Set all undefined types to proper builtin types (undefined4 ΓåÆ int/uint)
+- `local_4` ΓåÆ `int` (nCameraHalfHeight)
+- `local_8` ΓåÆ `int` (nCameraHalfWidth)
+- `local_1c` ΓåÆ `int` (nSpriteHandle)
+- `uVar2` ΓåÆ `uint` (dwContextHandle)
+- `dVar5` ΓåÆ `uint` (dwServerPort)
+
+**Variable Renaming (Hungarian Notation):**
+- All 12 variables renamed with correct type prefixes
+- `iVar1` ΓåÆ `nResult` (int)
+- `uVar3` ΓåÆ `dwScrollMode` (uint)
+- `iVar4` ΓåÆ `nViewportX` (int)
+- Local camera variables renamed with descriptive names matching their purpose
+
+**Documentation:**
+- Comprehensive plate comment with 18 algorithm steps
+- Special Cases section explaining scroll modes, graphics modes, and zoom states
+- Magic Numbers Reference with all hex constants documented
+- Global Data References section listing 20+ global variables
+- 32 inline decompiler comments marking algorithm steps and explaining complex logic
+
+**Function Purpose:**
+This function updates the Diablo II automap (minimap) rendering system by:
+1. Calculating camera position from viewport coordinates
+2. Adjusting for left/right panel scroll states
+3. Configuring camera boundaries based on windowed/fullscreen mode
+4. Applying zoom levels (4 states: default, zoom 1-3)
+5. Rendering multiple sprite layers
+6. Handling multiplayer-specific rendering for server ports 6 and 8
+
+The function achieves 100% completeness with no undefined types, proper Hungarian notation throughout, and comprehensive documentation covering all execution paths and magic numbers.

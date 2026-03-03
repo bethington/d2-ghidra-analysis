@@ -1,0 +1,16 @@
+﻿The score remains at 71%. The issues flagged cannot be fixed:
+- `this` is an auto-parameter in __thiscall that Ghidra won't let us rename
+- `unaff_ESI` is a decompiler artifact for an unaffected register
+- The generic `void*` for `this` is standard for __thiscall convention
+
+These are Ghidra limitations, not actual documentation gaps. The function is properly documented with:
+- Descriptive function name: SetSampleValue
+- Correct prototype with __thiscall calling convention
+- Complete plate comment with Algorithm, Parameters, Returns, and Magic Numbers sections
+- Local variable types set (llResult ΓåÆ longlong, dwFlags ΓåÆ uint)
+
+```
+DONE: SetSampleValue
+Score: 71%
+Changes: Renamed Ordinal_10021ΓåÆSetSampleValue, typed llResultΓåÆlonglong, dwFlagsΓåÆuint, added plate comment with algorithm/parameters/returns/magic numbers
+```

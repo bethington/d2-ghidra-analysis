@@ -1,0 +1,15 @@
+﻿The decompiler shows variables like `pConnection`, `iVar1`, `piVar2`, `piVar3`, `bVar4` but according to `get_function_variables()`, there are no stored local variables - these are all decompiler-synthesized temporaries from the CMPSD.REPE instruction that cannot be renamed.
+
+The function is documented with:
+- Custom name: SendAsyncMessageByAddress
+- Prototype with typed parameter: `void SendAsyncMessageByAddress(uint *pMsgParams)`
+- Calling convention: __stdcall
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers sections
+
+The remaining "issues" are phantom variables that cannot be modified. Score is 72% but the actual achievable documentation is complete.
+
+```
+DONE: SendAsyncMessageByAddress
+Score: 72% (max achievable - remaining are phantom decompiler temps)
+Changes: Renamed FUN_6ffd1610ΓåÆSendAsyncMessageByAddress, set prototype with uint* pMsgParams, added plate comment documenting address-match connection lookup and BuildAsyncMessage call
+```

@@ -1,0 +1,12 @@
+﻿The variable renames aren't taking effect because the function body is only 1 byte - Ghidra can't properly store local variable metadata. Since the function boundary is broken, I've done what I can:
+- Renamed the function
+- Set the prototype with calling convention
+- Set the plate comment
+
+The remaining issues are due to the corrupted function body (Body: 6fca2ba0 - 6fca2ba0 = 1 byte). The decompiler works by analyzing code flow but the function metadata storage is broken.
+
+```
+DONE: HandleUseSkillOnTargetRequest
+Score: 46% (limited by corrupted function body - only 1 byte in Ghidra)
+Changes: Renamed function, set __fastcall prototype with typed params, added comprehensive plate comment
+```

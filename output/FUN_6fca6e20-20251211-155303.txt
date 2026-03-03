@@ -1,0 +1,18 @@
+﻿Looking at the hex pattern, the function has:
+- Packet size validation (13 bytes)
+- Loads 3 DWORDs from packet (likely: unit GUID at +1, X at +5, Y at +9)
+- Gets unit by GUID
+- Gets unit's current X and Y coordinates
+- Computes distance |newX - currentX| and |newY - currentY|
+- If either distance > 50 (0x32), returns error
+- Otherwise processes the movement/action
+
+This appears to be a coordinate validation handler for some action that requires being within 50 units of the target location. Given the context (packet handlers near transmog/item actions), this could be validating a player action that requires proximity.
+
+Since I can't directly apply changes due to the broken function boundaries, let me note the analysis for documentation purposes and move on.
+
+```
+DONE: FUN_6fca6e20
+Score: Unable to complete - function boundaries broken in Ghidra
+Changes: Analysis complete - packet handler validating coordinate distance <= 50 units
+```

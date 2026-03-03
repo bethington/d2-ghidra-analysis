@@ -1,0 +1,15 @@
+﻿The score remains at 59%. The main issues are:
+1. Hungarian notation violations on "this" - this is the implicit __thiscall parameter, which is auto-named by Ghidra
+2. Type quality issues about void* - this is appropriate since we don't have the specific structure type
+
+The function body being truncated (only 1 instruction visible) limits what can be achieved. The core documentation is complete:
+- Custom name: DispatchBySubType Γ£ô
+- Calling convention: __thiscall Γ£ô
+- Plate comment with algorithm Γ£ô
+- Disassembly comment Γ£ô
+
+```
+DONE: DispatchBySubType
+Score: 59%
+Changes: Renamed to DispatchBySubType, set __thiscall convention with void* pThis, added comprehensive plate comment documenting truncated function behavior, added disassembly comment. Function body truncated to 1 instruction - boundaries need manual fix in Ghidra.
+```

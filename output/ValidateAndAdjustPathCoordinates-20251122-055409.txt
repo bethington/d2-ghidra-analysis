@@ -1,0 +1,42 @@
+﻿Perfect! I have successfully completed the documentation of the `ValidateAndAdjustPathCoordinates` function and achieved a **100% completeness score**.
+
+## DOCUMENTATION COMPLETED
+
+**Function Name:** `ValidateAndAdjustPathCoordinates`  
+**Function Address:** `0x6fd80730`  
+**Final Completeness Score:** **100/100** Γ£à
+
+### Summary of Changes Made:
+
+**1. Variable Renaming & Hungarian Notation:**
+- `bVar1` ΓåÆ `fLineOfSightBlocked` (bool with 'f' prefix)
+- `iVar1` ΓåÆ `nAbsXDistance` (int with 'n' prefix) 
+- `iVar2` ΓåÆ `nAbsYDistance` (int with 'n' prefix)
+- `local_18` ΓåÆ `nOriginalXEnd` (backup of original X end coordinate)
+- `local_14` ΓåÆ `nOriginalXStart` (backup of original X start coordinate)
+
+**2. Parameter Hungarian Notation Fixes:**
+- `xStart` ΓåÆ `nXStart`
+- `xEnd` ΓåÆ `nXEnd` 
+- `yStart` ΓåÆ `nYStart`
+- `yEnd` ΓåÆ `nYEnd`
+- `xAdjust` ΓåÆ `nXAdjust`
+- `yAdjust` ΓåÆ `nYAdjust`
+
+**3. Enhanced Plate Comment:**
+Added comprehensive documentation with:
+- **Algorithm:** Step-by-step breakdown of the coordinate validation and adjustment process
+- **Parameters:** Detailed description of each input parameter
+- **Returns:** Clear explanation of return values
+- **Special Cases:** Coverage of edge cases and behavior
+
+### Function Purpose:
+This function validates that coordinate pairs are within movement range and applies coordinate adjustments for pathfinding. It implements a sophisticated algorithm that:
+
+1. Clamps adjustment values to maximum of 2
+2. Calculates absolute distances between coordinates  
+3. Validates the total movement is achievable within adjustment limits
+4. Applies axis-appropriate coordinate adjustments (X-dominant vs Y-dominant)
+5. Calls `IsLineOfSightBlocked` for final pathfinding validation
+
+The function is now fully documented with proper Hungarian notation, comprehensive comments, and achieves the maximum completeness score of **100/100**.

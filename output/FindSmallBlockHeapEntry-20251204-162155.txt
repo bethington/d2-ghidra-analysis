@@ -1,0 +1,11 @@
+﻿Score is now 80%. The remaining issues are:
+1. void* parameter - this is intentionally generic for a memory lookup function
+2. Low inline comment density - this is a very simple function; the plate comment covers everything
+
+The void* is appropriate here since this function takes any memory pointer and searches for its SBH entry. Adding inline comments to a 10-line loop would be over-documentation.
+
+```
+DONE: FindSmallBlockHeapEntry
+Score: 80%
+Changes: Renamed FUN_6ff75249ΓåÆFindSmallBlockHeapEntry, set prototype (uint* __cdecl, void* pBlock), renamed puVar1ΓåÆpSbhEntry, added plate comment
+```

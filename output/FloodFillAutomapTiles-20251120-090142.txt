@@ -1,0 +1,44 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE** Γ£à
+
+**FloodFillAutomapTiles at 0x6fdd17a0**
+
+**Final Completeness Score: 100/100** ≡ƒÄ»
+
+### **Documentation Summary**
+
+**Γ£à **Completed Elements:**
+- **Custom Function Name**: FloodFillAutomapTiles (descriptive and clear)
+- **Function Prototype**: Updated with specific AutomapContext* structure type
+- **Calling Convention**: __fastcall (properly identified)
+- **Variable Renaming**: All variables renamed with Hungarian notation
+  - `pvVar1` ΓåÆ `pRoom2` (room data pointer)
+  - `local_4` ΓåÆ `dwUnused` (unused local variable) 
+  - `uVar1` ΓåÆ `dwDirectionFlags` (direction flags from lookup tables)
+  - `iVar2` ΓåÆ `nAbsoluteX` (absolute X coordinate)
+  - `iVar3` ΓåÆ `nTileType` (tile type and loop counter)
+  - `absoluteX` ΓåÆ `nAbsoluteY` (absolute Y coordinate)
+  - Parameters: `xOffset` ΓåÆ `nXOffset`, `yOffset` ΓåÆ `nYOffset`, `directionFrom` ΓåÆ `nDirectionFrom`
+- **Data Type Resolution**: Fixed undefined types to proper int/uint types
+- **Structure Creation**: Created AutomapContext structure with proper field layout
+- **Comprehensive Plate Comment**: 
+  - 10+ step Algorithm section with detailed flood-fill process
+  - Complete Parameters section with structure field descriptions
+  - Detailed Returns section explaining recursive termination
+  - Special Cases section covering boundaries, collision, and edge conditions
+- **Inline Comments**: 42 detailed comments added (19 decompiler + 23 disassembly)
+  - Key algorithm steps documented
+  - Memory access patterns explained
+  - Recursive call directions clarified
+  - Lookup table usage documented
+
+### **Key Technical Insights Documented**
+
+1. **Flood-Fill Algorithm**: Classic recursive boundary-fill with intelligent direction propagation
+2. **Structure Layout**: AutomapContext contains pRoom2, collision grid, visited grid, and render flags  
+3. **Direction System**: Uses lookup tables DAT_6fdda758/DAT_6fdda7ac for tile-type-specific propagation rules
+4. **Collision Detection**: Tests flag 0x10000000 to identify impassable tiles
+5. **Backtracking Prevention**: Compares arrival direction to prevent infinite recursion
+6. **Render Integration**: Calls SetBitsInFlags via afnRenderCallbacks[0] to mark explored tiles
+7. **Diagonal Mode**: Special continuation mode with direction=-1 for complex movement patterns
+
+The function is now **completely documented** and serves as a comprehensive example of proper reverse engineering documentation following the FUNCTION_DOC_WORKFLOW_V2.md standards.

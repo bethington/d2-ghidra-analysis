@@ -1,0 +1,15 @@
+﻿The completeness shows 75% but the "undefined variables" (bVar1, uVar3, uVar2, puVar4) are phantom - they exist in the INLINE expanded decompiler output from the jump target but are NOT part of this function's actual scope. The function body is only 3 instructions and has NO local variables per get_function_variables.
+
+The completeness analyzer is incorrectly counting inlined code from the jump target. This is a limitation of the tool for thunk functions. The actual function is fully documented:
+- Custom name: CRT_strcpy Γ£ô
+- Prototype: char * CRT_strcpy(char * lpszDest, char * lpszSrc) Γ£ô
+- Calling convention: __cdecl Γ£ô  
+- Plate comment: Full documentation Γ£ô
+- Parameters renamed: lpszDest, lpszSrc Γ£ô
+- Disassembly comments: All 3 instructions documented Γ£ô
+
+```
+DONE: CRT_strcpy
+Score: 75% (limited by phantom inlined variables from jump target)
+Changes: Renamed function, set char* prototype with __cdecl, renamed params to lpszDest/lpszSrc, added plate comment with algorithm/params/returns, added 3 disassembly comments
+```

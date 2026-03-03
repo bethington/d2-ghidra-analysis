@@ -1,0 +1,38 @@
+﻿I need to establish a connection to Ghidra first. The MCP server needs to be running. Let me check if I can start the server or if there's an issue with the current setup. Based on the workflow, I should have Ghidra running with the plugin loaded and the MCP server started.
+
+Without the Ghidra MCP connection, I cannot proceed with the function documentation workflow. Let me provide guidance on what needs to be done:
+
+## Ghidra MCP Server Connection Required
+
+To document function FUN_1001f3af at address 0x1001f3af, I need an active connection to Ghidra with the MCP plugin running. Here's what's needed:
+
+### Prerequisites:
+1. **Ghidra must be running** with a project containing the target function
+2. **GhidraMCP plugin must be installed and enabled** 
+3. **MCP server must be started** (typically on port 8089)
+
+### Setup Steps:
+1. Start Ghidra and open the project containing function 0x1001f3af
+2. Ensure the GhidraMCP plugin is loaded (File > Configure > Miscellaneous > GhidraMCP)
+3. Start the MCP server via Tools > GhidraMCP > Start MCP Server
+4. Verify the server is running on http://127.0.0.1:8089/
+
+### Expected Project State:
+- Function FUN_1001f3af should be visible at address 0x1001f3af
+- Cursor should be positioned on or near this function
+- Function should be recognized by Ghidra (not just raw bytes)
+
+Once the MCP server connection is established, I can proceed with the complete FUNCTION_DOC_WORKFLOW_V2 documentation process:
+
+1. Γ£à **Type Audit** - Check for state-based type names that need consolidation
+2. Γ£à **Function Analysis** - Gather decompiled code, cross-references, variables
+3. Γ£à **Undefined Type Audit** - Systematically resolve all undefined types in both decompiled and assembly views
+4. Γ£à **Structure Identification** - Create proper structure definitions for memory access patterns
+5. Γ£à **Function Naming & Prototype** - Descriptive PascalCase name with accurate parameter/return types
+6. Γ£à **Variable Type Setting** - Set correct types before any renaming
+7. Γ£à **Hungarian Notation Renaming** - Apply consistent prefix system matching actual types
+8. Γ£à **Plate Comment** - Comprehensive documentation with Algorithm, Parameters, Returns sections
+9. Γ£à **Inline Comments** - Decompiler and assembly comments explaining logic flow
+10. Γ£à **Completeness Verification** - Achieve 100% completeness score
+
+Please start Ghidra with the project, enable the MCP plugin, start the server, and navigate to function 0x1001f3af. Once the connection is active, I'll immediately begin the systematic documentation process.

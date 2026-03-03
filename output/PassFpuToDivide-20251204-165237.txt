@@ -1,0 +1,17 @@
+﻿The `in_ST0`, `in_ST1`, and `in_stack_ffffffea` are not actual function variables - they're Ghidra's decompiler pseudo-variables representing incoming FPU stack state (x87 ST0/ST1 registers) and a stack offset artifact. These cannot be typed because:
+
+1. `in_ST0` and `in_ST1` - Represent x87 FPU stack registers, inherently `unkbyte10` (80-bit extended precision)
+2. `in_stack_ffffffea` - Represents an unusual stack offset that's part of the FPU value decomposition
+
+The actual local variables (`local_20`, `local_2c`) are phantom and not in decompiled code, so they can't be typed either.
+
+The 80% score is the maximum achievable for this function given the FPU register limitations. The function documentation is complete with:
+- Custom name: PassFpuToDivide
+- Proper prototype: void PassFpuToDivide(void) with __stdcall
+- Comprehensive plate comment with Algorithm, Parameters, Returns sections
+
+```
+DONE: PassFpuToDivide
+Score: 80%
+Changes: Renamed function, set void prototype with __stdcall, added plate comment documenting FPU value passthrough to DivideExtendedPrecision
+```

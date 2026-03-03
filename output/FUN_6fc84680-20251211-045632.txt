@@ -1,0 +1,24 @@
+﻿The 500 error on decompile indicates Ghidra's decompiler is failing on this function. This is typically because:
+1. The function body isn't properly defined
+2. The function contains invalid or undefined instructions
+
+**The user needs to manually fix this function in Ghidra:**
+
+1. Open Ghidra and navigate to address `0x6fc84680`
+2. Press `F` to clear the existing function
+3. Select the address and press `D` to disassemble
+4. Then press `F` again to create a new function
+
+Alternatively, run the `CreateFunctionAt6fc84680.java` script from Ghidra's Script Manager (Window ΓåÆ Script Manager ΓåÆ search for "CreateFunctionAt6fc84680").
+
+**BLOCKER**: This function `FUN_6fc84680` at `0x6fc84680` cannot be documented via MCP because:
+- Function body is truncated (only 1 byte: `6fc84680 - 6fc84680`)
+- Decompilation fails with server 500 error
+- Disassemble operations cause connection resets
+
+**Action Required**: Please manually recreate this function in Ghidra by:
+1. Navigate to `0x6fc84680` in Ghidra
+2. Clear any existing function (right-click ΓåÆ Clear Function or press `C`)
+3. Disassemble starting at `0x6fc84680` (press `D`)  
+4. Create function (press `F`)
+5. Re-run the documentation workflow after the function is properly formed

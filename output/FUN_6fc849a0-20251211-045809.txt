@@ -1,0 +1,12 @@
+﻿The D2Game.dll binary seems to have widespread function definition issues. The target function FUN_6fc849a0 cannot be documented because:
+
+1. **Broken function body**: The function has only a 1-byte body (0x6fc849a0 - 0x6fc849a0) when memory inspection shows it should be ~315 bytes
+2. **Decompilation fails**: Returns 500 error due to the broken function definition
+3. **Script execution fails**: Ghidra scripts cannot be run remotely due to source bundle configuration issues
+4. **Multiple functions affected**: Many other functions in D2Game.dll have the same issue
+
+```
+BLOCKED: FUN_6fc849a0
+Score: 5% (unchanged)
+Issue: Function body broken (1 byte instead of ~315 bytes). Decompilation returns 500 error. Requires manual Ghidra fix - delete function, re-disassemble, re-create function.
+```

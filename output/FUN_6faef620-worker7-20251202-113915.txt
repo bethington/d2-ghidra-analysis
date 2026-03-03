@@ -1,0 +1,44 @@
+﻿## Documentation Complete: SpawnRandomizedSound (0x6faef620)
+
+**Achievement: 100/100 Completeness Score**
+
+### Summary
+
+Successfully documented the function `SpawnRandomizedSound` at address `0x6faef620` with complete accuracy following FUNCTION_DOC_WORKFLOW_V2.
+
+### Changes Applied
+
+1. **Function Naming**: Renamed from `FUN_6faef620` to `SpawnRandomizedSound`
+
+2. **Function Prototype**: Set accurate signature with calling convention
+   ```c
+   void __fastcall SpawnRandomizedSound(UnitAny * pSourceUnit, int nContext)
+   ```
+
+3. **Variable Type Resolution**: Set types for all 12 variables:
+   - Parameters: `pSourceUnit` (UnitAny *), `nContext` (int)
+   - Locals: `nRandomSeed`, `nOffsetIndex`, `nUnitX`, `nUnitY`, `nClearCount` (int)
+   - Locals: `pSoundSource`, `pClearPtr` (int *)
+   - Locals: `dwSoundId`, `dwCoordTemp` (uint)
+   - Locals: `anOffsetTable` (int[20])
+   - Locals: `nOffsetValue`, `nOffsetY` (int)
+
+4. **Variable Renaming**: Applied Hungarian notation to all variables matching type prefixes
+
+5. **Comprehensive Plate Comment**: Created detailed header documentation including:
+   - Algorithm with 10 numbered steps
+   - Parameters section with types and descriptions
+   - Returns section
+   - Special Cases section
+   - Magic Numbers Reference with hex/decimal values
+   - Offset Lookup Table Structure with complete mapping
+
+6. **Inline Comments**: Added 69 comments total:
+   - 23 decompiler PRE_COMMENT entries for algorithm steps
+   - 46 disassembly EOL_COMMENT entries for assembly operations
+
+### Function Purpose
+
+Creates a randomized sound spawn configuration using a coordinate offset lookup table. The function generates 3 random values to select: an offset pair for positional variation, and a sound ID variant (0x245/0x247/0x249). It builds an 88-byte spawn structure and passes it to `FUN_6fb77720` to spawn the sound, then configures the sound source with position and random seed values.
+
+The parent function calls this 3 times in succession to create layered or repeated sound effects with spatial variation.

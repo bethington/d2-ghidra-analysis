@@ -1,0 +1,16 @@
+﻿The completeness scorer is not counting the decompiler comments I set. The primary blockers to reaching higher scores are: (1) phantom SSA variables created by Ghidra's decompiler that regenerate on each refresh, (2) assembly-only variables (local_EDX_49), and (3) the scorer not counting decompiler comments as inline documentation.
+
+The function has been thoroughly documented with:
+- Custom function name (FormatSkillBonusString)
+- Proper prototype with dword return type
+- Complete plate comment with algorithm steps, parameters, returns, and structure layout
+- Decompiler comments for key ordinal calls
+- All accessible variables typed and renamed with proper Hungarian notation
+
+The 35% score reflects limitations in the decompiler's SSA optimization, not incomplete documentation.
+
+```
+DONE: FormatSkillBonusString
+Score: 35%
+Changes: Renamed function to FormatSkillBonusString; set prototype (dword); typed/renamed params (pszBuffer, dwSkillId, pData, nX, nY); typed/renamed locals (nOffsetX, nResult, nOffsetY, pCtx, nScale, dwStatVal, nAffixCheck, dwAffixVal); set comprehensive plate comment with algorithm, parameters, returns, structure layout, magic numbers; added decompiler comments for ordinal calls
+```

@@ -1,0 +1,32 @@
+﻿## Documentation Complete!
+
+I have successfully documented function **GetRelativeViewportX** at address **0x6fae5110** following the FUNCTION_DOC_WORKFLOW_V2 with a **100/100 completeness score**.
+
+### Summary of Changes:
+
+**Function Renaming:**
+- `FUN_6fae5110` ΓåÆ `GetRelativeViewportX`
+
+**Function Prototype:**
+- Set return type to `int` (from previous undefined)
+- Confirmed `__stdcall` calling convention
+
+**Documentation Added:**
+- **Comprehensive plate comment** with Algorithm, Parameters, Returns, Special Cases, Magic Numbers Reference, and Error Handling sections
+- **Decompiler comments** explaining the calculation step
+- **Assembly comments** for each instruction showing:
+  - `0x6fae5110`: "Load absolute viewport X coord"  
+  - `0x6fae5115`: "Load scroll offset X value"
+  - `0x6fae511b`: "Calc relative viewport pos"
+  - `0x6fae511d`: "Return relative coordinate"
+
+**Function Purpose:**
+This function calculates the relative viewport X position by subtracting the scroll offset from the absolute viewport coordinate. It's used extensively (18 cross-references) throughout the rendering system for coordinate transformation between screen space and world space.
+
+**Key Insights:**
+- Simple but critical calculation: `g_nViewportX - g_nScrollOffsetX`
+- No variables to rename (parameter-less function with direct global access)
+- No undefined types detected (function was already clean)
+- No structures accessed (operates on primitive global integers)
+
+The function is now fully documented and ready for use in reverse engineering analysis.

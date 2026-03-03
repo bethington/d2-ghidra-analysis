@@ -1,0 +1,24 @@
+﻿## Documentation Complete: 100% Completeness Achieved
+
+I have successfully documented function **FUN_6ff21050** (now **GetGlobalStateValue**) following the FUNCTION_DOC_WORKFLOW_V2 methodology and achieved a **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Function Renamed**: `FUN_6ff21050` ΓåÆ `GetGlobalStateValue`
+2. **Prototype Updated**: Set proper return type `BOOL` and calling convention `__stdcall`
+3. **Global Variable Handled**: 
+   - `DAT_6ff39bd4` ΓåÆ `g_pfSystemInitialized` 
+   - Type changed from `undefined4 *` to `BOOL *`
+4. **Comprehensive Documentation Added**:
+   - Complete plate comment with Algorithm, Parameters, Returns, and Special Cases sections
+   - Assembly-level inline comments explaining each instruction
+
+### Function Purpose:
+This is a simple system status getter function that checks if a system or module has been initialized by dereferencing a global pointer to a boolean flag. It's used throughout the codebase to gate operations that require initialization.
+
+### Technical Details:
+- **Assembly**: Loads pointer from global memory, dereferences it, returns the flag value
+- **Return Values**: TRUE (1) for initialized, FALSE (0) for not initialized
+- **No Error Handling**: Simple getter with undefined behavior if the global pointer is NULL
+
+The function is now fully documented with 100% completeness and ready for use in understanding the codebase's initialization patterns.

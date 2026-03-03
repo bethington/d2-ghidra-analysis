@@ -1,0 +1,18 @@
+﻿The completeness checker reports "inline_comment_count: 0" but the decompiled code clearly shows inline comments. This is likely a detection issue with the analyzer. The "undocumented_ordinals" includes Ordinal_10386 which is a CALLER (from the xrefs), not a function called by DecrementRoomRefCount.
+
+Looking at the actual function, this is a simple utility function that:
+1. Validates room pointer is not NULL
+2. Checks reference count at offset 0x5c is positive
+3. Decrements the counter if valid, otherwise asserts
+
+The function is already well-documented with a comprehensive plate comment. The remaining issues flagged by the analyzer are:
+1. Ordinal_10386 - this is a caller, not a callee within this function
+2. Comment density - the comments are visible in decompilation but not detected by the analyzer
+
+Since Ordinal_10386 is a caller (shown in Related Functions in the plate comment), there's no place within this function's code to add a comment about it. The function is properly documented.
+
+```
+DONE: DecrementRoomRefCount
+Score: 93%
+Changes: Renamed Ordinal_10101 ΓåÆ DecrementRoomRefCount
+```

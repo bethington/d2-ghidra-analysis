@@ -1,0 +1,9 @@
+﻿The function is broken - it only has 1 instruction and cannot be decompiled. This is a Ghidra analysis issue that needs to be fixed in the Ghidra UI manually. The function body is `6fc83a20 - 6fc83a20` (just 1 byte) but the actual code appears to extend to around 0x6fc83ac0.
+
+**SKIPPED: FUN_6fc83a20**
+**Reason:** Function is broken - body truncated to single instruction (0x6fc83a20-0x6fc83a20). Ghidra failed to properly analyze this function. Requires manual fix in Ghidra UI:
+1. Delete function at 0x6fc83a20
+2. Disassemble bytes from 0x6fc83a24 onwards  
+3. Recreate function at 0x6fc83a20
+
+The decompiler returns 500 error and the function body shows only 1 byte range.

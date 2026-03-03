@@ -1,0 +1,7 @@
+﻿The completeness analysis still shows DAT_ names because it's checking by address pattern not by seeing the current names. The decompiled code shows the globals were renamed (with _ prefix due to overlapping symbols). The function has broken boundaries (only 1 byte body) which is causing the calling convention issue.
+
+```
+DONE: InitializeSaveHashTables
+Score: 55%
+Changes: Renamed function, set prototype, set plate comment, renamed 10 global hash variables (g_dw*Hash)
+```

@@ -1,0 +1,15 @@
+﻿The completeness score is limited by decompiler-generated temporaries that cannot be renamed. These are internal Ghidra representations like bVar1, uVar4, etc. that only exist during decompilation - they're not actual declared variables in the function's stack frame.
+
+The actual work is complete:
+- Function renamed to DrawCompositeUnit
+- Parameters renamed: pUnit, nDrawMode (with proper types)
+- Local variables renamed: byDir, byColorIdx, dwFlags, adDrawParams, dwBlendMode
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- 9 globals renamed with Hungarian notation
+- Disassembly comments on all Ordinal_10072 calls
+
+```
+DONE: DrawCompositeUnit
+Score: 18% (limited by decompiler temporaries that cannot be renamed via MCP)
+Changes: Renamed func+params+locals+9 globals, added plate comment, 14 inline comments
+```

@@ -1,0 +1,31 @@
+﻿## Documentation Complete
+
+I have successfully documented the function **`ShowMessageBoxWithActiveWindow`** at address **`0x10021b15`** following the FUNCTION_DOC_WORKFLOW_V2 and achieved a **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Γ£à Type Audit**: No state-based types detected
+2. **Γ£à Function Renamed**: `FUN_10021b15` ΓåÆ `ShowMessageBoxWithActiveWindow`  
+3. **Γ£à Function Prototype**: Set with proper parameter types and names:
+   ```c
+   int ShowMessageBoxWithActiveWindow(char * lpszText, char * lpszCaption, int nType)
+   ```
+4. **Γ£à Variable Renaming**: Applied Hungarian notation:
+   - `iVar1` ΓåÆ `nResult` (int with n prefix)
+   - `uType` ΓåÆ `nType` (corrected from u to n prefix for int type)
+   - `hModule` already properly named with h prefix for handle
+
+5. **Γ£à Comprehensive Plate Comment**: Added with all required sections:
+   - One-line summary
+   - Algorithm section (8 numbered steps)
+   - Parameters section (3 parameters documented)
+   - Returns section (detailed return value mapping)
+   - Special Cases section 
+   - Global Variables section
+
+6. **Γ£à Inline Comments**: Added 17 decompiler comments explaining key operations
+
+### Function Purpose:
+This function implements a message box display system with dynamic loading of user32.dll functions. It uses lazy initialization to load MessageBoxA, GetActiveWindow, and GetLastActivePopup function pointers, then intelligently detects the active window to provide proper modal dialog parenting before displaying the message box.
+
+The function is now fully documented and ready for use in reverse engineering analysis.

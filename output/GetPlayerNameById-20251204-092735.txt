@@ -1,0 +1,19 @@
+﻿The issues flagged are:
+1. **iVar3, iVar2, puVar1** - These are decompiler-generated temporaries, not actual Ghidra local variables (as confirmed by get_function_variables showing no locals). They cannot be renamed.
+2. **pszNameOut Hungarian violation** - This is a false positive. `psz` is a valid prefix for `char*` (pointer to string zero-terminated), which is consistent with `sz/lpsz` pattern.
+
+The score of 69% is being penalized unfairly for:
+- Decompiler-generated temp variables that don't exist as renameable Ghidra symbols
+- False positive on Hungarian notation (psz is valid for char*)
+
+The function is properly documented with:
+- Custom name: GetPlayerNameById
+- Proper prototype with typed parameters
+- Calling convention: __stdcall
+- Comprehensive plate comment with algorithm, parameters, returns, error codes, and structure offsets
+
+```
+DONE: GetPlayerNameById
+Score: 69% (penalized for decompiler temps that cannot be renamed)
+Changes: Renamed Ordinal_113ΓåÆGetPlayerNameById, set prototype with typed params (nPlayerId, pszNameOut, nMaxLen), added plate comment with algorithm/params/returns/error codes/structure offsets
+```

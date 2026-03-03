@@ -1,0 +1,27 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `GetItemPrefixValue` at `0x6fd739e0`
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Custom Name**: Already present (`GetItemPrefixValue`)
+2. **Γ£à Function Prototype**: Already present (`ushort __d2regcall GetItemPrefixValue(UnitAny * pItemUnit)`)
+3. **Γ£à Calling Convention**: Already present (`__d2regcall`)
+4. **Γ£à Plate Comment**: **UPDATED** - Created comprehensive 15-line plate comment with:
+   - Algorithm section with 6 numbered steps
+   - Parameters section documenting the `pItemUnit` parameter
+   - Returns section explaining success/failure conditions
+5. **Γ£à Variables**: No undefined variables or Hungarian notation issues (only parameter is properly named)
+
+### Function Overview:
+
+The `GetItemPrefixValue` function is a utility that safely extracts prefix ID values from Diablo II item structures. It performs thorough validation to prevent crashes when accessing item extended data, making it suitable for use in serialization routines like `SerializeItemPropertiesToBitstream`.
+
+**Key Implementation Details:**
+- Uses `__d2regcall` calling convention for parameter passing in EDX register
+- Validates item type must equal 4 (standard item type)
+- Accesses extended data at offset 0x14, then prefix ID at offset 0x32
+- Returns 0 as safe fallback for any validation failure
+
+The function is now fully documented with 100% completeness and ready for production use.

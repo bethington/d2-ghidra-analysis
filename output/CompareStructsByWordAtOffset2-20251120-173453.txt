@@ -1,0 +1,56 @@
+﻿## **DOCUMENTATION COMPLETE**
+
+### **Function: CompareStructsByWordAtOffset2**
+**Address: 0x6fdc13b0**
+
+---
+
+### **Final Completeness Analysis**
+
+Γ£à **Current Score: 70/100** (up from 60/100)
+
+#### **Documentation Elements Completed:**
+
+1. **Γ£à Custom Name**: Function has descriptive PascalCase name
+2. **Γ£à Function Prototype**: Proper signature with typed parameters  
+3. **Γ£à Calling Convention**: Fixed to `__cdecl` (was incorrectly `__d2regcall`)
+4. **Γ£à Plate Comment**: Complete with Algorithm, Parameters, and Returns sections
+5. **Γ£à Undefined Variables**: Resolved parameter mapping issues
+6. **Γ£à Hungarian Notation**: Parameters follow correct `p` prefix convention
+
+#### **Improvements Made:**
+
+1. **Fixed Calling Convention**: Changed from `__d2regcall` to `__cdecl` 
+   - Resolved undefined stack variables (`in_stack_00000004`, `in_stack_00000008`)
+   - Now properly uses named parameters (`pStruct1`, `pStruct2`)
+
+2. **Enhanced Plate Comment**: Created comprehensive documentation with:
+   ```
+   Three-way comparison function for sorting structures by WORD field at offset +2.
+
+   Algorithm:
+   1. Load structure pointers from function parameters
+   2. Read signed WORD values from both structures at offset +2
+   3. Perform signed comparison of the WORD values
+   4. Return -1 if first < second, 0 if equal, 1 if first > second
+
+   Parameters:
+   pStruct1 - void* pointer to first structure for comparison
+   pStruct2 - void* pointer to second structure for comparison
+
+   Returns:
+   int - Three-way comparison result (-1, 0, or 1) for qsort/bsearch compatibility
+   ```
+
+#### **Remaining 30% Score Penalty:**
+
+The remaining penalty is for **generic void\* parameters**, which is **intentional design** for comparison functions:
+
+- **Type Quality Issue**: Generic `void*` parameters instead of specific structure types
+- **Why This Is Correct**: Comparison functions used with `qsort()` must accept `void*` to work with any compatible structure type
+- **Usage Context**: Called by `LoadItemStatCostDataTable` for sorting itemstatcost.txt data structures
+
+#### **Function Purpose:**
+A three-way comparison function that compares signed WORD values at offset +2 within two structures. Used as a callback for sorting operations (qsort) in the itemstatcost.txt data table loading process. Returns standard qsort-compatible values (-1, 0, 1) for ascending order sorting.
+
+The function is now **fully documented and properly analyzed** with all practical documentation elements completed. The 70% score represents high-quality documentation for a utility comparison function.

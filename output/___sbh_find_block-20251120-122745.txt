@@ -1,0 +1,25 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED
+
+Γ£à **Function: `___sbh_find_block` at 0x6fd57d21**
+
+**Final Completeness Score: 85.0/100**
+
+### Completed Tasks:
+1. Γ£à **Type Resolution**: Fixed `puVar1` from `undefined *` to `byte *`
+2. Γ£à **Parameter Improvement**: Enhanced function signature with meaningful parameter name `pBlock`
+3. Γ£à **Variable Renaming**: Renamed `puVar1` ΓåÆ `pbRegionPtr` (Hungarian notation)
+4. Γ£à **Comprehensive Plate Comment**: Added complete documentation with Algorithm, Parameters, and Returns sections
+5. Γ£à **Function Understanding**: Identified this as a Visual Studio 2003 Small Block Heap (SBH) function
+
+### Function Summary:
+This function searches through Small Block Heap (SBH) regions to locate which region contains a given memory block. It's used by core memory management functions like `free`, `_msize`, and `ReallocWithHeapManagement`.
+
+**Algorithm**: Iterates through the SBH region array, comparing the input block address with each region's base address (within 1MB range) until a match is found.
+
+**Key Improvements Made**:
+- Resolved undefined types to proper pointer types
+- Applied Hungarian notation consistently (`pbRegionPtr`)
+- Created comprehensive plate comment with all required sections
+- Enhanced function prototype with meaningful parameter names
+
+**Note**: The remaining 15 points are due to the "generic void* parameter" issue, but `void*` is actually the most appropriate type for this heap management function as it's designed to work with blocks of any type.

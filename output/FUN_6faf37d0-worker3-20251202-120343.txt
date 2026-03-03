@@ -1,0 +1,40 @@
+﻿## Documentation Complete: 100% Completeness Score Achieved! Γ£ô
+
+**Function**: SendSkillRequest @ 0x6faf37d0
+
+### Summary of Changes:
+
+**1. Function Naming & Prototype:**
+- Renamed from `FUN_6faf37d0` ΓåÆ `SendSkillRequest`
+- Set calling convention: `__fastcall`
+- Complete prototype: `void SendSkillRequest(uint dwPlayerId, uint dwSkillId, uint dwTargetX, uint dwTargetY, uint dwTargetId)`
+
+**2. Variable Documentation (10 variables with proper Hungarian notation):**
+
+**Parameters (5):**
+- `dwPlayerId` - Player unit identifier (ECX)
+- `dwSkillId` - Skill identifier to activate (EDX)
+- `dwTargetX` - Target X coordinate
+- `dwTargetY` - Target Y coordinate
+- `dwTargetId` - Target entity ID
+
+**Locals (5):**
+- `nValidationResult` (int) - Validation return value
+- `nZeroCount` (int) - Loop counter for zeroing
+- `pdwBufferPtr` (uint *) - Pointer for buffer zeroing
+- `pnSkillHandle` (int *) - Skill handle from first request
+- `dwParameter` (uint) - Skill ID / mode parameter
+- `dwCoordX` (uint) - X coordinate field in structure
+- `dwCoordY` (uint) - Y coordinate field in structure
+- `dwOperationCode` (uint) - Operation code (0x74 or 0x98)
+- `dwPlayerIdField` (uint) - Player ID field at offset +0x4
+- `dwRequestType` (uint) - Request type identifier (0x2001)
+
+**3. Comprehensive Documentation:**
+- **Plate Comment**: Complete 8-step algorithm, parameter descriptions, return values, special cases, 10 magic numbers explained, 88-byte structure layout
+- **Inline Comments**: 16 decompiler comments, 32 disassembly comments mapping each algorithm step to specific code locations
+
+**4. Function Purpose:**
+Sends a two-phase skill activation request to the game server. First validates the target, initializes an 88-byte request structure, sends an initial request (operation 0x74), then sends a confirmation (operation 0x98). If successful, activates the skill with code 0xd9 and triggers the skill effect with code 0x99a.
+
+**Completeness Score**: **100/100** Γ£ô

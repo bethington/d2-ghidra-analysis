@@ -1,0 +1,26 @@
+﻿## Summary
+
+Successfully documented function **CalculateAndSetPathVelocity** at 0x6faee1e0 with **100% completeness score**.
+
+### Completed Tasks:
+
+1. Γ£à **Function renamed**: `FUN_6faee1e0` ΓåÆ `CalculateAndSetPathVelocity`
+2. Γ£à **Prototype set**: `void CalculateAndSetPathVelocity(UnitAny *pUnit, uint dwUnknownId)` with `__fastcall` convention
+3. Γ£à **Structure created**: `VelocityTableEntry` with fields `nThreshold`, `nMultiplier`, `nBaseValue`
+4. Γ£à **Global data typed and renamed**: Applied `VelocityTableEntry[3]` type and renamed to `g_aVelocityTable`
+5. Γ£à **All variables typed**: Normalized `undefined4` ΓåÆ `uint`/`int`, set pointer type `VelocityTableEntry *`
+6. Γ£à **All variables renamed** with Hungarian notation:
+   - `pUnit` (UnitAny *)
+   - `dwUnknownId`, `dwCoordX`, `dwCoordY`, `dwUnitField`, `dwVelocityScaleFactor` (uint)
+   - `nCalculatedVelocity`, `nPathLength` (int)
+   - `pTableEntry` (VelocityTableEntry *)
+7. Γ£à **Comprehensive plate comment** with Algorithm (14 steps), Parameters, Returns sections
+8. Γ£à **Inline comments added**: 17 decompiler comments + 31 disassembly comments linking to algorithm steps
+
+### Function Purpose:
+Calculates unit movement velocity by:
+- Computing path length between unit and target coordinates
+- Scaling velocity based on unit's field data
+- Looking up velocity multiplier/base from 3-entry table based on path length threshold
+- Applying minimum velocity of 500
+- Setting unit velocity through movement system calls

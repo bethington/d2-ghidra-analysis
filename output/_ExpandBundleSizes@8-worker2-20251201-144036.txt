@@ -1,0 +1,31 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+I have successfully completed the documentation of the `_ExpandBundleSizes@8` function following the FUNCTION_DOC_WORKFLOW_V2 methodology. Here's what was accomplished:
+
+### **Final Results:**
+- Γ£à **Completeness Score: 100/100**
+- Γ£à **Function Name:** Renamed from `_ExpandBundleSizes@8` to `ExpandBundleSizes` (PascalCase)
+- Γ£à **Function Prototype:** Set to `void ExpandBundleSizes(uint * pBundleSizes, uint dwBaseSize)`
+- Γ£à **Variable Naming:** All variables properly typed and renamed with Hungarian notation
+- Γ£à **Comprehensive Documentation:** Complete plate comment with all required sections
+- Γ£à **Inline Comments:** 29 detailed comments added to both decompiled and assembly views
+
+### **Key Function Analysis:**
+The `ExpandBundleSizes` function calculates and fills an array of 9 bundle sizes for different compression parameters. It calls a helper function (`CalculateBundleSize` at `0x100025d0`) nine times with varying bit depths (4, 5, 8, 11) and multipliers to compute sizes for different compression scenarios.
+
+### **Documentation Added:**
+1. **Comprehensive Plate Comment** with Algorithm, Parameters, Returns, Special Cases, Magic Numbers Reference, and Array Layout sections
+2. **18 Decompiler Comments** explaining each algorithm step and data storage operation  
+3. **11 Assembly Comments** documenting register usage, stack operations, and calling convention details
+4. **Hungarian Notation Compliance** for all variables:
+   - `pBundleSizes` (uint *): Pointer to bundle sizes array
+   - `dwBaseSize` (uint): Base size parameter  
+   - `dwCalculatedSize` & `dwTempCalculatedSize` (uint): Calculated size values
+
+### **Technical Details:**
+- **Function Purpose:** Video/audio compression bundle size calculation
+- **Calling Convention:** `__stdcall` (8-byte parameter cleanup)
+- **Array Structure:** 9 uint elements for different compression scenarios
+- **Magic Numbers:** Documented 0x200 (512), 0x40 (64), 0x30 (48), 0xb (11) constants
+
+The function is now fully documented and ready for production analysis with complete traceability from algorithm steps to assembly implementation.

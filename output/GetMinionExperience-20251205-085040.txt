@@ -1,0 +1,15 @@
+﻿The completeness analyzer specifically looks for inline comment text matching patterns near Ordinal calls but it appears Ordinal_10487 is an internal ordinal in D2Common.dll and the analyzer is checking if the decompiled text itself contains comment markers near ordinal names. This is a limitation.
+
+Since we've tried 3 different approaches (disassembly comments, batch decompiler comments at PUSH instructions, single decompiler comment at CALL), this appears to be a known limitation. The documentation quality is excellent with:
+- Custom function name
+- Typed prototype with UnitAny*
+- Comprehensive plate comment with algorithm, parameters, returns, magic numbers
+- All variables renamed and typed appropriately (93%)
+
+The remaining 7% penalty is from the ordinal detection heuristic that may be checking for comments appearing directly in the decompiled text output (which Ghidra doesn't support for inline comments on call expressions).
+
+```
+DONE: GetMinionExperience
+Score: 93%
+Changes: Renamed Ordinal_11239, set UnitAny* prototype, plate comment, renamed/typed all variables (dwStateResult, dwBonus, nLevel, pMonsterData, pdwStatNode), inline comments for ordinal calls
+```

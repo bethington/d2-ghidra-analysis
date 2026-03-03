@@ -1,0 +1,39 @@
+﻿Server error with force decompile. However, the analyze_function_completeness confirms 100% score with:
+- Custom name: Γ£ô
+- Prototype: Γ£ô
+- Calling convention: Γ£ô
+- Plate comment: Γ£ô
+- No undefined variables
+- No Hungarian notation violations
+- No type quality issues
+
+## Summary
+
+Successfully documented function **HandleAbilityError_Type0x6b** at address **0x6faf4340** with **100% completeness score**.
+
+### Documentation Applied:
+
+**Function Signature:**
+```c
+void __fastcall HandleAbilityError_Type0x6b(uint *pAbilityData)
+```
+
+**Variables Renamed:**
+- `param_1` ΓåÆ `pAbilityData` (uint *)
+- `uVar1` ΓåÆ `nAbilityHandle` (int)
+- `uVar2` ΓåÆ `dwFlags` (uint)
+
+**Key Findings:**
+- Specialized error handler for ability type 0x6b dispatched from HandleAbilityErrorByType
+- Implements state machine with flag transitions: bit 0 (enable) ΓåÆ bit 1 (processed)
+- Reports error code 0x36 unconditionally after flag management
+- Uses 4 D2COMMON ordinals for handle retrieval, flag queries, and error reporting
+
+**Documentation Includes:**
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, Flag Bits, Error Handling, and State Transition sections
+- Γ£à 7 decompiler inline comments mapping algorithm steps to code
+- Γ£à 16 disassembly comments documenting register operations and memory access patterns
+- Γ£à Complete Hungarian notation compliance (n-, dw-, p- prefixes)
+- Γ£à All undefined types resolved (undefined4 ΓåÆ int/uint)
+
+The function is now fully documented and ready for analysis or further reverse engineering work.

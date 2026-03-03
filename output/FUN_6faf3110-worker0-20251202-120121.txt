@@ -1,0 +1,39 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved
+
+**Function: CopyContextDimensions @ 0x6faf3110**
+
+### Summary
+
+Successfully documented the function following FUNCTION_DOC_WORKFLOW_V2.md with **100/100 completeness score**.
+
+### Changes Made
+
+1. **Function Renamed**: `FUN_6faf3110` ΓåÆ `CopyContextDimensions`
+
+2. **Prototype Set**: `undefined4 CopyContextDimensions(int nContext)`
+
+3. **Variables Typed and Renamed** (Hungarian notation):
+   - `param_1` ΓåÆ `nContext` (int)
+   - `uVar1` ΓåÆ `dwTargetHandle` (uint) 
+   - `iVar1` ΓåÆ `nSourceContext` (int)
+   - `iVar2` ΓåÆ `nCheckResult` (int)
+   - `iVar3` ΓåÆ `nGlobalContext` (int)
+   - `uVar3/uVar4` ΓåÆ `dwDimensionValue` (uint)
+   - `uVar1` (reused) ΓåÆ `dwSecondDimension` (uint)
+
+4. **Plate Comment**: Comprehensive header with Algorithm (13 steps), Parameters, Returns, and Special Cases sections
+
+5. **Inline Comments**: 
+   - 13 decompiler comments mapping code to algorithm steps
+   - 19 disassembly comments documenting register usage and control flow
+
+### Function Purpose
+
+Copies dimensional properties between two contexts by:
+- Getting target handle via D2COMMON Ordinal 10323
+- Retrieving source context structure
+- Validating source exists and checking if copy is needed
+- Transferring three dimension values using D2COMMON ordinals 10326/10329 and offset +4
+- Setting values on target using ordinals 10980/10981/10982
+
+Returns 1 on success, 0 if source is null or matches global context (no copy needed).

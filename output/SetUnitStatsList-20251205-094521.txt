@@ -1,0 +1,7 @@
+﻿The parameters are properly named with Hungarian notation (pUnit for pointer to UnitAny, pStatsList for pointer to stats list). Since no StatsList structure exists in this binary and the function clearly handles a stats list pointer (as indicated by the debug string "ptStatsList"), using void* is the most accurate option without creating a placeholder structure.
+
+```
+DONE: SetUnitStatsList
+Score: 80%
+Changes: Renamed from Ordinal_10476, set prototype with UnitAny* pUnit and void* pStatsList, added plate comment with algorithm/parameters/magic numbers
+```

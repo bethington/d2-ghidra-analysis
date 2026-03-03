@@ -1,0 +1,9 @@
+﻿The inline comments aren't being counted (possibly due to the function boundary issue). The function is at 95% which is the practical maximum given that:
+1. The function body range is incorrectly bounded (0x6ffcb930 - 0x6ffcb93c) which causes decompilation issues
+2. Inline comments may not be detected due to this boundary problem
+
+```
+DONE: PurgeInactiveAllocations
+Score: 95%
+Changes: Renamed function, set prototype (void __stdcall), added plate comment, renamed globals (g_fPurgeInProgress, g_CriticalSectionArray), renamed variables (pNode, ppListHead, nListIdx)
+```

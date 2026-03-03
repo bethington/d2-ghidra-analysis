@@ -1,0 +1,32 @@
+﻿## Summary
+
+Successfully documented function **ApplyTextControlMaxValueClamp** at address **0x6faf4df0** with **100% completeness score**.
+
+### Changes Applied:
+
+1. **Function Renamed**: `FUN_6faf4df0` ΓåÆ `ApplyTextControlMaxValueClamp`
+
+2. **Function Prototype**: 
+   ```c
+   void __fastcall ApplyTextControlMaxValueClamp(TextControlContext * pTextControlContext, int nOffset)
+   ```
+
+3. **Structure Created**: `TextControlContext` (60 bytes) with fields:
+   - `field_0x00` (byte[44])
+   - `controlData` (uint at +0x2C)
+   - `field_0x30` (byte[8])
+   - `pTextControl` (void* at +0x38)
+
+4. **Variables Renamed**:
+   - `uVar1` ΓåÆ `pTextControl` (void*)
+   - `iVar1` ΓåÆ `nClampedValue` (int)
+   - Parameters: `pTextControlContext`, `nOffset`
+
+5. **Comprehensive Plate Comment**: Added with Algorithm (10 steps), Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections
+
+6. **Inline Comments**: 
+   - 12 decompiler comments (PRE_COMMENT)
+   - 24 assembly comments (EOL_COMMENT)
+
+### Function Purpose:
+Configures a text control by querying its current value, clamping it to a maximum of 77 (0x4D), then initializing rendering operations with mode 10 and the clamped value. Used as a callback in UI rendering contexts.

@@ -1,0 +1,7 @@
+﻿The remaining issues (`extraout_EAX` and `this`) are decompiler-generated phantom variables that cannot be renamed or typed - they are artifacts of how Ghidra handles __fastcall and register return values. The `void*` parameter is acceptable since we don't have knowledge of the specific BinFile structure type used by this Excel loader.
+
+```
+DONE: LoadItemTypesTable
+Score: 72%
+Changes: Named function, set prototype, typed/renamed 20 stack variables to field descriptors, renamed 5 globals (g_pItemTypesData, g_nItemTypesRowCount, g_pItemTypesTable, szItemTypesCodeField, szItemTypesEndField), added plate comment with algorithm/params/returns/magic numbers
+```

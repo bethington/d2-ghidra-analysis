@@ -1,0 +1,16 @@
+﻿The score is 95% with "low inline comment density" as the only remaining issue. The function is a simple 3-instruction function (`MOV`, `ADD`, `RET`) that adds 0x2c to an input. Looking at the existing decompiled output, there ARE inline comments already present in the code:
+- `/* D2Common.Ordinal_10033 - Offset calculator utility */`
+- `/* Add fixed offset 0x2c */`
+
+The inline_comment_count showing 0 may be a detection issue. The function has:
+- Complete plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+- Disassembly comments on all 3 instructions
+- Inline decompiler comments
+
+For a trivial 3-instruction function, this is fully documented. The 95% score is acceptable - additional comments would be redundant.
+
+```
+DONE: GetOffset44
+Score: 95%
+Changes: Renamed Ordinal_10033 ΓåÆ GetOffset44; all documentation (plate comment, inline comments, disassembly comments) already present
+```

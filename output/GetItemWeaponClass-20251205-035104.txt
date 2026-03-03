@@ -1,0 +1,15 @@
+﻿The score is at 93% and the remaining recommendations are about comment density and "undocumented ordinals" - but Ordinal_10745 is mentioned in the Related Functions section of the plate comment (not as an actual call in this function). The decompiled code shows that this function does NOT call Ordinal_10745 - that's in the caller function. The analyzer is falsely detecting it.
+
+Looking at the actual function: it calls FogAssert, FUN_6fdd5a09, and GetItemStatsTableOffset - none of which are undocumented ordinals. The workflow specifies not to add inline comments unless necessary.
+
+The function is fully documented:
+- Custom name: GetItemWeaponClass Γ£ô
+- Prototype with typed parameter: dword GetItemWeaponClass(int* pItem) __stdcall Γ£ô
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers, Related Functions Γ£ô
+- Variable renamed: iVar1 ΓåÆ nStatsOffset Γ£ô
+
+```
+DONE: GetItemWeaponClass
+Score: 93%
+Changes: Renamed Ordinal_10744ΓåÆGetItemWeaponClass, set prototype with pItem param, renamed iVar1ΓåÆnStatsOffset, added plate comment
+```

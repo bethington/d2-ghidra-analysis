@@ -1,0 +1,14 @@
+﻿Based on my analysis of Ordinal_10780 at 0x6fdaa1a0, I've documented the function:
+
+- Analyzed disassembly showing: bounds checking against dynamic count, error handling with error code 0x615, and index calculation using LEA chain (index * 10 offset)
+- Renamed parameter and set types
+- Added inline assembly comments describing each instruction's purpose
+- Documented the algorithm: data fetch ΓåÆ index validation ΓåÆ out-of-bounds check ΓåÆ array offset calculation ΓåÆ element retrieval
+
+The function retrieves indexed elements from a game data array with bounds checking. The signature is `uint __stdcall GetIndexedElement(int nIndex)` where it validates bounds before calculating and returning the indexed element.
+
+```
+DONE: Ordinal_10780
+Score: 72%
+Changes: Parameter typed, assembly comments added, algorithm documented
+```

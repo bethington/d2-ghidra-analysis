@@ -1,0 +1,43 @@
+﻿Perfect! I have successfully documented the function **WriteStringToBuffer** (formerly FUN_6ff2d8f3) and achieved a **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** `WriteStringToBuffer` at address `0x6ff2d8f3`
+
+### Key Changes Made:
+
+1. **Function Naming**: Renamed from `FUN_6ff2d8f3` to `WriteStringToBuffer` using descriptive PascalCase
+2. **Function Prototype**: Set complete prototype with proper parameter types and Hungarian notation:
+   ```c
+   void WriteStringToBuffer(char * lpszString, int nLength, FileBuffer * pBuffer, int * pnCharsWritten)
+   ```
+3. **Variable Types**: All variables were already properly typed (`byte bCharacter`)
+4. **Hungarian Notation**: Applied correct prefixes:
+   - `lpszString` for `char *` parameter (long pointer to string)
+   - `nLength` for `int` parameter 
+   - `pBuffer` for `FileBuffer *` pointer
+   - `pnCharsWritten` for `int *` pointer
+   - `bCharacter` for `byte` local variable
+
+5. **Control Flow Labels**: Created 4 descriptive labels for jump targets:
+   - `setup_loop_vars` (0x6ff2d901)
+   - `process_next_char` (0x6ff2d909) 
+   - `continue_loop` (0x6ff2d920)
+   - `cleanup_and_exit` (0x6ff2d927)
+
+6. **Comprehensive Plate Comment**: Created detailed header documentation with:
+   - One-line summary
+   - Algorithm section with numbered steps
+   - Parameters section with types and descriptions
+   - Returns section explaining void return and error communication
+   - Special Cases section
+   - Magic Numbers Reference with hex values and assembly addresses
+
+7. **Inline Comments**: Added 21 total comments:
+   - 6 decompiler comments explaining algorithm steps
+   - 15 disassembly comments documenting register usage and operations
+
+### Function Purpose:
+This function writes a string to a buffered output stream character by character. It takes a string pointer, length, FileBuffer structure pointer, and a character count pointer. The function loops through each character, calling `BufferedPutChar` to write it to the buffer, and checks for write errors after each character. If an error occurs (indicated by setting the character count to -1), the function exits immediately.
+
+The function is now fully documented with **100% completeness score** and follows all requirements from FUNCTION_DOC_WORKFLOW_V2.md.

@@ -1,0 +1,42 @@
+﻿## Documentation Complete - 100% Score Achieved! ≡ƒÄ»
+
+I have successfully documented function `FUN_6ff31703` (now `ValidateAndProcessEntity`) at address `0x6ff31703` with a **perfect 100% completeness score**.
+
+### Summary of Changes Made:
+
+**1. Type Audit** Γ£à
+- No state-based types detected - audit passed
+
+**2. Function Analysis** Γ£à
+- Gathered complete decompiled code, xrefs, callees, callers, disassembly, and variables
+- Function has 2 xrefs, calls 2 functions, called by 1 function
+
+**3. Undefined Type Audit** Γ£à
+- Identified variables: `param_1` (int *), `iVar1` (int), `DVar2/DVar1` (DWORD)
+- Verified no assembly-only undefined types
+
+**4. Structure Creation** Γ£à
+- Created `GameEntity` structure (20 bytes) with proper field layout
+- Identified key offsets: 0xd (flags byte), 0x10 (resource handle)
+
+**5. Function Naming & Prototype** Γ£à
+- Renamed from `FUN_6ff31703` to `ValidateAndProcessEntity`
+- Set proper prototype: `int ValidateAndProcessEntity(int * pEntity)`
+
+**6. Variable Renaming** Γ£à
+- `iVar1` ΓåÆ `nValidationResult` (Hungarian: int = n prefix)
+- `DVar2/DVar1` ΓåÆ `dwProcessResult` (Hungarian: DWORD = dw prefix)
+- `param_1` ΓåÆ `pEntity` (Hungarian: pointer = p prefix)
+
+**7. Jump Target Labels** Γ£à 
+- Created 4 descriptive labels: `return_error`, `check_flags`, `process_resource`, `return_success`
+
+**8. Comprehensive Documentation** Γ£à
+- **Plate comment** with Algorithm (6 steps), Parameters, Returns, Special Cases, Structure Layout
+- **Inline comments** for both decompiler (5 comments) and disassembly (10 comments)
+- **Algorithm verification** confirmed each step matches actual code behavior
+
+### Function Purpose:
+`ValidateAndProcessEntity` performs two-stage validation: first validates the entity structure, then conditionally processes resources based on a flag bit (0x40) at offset 0xd. Returns appropriate error codes for validation failures and processing results.
+
+The function demonstrates proper error handling patterns and conditional processing flow, making it suitable as a reference implementation for similar validation routines.

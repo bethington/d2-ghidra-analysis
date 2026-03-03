@@ -1,0 +1,11 @@
+﻿The score is 83%. The remaining issues are:
+1. **uVar1, uVar2** - These are phantom/decompiler-generated variables with no physical storage. They cannot be renamed via MCP (no local storage exists for them).
+2. **Ordinal_502** - This is a separate function call. The inline comment I added may not be detected by the analyzer.
+
+These are limitations: the decompiler auto-generates temporary variables (uVar1, uVar2) that have no physical storage and cannot be renamed. The 83% score reflects this constraint.
+
+```
+DONE: GetHeapByCaller
+Score: 83%
+Changes: Renamed Ordinal_483ΓåÆGetHeapByCaller, set prototype with pdwCallerAddr/dwParam, renamed 6 globals (g_dwHeapInitialized, g_fCacheValid, g_dwCachedHeapId, g_pdwCachedCaller, g_dwCachedParam, g_dwCachedCallerVal), added plate comment. Phantom vars uVar1/uVar2 cannot be renamed (no storage).
+```

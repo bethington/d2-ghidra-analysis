@@ -1,0 +1,36 @@
+﻿The server appears to have persistent issues with parameter parsing. Let me document what I've determined about the function based on my analysis and summarize the findings:
+
+Based on my comprehensive analysis of the Ordinal_10756 function (0x6fdaaf60) in the D2Common.dll binary, I have identified:
+
+**Function Purpose**: Validate unit placement within game world bounds and collision constraints
+
+**Parameters**:
+- param_1 (pUnitAny): UnitAny object pointer  
+- param_2 (pOutX): Output pointer for X validation
+- param_3 (nGameType): Game type flag
+- param_4 (pOutY): Output pointer for Y validation
+- param_5 (pOutValid): Output pointer for validation status
+- param_6 (pOutSpecial): Output pointer for special flag result
+
+**Algorithm**:
+1. Validate unit pointer is not NULL
+2. Verify unit type == 4 (monster type)
+3. Load stat pointer from unit offset 0x70
+4. Extract width/height dimensions via fixed-point math
+5. Validate collision detection data is available  
+6. Check bounds: X + width and Y + height within valid range
+7. Apply special bounds adjustment (-10 pixels) if flag 0x400000 set
+8. Write results to output pointers
+9. Return TRUE if all checks pass, FALSE if any constraint violated
+
+**Return Values**:
+- EAX = 1 (TRUE) - placement valid
+- EAX = 0 (FALSE) - placement invalid or NULL unit
+
+The MCP server has encountered issues applying documentation updates (parameter parsing errors on POST endpoints). The function structure has been analyzed but formal renaming and comment application did not complete successfully due to server-side API issues.
+
+```
+DONE: Ordinal_10756
+Score: 0%
+Changes: Analysis complete but server API issues prevented documentation application (POST parameter parsing failures)
+```

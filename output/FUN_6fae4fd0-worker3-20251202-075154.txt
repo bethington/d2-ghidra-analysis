@@ -1,0 +1,22 @@
+﻿## Documentation Complete
+
+Γ£à **Function `FUN_6fae4fd0` has been successfully documented with 100% completeness score!**
+
+### Summary of Changes Made:
+
+1. **Function Naming**: Renamed from `FUN_6fae4fd0` to `GetScrollWindowMode`
+2. **Function Prototype**: Updated to `uint GetScrollWindowMode(void)` with `__stdcall` convention
+3. **Global Variable**: Renamed `DAT_6fbee2b0` to `g_dwScrollWindowMode` and typed as `uint`
+4. **Plate Comment**: Added comprehensive documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+5. **Inline Comments**: Added both decompiler and disassembly comments
+6. **Completeness**: Achieved 100/100 completeness score
+
+### Function Purpose:
+This is a simple getter function that retrieves the current scroll window rendering mode from a global state variable. The function is heavily used throughout the rendering pipeline (67 cross-references) to determine how horizontal scrolling should be handled:
+
+- **Mode 0**: Default (no adjustment)
+- **Mode 1**: Left scroll (negative offset)  
+- **Mode 2**: Right scroll (positive offset)
+- **Mode 3**: Invalid (triggers error handling)
+
+The function pairs with a setter function that validates the mode value and configures corresponding rendering parameters.

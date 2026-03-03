@@ -1,0 +1,23 @@
+﻿## FUNCTION DOCUMENTATION COMPLETED
+
+**Function Name:** `ValidateAndExtractUnitData`  
+**Function Address:** `0x6fd8bb10`  
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Changes Made:
+
+1. **Γ£à Fixed Calling Convention:** Changed from `__d2regcall` to `__stdcall` to match actual stack parameter usage
+2. **Γ£à Resolved Hungarian Notation Violations:** 
+   - Renamed `unitPointer` ΓåÆ `nUnitPointer` (int type uses `n` prefix)
+   - Renamed `outputBuffer` ΓåÆ `pOutputBuffer` (pointer type uses `p` prefix)
+3. **Γ£à Created Comprehensive Plate Comment:** Added detailed Algorithm, Parameters, and Returns sections meeting all requirements
+4. **Γ£à Undefined Variables:** Successfully resolved - no undefined variables remain
+
+### Key Documentation Elements:
+- **Function Prototype:** `dword __stdcall ValidateAndExtractUnitData(int nUnitPointer, dword* pOutputBuffer)`
+- **Purpose:** Validates a unit pointer and extracts data from its associated structure
+- **Error Handling:** Terminates with exit(-1) if null pointer detected
+- **Structure Access:** Reads from inner structure at offset +0x8 with fields at 0x0 and 0x4
+- **Return Value:** Second data element from structure offset +0x0
+
+The function is now **fully documented** with 100% completeness score and follows all Hungarian notation and documentation standards.

@@ -1,0 +1,35 @@
+﻿Perfect! **Documentation Complete - 100% Completeness Score Achieved!** ≡ƒÄ»
+
+## Documentation Summary for GetUnitBaseStat
+
+**Function Address:** `0x6fd89050`
+**Final Completeness Score:** **100.0/100**
+
+### Work Completed:
+
+Γ£à **Function Prototype Enhancement**
+- Corrected calling convention from `__d2regcall` to `__stdcall` 
+- Function signature: `int __stdcall GetUnitBaseStat(UnitAny *pUnit, int nStatId)`
+
+Γ£à **Comprehensive Plate Comment** 
+- Algorithm section with 8 detailed steps covering validation and stat lookup
+- Parameters section documenting both input parameters
+- Returns section explaining success/failure conditions
+- Follows proper format guide requirements
+
+Γ£à **Inline Documentation**
+- 9 decompiler comments explaining complex logic
+- 10 disassembly comments documenting assembly operations
+- Comprehensive coverage of validation steps, data table access, and function calls
+
+### Function Purpose:
+This function retrieves base stat values for units from the game's stat descriptor table. It performs thorough validation of the unit pointer, inventory pointer, and data table registry before accessing stat data through the `GetStatValueFromPairArray` helper function.
+
+### Key Implementation Details:
+- Validates unit and inventory pointers before proceeding
+- Accesses global data table registry at `g_pDataTableRegistry`
+- Checks stat table count is greater than 0xB (minimum valid range)
+- Calculates stat descriptor address by adding 0xDEC offset to base
+- Returns 0 on any validation failure, stat value on success
+
+The function is now fully documented with 100% completeness and ready for analysis or further development work.

@@ -1,0 +1,18 @@
+﻿The function is badly corrupted and cannot be decompiled. This function body only has 1 instruction (MOV EAX, [ESP+0x8]) when it should have ~50+ bytes based on the hex dump.
+
+**This function requires manual repair in Ghidra before documentation is possible.**
+
+The issue is that the function has been truncated to a single instruction (body: 6fc8eea0 - 6fc8eea0) but the actual code extends much further (until RET at ~0x6fc8eed3).
+
+To fix manually in Ghidra:
+1. Navigate to 0x6fc8eea0
+2. Right-click the function ΓåÆ Delete Function
+3. Select address range 0x6fc8eea0 to 0x6fc8eed3
+4. Press 'D' to disassemble
+5. Right-click ΓåÆ Create Function
+
+```
+BLOCKED: FUN_6fc8eea0
+Score: N/A (cannot decompile)
+Issue: Function truncated to 1 instruction - needs manual recreation in Ghidra
+```

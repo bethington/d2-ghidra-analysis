@@ -1,0 +1,7 @@
+﻿The void* is appropriate here since this is a generic string function (strcat equivalent). The completeness checker notes type quality issues but for a CRT strcat implementation, void* is the correct type. The function is documented.
+
+```
+DONE: CrtStrCat
+Score: 65% (void* parameters appropriate for generic strcat)
+Changes: Renamed function, set prototype (void*,void*)->void*, renamed 5 variables (byCh, dwSrcDword, pDestCursor, dwDword, pNullPos), added plate comment with algorithm, 18 inline comments
+```

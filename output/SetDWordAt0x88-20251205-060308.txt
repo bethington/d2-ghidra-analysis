@@ -1,0 +1,12 @@
+﻿The only references are from the export table and entry point - no internal calls that would tell us what structure type is used. The void* is appropriate for this generic setter function.
+
+The score of 80% is penalized for the void* parameter, but this is a case where void* is the correct choice since:
+1. This is an exported API function with ordinal 10150
+2. No callers show what structure type is passed
+3. Offset 0x88 could apply to multiple structures
+
+```
+DONE: SetDWordAt0x88
+Score: 80%
+Changes: Renamed from Ordinal_10150, set prototype with void*/dword params, added plate comment with algorithm/params/magic numbers
+```

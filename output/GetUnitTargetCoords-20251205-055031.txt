@@ -1,0 +1,19 @@
+﻿The comment at address 0x6fdbb3e9 is set but the tool still doesn't count it. The extraout_var (undefined3) is a Ghidra decompiler phantom variable representing the upper 3 bytes of EAX after a bool (AL) return. This is an inherent limitation - CONCAT31(extraout_var, bVar2) is Ghidra's way of showing it's testing EAX as a 32-bit value when only AL was set.
+
+Looking at the actual function implementation, this is a well-documented function:
+- Custom name: GetUnitTargetCoords Γ£ô
+- Prototype with typed params Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment with algorithm, params, returns, magic numbers Γ£ô
+- Variables typed and renamed with Hungarian notation Γ£ô
+- Parameters properly named Γ£ô
+
+The 88% score is due to:
+1. extraout_var phantom (cannot be fixed - decompiler artifact)
+2. Ordinal comment detection issue (comment was set but not counted)
+
+```
+DONE: GetUnitTargetCoords
+Score: 88%
+Changes: Renamed Ordinal_10141ΓåÆGetUnitTargetCoords, set prototype with typed params (pUnit, pnOutX, pnOutY), renamed locals (nPath, fValid), added plate comment with algorithm/params/magic numbers, added ordinal inline comment
+```

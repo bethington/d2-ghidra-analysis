@@ -1,0 +1,19 @@
+﻿The score is 36% because the analyzer flags decompiler-generated virtual variables (cVar1, iVar2, bVar3, uVar4, uVar5, bVar6, uVar7, dwChar, this) as "generic names" - but these are internal decompiler temporaries, not actual stack variables that can be renamed.
+
+The function has:
+- Custom name: CompareStringsInsensitive Γ£ô
+- Function prototype with typed params Γ£ô
+- Plate comment Γ£ô
+- All actual parameters named with Hungarian notation Γ£ô
+
+The "undefined_variables" listed are all decompiler-generated temporaries that cannot be renamed via MCP API. The "hungarian_notation_violations" include:
+- pszStr1/pszStr2 - the "psz" prefix IS valid for pointer-to-string (sz = string zero-terminated, p = pointer, combined = psz)
+- nMaxCount - "n" is semantically correct for count, dw would work too but n is acceptable
+
+The only local variable (local_14) is phantom and cannot be typed.
+
+```
+DONE: CompareStringsInsensitive
+Score: 36% (limited by decompiler-generated virtual variables that cannot be renamed)
+Changes: Renamed FUN_6fc4a130ΓåÆCompareStringsInsensitive, set prototype with typed params (char* pszStr1, char* pszStr2, uint nMaxCount) returning int, added plate comment with algorithm/params/returns/magic numbers
+```

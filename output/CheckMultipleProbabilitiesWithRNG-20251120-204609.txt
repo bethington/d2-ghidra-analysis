@@ -1,0 +1,35 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function**: `CheckMultipleProbabilitiesWithRNG` at `0x6fdbb180`  
+**Final Completeness Score**: **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. Γ£à **Function Prototype Enhanced**
+   - Updated from generic `void*` parameters to specific types:
+   - `UnitAny* pUnit, SkillData* pSkillData`
+   - Maintained `__stdcall` calling convention
+
+2. Γ£à **Variable Documentation Complete**
+   - Renamed `uVar1` ΓåÆ `qwRngState2` (ulonglong, proper Hungarian notation)
+   - Renamed `dVar2` ΓåÆ `dwProbability` (uint, stores probability percentages)  
+   - Renamed `iVar3` ΓåÆ `nTempResult` (int, temporary calculation results)
+   - Renamed `iVar2` ΓåÆ `nTempResult` (assembly-only variable)
+   - Fixed Hungarian notation violation: `dwTempValue` ΓåÆ `qwTempValue`
+
+3. Γ£à **Comprehensive Plate Comment**
+   - Added detailed **Algorithm** section (10 numbered steps)
+   - Added complete **Parameters** section with type documentation
+   - Added thorough **Returns** section with all success/failure conditions
+   - Documented RNG implementation details and calling convention notes
+
+4. Γ£à **Code Quality Improvements** 
+   - No undefined variables remaining
+   - No Hungarian notation violations
+   - No type quality issues
+   - All generic names replaced with descriptive, properly-typed variables
+
+### Function Purpose:
+This function performs three sequential probability checks using a Park-Miller Linear Congruential Generator RNG. It returns 1 (TRUE) if ANY check succeeds using short-circuit evaluation, making it efficient for probability-based game mechanics where multiple chances for success are provided.
+
+The function is now **fully documented and analysis-ready** according to the FUNCTION_DOC_WORKFLOW_V2.md standards.

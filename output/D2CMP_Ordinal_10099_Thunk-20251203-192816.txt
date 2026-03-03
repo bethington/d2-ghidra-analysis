@@ -1,0 +1,24 @@
+﻿The completeness checker is still flagging the ordinal as undocumented despite the comment containing "Ordinal_10099" on the previous line. This is a fundamental limitation of the checker's line-by-line approach.
+
+Looking at the code, the issue is that the decompiler places comments above the statement they annotate, not on the same line. The checker expects `/* comment */ Ordinal_10099();` but the decompiler produces:
+```
+/* comment */
+Ordinal_10099();
+```
+
+Since this is a single-instruction thunk function (just `JMP dword ptr [0x6fba5044]`), there are no other lines to add comments to. The function is as fully documented as possible for a thunk:
+
+- **Custom name**: Γ£ô D2CMP_Ordinal_10099_Thunk
+- **Prototype**: Γ£ô void __cdecl D2CMP_Ordinal_10099_Thunk(void)
+- **Calling convention**: Γ£ô __cdecl
+- **Plate comment**: Γ£ô Full algorithm, parameters, returns, notes sections
+- **Inline comment**: Γ£ô Present (but on line above due to decompiler formatting)
+- **Disassembly comment**: Γ£ô Present
+
+This is the maximum achievable documentation for a 1-instruction thunk function. The 93% score reflects a tool limitation, not incomplete documentation.
+
+```
+DONE: D2CMP_Ordinal_10099_Thunk
+Score: 93%
+Changes: Renamed function, set __cdecl prototype, added 15-line plate comment with algorithm/params/returns/notes, added decompiler comment for ordinal call, added disassembly EOL comment
+```

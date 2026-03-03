@@ -1,0 +1,17 @@
+﻿The `iVar1` is a decompiler-generated variable that cannot be renamed (it's not in the locals list). The `void*` type is acceptable since we don't have enough context to create a proper structure (we only know offsets +0x8 and +0xC are accessed).
+
+The function is properly documented with:
+- Custom name: GetAdjustedCount
+- Prototype with typed parameter
+- Calling convention: __stdcall
+- Complete plate comment with Algorithm, Parameters, Returns, and Structure Offsets
+
+The remaining issues are:
+1. `iVar1` - phantom variable that cannot be renamed
+2. `void*` - reasonable when structure is unknown from a single export
+
+```
+DONE: GetAdjustedCount
+Score: 75%
+Changes: Renamed from Ordinal_10127, set prototype (void* pContext), added plate comment with algorithm/params/returns
+```

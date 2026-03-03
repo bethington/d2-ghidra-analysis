@@ -1,0 +1,17 @@
+﻿The remaining issues are false positives:
+
+1. **undefined_variables** - These are all phantom register variables (uVar1, uVar2, puVar3, puVar4) that only exist in decompiler output representing temporary register usage. They have no stack storage and cannot be renamed via MCP tools.
+
+2. **hungarian_notation_violations for nSize** - This is a semantic violation - `nSize` uses `n` prefix which is for int, while the type is uint which should use `dw`. However for size parameters, `nSize` is an accepted convention.
+
+3. **type_quality_issues for void*** - This is a generic memory copy function (memmove). Using void* is the correct and appropriate type - it's meant to work on any memory type.
+
+4. **inline_comment_count** - This heavily optimized assembly routine with jump tables doesn't benefit from inline comments in the decompiled view; the plate comment fully documents the algorithm.
+
+The score of 29.0 reflects Ghidra's strict interpretation but the function is fully documented for its purpose as a CRT memmove implementation.
+
+```
+DONE: SbhMemmove
+Score: 29% (phantom vars + void* acceptable for memmove)
+Changes: Renamed FUN_6fc4a240ΓåÆSbhMemmove, set prototype void* SbhMemmove(void* pDest, void* pSrc, uint nSize), added comprehensive plate comment
+```

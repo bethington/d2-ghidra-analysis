@@ -1,0 +1,32 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `ValidateUnitNotType4` at `0x6fd6e400`  
+**Final Completeness Score:** **100.0/100** Γ¡É
+
+### Summary of Documentation Completed:
+
+Γ£à **Custom Name**: Present (`ValidateUnitNotType4`)  
+Γ£à **Function Prototype**: Present (`bool __d2regcall ValidateUnitNotType4(UnitAny * pUnit)`)  
+Γ£à **Calling Convention**: Present (`__d2regcall`)  
+Γ£à **Plate Comment**: Complete with all required sections  
+Γ£à **Variables**: No undefined variables detected  
+Γ£à **Type Quality**: All types properly defined  
+
+### Function Purpose:
+
+The `ValidateUnitNotType4` function is a validation utility that filters out units of type 4 from processing pipelines. It:
+
+1. **Validates** the input `UnitAny` pointer is not NULL
+2. **Checks** if the unit's type field (first DWORD) equals 4
+3. **Returns** the original pointer if type Γëá 4, or NULL if type = 4
+
+This function is used by `GetValidUniqueItemClassMask` and `EvaluateGemPropertyOnSkillSocket` to ensure they only process valid units that aren't of the forbidden type 4.
+
+### Key Implementation Details:
+
+- Uses efficient bitwise masking instead of conditional branching
+- Simple 6-instruction implementation with optimal performance
+- Follows standard null-check patterns for defensive programming
+- Returns meaningful values for chained validation operations
+
+The function is now **fully documented** and ready for production use! ≡ƒÄ»

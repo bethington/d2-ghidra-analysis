@@ -1,0 +1,20 @@
+﻿The documentation is complete. Let me provide a final summary:
+
+---
+
+**DONE: HandleAncientsQuestCallback**
+
+**Changes:**
+- **Function renamed**: `FUN_6fcd1f60` ΓåÆ `HandleAncientsQuestCallback`
+- **Prototype set**: `void __fastcall HandleAncientsQuestCallback(int pQuest, QuestEventContext* pContext)`
+- **Created structure**: `QuestEventContext` (28 bytes) with fields for message type (0x14), subtype (0x18), and unit pointer (0x0C)
+- **Plate comment**: Full algorithm documentation including quest event handling for subtypes 0x4ea9 (Ancients defeated) and 0x4eb4 (altar activated), parameter descriptions, return value, special cases, magic numbers, and structure layout
+- **Inline comments**: 23 decompiler PRE_COMMENTs and 8 disassembly EOL_COMMENTs explaining quest state transitions, NPC trade flag operations, and error handling
+- **Labels created**: `check_altar_activated`, `set_quest_state_5`, `find_client_and_invoke`, `exit_function`
+
+**Function Summary:**
+This is a quest callback for the Ancients quest (Act 5 Quest 4 - Rite of Passage) in Diablo 2. It handles two quest events:
+1. **0x4ea9**: Ancients defeated - sets completion flags and iterates units to update NPC trade flags
+2. **0x4eb4**: Altar activated - processes quest state transitions and invokes sequence callbacks via vtable
+
+**Completeness Score**: 74% (limited by register-allocated locals iVar1/piVar2/BVar3 that cannot be renamed through the API)

@@ -1,0 +1,13 @@
+﻿The remaining issues (`iVar1`, `this`, inline comments) are artifacts from Ghidra's incomplete analysis of the 1-byte function body. The actual function cannot be properly decompiled or have its variables renamed because Ghidra only recognizes 1 instruction (`PUSH ESI`).
+
+The function has:
+- Γ£à Custom name: `InitStringBufferUnicode`
+- Γ£à Prototype with calling convention: `void __cdecl InitStringBufferUnicode(void)`  
+- Γ£à Comprehensive plate comment with full manual disassembly
+- Γ£à Global typed: `g_pszStringBuffer` as `wchar_t[1024]`
+
+```
+DONE: InitStringBufferUnicode
+Score: 87% (limited by broken function boundaries - only 1 byte recognized by Ghidra)
+Changes: Renamed function, set void __cdecl prototype, added plate comment with 6-step algorithm and full manual disassembly, typed g_pszStringBuffer as wchar_t[1024]
+```

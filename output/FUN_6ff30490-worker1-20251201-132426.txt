@@ -1,0 +1,41 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+I have successfully documented function `FUN_6ff30490` (now `AcquireCriticalSectionConditional`) following the FUNCTION_DOC_WORKFLOW_V2 methodology. Here's what was accomplished:
+
+### Summary of Changes:
+
+1. **Function Analysis**: Analyzed the function which conditionally acquires critical sections using two different methods based on an index threshold
+
+2. **Structure Creation**: Created `LockContext` structure to properly type the second parameter, replacing generic `void*`
+
+3. **Function Naming**: Renamed from `FUN_6ff30490` to `AcquireCriticalSectionConditional`
+
+4. **Prototype Definition**: Set complete prototype with proper parameter types:
+   ```c
+   void AcquireCriticalSectionConditional(int nLockIndex, LockContext* pLockContext)
+   ```
+
+5. **Variable Naming**: Applied Hungarian notation:
+   - `param_1` ΓåÆ `nLockIndex` (int parameter)
+   - `param_2` ΓåÆ `pLockContext` (LockContext pointer)
+
+6. **Label Creation**: Added descriptive label for jump target: `use_direct_critical_section`
+
+7. **Comprehensive Documentation**: Created detailed plate comment with all required sections:
+   - Algorithm with 9 numbered steps
+   - Parameters section with type details
+   - Returns section
+   - Special Cases
+   - Structure Layout table
+   - Magic Numbers Reference
+
+8. **Inline Comments**: Added comprehensive comments for both decompiler view (3 PRE_COMMENT) and assembly view (10 EOL_COMMENT)
+
+### Function Behavior:
+The function implements a dual-strategy critical section acquisition:
+- For indices < 20: Uses `AcquireCriticalSectionByIndex` with adjusted index (+28)
+- For indices ΓëÑ 20: Uses direct `EnterCriticalSection` on the CRITICAL_SECTION at offset +32 in the context structure
+
+**Final Completeness Score: 100/100** Γ£à
+
+All documentation requirements have been satisfied according to the FUNCTION_DOC_WORKFLOW_V2 standard.

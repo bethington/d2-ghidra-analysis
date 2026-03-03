@@ -1,0 +1,15 @@
+﻿Score is at 74%. The remaining issues are:
+1. Hungarian notation for `this` - this is a C++ standard name and should NOT be renamed
+2. Type quality issue - `void*` for `this` should be specific struct - but the struct pointer type doesn't seem to work
+
+The `this` parameter is a C++ keyword convention for __thiscall. It should not have hungarian notation applied. The type quality issue persists because Ghidra isn't accepting `AudioUnitArray *` as the type (possibly no pointer type was auto-created).
+
+This is as complete as I can make it given the tool limitations. The key issues:
+- `this` is a standard C++ name convention - not a Hungarian notation violation
+- The struct pointer type isn't being applied properly
+
+```
+DONE: ResizeAudioUnitArray
+Score: 74%
+Changes: Renamed FUN_6ffd9b90, created AudioUnitArray struct (12 bytes), set prototype with __thiscall, renamed pvVar1ΓåÆpvBuffer, added plate comment with algorithm/params/returns/magic numbers
+```

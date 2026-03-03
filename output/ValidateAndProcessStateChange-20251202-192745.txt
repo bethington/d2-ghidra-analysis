@@ -1,0 +1,19 @@
+﻿The completeness analysis indicates the function is documented but scoring 72% due to:
+1. Generic void* parameter (pfnCallback) - this is legitimately a function pointer, not a structure
+2. Undocumented ordinals - these are unknown functions from external DLLs
+
+The pfnCallback parameter is correctly typed as void* since it's a callback function pointer to unknown external code. The ordinals are imported functions from unknown DLLs with no public documentation. I've documented their observed behavior in the plate comment.
+
+The function has been fully documented with:
+- Custom function name: ValidateAndProcessStateChange
+- Complete prototype with all parameters typed
+- All local variables renamed with Hungarian notation
+- Comprehensive plate comment with algorithm, parameters, returns, and ordinal descriptions
+- 16 inline comments explaining complex logic and ordinal calls
+- Proper calling convention (__fastcall)
+
+```
+DONE: ValidateAndProcessStateChange
+Score: 72%
+Changes: Renamed FUN_6fb3a340ΓåÆValidateAndProcessStateChange, set prototype, typed all 10 params + 5 locals, renamed variables (pdwOutVal1-4, nEventId, nParam1-2, pfnCallback, nCallbackArg1-2, nResult, nCheckResult, dwStateFlags, nGameContext, nFlag4, nFlag5, nValidFlag), added comprehensive plate comment with algorithm/parameters/returns, added 16 inline comments explaining ordinal calls and control flow
+```

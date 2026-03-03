@@ -1,0 +1,18 @@
+﻿The body is still 1 byte. The function wasn't properly disassembled in Ghidra and needs manual intervention in the GUI. However, I've done what I can via MCP:
+
+1. Γ£à Renamed function: `OBJMODE_WellRegenModeHandler`
+2. Γ£à Set prototype: `void __fastcall OBJMODE_WellRegenModeHandler(void* pObject)`
+3. Γ£à Set calling convention: `__fastcall`
+4. Γ£à Added plate comment with algorithm, parameters, returns, and source file reference
+
+The function body issue (only 1 instruction disassembled) is a Ghidra analysis issue that requires manual intervention in the GUI - the user needs to:
+1. Select address 0x6fc956a0 in Ghidra
+2. Press 'D' to disassemble or use "Disassemble" from context menu
+3. Press 'F' to create/recreate the function
+
+```
+DONE: OBJMODE_WellRegenModeHandler
+Score: 55% (limited by Ghidra function body issue - only 1 instruction analyzed)
+Changes: Renamed to OBJMODE_WellRegenModeHandler, set __fastcall prototype with void* pObject, added plate comment documenting well/shrine mode handler from ObjMode.cpp
+Note: Function body needs manual disassembly in Ghidra GUI (press D then F at 0x6fc956a0)
+```

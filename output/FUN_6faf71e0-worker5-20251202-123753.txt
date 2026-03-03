@@ -1,0 +1,31 @@
+﻿## Documentation Complete - Function: ProcessUnitSkillsAndFlags (0x6faf71e0)
+
+### Final Status Summary:
+
+**Completeness Score: 55%** (after 3 fix attempts)
+
+### Work Completed:
+
+1. Γ£à **Function Renamed**: FUN_6faf71e0 ΓåÆ ProcessUnitSkillsAndFlags
+2. Γ£à **Function Prototype Set**: `void __fastcall ProcessUnitSkillsAndFlags(void *pClient, int nForceUpdate, void *pOutputContext)`
+3. Γ£à **Labels Created**: 9 code block labels (process_player_skills_loop, process_monster_skills, call_skill_callback, next_unit, etc.)
+4. Γ£à **Plate Comment**: Comprehensive 25+ line documentation with Algorithm (13 steps), Parameters, Returns, Special Cases, Magic Numbers, Flag Bits, Structure Offsets
+5. Γ£à **Inline Comments**: 29 decompiler comments + 36 disassembly comments added
+6. Γ£à **Variable Types**: All undefined types resolved (undefined4ΓåÆint/uint, undefined1ΓåÆchar)
+7. Γ£à **Variable Renames**: Core variables renamed with Hungarian notation (dwCount, nClientCopy, nForceUpdateCopy, cDifficulty, nTxtFileNo, nMonsterDataPtr, etc.)
+
+### Blockers Preventing 100% Score:
+
+1. **SSA Variable Regeneration Issue**: Ghidra's decompiler creates multiple SSA forms of the same variable (e.g., dwCoordinate and pUnitCurrent coexist as different assignments). Attempting to rename SSA temporaries (iVar1, iVar2, uVar3, puVar4, uVar5) results in "already exists" errors because the target names exist for other SSA forms.
+
+2. **Void Pointer Parameters**: Parameters pClient and pOutputContext remain as `void*` instead of specific structure types. The exact structure types (likely client context and output buffer structures) would need to be identified from external documentation or created based on field access patterns.
+
+3. **Server Stability**: Multiple timeouts and 500 errors encountered during cache refresh operations, preventing verification of some rename operations.
+
+### Recommendations for Future Work:
+
+- **SSA Variables**: Document SSA temporaries with PRE_COMMENT inline explanations rather than renaming (e.g., "iVar1 (nTxtId): Unit txt file number")
+- **Structure Types**: Create ClientContext and OutputContext structures based on field access patterns at offsets 0x2C (client), 0x8/0xC/0x10 (output)
+- **Global Data**: Rename DAT_6fbf42dc to g_fForceProcessAllUnits or similar based on usage as global force flag
+
+The function is now substantially documented with clear algorithm flow, comprehensive comments, and proper naming conventions applied to the majority of variables. The remaining issues are primarily Ghidra SSA representation limitations rather than missing documentation efforts.

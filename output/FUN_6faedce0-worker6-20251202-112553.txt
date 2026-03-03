@@ -1,0 +1,31 @@
+﻿## Documentation Complete
+
+**Function: AutoPickupNearestItem @ 0x6faedce0**
+
+Γ£à **Completeness Score: 100/100**
+
+### Summary of Changes:
+
+1. **Function Naming**
+   - Renamed from `FUN_6faedce0` to `AutoPickupNearestItem`
+   - Set function prototype: `void AutoPickupNearestItem(int * pPlayerUnit)`
+   - Calling convention: `__fastcall` (ECX register for first parameter)
+
+2. **Variable Documentation**
+   - All 10 local variables renamed with Hungarian notation
+   - All undefined types resolved to proper types (uint, int, float)
+   - Parameter renamed from `param_1` to `pPlayerUnit`
+
+3. **Comments Added**
+   - Comprehensive plate comment with Algorithm (8 steps), Parameters, Returns, Special Cases, and Magic Numbers Reference sections
+   - 10 decompiler comments mapping algorithm steps to code
+   - 15 disassembly comments for low-level operations
+
+4. **Function Purpose**
+   This function implements automatic item pickup for the player. It:
+   - Checks if player flags at offset 0x44 (masked) are below 0x600 threshold
+   - If eligible, searches for nearest prioritized item within 4.0 pixel radius
+   - Retrieves item coordinates via ordinal functions
+   - Executes pickup command using player's entity handle at offset 0x38
+
+The function is now fully documented per FUNCTION_DOC_WORKFLOW_V2 standards.

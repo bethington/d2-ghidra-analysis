@@ -1,0 +1,39 @@
+﻿## Documentation Complete - 100% Completeness Achieved! Γ£à
+
+I have successfully documented function `FUN_6ff3104f` (now `InitializeCharacterTypeTableOnce`) following the complete FUNCTION_DOC_WORKFLOW_V2 methodology and achieved **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Function Renaming**: `FUN_6ff3104f` ΓåÆ `InitializeCharacterTypeTableOnce`
+   - Descriptive PascalCase name reflecting singleton initialization pattern
+
+2. **Function Prototype**: Set proper void return type with `__stdcall` convention
+   - Changed from `undefined` return type to `void`
+
+3. **Jump Target Labels**: Created descriptive labels for control flow
+   - `0x6ff31058` ΓåÆ `initialize_character_table` 
+   - `0x6ff3106a` ΓåÆ `return_point`
+
+4. **Comprehensive Plate Comment**: Created detailed header documentation including:
+   - One-line summary describing singleton initialization pattern
+   - Algorithm section with 4 numbered steps
+   - Parameters section (none for this function)
+   - Returns section explaining void return
+   - Special Cases covering thread safety and re-entry protection
+   - Magic Numbers Reference explaining -3 parameter and flag values
+
+5. **Inline Comments**: Added both decompiler and disassembly comments
+   - 3 decompiler PRE_COMMENTS mapping algorithm steps to code
+   - 7 disassembly EOL_COMMENTS explaining assembly instructions
+
+### Function Analysis:
+
+**Purpose**: This function implements a singleton initialization pattern for a character type table. It uses a global flag (`g_dwInitializationFlag`) to ensure the initialization only happens once, even if called multiple times.
+
+**Key Characteristics**:
+- Thread-safe single initialization using global flag
+- Magic parameter `-3` (0xfffffffd) passed to `InitializeCharacterTypeTable`
+- Called by `InitializeCommandLineParser` and `ParseEnvironmentVariables`
+- Simple control flow with early return if already initialized
+
+The function is now fully documented with 100% completeness score and ready for production use.

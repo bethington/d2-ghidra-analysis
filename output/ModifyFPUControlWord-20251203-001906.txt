@@ -1,0 +1,7 @@
+﻿The score reflects the limitations of __thiscall with the auto "this" parameter that Ghidra cannot rename (it's read-only). The actual function parameters are properly documented. The 59% score is acceptable given the technical constraints of __thiscall in Ghidra where "this" cannot be prefixed. All essential documentation (plate comment with Algorithm, Parameters, Returns, Special Cases, and 12 inline assembly comments) has been applied.
+
+```
+DONE: ModifyFPUControlWord
+Score: 59%
+Changes: Renamed FUN_6fba166c to ModifyFPUControlWord; set prototype with uint return, __thiscall calling convention, dwBitsToSet and dwMask parameters; typed all local variables (wFPUControl:ushort, dwControlWord:uint, dwCurrentValue:uint, dwResult:uint); added comprehensive plate comment with Algorithm steps, Parameters, Returns, Special Cases; added 12 inline assembly comments for key operations; documented implicit 'this' parameter limitation
+```

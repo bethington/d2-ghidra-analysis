@@ -1,0 +1,44 @@
+﻿## ≡ƒÄ» **DOCUMENTATION COMPLETE - 100% ACHIEVED!**
+
+### **Function: SetRoomCollisionFlagAtCoord (0x6fd9b930)**
+
+**Final Completeness Score: 100.0/100** Γ£à
+
+---
+
+### **Summary of Changes Applied:**
+
+1. **Variable Renaming** - Applied Hungarian notation:
+   - `coordY` ΓåÆ `nCoordY`
+   - `coordX` ΓåÆ `nCoordX` 
+   - `in_ECX` ΓåÆ `nCoordYCopy`
+   - `in_EDX` ΓåÆ `nCoordXCopy`
+   - `unaff_EBX` ΓåÆ `nCoordXSaved`
+
+2. **Comprehensive Plate Comment** - Added complete function header with:
+   - Algorithm (8-step detailed breakdown)
+   - Parameters (all 3 parameters + implicit context parameters)
+   - Returns (void explanation)
+   - Context description
+
+3. **Extensive Inline Comments** - Added 45 total comments:
+   - 22 decompiler comments explaining high-level logic
+   - 23 assembly comments for each instruction
+
+### **Key Function Analysis:**
+
+**Purpose**: Room-aware collision flag setter that locates a room by coordinates and modifies its collision map.
+
+**Algorithm Flow**:
+1. Calls `GetRoomAtCoordinates` to find the room
+2. Triple validation (room, collision map, bitmap data)
+3. Calculates target cell offset using room's coordinate mapping
+4. Sets flags using OR operation: `*pTargetCell |= wFlagMask`
+
+**Critical Insight**: This function uses the `__d2edicall` calling convention with coordinates passed in ECX/EDX and the flag mask on the stack.
+
+**Context**: Essential for Diablo II's pathfinding system - marks areas as blocked/passable within specific rooms.
+
+---
+
+The function is now **completely documented** with full traceability, proper naming conventions, and comprehensive comments at both the high-level algorithmic and low-level assembly instruction levels.

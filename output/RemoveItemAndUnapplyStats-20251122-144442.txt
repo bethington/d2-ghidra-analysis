@@ -1,0 +1,34 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `RemoveItemAndUnapplyStats` at `0x6fd8a3b0`  
+**Final Completeness Score:** **100/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Variable Type Resolution:**
+   - Set proper types for all undefined4 variables (pUnit ΓåÆ void*, dwStatId ΓåÆ uint, etc.)
+   - Applied Hungarian notation to all variables (pStatArrayPtr, nLoopIndex, dwStatFlags, etc.)
+
+2. **Function Prototype Enhancement:**
+   - Updated parameter from generic `void* pItem` to structured `ItemStruct_t* pItem`
+   - Maintained `__d2call` calling convention
+
+3. **Comprehensive Documentation:**
+   - **Algorithm Section:** 7-step detailed process flow from validation to cleanup
+   - **Parameters Section:** Full documentation of ItemStruct_t* parameter with key offsets
+   - **Returns Section:** Detailed explanation of void return with behavior description
+
+4. **Inline Comments:** 
+   - 18 decompiler comments explaining key operations
+   - 11 disassembly comments for critical instructions
+
+### Key Function Insights:
+
+This function implements a sophisticated item removal system with:
+- **Linked List Management:** Safe unlinking from doubly-linked item chains
+- **Parent/Child Relationships:** Owner back-reference updates for hierarchical items  
+- **Stat System Integration:** Skill-based and general stat modifier removal
+- **Property Filtering:** Conditional stat processing based on mask filters
+- **Cleanup Callbacks:** Extensible cleanup via function pointers
+
+The function handles complex item structures with multiple stat arrays, flags for different processing modes, and maintains referential integrity across the entire item hierarchy during removal operations.

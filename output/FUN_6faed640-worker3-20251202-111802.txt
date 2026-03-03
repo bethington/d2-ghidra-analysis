@@ -1,0 +1,39 @@
+﻿## Documentation Complete - 100% Completeness Score Achieved
+
+Successfully documented function **ExecuteSkillEffectCallback** at `0x6faed640` with full completeness.
+
+### Summary of Changes:
+
+**Function Identification:**
+- Renamed: `FUN_6faed640` ΓåÆ `ExecuteSkillEffectCallback`
+- Purpose: Executes skill-specific effect callbacks for Diablo II Assassin skills (IDs 251-281)
+
+**Prototype:**
+```c
+void __fastcall ExecuteSkillEffectCallback(UnitAny *pUnit, int nSkillId, uint dwFlags)
+```
+
+**Variables Renamed (Hungarian Notation):**
+- `param_1` ΓåÆ `pUnit` (UnitAny *)
+- `param_2` ΓåÆ `nSkillId` (int)
+- `param_3` ΓåÆ `dwFlags` (uint)
+- `iVar1` ΓåÆ `nUnitValidated` (int)
+- `iVar2` ΓåÆ `nSkillTableIndex` (int)
+- `BVar1` ΓåÆ `fBadCodePtr` (BOOL)
+- `pContext` ΓåÆ `pAudioContext` (AudioContext *)
+
+**Code Labels Created:** 9 labels for key execution paths
+
+**Documentation Added:**
+- Comprehensive 66-line plate comment with Algorithm (16 steps), Parameters, Returns, Special Cases, Error Handling, Structure Layout, Magic Numbers, and Flag Bits sections
+- 16 decompiler comments mapping code to algorithm steps
+- 19 disassembly comments documenting assembly operations
+
+**Key Findings:**
+- Function accesses SkillParams table at `0x6FBA6D7C` with 30 entries, 20-byte stride
+- Validates skill IDs in range 251-281 (Assassin skills)
+- Invokes skill callbacks and handles missile target calculation
+- Sets unit flag 0x40 after execution
+- Includes fatal error handling for out-of-range IDs and invalid callback pointers
+
+**Completeness Score:** 100.0/100 Γ£ô

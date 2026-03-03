@@ -1,0 +1,45 @@
+﻿## ≡ƒÄ» FUNCTION DOCUMENTATION COMPLETE - 100% Score Achieved!
+
+I have successfully documented the function `CloseStreamByIndex` at address `0x6ff31540` following the FUNCTION_DOC_WORKFLOW_V2 methodology. Here's a summary of what was accomplished:
+
+### Γ£à **Documentation Summary**
+
+**Function Details:**
+- **Address**: `0x6ff31540`  
+- **Name**: `CloseStreamByIndex` (was `FUN_6ff31540`)
+- **Prototype**: `int CloseStreamByIndex(uint dwStreamIndex)`
+- **Calling Convention**: `__cdecl`
+- **Completeness Score**: **100/100** Γ£¿
+
+### Γ£à **Work Completed**
+
+1. **Type Audit**: No state-based types detected - all clear
+2. **Function Analysis**: Complete decompilation, disassembly, xrefs, and variable analysis
+3. **Undefined Type Resolution**: Fixed `undefined4` return type to `int`, normalized all variable types
+4. **Structure Identification**: Verified existing `StreamIO` structure (36 bytes) is properly defined
+5. **Function Naming**: Renamed from `FUN_6ff31540` to descriptive `CloseStreamByIndex` 
+6. **Prototype Setting**: Complete function signature with proper return type and parameter names
+7. **Jump Target Labels**: Created 6 descriptive labels for control flow (snake_case)
+8. **Variable Renaming**: Applied Hungarian notation to all variables:
+   - `param_1` ΓåÆ `dwStreamIndex` (uint ΓåÆ dw prefix)
+   - `pSVar1` ΓåÆ `pStreamDescriptor` (StreamIO * ΓåÆ p prefix)
+   - `pDVar2` ΓåÆ `pdwErrorContext` (uint * ΓåÆ pdw prefix)  
+   - `nStdHandle` ΓåÆ `dwStdHandle` (uint ΓåÆ dw prefix)
+
+9. **Comprehensive Documentation**:
+   - **Plate Comment**: 7-step algorithm, parameters, returns, special cases, magic numbers, structure layout, array indexing explanation
+   - **Decompiler Comments**: 13 PRE_COMMENT entries mapping algorithm steps to code
+   - **Assembly Comments**: 20 EOL_COMMENT entries explaining instruction purposes
+
+### ≡ƒöì **Function Purpose**
+
+The function closes and invalidates a stream descriptor by index using bucket-based indexing for memory efficiency. It handles standard I/O cleanup during application shutdown and sets appropriate error context for invalid streams.
+
+**Key Features:**
+- Validates stream index against global bounds
+- Uses sophisticated bucket indexing (32 descriptors per bucket)  
+- Handles standard I/O cleanup (stdin/stdout/stderr) during exit
+- Sets thread error context with errno=9 (EBADF) for failures
+- Returns 0 on success, -1 on failure
+
+The function is now fully documented with 100% completeness and follows all FUNCTION_DOC_WORKFLOW_V2 requirements including Hungarian notation, comprehensive commenting, and complete type resolution.

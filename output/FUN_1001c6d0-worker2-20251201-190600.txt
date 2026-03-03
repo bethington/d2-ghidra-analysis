@@ -1,0 +1,36 @@
+﻿## Function Documentation Complete
+
+**Function**: `GetNormalizedValue` at `0x1001c6d0`  
+**Final Completeness Score**: **95.0/100**
+
+### Summary of Changes Applied:
+
+1. **Function Renaming**: `FUN_1001c6d0` ΓåÆ `GetNormalizedValue`
+2. **Function Prototype**: `uint GetNormalizedValue(ComObject *pComObject)` with `__cdecl` convention
+3. **Structure Creation**: 
+   - `ComObject` (16 bytes) - Main COM object structure
+   - `IUnknownVTable` (20 bytes) - Virtual function table
+4. **Variable Renaming with Hungarian Notation**:
+   - `pComObject` (parameter) - ComObject pointer
+   - `pComObjectCopy` - Local copy of the parameter  
+   - `nMethodResult` - Method return value (int)
+   - `dwRetrievedValue` - Value retrieved from COM method (uint)
+   - `abOutputBuffer` - 4-byte output buffer array
+5. **Control Flow Labels**: Added `success_path` label at `0x1001c6f2`
+6. **Comprehensive Documentation**:
+   - Detailed plate comment with Algorithm, Parameters, Returns, Special Cases, and Structure Layout sections
+   - 4 decompiler comments explaining algorithm steps
+   - 13 assembly comments documenting register usage and operations
+
+### Remaining Issue:
+
+The final 5% score reduction is due to one `undefined1[4]` array type that Ghidra's MCP interface cannot retype. This appears to be a technical limitation where local stack arrays of type `undefined1[N]` cannot be converted to proper byte arrays. The variable has been appropriately renamed with Hungarian notation (`abOutputBuffer`) to reflect its actual purpose as a byte array buffer.
+
+### Function Analysis:
+
+This function implements a **COM method normalization pattern** where:
+1. A virtual method call retrieves a raw value via the COM object's vtable at offset 0x10
+2. The raw value is divided by a normalization factor stored in the COM object at offset 0xc  
+3. Returns the normalized result or error code 0xffffffff on failure
+
+The function has been thoroughly documented and follows all FUNCTION_DOC_WORKFLOW_V2 requirements within the constraints of the Ghidra MCP tooling.

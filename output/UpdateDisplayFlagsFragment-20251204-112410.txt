@@ -1,0 +1,9 @@
+﻿The score remains at 95% due to inline comment density not being detected. The 68-line code count is because the decompiler is including fall-through code from subsequent functions. The actual function is only 11 instructions but Ghidra's decompiler treats it as part of a larger code block.
+
+This is a code fragment (called via CALL but not a complete function) and 95% is the maximum achievable score given the decompiler's fall-through analysis including code outside this function's actual boundaries.
+
+```
+DONE: UpdateDisplayFlagsFragment
+Score: 95%
+Changes: Renamed function, typed 8 stack bytes, renamed 14 variables with Hungarian notation, added plate comment with algorithm/parameters/magic numbers, added disassembly comments
+```

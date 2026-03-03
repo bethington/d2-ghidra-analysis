@@ -1,0 +1,17 @@
+﻿After 3 attempts with different strategies, the score remains at 87%. The issue is that `pcVar1` is an SSA temporary variable that cannot be renamed:
+
+**Attempt 1**: Used `batch_rename_variables` - reported success but decompiler regenerated the variable name
+**Attempt 2**: Tried setting type first with `set_local_variable_type` then rename - same result
+**Attempt 3**: Updated plate comment to document the SSA temporary per workflow guidelines
+
+The blocker is that this is a **thunk function** - the entire function body is a single JMP instruction (`JMP dword ptr [0x6fba5098]`). Ghidra's decompiler cannot properly handle this and generates:
+1. A WARNING about "Could not recover jumptable"
+2. A synthetic `pcVar1` variable to store the return value
+
+This is a fundamental limitation of Ghidra's decompiler for thunk/trampoline functions - SSA temporaries are regenerated fresh on each decompilation and cannot be persistently renamed.
+
+```
+DONE: D2CMP_GetGfxFileExtension
+Score: 87%
+Changes: Renamed function from Ordinal_10051, set __stdcall prototype with bool param, renamed external import GetGfxFileExtension, renamed param fAllowCompressed, added 19-line plate comment with algorithm/parameters/returns, added inline comment for import call. SSA temporary pcVar1 cannot be renamed (thunk function limitation).
+```

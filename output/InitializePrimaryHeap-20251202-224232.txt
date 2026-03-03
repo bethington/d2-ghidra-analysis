@@ -1,0 +1,13 @@
+﻿The score is capped at 91% because of ordinals in the caller, not in this function. Looking at the code again, FUN_6fb8cd30 only has:
+```
+DAT_6fbffa84 = param_1;
+return;
+```
+
+There are no ordinal calls in this function itself. The ordinals (10052, 10089) mentioned are in InitializeMemoryManagement, which calls this function. The completeness checker is incorrectly flagging those as belonging to this function. Since this function has no actual ordinal calls, the 91% score is a limitation of the checker. The function is actually fully documented - custom name, prototype, proper types, plate comment with all required sections, and inline comments.
+
+```
+DONE: InitializePrimaryHeap
+Score: 91%
+Changes: Renamed FUN_6fb8cd30ΓåÆInitializePrimaryHeap, g_dwPrimaryHeapSize (global), param_1ΓåÆdwHeapSize, added prototype with __fastcall, comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers, added inline comments
+```

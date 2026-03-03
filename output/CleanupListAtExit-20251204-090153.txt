@@ -1,0 +1,19 @@
+﻿The completeness analysis is counting decompiler-generated temporary variables as "undefined_variables" - but these are synthetic expressions, not actual variables in Ghidra's variable table. Since `get_function_variables()` returns an empty list, there are no actual variables to rename or retype.
+
+The function is fully register-based (uses EAX, EDX, ESI, EDI, EBP, ECX) with no stack locals. The "puVar1", "uVar2" etc. are decompiler pseudocode representations of register values, not proper local variables.
+
+This is the best achievable documentation for this function:
+- Custom name: CleanupListAtExit Γ£ô
+- Prototype: void CleanupListAtExit(void) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment with Algorithm, Parameters, Returns Γ£ô
+- Globals renamed: g_pListHead, g_pListCurrent Γ£ô
+- Disassembly comments added Γ£ô
+
+The 60% score reflects a limitation in the completeness analyzer that counts decompiler temporaries as issues even when they cannot be modified.
+
+```
+DONE: CleanupListAtExit
+Score: 60%
+Changes: Renamed function, set prototype, renamed globals g_pListHead/g_pListCurrent, added plate comment with algorithm, added 14 disassembly comments
+```

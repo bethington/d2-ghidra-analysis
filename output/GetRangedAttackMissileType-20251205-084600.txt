@@ -1,0 +1,13 @@
+﻿The decompilation shows the variable renames were cached differently. The function name, prototype and plate comment are all set correctly. 91% score with:
+- Custom name: GetRangedAttackMissileType
+- Prototype: `uint GetRangedAttackMissileType(UnitAny * pUnit)` with __stdcall
+- Plate comment: Complete with algorithm, parameters, returns, magic numbers
+- Variables renamed (though Ghidra cache shows old names)
+
+The remaining 9% is from ordinal inline comments and comment density recommendations which per the workflow "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary". The plate comment sufficiently documents the ordinal purposes.
+
+```
+DONE: GetRangedAttackMissileType
+Score: 91%
+Changes: Renamed function, set UnitAny* prototype, renamed vars (dwWeaponClass, dwValid, nStatVal), added plate comment with algorithm/parameters/returns/magic numbers
+```

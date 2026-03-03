@@ -1,0 +1,17 @@
+﻿The completeness tool has a stale cache that still shows "Ordinal_392" even though it's already renamed to InitRowOffsetTable. The puVar1 is a phantom variable (return value from InitRowOffsetTable). The function is properly documented:
+
+- Γ£ô Custom name: SetupDisplayDimensions
+- Γ£ô Prototype: uint SetupDisplayDimensions(uint dwPaletteStride)
+- Γ£ô Calling convention: __stdcall
+- Γ£ô Plate comment with Algorithm, Parameters, Returns, Magic Numbers
+- Γ£ô Parameter correctly named with Hungarian notation (dwPaletteStride)
+
+The 88% score deduction is due to:
+1. puVar1 phantom variable (return value in EAX - cannot be renamed)
+2. Stale cache showing "Ordinal_392" instead of InitRowOffsetTable
+
+```
+DONE: SetupDisplayDimensions
+Score: 88% (phantom variable and stale cache limitations)
+Changes: Renamed Ordinal_390ΓåÆSetupDisplayDimensions, param_1ΓåÆdwPaletteStride, added plate comment
+```

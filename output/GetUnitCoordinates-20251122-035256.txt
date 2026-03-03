@@ -1,0 +1,31 @@
+﻿Perfect! ≡ƒÄë 
+
+## DOCUMENTATION COMPLETE - 100% COMPLETENESS ACHIEVED
+
+**GetUnitCoordinates** function at `0x6fd7ee60` has been successfully documented to 100% completeness.
+
+### Summary of Changes Made:
+
+1. **Γ£à Function Prototype**: Corrected calling convention from `__d2regcall` to `__cdecl` to match the actual stack-based parameter passing observed in the disassembly
+
+2. **Γ£à Comprehensive Plate Comment**: Created a detailed plate comment with all required sections:
+   - **Algorithm**: 6-step process documenting the coordinate retrieval logic
+   - **Parameters**: Documented all 3 parameters with types and purposes  
+   - **Returns**: Explained void return with output parameter behavior
+   - **Special Cases**: Documented unit type 2 special handling and NULL safety
+
+3. **Γ£à No Issues Found**: The function already had:
+   - Custom name (not FUN_)
+   - Proper parameter types (UnitAny *, int *, int *)
+   - No undefined variables
+   - No Hungarian notation violations
+   - No type quality issues
+
+### Function Behavior:
+The `GetUnitCoordinates` function retrieves unit coordinates with special handling for different unit types:
+
+- **Type 2 Units**: X from offset 0x44, Y calculated from stats structure  
+- **Other Types**: Both X and Y from direct unit structure offsets (0x44, 0x48)
+- **NULL Safety**: Returns (0,0) coordinates for NULL unit pointers
+
+The function is now fully documented and ready for use in reverse engineering analysis.

@@ -1,0 +1,25 @@
+﻿## Documentation Complete
+
+I have successfully documented function **FUN_6fad4350** (now **SetLightRadius**) with a **100% completeness score**.
+
+### Summary of Work Completed:
+
+1. **Function Analysis**: Gathered complete decompiled code, assembly, cross-references, and caller/callee information
+2. **Type Audit**: Identified all variable types - no undefined types were present in this function
+3. **Structure Creation**: Created `LightStruct` with proper field mapping for light data structure
+4. **Function Naming & Prototype**: Renamed to `SetLightRadius` with proper parameters and return type
+5. **Variable Management**: Parameters were already properly typed as `int` - no Hungarian notation changes needed
+6. **Comprehensive Plate Comment**: Created detailed documentation including:
+   - Algorithm with 6 numbered steps
+   - Parameter descriptions
+   - Return value documentation
+   - Special cases for static lights
+   - Magic numbers reference with hex values and meanings
+   - Structure layout table showing offsets and field purposes
+7. **Inline Comments**: Added 16 decompiler comments and 42 assembly comments explaining each operation
+8. **Verification**: Achieved 100% completeness score with no remaining issues
+
+### Function Purpose:
+`SetLightRadius` validates and sets the radius for a light source in Diablo II. It performs comprehensive validation (negative radius check, NULL pointer check), clamps the radius to a maximum of 18, calculates radius squared values for distance calculations, and handles special cleanup for static lights (type 2) by clearing cached map data.
+
+The function follows Diablo II's robust error handling pattern by terminating the program immediately on validation failures rather than returning error codes.

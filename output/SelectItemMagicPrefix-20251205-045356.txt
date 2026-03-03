@@ -1,0 +1,13 @@
+﻿The Ordinal_10866 is an internal D2Common ordinal (same DLL), not a Storm/Fog ordinal that would be in KNOWN_ORDINALS.md. The completeness checker flags it but it's expected behavior - the wrapper calls another exported function in the same module. The score of 93% is acceptable given:
+
+1. Function renamed from Ordinal_10865 ΓåÆ SelectItemMagicPrefix
+2. Full prototype with typed parameters
+3. Complete plate comment documenting algorithm, parameters, returns
+4. No undefined variables or Hungarian violations
+5. The Ordinal_10866 call is documented via disassembly comment
+
+```
+DONE: SelectItemMagicPrefix
+Score: 93%
+Changes: Renamed from Ordinal_10865, set __stdcall prototype with 5 typed params, added plate comment documenting prefix modifier selection wrapper
+```

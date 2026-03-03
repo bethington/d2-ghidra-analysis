@@ -1,0 +1,30 @@
+﻿Perfect! I can see that the variable has been successfully renamed to `nUnitTypeId`. 
+
+## DOCUMENTATION COMPLETE
+
+**Function: `GetUnitMovementSpeedFromType`**
+**Address: `0x6fd85100`**
+
+### Γ£à COMPLETENESS ACHIEVED: 100/100
+
+**Summary of Changes Made:**
+- Γ£à Renamed generic variable `iVar1` ΓåÆ `nUnitTypeId` (Hungarian notation compliant)
+
+**Final Function Status:**
+- Γ£à **Custom Name:** `GetUnitMovementSpeedFromType`
+- Γ£à **Function Prototype:** `int __d2regcall GetUnitMovementSpeedFromType(UnitAny *pUnit)`
+- Γ£à **Calling Convention:** `__d2regcall`
+- Γ£à **Plate Comment:** Comprehensive documentation with Algorithm, Parameters, Returns sections
+- Γ£à **Variable Names:** All variables properly named with Hungarian notation
+  - `pUnit` - Unit pointer parameter
+  - `eax_pUnit` - Unit pointer from EAX register
+  - `pUnitTypeData` - Pointer to unit type data structure
+  - `nUnitTypeId` - Unit type identifier (renamed from iVar1)
+
+**Function Purpose:**
+This function retrieves movement speed values for units based on their type by looking up unit type data from the global registry and checking collision/movement flags. It returns different speed values:
+- `0x1804` (6148) - Fast movement for NPCs and certain monsters
+- `0x3c01` (15361) - Normal movement speed  
+- `0x3401` (13313) - Reduced movement (penalized by 0x800)
+
+The function is now **100% documented** and ready for analysis or further reverse engineering work.

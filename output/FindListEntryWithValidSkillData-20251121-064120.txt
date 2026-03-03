@@ -1,0 +1,30 @@
+﻿Excellent! I can see that `uVar1` has been successfully renamed to `dwBitMask` with proper `uint` type.
+
+## Γ£à **DOCUMENTATION COMPLETE**
+
+**Function: FindListEntryWithValidSkillData**
+**Address: 0x6fd69ad0**
+**Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### **Changes Made:**
+
+1. **Γ£à Variable Renaming**: 
+   - `uVar1` ΓåÆ `dwBitMask` (uint) - properly named with Hungarian notation
+
+2. **Γ£à Plate Comment Enhancement**: 
+   - Expanded from 1 line to comprehensive 20+ line documentation
+   - Added required **Algorithm** section with 7 detailed steps
+   - Added **Parameters** section documenting both parameters
+   - Added **Returns** section explaining return values and conditions
+
+### **Function Summary:**
+This function searches through a linked list to find the first entry that has valid skill data matching specific bit flags (0x10-0x800 range). It iterates through list entries, checks flag bits at offset +0x28, validates skill data arrays via `GetSkillOrAbilityDataById`, and returns the first valid entry or NULL if none found.
+
+### **Key Technical Details:**
+- **Calling Convention**: `__d2edicall` (custom D2 convention)
+- **Parameters**: 2 (pContextStructure, pGameStructure - unused)
+- **Variables**: 4 properly typed and named locals
+- **Algorithm**: Nested loops (list traversal + bit flag iteration)
+- **Cross-references**: Called by `FindOverlayPositionAndProcess`
+
+The function is now **100% documented** with all undefined variables resolved, comprehensive plate comment structure, and full compliance with the documentation standards. ≡ƒÜÇ

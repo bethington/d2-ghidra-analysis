@@ -1,0 +1,9 @@
+﻿The global at 0x6ffebfa8 doesn't have LinkedListCtx applied. Since the function reads from offset 0x4 which would be an element count, and LinkedListCtx is 12 bytes (has 3 fields), it could work. However, without being certain, using `void*` is reasonable for this generic getter function.
+
+The score is 80% which is acceptable given the only issue is a generic `void*` parameter which is appropriate for this utility function that can work with multiple list types.
+
+```
+DONE: GetListElementCount
+Score: 80%
+Changes: renamed FUN_6ffd9480, set prototype (void* pListHeader), added plate comment
+```

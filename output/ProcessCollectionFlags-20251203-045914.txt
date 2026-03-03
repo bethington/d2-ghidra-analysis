@@ -1,0 +1,18 @@
+﻿The remaining issues are Ghidra limitations:
+1. **__thiscall auto-parameter 'this'**: Cannot be renamed - it's auto-generated and protected by Ghidra
+2. **Generic void* type**: Would require creating a specific structure definition, but the function works with multiple structure types
+3. **Comment density counter**: Despite setting comments, the counter doesn't reflect them
+
+The function is comprehensively documented with all available/modifiable elements:
+- Custom function name
+- Complete prototype
+- Calling convention
+- Detailed plate comment with algorithm, parameters, returns, and magic numbers  
+- Inline comments on key operations and assembly details
+- All variable types properly set
+
+```
+DONE: ProcessCollectionFlags
+Score: 74%
+Changes: Renamed to ProcessCollectionFlags, set prototype, typed all variables, added comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers, added inline comments on handlers and loop logic
+```

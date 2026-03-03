@@ -1,0 +1,27 @@
+﻿**Required Setup Steps:**
+
+1. **Start Ghidra** with your target binary loaded
+2. **Install the GhidraMCP Plugin**:
+   - Copy `target/ghidra-mcp-1.9.3-jar-with-dependencies.jar` to your Ghidra extensions directory
+   - Or use the deploy script: `.\deploy-to-ghidra.ps1`
+3. **Activate the Plugin**:
+   - In Ghidra: File ΓåÆ Configure ΓåÆ Miscellaneous ΓåÆ Check "GhidraMCPPlugin"
+   - Restart Ghidra if needed
+4. **Navigate to the Function**:
+   - Go to address `0x1001fc37` in the Listing view
+   - Ensure the function `FUN_1001fc37` is visible and selected
+
+Once Ghidra is running with the plugin active and you're at the target function, the MCP connection will work and I can proceed with the complete documentation workflow following FUNCTION_DOC_WORKFLOW_V2.
+
+The workflow will systematically:
+- Audit and fix any type quality issues
+- Analyze the function comprehensively 
+- Identify and create required structures
+- Set proper function prototype and calling convention
+- Type and rename all variables with Hungarian notation
+- Document global data references
+- Create detailed plate comment with algorithm, parameters, returns
+- Add comprehensive inline comments
+- Verify 100% completeness score
+
+Please set up Ghidra and let me know when the connection is established so we can begin the documentation process.

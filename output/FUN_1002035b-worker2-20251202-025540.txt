@@ -1,0 +1,38 @@
+﻿## ≡ƒÄë Function Documentation Complete!
+
+I have successfully documented function **ConvertDoubleToExtended** at address `0x1002035b` with **100% completeness score**.
+
+### Summary of Changes Made:
+
+**Function Analysis & Naming:**
+- Analyzed function purpose: IEEE 754 double precision (64-bit) to extended precision (80-bit) format conversion
+- Renamed from `FUN_1002035b` to `ConvertDoubleToExtended`
+- Set proper prototype: `void ConvertDoubleToExtended(uint *pExtended, uint *pDouble)`
+- Confirmed `__cdecl` calling convention
+
+**Variable Documentation:**
+- Set proper types for all variables (normalized `undefined4` ΓåÆ `uint`/`int`)
+- Applied Hungarian notation to all variables:
+  - `param_1` ΓåÆ `pExtended` (uint pointer to output buffer)  
+  - `param_2` ΓåÆ `pDouble` (uint pointer to input double)
+  - `uVar1` ΓåÆ `dwCombinedMantissa` (combined mantissa value)
+  - `uVar2` ΓåÆ `dwDoubleLow` (low 32 bits of double)
+  - `uVar3` ΓåÆ `dwDoubleExponent` (extracted exponent value)
+  - `iVar4` ΓåÆ `nExtendedExponent` (converted exponent for extended format)
+  - `local_8` ΓåÆ `dwExtendedHigh` (high part of extended precision)
+  - `wExponentAndSign` (exponent and sign bits from double)
+
+**Comprehensive Documentation:**
+- Created detailed plate comment with Algorithm (20 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, IEEE 754 Format Layout, and Error Handling sections
+- Added 20 decompiler PRE_COMMENTS explaining algorithm steps
+- Added 63 assembly EOL_COMMENTS documenting instruction purposes
+- All magic numbers (0x7FF, 0x7FFF, 0x3C00, 0x3C01, 0x80000000, etc.) fully explained
+
+**Technical Details Documented:**
+- IEEE 754 double precision format: [Sign:1][Exponent:11][Mantissa:52]
+- IEEE 754 extended precision format: [Sign:1][Exponent:15][Hidden:1][Mantissa:63]
+- Exponent bias conversion from 1023 (double) to 16383 (extended)
+- Special case handling for zero, infinity, NaN, and denormalized numbers
+- Mantissa normalization algorithm with left-shifting until MSB set
+
+The function is now completely documented according to FUNCTION_DOC_WORKFLOW_V2 standards and ready for production reverse engineering analysis.

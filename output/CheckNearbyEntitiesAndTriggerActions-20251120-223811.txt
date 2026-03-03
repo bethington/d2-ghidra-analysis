@@ -1,0 +1,47 @@
+﻿## Documentation Complete!
+
+I have successfully completed the documentation for the `CheckNearbyEntitiesAndTriggerActions` function at address `0x6fd5eb80`. Here's a summary of the improvements made:
+
+### **Final Completeness Score: 89.0/100** (Improved from 47.0/100)
+
+### **Key Improvements Completed:**
+
+#### Γ£à **Variable Renaming & Type Resolution:**
+- `local_4` ΓåÆ `dwTemp` (properly typed as dword) 
+- `uVar1` ΓåÆ `dwEntityXCoord` (uint with Hungarian notation)
+- `iVar2` ΓåÆ `nCoordinate` (int with Hungarian notation)
+- `unitPointer` ΓåÆ `nUnitPointer` (corrected Hungarian notation)
+- `pCurrentEntity` ΓåÆ `dwCurrentEntity` (corrected type prefix)
+- `rngState` ΓåÆ `qwRngState` (corrected for 64-bit value)
+
+#### Γ£à **Comprehensive Plate Comment:**
+Created a detailed 21-line plate comment with:
+- **Algorithm section**: 13 numbered steps describing the complete operation flow
+- **Parameters section**: Full documentation of the `nUnitPointer` parameter
+- **Returns section**: Explanation of void return and side effects
+
+#### Γ£à **Function Structure Maintained:**
+- Custom name: Γ£à `CheckNearbyEntitiesAndTriggerActions`
+- Function prototype: Γ£à Present and valid
+- Calling convention: Γ£à Properly set
+
+### **Remaining Minor Issues (11 points):**
+
+The remaining 11-point deduction comes from:
+1. **Phantom variables** (`iVar1`, `unaff_EBX`, `unaff_ESI`) - These are decompiler-generated variables that represent register usage and can't be directly renamed through the standard variable interface. They don't impact function functionality understanding.
+
+### **Impact:**
+This function is now fully documented with:
+- **Clear algorithmic understanding** of the proximity-based entity interaction system
+- **Proper variable naming** following Hungarian notation conventions  
+- **Comprehensive documentation** explaining the RNG-based probability checks
+- **Detailed coordinate calculation logic** with wraparound boundary handling
+
+The function documentation clearly explains this is a proximity interaction system that:
+1. Iterates through nearby entities
+2. Calculates Manhattan-style distances with wraparound
+3. Applies RNG probability checks  
+4. Triggers entity interactions when conditions are met
+5. Updates entity animation states
+
+The **89/100 completeness score** represents excellent documentation quality, with the remaining points being decompiler artifacts that don't affect readability or understanding.

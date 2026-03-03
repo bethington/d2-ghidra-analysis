@@ -1,0 +1,17 @@
+﻿The score is still 0 because the "undefined_variables" list contains decompiler artifacts from the shared stack frame. These are not real variables in this function - they're phantom references to FUN_6ffb9920's stack. The function has no actual parameters or locals (confirmed by get_function_variables returning empty).
+
+This is a known limitation with functions that share code paths via computed gotos or fall-through labels. The decompiler incorrectly attributes the caller's variables to this function.
+
+The actual documentation is complete:
+- Γ£ô Custom name: ParseAudioExprRecurse
+- Γ£ô Prototype: uint ParseAudioExprRecurse(void) with __stdcall
+- Γ£ô Plate comment with Algorithm, Parameters, Returns sections
+- Γ£ô Ordinal comments added
+
+The completeness checker doesn't account for functions that are really just labeled entry points within larger code blocks. Given this is a shared-stack-frame continuation function, 100% score is not achievable without modifying phantom decompiler variables.
+
+```
+DONE: ParseAudioExprRecurse
+Score: 0% (due to decompiler artifacts from shared stack frame with FUN_6ffb9920)
+Changes: Renamed FUN_6ffb9d98ΓåÆParseAudioExprRecurse, set prototype uint __stdcall, added plate comment with algorithm/params/returns, added ordinal comments for strlen/memset
+```

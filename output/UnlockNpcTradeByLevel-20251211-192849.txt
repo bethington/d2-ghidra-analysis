@@ -1,0 +1,17 @@
+﻿The inline comment count is still 0 despite setting comments. This is because the function body is only 1 byte in Ghidra's view, so comments at other addresses aren't counted as "within the function". 
+
+The 85% score is the maximum achievable for this function due to:
+1. **Phantom variables** (extraout_var, extraout_var_00) - These are decompiler artifacts representing the upper 3 bytes of EAX when functions return bool in AL. They cannot be retyped or renamed meaningfully.
+2. **Corrupted function boundaries** (1 byte) - Inline comments at actual code addresses aren't associated with the function.
+
+The function is thoroughly documented with:
+- Custom name: UnlockNpcTradeByLevel
+- Complete prototype with __fastcall calling convention
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers, and Phantom Variables sections
+- All accessible variables renamed with Hungarian notation
+
+```
+DONE: UnlockNpcTradeByLevel
+Score: 85%
+Changes: Renamed function, set prototype with __fastcall, renamed 4 locals (pnMonsterClassData, ppbTradeFlagArray, fTradeUnlocked, nPlayerLevel), added comprehensive plate comment. Phantom variables (extraout_var) documented but cannot be retyped.
+```

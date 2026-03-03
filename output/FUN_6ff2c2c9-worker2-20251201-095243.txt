@@ -1,0 +1,28 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `CleanupThreadContext` at address `0x6ff2c2c9`  
+**Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Documentation Applied:
+
+1. **Function Identification**: Renamed from `FUN_6ff2c2c9` to `CleanupThreadContext`
+2. **Function Prototype**: Set complete prototype with `ThreadContext *` parameter using Hungarian notation (`pThreadContext`)
+3. **Calling Convention**: Verified and set as `__cdecl`
+4. **Parameter Typing**: Resolved `undefined *` to `ThreadContext *` using existing structure definition
+5. **Related Function**: Identified and renamed `FUN_6ff2cac5` to `DeallocateMemory` for context
+6. **Plate Comment**: Created comprehensive documentation including:
+   - Algorithm with 7 numbered steps
+   - Parameters section with type and purpose
+   - Returns section 
+   - Special Cases for NULL parameter and invalid TLS
+   - Magic Numbers Reference with all hex constants and their meanings
+7. **Inline Comments**: Added 47 total comments:
+   - 15 decompiler comments explaining algorithm steps and purpose
+   - 32 assembly comments documenting memory operations and control flow
+8. **Label Coverage**: Created 19 descriptive labels for all jump targets using snake_case naming
+9. **Global References**: Properly documented `g_dwTlsSlotIndex` and `g_adwSehErrorCodes` usage
+
+### Function Purpose:
+This function performs cleanup of a thread context structure by systematically deallocating memory buffers stored in various fields, handling both parameter-passed contexts and TLS-retrieved contexts. It validates TLS state, deallocates 6 buffer pointers, handles custom error code arrays, deallocates the context itself, and clears TLS storage.
+
+The function is called by `DllMain` and `CleanupAndExitThread` during thread termination to ensure proper memory cleanup and prevent leaks.

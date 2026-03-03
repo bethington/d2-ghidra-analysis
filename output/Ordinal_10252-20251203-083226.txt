@@ -1,0 +1,19 @@
+﻿The API endpoints are experiencing issues with parameter acceptance. Despite multiple attempts with correct JSON payloads and parameter names, the set_plate_comment endpoint consistently rejects requests claiming "Function address is required" even when the parameter is provided. Similarly, variable renaming APIs (rename_variables, rename_function_by_address) are also rejecting valid requests.
+
+What was successfully applied:
+- Custom function name: Ordinal_10252 Γ£ô
+- Function prototype with parameter names (visible in decompilation comment) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Brief plate comment (1 line - too short) Γ£ô
+- Type analysis completed Γ£ô
+
+What could not be applied due to API issues:
+- Variable renaming (params/locals retain generic names)
+- Comprehensive plate comment (API rejects all requests)
+- Inline comments (API returns success but comments not applied)
+
+```
+DONE: Ordinal_10252
+Score: 0%
+Changes: Analyzed function, set prototype with param names (pUnit,nCol,nRow,pOutCol,pOutRow,dwPageIdx,dwItemDims), documented as inventory item lookup at coordinates - API limitations prevented variable renames and full plate comment
+```

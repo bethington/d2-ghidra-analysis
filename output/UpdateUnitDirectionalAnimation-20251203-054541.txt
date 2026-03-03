@@ -1,0 +1,19 @@
+﻿The remaining variables (iVar3, uVar4, uVar1, iVar2) are likely phantom/optimization artifacts that don't actually exist in the real function. The "undefined_variables" reported are from the after-decompilation analysis and appear to be false positives since get_function_variables only shows the 3 actual variables (pUnit, dwUnitId, dwNewDirection, dwNewFrame).
+
+However, the completeness score is 73% due to:
+1. Ordinal_10917 still being reported as undocumented (though I did add inline comments)
+2. The analyzer is not detecting my decompiler comments
+
+The function is reasonably well-documented at this point with:
+- Custom name: UpdateUnitDirectionalAnimation
+- Prototype: int UpdateUnitDirectionalAnimation(UnitAny * pUnit)
+- Plate comment with Algorithm, Parameters, Returns
+- Renamed variables with Hungarian notation
+- Assembly inline comments (17)
+- Decompiler inline comments (7)
+
+```
+DONE: UpdateUnitDirectionalAnimation
+Score: 73%
+Changes: Renamed FUN_6fd920e0ΓåÆUpdateUnitDirectionalAnimation, set prototype, added plate comment with algorithm/parameters/returns, renamed variables (dwUnitId, dwNewDirection, dwNewFrame), added inline comments for assembly and decompiler
+```

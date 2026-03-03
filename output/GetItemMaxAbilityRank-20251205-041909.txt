@@ -1,0 +1,13 @@
+﻿The decompiler timeout issue is occurring. The function already has:
+- Γ£à Custom name: `GetItemMaxAbilityRank`
+- Γ£à Proper prototype with typed parameter
+- Γ£à Calling convention: `__stdcall`
+- Γ£à Comprehensive plate comment
+
+The "generic name" variables flagged are decompiler-synthesized intermediate values (registers like EBX mapped to bVar6, EBP mapped to iVar1, etc.) that have no Ghidra symbol counterpart. They cannot be renamed via MCP tools because Ghidra doesn't store them as variables.
+
+```
+DONE: GetItemMaxAbilityRank
+Score: 65%
+Changes: Renamed function from Ordinal_10815, updated plate comment with algorithm/params/magic numbers. Generic-named vars are decompiler intermediates (no Ghidra symbols) - not renamable.
+```

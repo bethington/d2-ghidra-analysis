@@ -1,0 +1,20 @@
+﻿The function is documented. Let me check the final completeness score and document the outcome.
+
+For this thunk function:
+- Score: 93%
+- The 7% deduction is due to:
+  1. "undocumented ordinal" - The completeness checker expects inline comments on the same line as ordinal calls. However, this is a thunk where the decompiled `Ordinal_10064()` call represents the external import itself.
+  2. "low inline comment density" - This is a 5-byte function with just one JMP instruction; there's no code to comment on besides what we've already documented.
+
+Given that this is an import thunk (only 5 bytes: `JMP dword ptr [import_table]`), the 93% score represents maximum practical completeness:
+- Γ£à Custom name: D2CMP_Ordinal_10064_Thunk
+- Γ£à Prototype with calling convention: `void D2CMP_Ordinal_10064_Thunk(void)` with __stdcall
+- Γ£à Plate comment with Algorithm, Parameters, Returns, and Note sections
+- Γ£à EOL comment on the JMP instruction in disassembly
+- Γ£à PRE_COMMENT in decompiler explaining the ordinal
+
+```
+DONE: D2CMP_Ordinal_10064_Thunk
+Score: 93%
+Changes: Renamed from Ordinal_10064, set __stdcall prototype, added plate comment documenting external D2CMP.dll forward, added disassembly and decompiler comments
+```

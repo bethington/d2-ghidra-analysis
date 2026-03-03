@@ -1,0 +1,7 @@
+﻿The function is documented. The `extraout_EAX` variable is a Ghidra-generated variable representing the return value from `GetGlobalSystemState()` that the decompiler couldn't fully track. This is a phantom variable that cannot be renamed. The overlapping globals (`_g_dwPanelStateE`, `_g_wPanelStateF`) are existing symbols that overlap with the addresses I labeled - this is a known Ghidra behavior when memory regions have multiple overlapping symbol definitions.
+
+```
+DONE: SetupGameExitStateIfActive
+Score: 95%
+Changes: Renamed function, set prototype (int __stdcall), renamed 3 globals (g_dwGameExitMode, g_pfnGameExitHandler, g_wPanelExitState), added plate comment with algorithm, added 12 inline comments (4 decompiler + 8 disassembly)
+```

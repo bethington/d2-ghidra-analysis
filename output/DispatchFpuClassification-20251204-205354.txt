@@ -1,0 +1,16 @@
+﻿Confirmed - no locals exist. The bVar2, fVar1, uVar3, unaff_EBP are ALL decompiler-synthesized phantom variables. These cannot be renamed as they're not real Ghidra high variables.
+
+The function is documented as completely as possible:
+- Custom name: DispatchFpuClassification Γ£ô
+- Prototype: void __fastcall (int nContext, void* pState) Γ£ô
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers Γ£ô
+- Global renamed: g_abFpuClassLookup Γ£ô  
+- Disassembly comments added Γ£ô
+
+The remaining score deductions are for phantom variables that cannot be addressed. This is a code fragment/helper function that operates on caller's stack frame via unaff_EBP.
+
+```
+DONE: DispatchFpuClassification
+Score: 57%
+Changes: Renamed function, set prototype (__fastcall), added plate comment, renamed DAT_6ff83eccΓåÆg_abFpuClassLookup, added 5 disassembly comments. Remaining deductions are for phantom/synthetic variables (bVar2, fVar1, uVar3, unaff_EBP) that cannot be renamed.
+```

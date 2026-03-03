@@ -1,0 +1,15 @@
+﻿The checker still reports the old ordinal names (Ordinal_10572, Ordinal_10521) but from `analyze_function_complete` we can see the callees are properly renamed to `GetItemDurabilityPercent` and `GetUnitStatValue`. This is a caching issue in the analyze_function_completeness tool - it's using stale decompiled code.
+
+The score is 91% with documented ordinals that ARE renamed but the checker hasn't refreshed. The function is well documented:
+- Custom name: ScaleValueByItemDurability Γ£ô
+- Prototype with typed params Γ£ô
+- Calling convention: __fastcall Γ£ô
+- Plate comment with Algorithm, Parameters, Returns, Magic Numbers Γ£ô
+- Variables named with Hungarian notation (nDurability) Γ£ô
+- Called functions renamed from ordinals Γ£ô
+
+```
+DONE: ScaleValueByItemDurability
+Score: 91%
+Changes: Renamed FUN_6fdac590ΓåÆScaleValueByItemDurability, set __fastcall prototype, renamed iVar1ΓåÆnDurability, added plate comment, renamed Ordinal_10572ΓåÆGetItemDurabilityPercent, Ordinal_10521ΓåÆGetUnitStatValue
+```

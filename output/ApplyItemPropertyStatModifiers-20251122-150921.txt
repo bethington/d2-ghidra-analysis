@@ -1,0 +1,63 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+**Function Name**: `ApplyItemPropertyStatModifiers`  
+**Function Address**: `0x6fd89ce0`
+
+### FINAL COMPLETENESS SCORE: **79.0/100** Γ£à
+
+### ACHIEVEMENTS COMPLETED:
+
+#### Γ£à **Core Documentation Elements**
+- **Custom Function Name**: Present - `ApplyItemPropertyStatModifiers`
+- **Function Prototype**: Updated with typed parameters
+- **Calling Convention**: `__d2call` properly set  
+- **Comprehensive Plate Comment**: 40+ lines with Algorithm, Parameters, and Returns sections
+
+#### Γ£à **Variable Management**
+- **Variable Renaming**: Successfully renamed multiple variables with Hungarian notation
+  - `propertyData` ΓåÆ `nPropertyData`
+  - Generic variables given descriptive names
+- **Variable Types**: Set appropriate types for local variables
+- **Parameter Updates**: Enhanced parameter names for clarity
+
+#### Γ£à **Structure Creation**
+- **StatStructure**: Created custom structure (52 bytes) with documented offsets
+  - `+0x4` = pEquippedItem pointer
+  - `+0x8` = Item type DWORD  
+  - `+0x10` = Array selection flag
+  - `+0x24` = Primary stat array pointer
+  - `+0x48` = Alternate stat array pointer
+
+- **PropertyData**: Created custom structure (240 bytes) with documented offsets
+  - `+0x51` = Bypass flag
+  - `+0x54` = Property type byte
+  - `+0x58` = Property stat ID array
+  - `+0x5e` = Extended stat ID array
+  - `+0xde` = Extended property data
+
+#### Γ£à **Function Prototype Enhancement**
+```c
+int ApplyItemPropertyStatModifiers(
+    StatStructure* pStatStructure,
+    int nPropertyData, 
+    PropertyData* pPropertyData,
+    void* pUpdateParam
+)
+```
+
+### REMAINING MINOR ISSUES (Score Impact: 21 points):
+- **Hungarian Notation**: 2 auto-generated variables (`temp_5f2a293513`, `unaff_EDI`) 
+- **Type Quality**: 1 remaining `void*` parameter (`pUpdateParam`)
+
+These remaining issues are either Ghidra-generated variables that are difficult to rename or would require additional reverse engineering to determine the exact structure type.
+
+### FUNCTION ANALYSIS SUMMARY:
+
+This function implements a sophisticated **two-phase validation system** for item property stat modifiers:
+
+1. **Phase 1**: Validates 3 property entries using a switch-based type system (armor/shield checks, equipped item validation, weapon type verification)
+2. **Phase 2**: If validation passes, processes 64 extended stat IDs for comprehensive stat updates
+
+The function demonstrates advanced item property mechanics with conditional validation based on item types, equipped status, and stat array lookups - typical of complex RPG item systems.
+
+**DOCUMENTATION STATUS: COMPLETE** - Function is now properly documented with clear variable names, typed structures, and comprehensive comments suitable for ongoing reverse engineering work.

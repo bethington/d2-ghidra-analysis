@@ -1,0 +1,9 @@
+﻿The dVar1 and dVar2 variables are phantom/compiler-optimized temporaries that cannot be renamed. These are mentioned in the workflow documentation as variables with `is_phantom=true` that should be documented in the plate comment but not renamed. I've already added that note. The completeness score is capped at 85% due to the detection of these assembly-only temporaries that Ghidra's analysis reports but which cannot be modified.
+
+The actual documented variables in the decompiled code (pRectA, pRectB, nThreshold, nDeltaX, nDeltaY, nDeltaYB) are all properly typed and renamed with Hungarian notation.
+
+```
+DONE: CompareRectanglesWithinThreshold
+Score: 85%
+Changes: Renamed function, set prototype with typed parameters (pRectA, pRectB, nThreshold), typed all visible locals (nDeltaX, nDeltaY, nDeltaYB), set comprehensive plate comment with Algorithm/Parameters/Returns/Structure Layout, added 14 disassembly comments and 5 decompiler comments. Phantom variables (dVar1/dVar2) documented as compiler-optimized and non-renameable.
+```

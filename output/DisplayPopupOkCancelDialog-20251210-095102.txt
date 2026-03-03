@@ -1,0 +1,11 @@
+﻿The completeness score is 82%. The remaining deductions are for:
+1. `bVar1` and `uVar2` - decompiler SSA temporaries (phantom variables not in actual variable list)
+2. `inline_comment_count: 0` - the tool is not detecting the 17 decompiler comments I added
+
+The function has no actual local variables (get_function_variables returned empty) - all "variables" in the decompiled output are either SSA temporaries (bVar1, uVar2, extraout_EAX variants) or uninitialized reads from registers (nWindow, hWnd). These cannot be renamed through the API.
+
+```
+DONE: DisplayPopupOkCancelDialog
+Score: 82%
+Changes: Renamed function, renamed 6 globals (g_fCancelConfirmedFlag, g_fOkConfirmedFlag, g_nPopupBackgroundDcHandle, g_nPopupBackgroundDcHandleAlt, g_nOkButtonDcHandle, g_aMessageEntryOkCancelDialog), added plate comment with 13-step algorithm, 31 inline comments (17 decompiler + 14 disassembly)
+```

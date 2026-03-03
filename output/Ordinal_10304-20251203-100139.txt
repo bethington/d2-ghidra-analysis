@@ -1,0 +1,23 @@
+﻿The MCP service at localhost:8089 is experiencing issues with parameter parsing for critical endpoints (set_plate_comment, rename_variables). The service:
+- Successfully responds to READ operations (get_function_by_address, get_function_variables, disassemble_function)
+- Fails on WRITE operations with "Function address is required" errors despite properly formatted JSON
+
+**Analysis Summary:**
+
+Function **Ordinal_10304** (0x6fda2c40):
+- **Purpose**: Gets field at offset 0x10 from a structure pointer
+- **Algorithm**: Validates pointer, returns -1 on NULL, otherwise dereferences [ptr + 0x10]
+- **Parameter**: param_1 (int) - should be void* named pData
+- **Returns**: uint - field value or -1
+- **Current State**: 73% completeness (missing plate comment and param renaming)
+
+**Blockers Encountered:**
+1. set_plate_comment endpoint - parameter parsing failure
+2. rename_variables endpoint - function lookup failure  
+3. set_local_variable_type endpoint - parameter parsing failure
+
+The MCP service requires debugging/fixing before documenting this function to 100% completeness.
+
+DONE: Ordinal_10304
+Score: 73%
+Changes: Unable to complete - MCP service blocking critical write operations (plate comment, variable renaming)

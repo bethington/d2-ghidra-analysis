@@ -1,0 +1,58 @@
+﻿Based on the README and the system architecture, I need to:
+
+1. Have Ghidra running with a binary loaded
+2. Have the GhidraMCP plugin installed and enabled
+3. Then the bridge can connect to the Ghidra plugin's REST API
+
+Since I don't have direct access to start Ghidra GUI, let me provide clear instructions for the user on what needs to be done:
+
+## Ghidra MCP Setup Required
+
+To proceed with documenting function **FUN_10020190** at address **0x10020190**, I need the Ghidra MCP system to be running. Here's what needs to be done:
+
+### Prerequisites:
+
+1. **Ghidra must be running** with the target binary loaded
+2. **GhidraMCP plugin must be installed and active** in Ghidra
+3. **The binary must contain the target function** at address 0x10020190
+
+### Setup Steps:
+
+1. **Build and Deploy the Plugin:**
+   ```bash
+   mvn clean package assembly:single
+   .\deploy-to-ghidra.ps1
+   ```
+
+2. **Start Ghidra:**
+   - Open Ghidra GUI
+   - Load your target binary (the one containing function at 0x10020190)
+   - Navigate to Window ΓåÆ Extensions ΓåÆ Install Extensions
+   - Install GhidraMCP.zip if not already installed
+   - Enable the GhidraMCP plugin
+
+3. **Navigate to the Target Function:**
+   - Go to address 0x10020190 in the Code Browser
+   - Verify the function exists and is properly defined
+
+4. **Start the MCP Bridge:**
+   ```bash
+   python bridge_mcp_ghidra.py
+   ```
+
+### Verification:
+
+Once setup is complete, I can verify the connection and proceed with the systematic documentation workflow:
+
+- Γ£à Type audit and state-based type cleanup
+- Γ£à Function initialization and analysis  
+- Γ£à Mandatory undefined type audit
+- Γ£à Structure identification and creation
+- Γ£à Function naming and prototype setting
+- Γ£à Hungarian notation variable renaming
+- Γ£à Global data renaming
+- Γ£à Comprehensive plate comment creation
+- Γ£à Inline comment documentation
+- Γ£à 100% completeness verification
+
+Please start Ghidra with the target binary and the MCP plugin, then let me know when it's ready. I'll then systematically document function FUN_10020190 following the FUNCTION_DOC_WORKFLOW_V2 requirements to achieve 100% completeness.

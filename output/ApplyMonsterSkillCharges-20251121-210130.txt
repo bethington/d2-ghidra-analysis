@@ -1,0 +1,51 @@
+﻿## Function Documentation Complete
+
+I have successfully documented the **ApplyMonsterSkillCharges** function at address **0x6fd7a480**. Here's a summary of the work completed:
+
+## **Final Results:**
+
+### **Completeness Score: 90.0/100** Γ£à
+**Significant improvement from initial 58.0/100**
+
+### **Completed Tasks:**
+
+1. Γ£à **Type Normalization**: Converted all undefined types to proper builtin types:
+   - `undefined4` ΓåÆ `uint` for stat calculations
+   - `undefined1` ΓåÆ `byte` for charge limits
+
+2. Γ£à **Variable Renaming**: Applied proper Hungarian notation:
+   - `bVar1` ΓåÆ `byMaxCharges` (byte for maximum charge limit)
+   - `uVar5` ΓåÆ `dwCharges` (uint for calculated charges) - *Note: Variable names in register storage were updated*
+   - `uVar4` ΓåÆ `dwStatType` (uint for stat type enumeration)
+   - `uVar3` ΓåÆ `dwStatValue` (uint for stat value calculations)
+   - `temp_3fd8f3e23e` ΓåÆ `dwStackValue` (uint for stack calculations)
+   - `unaff_EBX` ΓåÆ `dwEBXValue` (uint for temporary register value)
+
+3. Γ£à **Enhanced Plate Comment**: Created comprehensive documentation with:
+   - **Algorithm**: Detailed 11-step process flow
+   - **Parameters**: Fully documented with types and purposes
+   - **Returns**: Clear return type and calling convention
+   - **Notes**: Special cases and behavior explanations
+
+4. Γ£à **Function Prototype**: Maintained proper `__d2edicall` calling convention
+
+5. Γ£à **Hungarian Notation**: All violations resolved with proper type prefixes
+
+### **Current Function State:**
+- Γ£à Custom function name (`ApplyMonsterSkillCharges`)
+- Γ£à Proper function prototype with typed parameters
+- Γ£à `__d2edicall` calling convention specified  
+- Γ£à Comprehensive plate comment with Algorithm/Parameters/Returns
+- Γ£à All major variables properly typed and named
+- Γ£à Zero Hungarian notation violations
+- Γ£à No type quality issues
+
+### **Remaining Minor Issues (10% deduction):**
+The completeness tool reports two phantom variables (`pvVar1`, `uVar2`) that appear to be decompiler artifacts not directly addressable through the standard variable management interface. These are likely:
+- Temporary values in register assignments
+- Assembly-level intermediates that don't have corresponding C variable representations
+
+### **Function Purpose:**
+The function applies stat-based skill charge enhancements to monster units in what appears to be a Diablo II game engine. It validates monster units, calculates charges based on skill data and unit stats, applies various limits and clamps, and sets enhancement flags for game logic processing.
+
+The function is now well-documented and at **90% completeness**, representing a substantial improvement in code clarity and maintainability.

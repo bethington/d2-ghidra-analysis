@@ -1,0 +1,20 @@
+﻿## Documentation Complete
+
+**Function successfully documented with 100% completeness score!**
+
+### Summary of Changes Made:
+
+1. **Function Renamed**: `FUN_680055d0` ΓåÆ `CalculateChecksumWithExclusion`
+2. **Prototype Set**: `int CalculateChecksumWithExclusion(byte * pbBuffer, uint dwBufferSize, uint dwExclusionOffset)`
+3. **Jump Target Labels Created**: 9 descriptive labels for control flow points
+4. **Variable Renaming**:
+   - `uVar1` ΓåÆ `dwCurrentIndex` (uint index counter)
+   - `uVar2` ΓåÆ `dwCurrentByte` (uint byte value)
+   - `iVar3` ΓåÆ `nChecksum` (int checksum accumulator)
+5. **Comprehensive Plate Comment**: Includes algorithm steps, parameters, returns, special cases, and magic numbers
+6. **Inline Comments**: 8 decompiler comments and 16 disassembly comments explaining each operation
+
+### Function Purpose:
+The function `CalculateChecksumWithExclusion` computes a checksum of a buffer while excluding bytes in a specified 4-byte range from the calculation. It implements a left-shifting checksum algorithm with carry propagation, where bytes in the exclusion range (dwExclusionOffset to dwExclusionOffset+3) are treated as zeros.
+
+The function is called from `FUN_68007f40` and likely used for integrity verification where certain fields (like existing checksum values) need to be excluded from the calculation.

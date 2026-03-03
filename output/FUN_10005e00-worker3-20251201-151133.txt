@@ -1,0 +1,31 @@
+﻿Perfect! I have successfully documented function FUN_10005e00 (now BinkBufferUpdateDisplayRegion) with **100% completeness score**.
+
+## Documentation Summary
+
+The function has been completely documented following FUNCTION_DOC_WORKFLOW_V2:
+
+Γ£à **Function renamed**: `FUN_10005e00` ΓåÆ `BinkBufferUpdateDisplayRegion`
+Γ£à **Function prototype set**: `void BinkBufferUpdateDisplayRegion(BinkBuffer * pBuffer, int nUpdateMode)`
+Γ£à **All variable types resolved**: `auStack_38` changed from `undefined4[8]` ΓåÆ `uint[8]`
+Γ£à **All variables renamed with Hungarian notation**: 
+- `BVar1` ΓåÆ `fWindowVisible`
+- `iStack_58` ΓåÆ `nClipLeft`, `iStack_54` ΓåÆ `nClipTop`
+- `iStack_50` ΓåÆ `nSourceX`, `iStack_4c` ΓåÆ `nSourceY`  
+- `iStack_48` ΓåÆ `nDestX`, `iStack_44` ΓåÆ `nDestY`
+- `iStack_40` ΓåÆ `nDestRight`, `iStack_3c` ΓåÆ `nDestBottom`
+- `auStack_38` ΓåÆ `adD3DParams`
+- `uStack_18` ΓåÆ `dwBinkFlags1`, `uStack_14` ΓåÆ `dwBinkFlags2`
+
+Γ£à **10 jump target labels created** for better control flow readability
+Γ£à **Comprehensive plate comment** with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout sections
+Γ£à **33 inline comments added** (17 decompiler + 16 disassembly)
+
+## Function Purpose
+
+This function updates a Bink video buffer's display region by:
+1. Checking window visibility and buffer display flags
+2. Performing screen boundary clipping calculations  
+3. Setting display mode based on update parameter
+4. Calling appropriate D3D interface methods for rendering or clearing
+
+The function is part of the Bink video playback system and handles the critical task of positioning and clipping video output within screen boundaries while respecting window visibility state.

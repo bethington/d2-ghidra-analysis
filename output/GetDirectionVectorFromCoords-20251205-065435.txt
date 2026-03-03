@@ -1,0 +1,11 @@
+﻿Score is 74%. The remaining issues are all related to the `this` parameter in __thiscall which is a Ghidra limitation:
+- Hungarian notation violation for `this` (cannot rename)
+- Generic void* type for `this` (cannot change type in __thiscall)
+
+These are architectural constraints of Ghidra's __thiscall implementation and cannot be resolved.
+
+```
+DONE: GetDirectionVectorFromCoords
+Score: 74%
+Changes: Renamed function, typed nDirIndex local, renamed globals (g_abDirectionVectors, g_abDirectionVectorsY, g_abDirectionVectorsZ), added plate comment with algorithm/params/returns. Blockers: __thiscall 'this' param cannot be renamed or retyped.
+```

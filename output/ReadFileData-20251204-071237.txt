@@ -1,0 +1,11 @@
+﻿The remaining deductions are:
+1. Generic void* parameter - This is intentionally generic for a file read function; it's appropriate to accept any buffer type
+2. Low comment density - The function is very simple (only 5 actual statements), adding more comments would be over-commenting
+
+The score is 80% which is reasonable for this simple wrapper function. The void* is semantically correct since this is a generic file read function that can write to any buffer type.
+
+```
+DONE: ReadFileData
+Score: 80%
+Changes: Renamed FUN_6ffc6640ΓåÆReadFileData, typed params (int nFileNode, int nFilePos, void* pBuffer, uint dwBytesToRead, uint* pdwBytesRead), renamed locals (dwCurFilePos, dwBytesActual), added plate comment with Algorithm/Parameters/Returns
+```

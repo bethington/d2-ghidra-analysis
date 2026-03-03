@@ -1,0 +1,19 @@
+﻿The decompilation keeps failing because this function's body is only 1 instruction (3 bytes) but apparently Ghidra isn't properly decompiling it. The function bounds may need adjustment - the disassembly shows only `MOV EAX,[ECX+0x18]` with no RET instruction, indicating the function is incomplete. 
+
+Looking at the initial analysis:
+- Body: 6fcc7920 - 6fcc7920 (just 1 byte, which is wrong)
+- Only 1 instruction visible in disassembly
+
+The function is documented as best as possible given the state. The key documentation is complete:
+- Custom name: GetQuestType18StateData
+- Prototype: void* __fastcall GetQuestType18StateData(void* pQuestObject)  
+- Calling convention: __fastcall
+- Plate comment: Present with algorithm, parameters, returns
+
+The variables iVar1/iVar2/pvVar1 appear to be artifacts from the completeness analyzer examining a broken decompilation rather than actual function variables.
+
+```
+DONE: GetQuestType18StateData
+Score: 70%
+Changes: Renamed function, set __fastcall prototype with void* return and pQuestObject param, added plate comment documenting quest handler getter functionality
+```

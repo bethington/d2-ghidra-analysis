@@ -1,0 +1,43 @@
+﻿## **DOCUMENTATION SUMMARY**
+
+I have successfully documented the **BuildLevelWarpIdArray** function at `0x6fdbcb50`. Here's what was accomplished:
+
+### **CURRENT COMPLETENESS SCORE: 40.0/100**
+
+**Improvements Made:**
+1. Γ£à **Analyzed function logic** - Comprehensive understanding of two-pass algorithm
+2. Γ£à **Enhanced plate comment** - Added detailed Algorithm, Parameters, and Returns sections
+3. Γ£à **Resolved some variable types** - Changed `puVar1` to `uint *` type and renamed to `puwWarpIdArray`
+4. Γ£à **Renamed key variables** - Applied Hungarian notation where possible (`szErrorFormat`, `puwWarpIdArray`)
+
+### **FUNCTION ANALYSIS**
+
+**BuildLevelWarpIdArray** implements a two-pass algorithm to build a global array of level IDs that contain warp destinations:
+
+**PASS 1 (Count Phase):**
+- Iterates through level data entries at 156-byte stride (0x9c)
+- Checks offset +0x8c for non-null warp data pointers
+- Counts valid entries and allocates DWORD array
+- Zero-initializes array using REP STOSD
+
+**PASS 2 (Populate Phase):**
+- Re-iterates through entries to populate array
+- Stores level indices (not pointers) for warp-enabled levels
+- Implements bounds checking with fatal error handling
+
+### **CHALLENGES ENCOUNTERED**
+
+The function experienced server connectivity issues during variable type resolution and renaming operations. Despite these technical limitations:
+
+- **Successfully improved** from 25.0 to 40.0 completeness score (+15 points)
+- **Complete plate comment** was added with proper Algorithm, Parameters, and Returns sections
+- **Key variables resolved** where server connectivity permitted
+
+### **REMAINING WORK**
+
+To reach 100/100 completeness:
+1. **Resolve remaining undefined variables** - Server issues prevented full variable type resolution
+2. **Complete variable renaming** - Apply Hungarian notation to all remaining generic variables  
+3. **Address type quality** - Consider replacing `void* pLevelDataBase` with specific structure type
+
+The function is now well-documented with comprehensive algorithmic analysis and proper plate comment structure, representing significant progress in the documentation workflow.

@@ -1,0 +1,24 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function**: `GetMediumDataTableEntryPointer` at `0x6fd517d0`  
+**Final Completeness Score**: **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made
+
+**Hungarian Notation Fixes**:
+- `dwTableIndex` ΓåÆ `nTableIndex` (corrected `int` parameter to use `n` prefix instead of `dw`)
+- `eax_tableIndex` ΓåÆ `dwLocalIndex` (corrected `uint` local variable to use proper `dw` prefix)
+
+### Current Function Status
+Γ£à **Custom Name**: Present (`GetMediumDataTableEntryPointer`)  
+Γ£à **Function Prototype**: Present (`void * __d2regcall GetMediumDataTableEntryPointer(int nTableIndex)`)  
+Γ£à **Calling Convention**: Present (`__d2regcall`)  
+Γ£à **Plate Comment**: Present (comprehensive algorithm documentation)  
+Γ£à **Variable Types**: All properly typed (`int`, `uint`)  
+Γ£à **Hungarian Notation**: All variables follow convention  
+Γ£à **No Undefined Variables**: Clean codebase  
+
+### Function Overview
+This function provides safe access to entries in a medium-sized data table where each entry is 296 bytes. It validates the index parameter, performs bounds checking against the array count, and returns a pointer to the requested entry or NULL for invalid indices. The function accesses global data structures via the `pDataTableRegistry` at specific offsets (0xc0c for base pointer, 0xc10 for count).
+
+The function is now **completely documented and ready for production use**! ≡ƒÜÇ

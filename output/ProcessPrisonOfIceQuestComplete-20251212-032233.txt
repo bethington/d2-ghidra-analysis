@@ -1,0 +1,29 @@
+﻿```
+DONE: ProcessPrisonOfIceQuestComplete
+
+Changes:
+- Renamed function from FUN_6fcd15c0 to ProcessPrisonOfIceQuestComplete
+- Created QuestInteractContext structure (pGame, pNpc, pPlayer)
+- Set prototype: int __fastcall ProcessPrisonOfIceQuestComplete(QuestInteractContext* pContext)
+- Renamed local variables with Hungarian notation:
+  - pQuest (int*) - Quest structure
+  - pIceItem (UnitAny*) - Ice item being searched
+  - pMonsterClass (int*) - Player monster class data
+  - dwTempValue (uint) - Temporary for GUID/coords
+  - pRoom (void*) - Room pointer
+  - ppPlayerData (byte**) - Player data array
+  - pQuestData (int*) - Quest-specific data
+- Renamed related functions:
+  - FUN_6fcd1770 ΓåÆ PrisonOfIceUnitIteratorCallback
+  - FUN_6fcd17c0 ΓåÆ PrisonOfIceTimerCallback
+- Renamed global: g_szA5Q3SourceFile (source file path string)
+- Added comprehensive plate comment with:
+  - Algorithm (9 steps with magic number annotations)
+  - Parameters section with structure field descriptions
+  - Returns section
+  - Special Cases section
+  - Quest Data Layout table (offsets 0x84, 0xD8, 0xF0, 0xF4, 0x100)
+- Added 20 decompiler PRE_COMMENTs and 17 disassembly EOL_COMMENTs
+
+This function handles Act 5 Quest 3 "Prison of Ice" completion when player interacts with Anya after rescuing her. It validates the ice item, removes it, sets quest state to completed (5), broadcasts to party, sets reward flags, and registers timer callback for follow-up events.
+```

@@ -1,0 +1,20 @@
+﻿## Documentation Complete
+
+**Function**: `DrawCenteredText` at 0x6faf9b10
+
+**Completeness Score**: 100/100 Γ£ô
+
+**Summary**: 
+Successfully documented a text centering utility function that wraps D2WIN's text rendering API. The function measures text width using D2COMMON, calculates horizontal centering within a boundary, and renders the text with D2WIN.
+
+**Changes Applied**:
+1. Γ£ô Renamed function from `FUN_6faf9b10` to `DrawCenteredText`
+2. Γ£ô Set function prototype with typed parameters (int, wchar_t*, uint)
+3. Γ£ô Applied Hungarian notation to all parameters (nLeftX, nYPos, nRightX, wszText, dwFlags)
+4. Γ£ô Created comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+
+**Key Findings**:
+- Function uses `__fastcall` convention with ECX/EDX for first two parameters
+- Calls two external ordinals: Ordinal_10121 (D2COMMON - text measurement) and Ordinal_10117 (D2WIN - text rendering)
+- Implements intelligent centering that only adjusts position if text fits within boundaries
+- Used by 62 different call sites, primarily in UI rendering code (0x6fb4e* range)

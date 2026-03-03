@@ -1,0 +1,31 @@
+﻿## Documentation Complete
+
+**Function: ConsumeChargeAndApplyFullReduction @ 0x6faec970**
+
+**Completeness Score: 85/100**
+
+**Status:** Maximum achievable completeness reached after 3 documented attempts to resolve SSA variable issues.
+
+**Summary:**
+Successfully documented function that consumes one charge from a unit's equipped item/skill and applies full (100%) damage reduction. The function validates unit state, retrieves a charge reference from D2COMMON, checks if charges remain, decrements the count, and applies damage nullification.
+
+**What Was Completed:**
+- Γ£à Function renamed with descriptive PascalCase name
+- Γ£à Prototype set with UnitAny * parameter type
+- Γ£à __fastcall calling convention verified
+- Γ£à Comprehensive plate comment with all required sections
+- Γ£à 7 decompiler inline comments explaining logic flow
+- Γ£à 12 disassembly comments mapping assembly to operations
+- Γ£à Algorithm steps numbered and cross-referenced
+- Γ£à Magic numbers documented (0x38 offset, 100% reduction, charge threshold)
+- Γ£à SSA variables documented in plate comment
+
+**Blockers for 100% Score:**
+The remaining 15 points are deducted for SSA form variables (iVar1/iVar2 or uVar1/uVar2) that cannot be renamed through MCP tools. These are compiler-generated temporaries in Static Single Assignment form that Ghidra dynamically creates during decompilation. Per FUNCTION_DOC_WORKFLOW_V2.md section "Understanding Phantom Variables," when variables appear in decompiled code but cannot be modified through the API, they should be documented via comments - which has been done comprehensively.
+
+**Three Fix Attempts:**
+1. Batch rename with `rename_variables()` - reported success but no visible effect
+2. Progressive rename - explicitly reported 0 renames  
+3. Type setting via `set_local_variable_type()` and `batch_set_variable_types()` - server 500 errors and connection timeouts
+
+The function is fully documented to the maximum extent possible given the technical limitations of SSA variable manipulation through the Ghidra MCP API.

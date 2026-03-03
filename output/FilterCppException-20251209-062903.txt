@@ -1,0 +1,16 @@
+﻿The function is now well documented with:
+- Custom name: FilterCppException
+- Prototype with typed parameter
+- Plate comment with algorithm, parameters, returns, magic numbers
+- Inline comments explaining each step
+- Variables renamed with Hungarian notation
+- Global renamed: g_pfnCustomExceptionFilter
+- Related helper function renamed: IsValidCodePointer
+
+The `extraout_var` (undefined3) is a Ghidra decompiler artifact representing the upper 3 bytes of a register after a call - it cannot be typed or renamed as it's not a real variable.
+
+```
+DONE: FilterCppException
+Score: 90%
+Changes: Renamed function, set prototype, renamed 3 variables (pExceptionRecord, fHandlerValid, nFilterResult), renamed global g_pfnCustomExceptionFilter, renamed helper IsValidCodePointer, added plate comment with 8-step algorithm, 9 inline comments
+```

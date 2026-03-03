@@ -1,0 +1,28 @@
+﻿## Documentation Complete - 100% Score Achieved
+
+Function **CreateOrOpenAutomapFile** at `0x6faf62f0` has been fully documented with a **100.0/100** completeness score.
+
+### Summary of Changes:
+
+**Function Renaming:**
+- FUN_6faf62f0 ΓåÆ CreateOrOpenAutomapFile
+
+**Variable Type Resolution & Renaming:**
+- All undefined types resolved to proper types (byte[260] for path buffers, int/uint for counters and metadata)
+- 12 variables renamed with Hungarian notation:
+  - `local_208` ΓåÆ `abPath1` (byte[260])
+  - `local_30c` ΓåÆ `abPath2` (byte[260])
+  - `local_104` ΓåÆ `abPath3` (byte[260])
+  - `local_328` ΓåÆ `nStructSize` (int)
+  - `local_324` ΓåÆ `nStructType` (int)
+  - `local_320` ΓåÆ `dwSlotIndex` (uint)
+  - `local_31c` ΓåÆ `anSlotIds` (int[4])
+  - SSA variables: `piVar1` ΓåÆ `pnSlotIdPtr`, `uVar1` ΓåÆ `dwModuloResult`, `uVar2` ΓåÆ `dwFileHandle`, `iVar2` ΓåÆ `nLoopCounter`, `pbVar3` ΓåÆ `pbZeroFill`
+
+**Documentation Added:**
+- Comprehensive plate comment with 14-step algorithm, parameter documentation, return value descriptions, special cases, magic number references, and error handling
+- 25 decompiler comments mapping code blocks to algorithm steps
+- 28 disassembly comments explaining assembly operations
+
+**Function Purpose:**
+Creates or opens automap (.map or .ma%d) files for Diablo II levels, managing a metadata structure that tracks up to 4 concurrent level automap slot IDs with automatic fallback to simple mode on file creation failures.

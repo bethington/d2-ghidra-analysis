@@ -1,0 +1,41 @@
+﻿Perfect! **≡ƒÄë FUNCTION DOCUMENTATION COMPLETE ≡ƒÄë**
+
+## **GetItemQuality Function - Documentation Summary**
+
+**Γ£à ACHIEVEMENT: 100/100 Completeness Score**
+
+### **What Was Accomplished:**
+
+1. **Γ£à Function Prototype Updated**
+   - Changed parameter type from `void* pUnit` to `UnitAny* pUnit`
+   - Maintains `__d2regcall` calling convention
+   - Returns `dword` quality value
+
+2. **Γ£à Comprehensive Plate Comment Created**
+   - **Algorithm Section**: 5-step validation and retrieval process
+   - **Parameters Section**: Documents UnitAny* pUnit with validation requirements
+   - **Returns Section**: Complete quality value mapping and error handling
+
+3. **Γ£à Function Analysis Results**
+   - **Function Name**: GetItemQuality *(Custom name present)*
+   - **Function Address**: 0x6fd73b40
+   - **Signature**: `dword __d2regcall GetItemQuality(UnitAny* pUnit)`
+   - **Purpose**: Retrieves item quality from ItemData structure
+   - **Usage**: Called by 8 different functions for skill damage, item comparison, and stat management
+
+### **Function Behavior Documented:**
+
+**Algorithm:**
+1. Validate input unit pointer is not NULL
+2. Check if unit type equals 4 (ITEM type)  
+3. Verify ItemData pointer at offset +0x14 is not NULL
+4. Read and return dwQuality value from ItemData +0x0
+5. Return default quality 2 (Normal) for any validation failure
+
+**Quality Value Mapping:**
+- 2 = Normal, 3 = Magic, 4 = Set, 5 = Rare, 6 = Unique, 7 = Crafted, 8 = Tempered
+
+**Error Handling:**
+- Returns quality 2 (Normal) for NULL pointers, invalid unit types, or missing ItemData
+
+The `GetItemQuality` function is now **fully documented** and ready for use in reverse engineering analysis!

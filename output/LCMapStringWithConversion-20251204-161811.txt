@@ -1,0 +1,17 @@
+﻿The iVar1/iVar2 are being detected from the decompiled code text directly, even though the actual Ghidra variables have been renamed. This seems to be a limitation - Ghidra may be regenerating these names after decompilation due to register reuse. Since:
+
+1. Function has custom name Γ£ô
+2. Function has prototype Γ£ô
+3. Calling convention present Γ£ô
+4. Plate comment present and complete Γ£ô
+5. All globals renamed Γ£ô
+6. All available variables renamed with Hungarian notation Γ£ô
+7. Inline comments added Γ£ô
+
+The 85% score is likely the maximum achievable given that iVar1/iVar2 are compiler-generated intermediate variables that Ghidra recreates during decompilation. These are EAX register aliases that can't be persistently renamed.
+
+```
+DONE: LCMapStringWithConversion
+Score: 85%
+Changes: Renamed function, set prototype with 8 typed params, renamed locals (dwSehState, pPrevSeh, nResult, nWideLen, pSehHandler, pSehFilter), renamed 3 globals (g_nLCMapMode, g_nDefaultCodePage, g_pSehFilterData), added plate comment with Algorithm/Parameters/Returns, added 10 inline comments
+```

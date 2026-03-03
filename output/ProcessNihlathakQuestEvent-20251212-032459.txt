@@ -1,0 +1,29 @@
+﻿The decompiler still shows `int pEventData` but the code still casts it to `(dword*)pEventData`. The decompiler's type inference is fighting against the parameter type I set. This is because it's passed on the stack as a 4-byte value and Ghidra infers int. The important thing is that the intent is documented - the parameter is a pointer to event data.
+
+Given the limitations of the type system, the documentation is essentially complete. Let me provide a summary:
+
+---
+
+```
+DONE: ProcessNihlathakQuestEvent
+Changes:
+- Renamed FUN_6fcd1930 ΓåÆ ProcessNihlathakQuestEvent
+- Set __thiscall calling convention with dword* pEventData parameter  
+- Renamed 5 local variables with proper Hungarian notation:
+  - piVar2 ΓåÆ pQuestClient (int*)
+  - iVar1 ΓåÆ nQuestData (int)
+  - pdwSource ΓåÆ ppCopiedBuffer (dword*)
+  - pdVar3 ΓåÆ pCopiedData (dword*)
+  - iVar4 ΓåÆ nTargetUnit (int)
+- Added comprehensive plate comment documenting:
+  - Algorithm steps (find quest client, copy event buffer, extract stats)
+  - Parameters (this/ECX = game ptr, pEventData = event buffer)
+  - Structure layout for quest data offsets (0x91, 0x94, 0x104, 0x10c)
+  - Special cases and early return conditions
+- Added 8 decompiler PRE_COMMENTs explaining key operations
+- Added 8 disassembly EOL_COMMENTs explaining assembly semantics
+
+Function Purpose: Handles Nihlathak quest events (monster class 0x1CB). Copies event 
+data into quest structure, then if a target unit is assigned, extracts stat list 
+from the unit's path and processes it via ExtractAndClearValue.
+```

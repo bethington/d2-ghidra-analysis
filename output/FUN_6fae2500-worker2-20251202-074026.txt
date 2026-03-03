@@ -1,0 +1,26 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE**
+
+I have successfully documented function **ProcessEntityOverlay** at address **0x6fae2500** following the FUNCTION_DOC_WORKFLOW_V2 with **100% completeness score**.
+
+### **Summary of Changes Made:**
+
+1. **Type Audit**: No state-based types detected
+2. **Structure Creation**: Created `EntityInfo` structure with proper field layout
+3. **Function Renaming**: `FUN_6fae2500` ΓåÆ `ProcessEntityOverlay`
+4. **Function Prototype**: Set complete prototype with `EntityInfo *pEntityInfo` parameter
+5. **Variable Renaming**: Applied Hungarian notation:
+   - `uVar1` ΓåÆ `wOverlayClass` (ushort)
+   - `piVar1` ΓåÆ `pUnit` (int *)
+6. **Comprehensive Documentation**:
+   - **Plate Comment**: Complete with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout
+   - **Inline Comments**: 6 decompiler comments and 17 disassembly comments added
+
+### **Function Purpose:**
+This function processes entity overlay loading with validation checks. It looks up a unit by entity type and ID, validates the overlay class doesn't exceed the maximum limit (292), and triggers fatal error handling if validation fails. Otherwise, it processes the unit overlay with the specified class and flags.
+
+### **Key Validations:**
+- Unit lookup must succeed (returns silently if not found)
+- Overlay class must be Γëñ 292 (triggers fatal error with debug logging if exceeded)
+- Includes special handling for overlay classes 151 and 152
+
+The function is now fully documented and ready for use in reverse engineering analysis.

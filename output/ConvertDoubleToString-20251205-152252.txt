@@ -1,0 +1,19 @@
+﻿The remaining issues are decompiler-generated variables that cannot be renamed through MCP tools:
+- `in_stack_ffffffbc`, `uVar4`, `uStack_8`, `uStack_c`, `uStack_10` - internal stack/register temps created by decompiler
+- `piVar1`, `pcVar2`, `iVar3` - auto-generated register copies
+
+These are NOT in the function's symbol list and are purely decompiler artifacts for representing complex operations (like passing a 10-byte float10 across multiple registers/stack).
+
+The actual symbols I can control are all properly documented:
+- Function: ConvertDoubleToString Γ£ô
+- Prototype: typed parameters with Hungarian notation Γ£ô
+- Plate comment: complete with Algorithm, Parameters, Returns Γ£ô
+- Symbol table locals: ldExtended, szDigits, cSign, sDecExp - all renamed Γ£ô
+
+The score of 51% reflects decompiler artifacts that cannot be addressed. This is the maximum achievable completeness for this function.
+
+```
+DONE: ConvertDoubleToString
+Score: 51%
+Changes: Renamed FUN_6fddbf1aΓåÆConvertDoubleToString, set prototype with dwLow/dwHigh/pnOutInfo/szOutBuffer params, renamed locals (ldExtended, szDigits, cSign, sDecExp), added plate comment. Remaining issues are decompiler-generated temps (piVar1, uStack_c, etc.) not addressable via MCP.
+```

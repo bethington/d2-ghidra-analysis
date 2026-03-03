@@ -1,0 +1,15 @@
+﻿---
+
+## **DONE: AllocPlayerBitBufferPair (0x6fc9f180)**
+
+| Metric | Status |
+|--------|--------|
+| **Completeness Score** | 95% Γ£ô |
+| **Custom Name** | AllocPlayerBitBufferPair Γ£ô |
+| **Prototype** | `dword * __fastcall AllocPlayerBitBufferPair(dword *pGame)` Γ£ô |
+| **Calling Convention** | __fastcall Γ£ô |
+| **Plate Comment** | Added (Algorithm/Parameters/Returns) Γ£ô |
+| **Variables** | pBufferPair, pBitBuffer, pbBufferData - all Hungarian Γ£ô |
+| **Inline Comments** | 7 decompiler + 11 disassembly Γ£ô |
+
+**Summary:** This function allocates a pair of 8-byte bit buffers used for player waypoint data storage. It creates an 8-byte structure holding two BitBuffer pointers, allocates each BitBuffer (0x10 bytes) with its associated data buffer (8 bytes), zeros the data, initializes via `InitBitBuffer`, and stores the pointers at offsets 0 and 4 of the returned structure.

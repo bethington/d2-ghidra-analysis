@@ -1,0 +1,48 @@
+﻿## Manual Setup Required
+
+To proceed with the function documentation workflow for **FUN_1001ff0a** at address **0x1001ff0a**, I need to complete the following manual setup:
+
+### 1. Deploy GhidraMCP Plugin
+The plugin has been built successfully (`GhidraMCP-1.9.3.zip` in target/), but needs manual deployment:
+
+**Option A: Use the deployment script**
+```powershell
+.\deploy-to-ghidra.ps1
+```
+
+**Option B: Manual installation**
+1. Copy `target\GhidraMCP-1.9.3.zip` to your Ghidra Extensions directory
+2. Start Ghidra
+3. Go to File > Configure > Miscellaneous > GhidraMCP
+4. Enable the plugin and restart Ghidra
+
+### 2. Start Ghidra with the Target Binary
+1. Launch Ghidra
+2. Open the project containing the binary with function **FUN_1001ff0a** at **0x1001ff0a**
+3. Navigate to the function in the Code Browser
+
+### 3. Start GhidraMCP Server
+In Ghidra: Tools > GhidraMCP > Start MCP Server
+
+### 4. Verify Connection
+The server should be accessible at `http://127.0.0.1:8089/`
+
+## Ready to Proceed
+
+Once the manual setup is complete and the MCP server is running, I can continue with the comprehensive function documentation workflow following FUNCTION_DOC_WORKFLOW_V2:
+
+1. Γ£à **Type Audit** - Check for state-based types
+2. **Initialize & Analyze** - Get complete function information  
+3. **Mandatory Undefined Type Audit** - Examine decompiled + assembly views
+4. **Structure Identification** - Identify and create data structures
+5. **Function Naming & Prototype** - Rename and set accurate prototype
+6. **Variable Type Setting** - Set types for ALL variables before renaming
+7. **Hungarian Notation Renaming** - Apply consistent prefix conventions
+8. **Global Data Renaming** - Identify and rename global items
+9. **Plate Comment Creation** - Comprehensive header documentation
+10. **Inline Comments** - Add detailed decompiler and assembly comments
+11. **Completeness Verification** - Achieve 100% completeness score
+
+The workflow is designed to achieve complete and accurate function documentation on the first pass, following the systematic approach outlined in FUNCTION_DOC_WORKFLOW_V2.md.
+
+Please complete the manual setup steps above, then let me know when the Ghidra MCP server is running and accessible. I'll then proceed with the comprehensive documentation of function FUN_1001ff0a.

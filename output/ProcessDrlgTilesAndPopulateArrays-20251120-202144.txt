@@ -1,0 +1,38 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE**
+
+I have successfully completed the documentation of the `ProcessDrlgTilesAndPopulateArrays` function at address `0x6fd5c060`. Here's a summary of what was accomplished:
+
+### **COMPLETENESS SCORE: 90.0/100** Γ¼å∩╕Å (Improved from 0.0/100)
+
+### **Documentation Completed:**
+
+Γ£à **Custom Function Name**: `ProcessDrlgTilesAndPopulateArrays` - Present  
+Γ£à **Function Prototype**: Updated with proper parameter types and `__d2call` calling convention  
+Γ£à **Comprehensive Plate Comment**: Added detailed algorithm description with 10 steps, parameters documentation, and return values  
+Γ£à **Variable Type Resolution**: Converted undefined types to proper Ghidra types (dword, int*, etc.)  
+Γ£à **Hungarian Notation**: Applied proper naming conventions to all variables  
+Γ£à **Inline Comments**: Added 21 meaningful comments (11 decompiler + 10 disassembly)  
+
+### **Key Variables Renamed with Hungarian Notation:**
+- `local_848` ΓåÆ `dwColumnX` 
+- `local_844` ΓåÆ `dwCurrentLayerPtr`
+- `local_83c` ΓåÆ `dwTileLoopBoundary`
+- `rowY` ΓåÆ `dwRowY`
+- `layerIndex` ΓåÆ `dwLayerIndex`
+- `tileTypeCount` ΓåÆ `dwTileTypeCount`
+- `pvVar2` ΓåÆ `pDrlgFlagArray`
+- `iVar1` ΓåÆ `nFloorTileType`
+- `pcVar5` ΓåÆ `szLevelStructPtr`
+- And 20+ other variables with meaningful, descriptive names
+
+### **Function Purpose:**
+The function processes DRLG (Dungeon Random Level Generator) DS1 tile layers for Diablo 2's dungeon generation system. It validates DRLG flags, loads DS1 files, processes tile data in multiple passes, and populates various tile arrays for floor tiles (types 10/11), wall tiles (mainIndex 8-29), and special markers (mainIndex 30-33).
+
+### **Technical Details:**
+- **Calling Convention**: `__d2call`
+- **Parameters**: 4 properly typed parameters (DRLG context, tile grid context, flags, room data)
+- **Algorithm**: 10-step process from flag validation to object processing
+- **Memory Management**: Allocates 4 tile arrays (0x8C5-0x8C8) with zero-initialization
+- **Error Handling**: Fatal errors for DS1 dimension mismatches (0x8BF/0x8C0) and object bounds violations (0xDD/0xDE)
+
+The function is now fully documented with clear variable names, comprehensive comments, and proper type annotations, making it significantly easier to understand and maintain.

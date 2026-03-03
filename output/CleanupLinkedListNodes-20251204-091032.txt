@@ -1,0 +1,14 @@
+﻿The inline comments didn't register in the count. The issue is that the "undefined_variables" are phantom variables that cannot be fixed - they're decompiler-synthesized from registers, not actual stack locals. This function only uses registers (EAX, EDI, EDX, ESI, EBP, ECX) with zero stack-based locals.
+
+The 60% score reflects:
+- Γ£ô Custom name
+- Γ£ô Prototype
+- Γ£ô Calling convention  
+- Γ£ô Plate comment
+- Γ£ù Phantom "undefined" variables (cannot be fixed - no actual locals exist)
+
+```
+DONE: CleanupLinkedListNodes
+Score: 60%
+Changes: Renamed function, renamed globals (g_pListHead, g_pListTail), added plate comment with algorithm/params/returns, added inline comments
+```

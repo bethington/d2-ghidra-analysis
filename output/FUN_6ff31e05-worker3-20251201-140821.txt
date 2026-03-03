@@ -1,0 +1,38 @@
+﻿## Documentation Complete!
+
+I have successfully documented function **StringLengthWithLimit** at address **0x6ff31e05** with **100% completeness score**. Here's what was accomplished:
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6ff31e05` ΓåÆ `StringLengthWithLimit`
+
+2. **Prototype Set**: 
+   ```c
+   int StringLengthWithLimit(char* lpszString, int nMaxLength)
+   ```
+
+3. **Variables Renamed with Hungarian Notation**:
+   - `param_1` ΓåÆ `lpszString` (char* parameter)
+   - `param_2` ΓåÆ `nMaxLength` (int parameter) 
+   - `pcVar1` ΓåÆ `szCurrent` (char* local)
+   - `iVar2` ΓåÆ `nRemainingCount` (int local)
+
+4. **Control Flow Labels Added**:
+   - `loop_check_character` at 0x6ff31e15
+   - `check_final_null` at 0x6ff31e22  
+   - `return_max_length` at 0x6ff31e2d
+
+5. **Comprehensive Plate Comment**: Includes algorithm steps, parameters, return values, and special cases
+
+6. **Inline Comments**: Added both decompiler comments (PRE_COMMENT) and disassembly comments (EOL_COMMENT) to explain each step
+
+### Function Purpose:
+This function implements a safe string length calculation similar to `strnlen()`. It scans a string up to a specified maximum length, returning either the actual length (if null terminator found) or the maximum length (if string is longer than limit). This prevents buffer overruns when measuring potentially unterminated strings.
+
+### Verification:
+- **Completeness Score**: 100/100 Γ£à
+- **All undefined types resolved** Γ£à  
+- **Hungarian notation compliance** Γ£à
+- **Complete documentation** Γ£à
+
+The function is now fully documented and ready for use or further analysis.

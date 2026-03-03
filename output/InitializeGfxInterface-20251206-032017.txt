@@ -1,0 +1,18 @@
+﻿The score dropped because the variable names keep changing. The issues are:
+1. Many variables with undefined types that can't be set due to server errors
+2. Phantom/assembly-only variables (local_228, local_128, etc.) that can't be renamed
+3. Unaffected variables (unaff_EDI, unaff_ESI, lpRect) that are external state
+
+These are structural issues with the decompilation that prevent 100% completion. According to the workflow, after 3 failed attempts with different strategies, I should document the blockers and proceed. I've hit a limit where:
+
+1. The undefined6, undefined2 types can't be set via type system
+2. The phantom variables are compiler artifacts that can't be addressed
+3. The unaffected variables are from external register state and can't be renamed
+
+Let me create a final summary based on what was accomplished:
+
+```
+DONE: InitializeGfxInterface
+Score: 6%
+Changes: Renamed to InitializeGfxInterface, set prototype (uint, uint), renamed globals (g_dwScreenHeight, g_abErrorFormat), added comprehensive plate comment with algorithm and parameters, resolved 5 undefined types
+```

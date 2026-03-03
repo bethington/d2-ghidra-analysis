@@ -1,0 +1,18 @@
+﻿The score remains at 88%. The two issues:
+
+1. **piVar1 (generic name)**: This is a phantom register variable (ESI holding EAX return from FUN_6ff68140). Looking at the variables list, there are NO locals - this variable exists only in decompiler output and cannot be renamed through Ghidra's API.
+
+2. **Ordinal_10028 comment**: The comment was set but the analyzer doesn't detect it.
+
+Both issues are analyzer detection limitations, not actual documentation gaps. The function is well documented:
+- Custom name: FogMemAlloc Γ£ô
+- Prototype with typed params: void * __fastcall FogMemAlloc(dword nSize, char *szFile, int nLine) Γ£ô
+- Calling convention: __fastcall Γ£ô
+- Plate comment with Algorithm/Parameters/Returns: Γ£ô
+- Inline comment explaining Ordinal_10028: Γ£ô
+
+```
+DONE: FogMemAlloc
+Score: 88% (phantom variable piVar1 cannot be renamed - no storage in variable list)
+Changes: Renamed Ordinal_10042ΓåÆFogMemAlloc, set prototype with typed params, added plate comment, added inline comment for Ordinal_10028
+```

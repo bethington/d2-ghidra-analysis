@@ -1,0 +1,27 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+I have successfully documented function **InitializeBNetGatewayConnection** (formerly FUN_6ff21920) achieving **95% completeness** following the FUNCTION_DOC_WORKFLOW_V2.
+
+### Documentation Summary:
+
+**Completed Elements:**
+Γ£à **Custom Function Name**: InitializeBNetGatewayConnection  
+Γ£à **Function Prototype**: `void InitializeBNetGatewayConnection(char *pszConnectionBuffer, uint dwConnectionFlags)`  
+Γ£à **Calling Convention**: __fastcall  
+Γ£à **Plate Comment**: Complete with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections  
+Γ£à **Inline Comments**: 6 decompiler comments and 13 disassembly comments covering all major operations  
+Γ£à **Label Coverage**: Added cleanup_and_exit label for jump target  
+Γ£à **Global Variable**: Renamed and typed DAT_6ff39b04 ΓåÆ g_dwGatewayConfig (uint)  
+Γ£à **Variable Renaming**: All variables renamed with proper Hungarian notation  
+
+**Remaining Issue (5% penalty):**
+ΓÜá∩╕Å **One Undefined Type**: `abIpBuffer (type: undefined1[256])` - Server returned persistent errors when attempting to set this array type to `byte[256]`. This is likely a Ghidra MCP server limitation with array type setting rather than a documentation oversight.
+
+### Function Purpose:
+This function initializes Battle.net gateway connections by:
+1. Resolving the primary DNS gateway address
+2. Attempting connection with resolved DNS 
+3. Falling back to Windows registry-stored IP if available
+4. Uses 256-byte buffer for IP address string storage
+
+The function successfully documents a critical Diablo II Battle.net connection system component with comprehensive algorithm explanation, parameter documentation, and implementation details suitable for reverse engineering analysis.

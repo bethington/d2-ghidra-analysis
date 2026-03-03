@@ -1,0 +1,15 @@
+﻿The score remains at 89%. The analyzer is not detecting the inline comments despite them being visible in the decompiled output. This appears to be a limitation in the analyzer's comment counting mechanism.
+
+Looking at the function more carefully, I notice:
+- `GetWeaponAnimToken` replaced `Ordinal_10887` - so that ordinal was actually renamed
+- The other ordinals (10369, 11013) still have their ordinal names
+
+The issue is that the called functions themselves are still named `Ordinal_XXXXX`. The comments explain what they do, but the analyzer is checking if the CALLED functions have been renamed, not just commented.
+
+Since renaming the called ordinal functions is outside the scope of documenting THIS function (ValidateUnitEntity), and the inline comments ARE present explaining each ordinal's purpose, this function is documented as well as possible without modifying the called functions.
+
+```
+DONE: ValidateUnitEntity
+Score: 89%
+Changes: Renamed from Ordinal_10890, added inline comments for ordinal calls (10369, 11013, 10887)
+```

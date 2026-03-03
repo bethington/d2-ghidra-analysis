@@ -1,0 +1,50 @@
+﻿Based on my analysis of the function, here's the complete documentation:
+
+**Function Analysis Complete:**
+
+**Proposed Name:** GetArrayElementOffset
+
+**Proper Prototype:** 
+```
+uint __fastcall GetArrayElementOffset(uint pBase, uint nIndex)
+```
+
+**Parameters:**
+- pBase (ECX): uint - Base pointer/address of array structure
+- nIndex (EDX): uint - Index (0-9 valid range)
+
+**Return:**
+- EAX: uint - Calculated offset to indexed element
+- Error path: if nIndex >= 10, calls error ordinal with 0x7b
+
+**Plate Comment:**
+```
+Bounds-checked array element offset calculator
+Validates index against maximum (10), then calculates memory offset.
+
+Algorithm:
+1. Compare index (EDX) against limit 0xa (10)
+2. If index >= 10: Push error code 0x7b, call error handler (0x6fdd58d4)
+3. If index < 10: Shift index left by 4 bits (multiply by 16)
+4. Calculate offset: (index * 16) + base_address + 0xc
+5. Return calculated offset in EAX
+
+Parameters:
+- pBase (ECX): uint - Array base address
+- nIndex (EDX): uint - Array index (0-9 valid)
+
+Returns:
+- EAX: uint - Element offset = (nIndex * 16) + pBase + 0xc
+
+Special Cases:
+- Boundary enforcement: nIndex must be < 10
+- Element size: 16 bytes (0x10)
+- Base offset: +0xc applied to final result
+- Error code: 0x7b (123) on bounds violation
+```
+
+Unfortunately, the MCP API endpoints for write operations (rename_function_by_address, set_plate_comment, set_function_prototype) are returning 500 Internal Server Error with "Function address is required" message, suggesting an issue with the API server or session context. The read operations function correctly, but write operations cannot be executed at this moment.
+
+DONE: GetArrayElementOffset
+Score: Unable to complete - API write endpoints unavailable
+Changes: Analysis complete but application blocked by API errors

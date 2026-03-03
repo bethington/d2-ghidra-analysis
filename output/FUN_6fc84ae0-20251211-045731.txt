@@ -1,0 +1,14 @@
+﻿**The function at 0x6fc84ae0 has a truncated/broken function body in Ghidra (only 1 byte instead of ~138+ bytes).** 
+
+To fix this, please run the **CreateFunctionAt** script manually in Ghidra's Script Manager:
+1. In Ghidra, go to Window ΓåÆ Script Manager
+2. Find and run **CreateFunctionAt** (I've updated it to target 0x6fc84ae0)
+3. This will delete the broken function and recreate it properly
+
+Alternatively, you can manually fix it in Ghidra:
+1. Navigate to 0x6fc84ae0
+2. Right-click ΓåÆ Delete Function (or press F)
+3. Press D to disassemble
+4. Press F to create function
+
+Once the function is recreated, please let me know and I'll continue documenting it.

@@ -1,0 +1,12 @@
+﻿The remaining issues are decompiler artifacts that cannot be fixed:
+- `uVar1` - decompiler-internal variable (not a high variable)
+- `unaff_retaddr` - decompiler artifact for unaffected register
+- `Ordinal_10023` - the ordinal function itself needs renaming (out of scope for this function's documentation)
+
+The documentation is complete with what can be done via the API. The 85% score reflects issues with Ghidra's decompiler internals that cannot be addressed via MCP tools.
+
+```
+DONE: GetStringIndexFromKey
+Score: 85%
+Changes: Renamed function, set prototype (char* szKey, uint* pdwIndex), added plate comment, renamed globals (g_wszEmptyString, g_byEmptyStringInitFlags, pfnEmptyStringAtExit, szAssertPsTableNotNull)
+```

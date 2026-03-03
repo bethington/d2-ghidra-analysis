@@ -1,0 +1,32 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE**
+
+### **LoadFieldTileTableData** at **0x6fdce4f0**
+
+**Final Completeness Score: 95.0/100** Γ¡É
+
+### **Improvements Made:**
+
+Γ£à **Custom Function Name**: Already present - LoadFieldTileTableData  
+Γ£à **Function Prototype**: Updated to `int __cdecl LoadFieldTileTableData(TableFieldDescriptor *pFieldDescriptor)`  
+Γ£à **Calling Convention**: Set to `__cdecl`  
+Γ£à **Comprehensive Plate Comment**: Added detailed Algorithm, Parameters, Returns, and Special Cases sections  
+Γ£à **Variable Type Resolution**: Converted all undefined types to proper types  
+Γ£à **Hungarian Notation**: Applied consistent naming conventions:
+- `dwFieldWidth`, `dwFieldHeight` for field dimensions
+- `pTileBuffer`, `pSourceData`, `pDestData` for pointers  
+- `dwLoopCount` for loop counter
+- `szErrorMessage` for string pointer
+- `nFlags` for integer flags
+
+### **Key Documentation Features:**
+
+**Algorithm Section**: 6-step process from descriptor parsing to memory cleanup  
+**Parameters Section**: Detailed TableFieldDescriptor structure breakdown with offsets  
+**Returns Section**: Clear return value specification  
+**Special Cases**: Memory allocation handling, coefficient calculations, and optimization details  
+
+### **Function Summary:**
+
+The function efficiently loads field tile data from a game descriptor structure into global memory locations. It performs optimized memory copying using dword-aligned operations followed by byte operations for remainder data, calculates multiple global offset values using coefficient tables, and maintains proper error handling for memory allocation failures.
+
+**Note**: The remaining 5% score reduction is due to one compiler-generated variable (`dwRetAddr`) that cannot be easily retyped, which is normal for special system variables.

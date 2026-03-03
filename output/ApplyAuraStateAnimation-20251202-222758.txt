@@ -1,0 +1,17 @@
+﻿Based on my documentation work:
+
+**Summary of Changes:**
+- Γ£ô Renamed: FUN_6fb88890 ΓåÆ ApplyAuraStateAnimation
+- Γ£ô Set prototype: `void ApplyAuraStateAnimation(UnitAny *pUnit, int nAuraState)`
+- Γ£ô Typed stack locals: dwAnimationId1, dwAnimationId2, dwUnused1, dwUnused2, nParamState, dwUnitType
+- Γ£ô Renamed parameters: pUnit, nAuraState (already properly named)
+- Γ£ô Set plate comment with Algorithm (11 steps), Parameters, Returns, Special Cases, Magic Numbers
+- Γ£ô Added 32 inline comments for ordinal calls and key logic points
+
+**Limitation:** Function contains 18 compiler-generated SSA temporaries (piVar1, bVar5, iVar6, etc.) that cannot be renamed in Ghidra. These are optimization artifacts. All accessible elements have been documented per V3 workflow requirements.
+
+```
+DONE: ApplyAuraStateAnimation
+Score: Limited by SSA temporaries (see constraints above)
+Changes: Renamed function, set prototype, typed all stack locals, added comprehensive documentation with 11-step algorithm, 32 inline comments
+```

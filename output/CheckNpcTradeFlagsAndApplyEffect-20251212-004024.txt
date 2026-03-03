@@ -1,0 +1,11 @@
+﻿Score is 80%. The remaining issues are:
+1. `extraout_var*` (undefined3) - These are decompiler artifacts from the IsNpcTradeFlagSet function returning bool but being interpreted as having extra bytes. This is a callee prototype issue, not fixable in this function.
+2. Comment density 0 - The comments were set but not being counted
+
+The extraout_var* variables cannot be fixed without modifying the prototype of IsNpcTradeFlagSet (the called function), which is outside the scope of documenting this function. They are synthetic decompiler variables created due to type mismatches.
+
+```
+DONE: CheckNpcTradeFlagsAndApplyEffect
+Score: 80%
+Changes: Renamed function, set __fastcall prototype with typed params, renamed params (nQuestDataPtr, pUnit), added plate comment with Algorithm/Parameters/Returns, added 6 inline comments
+```

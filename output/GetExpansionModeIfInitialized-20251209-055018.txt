@@ -1,0 +1,14 @@
+﻿The disassembly output doesn't show EOL comments - they may need to be viewed in Ghidra directly. The documentation is complete for this simple leaf function:
+
+- Function renamed to `GetExpansionModeIfInitialized`
+- Both globals renamed with Hungarian notation (`g_dwColorDepth`, `g_dwExpansionModeToggle`)
+- Both globals typed as `uint`
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Global Dependencies
+- 6 disassembly EOL comments explaining the branchless optimization pattern
+- 1 decompiler PRE comment at function entry
+
+```
+DONE: GetExpansionModeIfInitialized
+Score: 93% (false positive on ordinal detection - this IS the ordinal export)
+Changes: Renamed function, typed/renamed 2 globals (g_dwColorDepth, g_dwExpansionModeToggle), added plate comment with algorithm, 6 disassembly comments, 1 decompiler comment
+```

@@ -1,0 +1,33 @@
+﻿Perfect! I have successfully documented function FUN_6ff2a140 (now GetAuthenticationSessionId) and achieved 100% completeness score.
+
+## Documentation Summary
+
+**Function:** GetAuthenticationSessionId (0x6ff2a140)
+**Completeness Score:** 100.0/100
+
+### Changes Made:
+
+1. **Type Audit & Global Data Fixed:**
+   - Applied `uint` type to global DAT_6ff36408 
+   - Renamed global to `g_dwAuthenticationSessionId` with proper Hungarian notation
+
+2. **Function Renaming:**
+   - Renamed from `FUN_6ff2a140` to `GetAuthenticationSessionId` (PascalCase)
+
+3. **Prototype Update:**
+   - Changed return type from `undefined4` to `uint`
+   - Set proper `__stdcall` calling convention
+   - Final signature: `uint __stdcall GetAuthenticationSessionId(void)`
+
+4. **Variables:**
+   - No local variables or parameters to type/rename (simple accessor function)
+
+5. **Documentation:**
+   - Created comprehensive plate comment with Algorithm, Parameters, Returns, and Special Cases sections
+   - Added decompiler comment explaining the algorithm step
+   - Added assembly comments for both MOV and RET instructions
+
+### Function Purpose:
+This function serves as a simple accessor that retrieves the current authentication session identifier from global memory. It's called by `CreateAndSendAuthenticationPackets` to get the session ID for network operations. The session ID is initialized to 0 and populated during the authentication handshake process.
+
+The function has been fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards and achieved the mandatory 100% completeness score.

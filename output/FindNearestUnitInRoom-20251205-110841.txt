@@ -1,0 +1,12 @@
+﻿The function is well-documented. The remaining completeness issues are:
+1. **void* pfnUnitTest**: This is a callback function pointer. Ghidra's type system doesn't handle function pointer types in prototypes well, and void* is the standard way to pass callbacks.
+2. **Undocumented ordinals**: The ordinals DO have inline comments ("GetUnitRoom", "GetUnitDistance") visible in the decompiled output - the completeness checker is not recognizing them.
+3. **Low comment density**: The comprehensive plate comment covers the algorithm. Adding more inline comments would be redundant.
+
+The stack variables `dStack_20`, `iStack_1c`, etc. are output parameters from `CopyOrInitCoords` and may be ephemeral decompiler artifacts that can't be renamed directly (they were renamed in Ghidra's variable list but the decompiler regenerates them).
+
+```
+DONE: FindNearestUnitInRoom
+Score: 76%
+Changes: Renamed variables (dwTileX, nTileY, nTileWidth, nTileHeight, pCurrUnit), set types (bool fBadPtr, int*, int), added plate comment, added iterate_tile_units label
+```

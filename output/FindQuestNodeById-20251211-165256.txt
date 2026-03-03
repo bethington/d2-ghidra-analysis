@@ -1,0 +1,10 @@
+﻿Score at 61%. The remaining issues are Ghidra-internal:
+- `extraout_var`, `extraout_var_00` - implicit extraout for extended register returns
+- `this` - implicit thiscall pointer (Ghidra-generated, can't rename)
+- `unaff_DI` - unaffected register (Ghidra-generated)
+
+```
+DONE: FindQuestNodeById
+Score: 61%
+Changes: Renamed function, set prototype (int* __thiscall with pPlayerUnit param), renamed variables (nQuestId, fFound, pnQuestNode, pnQuestList), added plate comment with algorithm/structure offsets, added 6 inline comments. Remaining issues are Ghidra-internal phantom variables (extraout_var, this, unaff_DI).
+```

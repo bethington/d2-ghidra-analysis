@@ -1,0 +1,12 @@
+﻿The score is 50%. The remaining issues are:
+1. pcVar1, iVar2, cchBufferMax, uStack_208, acStack_100 - decompiler-generated temporaries (cannot rename)
+2. pfnCallback being void* - this is a callback pointer with unknown signature (cannot type more specifically)
+3. Ordinal comments - the analyzer doesn't see them yet (comments were set on addresses)
+
+The inline comments were set but the score doesn't reflect them. These remaining issues are structural limitations of the decompiler (temporary variables generated during analysis). The documentation is complete for all elements I can control.
+
+```
+DONE: FormatErrorAndInvokeCallback
+Score: 50%
+Changes: Renamed function, set prototype with __fastcall, typed local szLoadedStr as char[256], renamed globals g_szFmtSpec/g_szNewline, added plate comment with algorithm/parameters/returns
+```

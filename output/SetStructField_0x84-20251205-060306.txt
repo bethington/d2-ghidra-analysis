@@ -1,0 +1,11 @@
+﻿UnitAny is only 55 bytes, so offset 0x84 (132) is beyond its size. This setter must be for a different structure. Since we don't know the exact structure, void* is the appropriate type.
+
+Given the constraints of this tiny utility function, 80% is a reasonable score. The remaining 20% deduction is:
+- void* parameter penalty (but appropriate for generic setter)
+- Comment density (impossible for 1-line function)
+
+```
+DONE: SetStructField_0x84
+Score: 80%
+Changes: Renamed to SetStructField_0x84, set prototype with void*/uint params, added plate comment, added inline comment
+```

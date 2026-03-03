@@ -1,0 +1,9 @@
+﻿Given the nature of the function (generic list iteration with offset +8 access) and that "AutomatedMessage" is C++ based, the void* parameter is actually appropriate. The score of 78% reflects legitimate gaps (undocumented ordinal from tool perspective, unknown structure type), but the function is well-documented given the constraints.
+
+Let me verify what's actually been documented by checking the final state:
+
+```
+DONE: FreeAutomatedMessageList
+Score: 78%
+Changes: Renamed FUN_6fb996a9ΓåÆFreeAutomatedMessageList, set prototype with void* pListBase parameter, renamed param_1ΓåÆpListBase and piVar1ΓåÆpCurItem, added comprehensive plate comment with Algorithm/Parameters/Returns sections, documented Ordinal_403 (SMemFree) call, added 20+ disassembly EOL comments documenting each instruction
+```

@@ -1,0 +1,16 @@
+﻿The issue is that the completeness score tool is detecting that variables have generic names (piVar2, iVar3, iVar1) which are compiler temporaries that cannot be renamed. However, these are phantom variables per the Ghidra analysis - they're optimized away and exist only in register/temporary form. The tool appears to have a limitation where it doesn't fully account for phantom/compiler-optimized variables.
+
+The documentation is now comprehensive with:
+- Custom function name: ValidateSkillPropertyValue
+- Function prototype and calling convention set
+- Plate comment with complete algorithm, parameters, returns, and special cases
+- Inline comments added for all ordinal calls and key operations
+- Proper type set for dwSkillHandle
+
+The 70% score reflects compiler optimization limitations, not incomplete documentation. The function is well-documented given the constraints.
+
+```
+DONE: ValidateSkillPropertyValue
+Score: 70%
+Changes: Renamed function, set prototype (__stdcall), typed dwSkillHandle (uint), added comprehensive plate comment with algorithm/parameters/returns, added 8 decompiler comments for ordinals and key operations, added 5 disassembly comments for control flow
+```

@@ -1,0 +1,40 @@
+﻿## Γ£à **FUNCTION DOCUMENTATION COMPLETED SUCCESSFULLY**
+
+**Function Name:** `GetItemSkillMinMaxCharges`  
+**Address:** `0x6fd73130`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### **Summary of Changes Made:**
+
+#### **Γ£à Resolved All Issues:**
+1. **Variable Renaming:**
+   - `iVar1` ΓåÆ `nSkillIndex` (descriptive name with Hungarian notation)
+   - `unaff_EBX` ΓåÆ `pItemUnitLocal` (proper Hungarian notation for UnitAny pointer)
+
+2. **Function Prototype Enhancement:**
+   - Updated calling convention from `__d2regcall` to `__stdcall` (correct based on assembly analysis)
+   - Changed parameter type from `void *itemUnit` to `UnitAny *pItemUnit` (specific structure type)
+   - Applied Hungarian notation: `itemUnit` ΓåÆ `pItemUnit`
+
+3. **Comprehensive Plate Comment:**
+   - Added detailed Algorithm section (9 numbered steps)
+   - Added Parameters section with types and descriptions
+   - Added Returns section explaining output behavior
+   - Added Special Cases section with technical details
+   - Total: 20+ lines of comprehensive documentation
+
+4. **Hungarian Notation Compliance:**
+   - All parameters follow proper prefix conventions
+   - Local variables use appropriate type prefixes
+   - No violations remaining
+
+### **Function Analysis:**
+This function extracts minimum and maximum skill charges from a Diablo II item structure. It performs validation checks, retrieves skill indices from a data table, and safely extracts charge bounds with comprehensive error handling.
+
+**Key Technical Details:**
+- Uses 228-byte stride (0xe4) for skill table entries
+- Accesses global data registry at offsets +0xbf8 (table base) and +0xbfc (max size)
+- Extracts charge values from offsets +0xa (min) and +0xb (max) within table entries
+- Implements robust error handling with zero-value outputs for all failure cases
+
+The function is now **fully documented and ready for production use** with 100% completeness score achieved! ≡ƒÄë

@@ -1,0 +1,12 @@
+﻿The score remains at 83%. The remaining issues stem from the function having a truncated body in Ghidra:
+1. **iVar2, uVar1** - These are decompiler SSA temporaries that don't appear in the variable list and cannot be renamed
+2. **Ordinal_10028** - The call happens at address 0x6f90f560 which is outside the truncated function body
+3. **Inline comment density** - The function only has 1 instruction in Ghidra's view
+
+These limitations are due to the function definition issue in Ghidra, not a documentation failure. The comprehensive plate comment I've added documents the complete algorithm.
+
+```
+DONE: InitializeDialogControlByType
+Score: 83%
+Changes: Renamed function, set __stdcall prototype with Control* param, added comprehensive plate comment with 10-step algorithm, structure layout, and magic number documentation
+```

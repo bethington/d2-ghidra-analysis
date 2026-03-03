@@ -1,0 +1,16 @@
+﻿85% now. The remaining issues are pbTempBuf and pbWideBuf with `undefined1 *` types. These are stack-relative variables that are part of the SEH exception frame and dynamically allocated on the stack, which makes them difficult to type. The API consistently fails with 500 errors when trying to type them.
+
+The workflow specifies: "After 3 failed attempts with different strategies, document blockers and proceed."
+
+I've tried:
+1. Direct set_local_variable_type calls
+2. batch_set_variable_types
+3. Multiple attempts with different type names (wchar_t *, byte *, etc)
+
+All failed with 500 errors for these specific variables. This is a Ghidra decompiler limitation for SEH frame-related stack variables.
+
+```
+DONE: GetStringTypeInternal
+Score: 85%
+Changes: Renamed function, set prototype with 7 params, typed/renamed 10+ variables, renamed 3 globals (g_nStringTypeMode, g_uDefaultCodePage, g_dwSehCookie), added plate comment, added 14 inline comments. Remaining undefined1* types (pbTempBuf, pbWideBuf) are SEH stack frame artifacts that cannot be typed via API.
+```

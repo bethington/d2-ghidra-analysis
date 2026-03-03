@@ -1,0 +1,30 @@
+﻿## Documentation Complete Γ£à
+
+I have successfully documented the **LookupStringInTable** function at address `0x6fd5923a`. Here's a summary of what was accomplished:
+
+### Γ£à Completed Tasks:
+
+1. **Function Analysis**: Identified this as a thunk function that forwards calls to an external IAT entry
+2. **Calling Convention**: Added `__cdecl` calling convention to the function prototype
+3. **Hungarian Notation**: Fixed all parameter names to comply with Hungarian notation:
+   - `tableHandle` ΓåÆ `pTableHandle` (void* pointer)
+   - `searchString` ΓåÆ `szSearchString` (string pointer)  
+   - `flags` ΓåÆ `nFlags` (integer)
+4. **Comprehensive Plate Comment**: Created detailed documentation with:
+   - **Algorithm section**: Describes the 3-step forwarding process
+   - **Parameters section**: Documents all 3 parameters with types and purposes
+   - **Returns section**: Explains return values and error conditions
+
+### ≡ƒôè Final Function State:
+
+- **Function Name**: LookupStringInTable Γ£à
+- **Prototype**: `int __cdecl LookupStringInTable(void * pTableHandle, char * szSearchString, int nFlags)` Γ£à
+- **Calling Convention**: `__cdecl` Γ£à
+- **Parameter Naming**: Hungarian notation compliant Γ£à
+- **Plate Comment**: Complete with Algorithm, Parameters, Returns sections Γ£à
+
+### ≡ƒöì Function Purpose:
+
+This is a thunk function that forwards string table lookup operations to an external implementation. It searches for a string within a table structure and returns the matching index or an error code. The function is widely used throughout the codebase (24 cross-references) for various string lookup operations including monster names, skill codes, and command parsing.
+
+The documentation is now complete and follows the FUNCTION_DOC_WORKFLOW_V2.md standards for comprehensive function documentation.

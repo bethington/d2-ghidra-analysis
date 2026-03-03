@@ -1,0 +1,12 @@
+﻿The function is correctly documented in Ghidra:
+- Name: `SetPrisonOfIceRewardFlags`
+- Signature: `int __fastcall SetPrisonOfIceRewardFlags(void * pGame, UnitAny * pUnit)`
+- Plate comment is set
+- Variables are renamed with Hungarian notation
+
+The completeness score of 80% is due to:
+1. Using void* for pGame (acceptable - matches codebase patterns)
+2. Inline comments not being detected (due to broken function body in Ghidra)
+
+DONE: SetPrisonOfIceRewardFlags
+Changes: Renamed function from FUN_6fcd0c80, set prototype with __fastcall calling convention (void *pGame, UnitAny *pUnit), renamed local variables (pClassData, fFlagSet, ppNpcTradeBits) with Hungarian notation, added comprehensive plate comment documenting Algorithm, Parameters, Returns, and Magic Numbers for Prison of Ice quest (0x25) reward flag handling.

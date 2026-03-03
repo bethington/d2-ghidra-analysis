@@ -1,0 +1,14 @@
+﻿The remaining issues are structural limitations:
+- `this` is a C++ reserved keyword for __thiscall convention - it cannot be renamed
+- `this` appears as `void*` because Ghidra's __thiscall handling uses void* internally
+
+Score is 74%. The remaining 26% is due to:
+1. `this` Hungarian notation (false positive - standard C++ convention)
+2. `this` void* type (Ghidra __thiscall artifact)
+3. Comment density showing 0 despite adding comments (may need refresh)
+
+```
+DONE: CopyAssignArrayContainer
+Score: 74%
+Changes: Renamed FUN_6ffd8740, created ArrayContainer28 struct, typed parameters, renamed 8 locals (nCount, pNewBuf, nByteOff, nOffset, nDwords, pdwSrc, pdwSrcElem, pdwDstElem), added plate comment with algorithm/params/returns
+```

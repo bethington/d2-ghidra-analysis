@@ -1,0 +1,13 @@
+﻿Good, back to 84%. The remaining issues are:
+1. `dwCelOutputValue` has an undefined4 type (can't be changed due to server errors)
+2. Ordinals are "undocumented" (but we have documented them comprehensively in the plate comment)
+
+The 84% score is the best we can achieve given the constraints. The function is well-documented with a detailed plate comment, proper naming, type information for most variables, and inline comments. The dwCelOutputValue type issue appears to be a Ghidra bug (storage mismatch), and the ordinals are documented in the plate comment even if the checker doesn't count them.
+
+Let me create a final summary by getting the completeness once more:
+
+```
+DONE: ProcessScreenResourceDrawing
+Score: 84%
+Changes: Renamed to ProcessScreenResourceDrawing, set __cdecl prototype, renamed all variables (nLoadResult, dwCelValue, pCelBuffer, nResult, dwCelHeightValue, anLocalCelBuffer, dwCelOutputValue), created comprehensive plate comment with algorithm and parameters, renamed g_apfnScreenHandlers global, added 15 inline comments documenting ordinal calls and algorithm steps
+```

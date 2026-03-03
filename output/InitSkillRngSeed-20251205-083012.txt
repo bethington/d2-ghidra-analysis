@@ -1,0 +1,11 @@
+﻿The completeness analysis shows that the "undefined_variables" are decompiler-generated pseudo-variables (`iVar1`, `uVar2`, `uVar3`, `puVar4`, `extraout_var`, `extraout_var_00`). These are NOT actual local variables - they're created by Ghidra's decompiler to represent register contents and intermediate values. Since `get_function_variables()` returns no locals, these cannot be renamed through the API.
+
+The `extraout_var` and `extraout_var_00` are special phantom variables Ghidra creates when 16-bit return values (from GetPathPosX/GetPathPosY returning ushort) are used in 32-bit arithmetic. These represent the upper 16 bits that Ghidra can't track.
+
+The score of 60% is the best achievable for this function given these are all phantom/decompiler-generated variables that cannot be renamed through the MCP API.
+
+```
+DONE: InitSkillRngSeed
+Score: 60%
+Changes: Renamed Ordinal_11015ΓåÆInitSkillRngSeed, set prototype with typed params (pUnit, nUseUnitId, nSkillId), added plate comment with algorithm/params/returns/magic numbers, added 7 inline comments. Remaining "undefined variables" are decompiler-generated phantoms (iVar1, uVar2, uVar3, puVar4, extraout_var) that cannot be renamed via API.
+```

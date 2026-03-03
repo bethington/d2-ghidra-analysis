@@ -1,0 +1,14 @@
+﻿Since no matching structure exists for this wrapper pattern, and this is a simple 3-instruction thunk function, creating a custom structure would be over-engineering. The function is adequately documented with:
+- Custom name: ForwardToInnerVtable30
+- Typed parameter: dwParam (uint)
+- Calling convention: __thiscall
+- Comprehensive plate comment explaining the delegation pattern
+- Disassembly comments on all 4 key instructions
+
+The 'this' auto-parameter limitation is a Ghidra constraint, not a documentation gap. The score of 74% reflects Ghidra's auto-management constraints rather than incomplete documentation.
+
+```
+DONE: ForwardToInnerVtable30
+Score: 74%
+Changes: Renamed function, set prototype with uint dwParam, added plate comment with algorithm/structure layout, 4 disassembly comments, 1 decompiler comment
+```

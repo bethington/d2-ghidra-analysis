@@ -1,0 +1,19 @@
+﻿The function has:
+- Name: BufferResize Γ£ô
+- Parameters: this (void*), dwNewSize (uint) Γ£ô
+- Calling convention: __thiscall Γ£ô
+- Plate comment with Algorithm, Parameters, Returns sections Γ£ô
+- Inline comments for ordinals Γ£ô
+- No renamable locals (all are phantom decompiler temps)
+
+The remaining score issues are due to:
+1. Analyzer caching showing `this` as `void*` instead of `StringBuffer*` (prototype was set but not reflected)
+2. Phantom variables (puVar1-4) which have no HighVariable and CANNOT be renamed
+
+This function is documented to the maximum extent possible given the technical limitations.
+
+```
+DONE: BufferResize
+Score: 45% (limited by phantom variables and cache issues)
+Changes: Renamed FUN_6ffb56b0ΓåÆBufferResize, set prototype with StringBuffer*/uint params, added plate comment with Algorithm/Parameters/Returns, added inline comments for Ordinal_405/Ordinal_401
+```

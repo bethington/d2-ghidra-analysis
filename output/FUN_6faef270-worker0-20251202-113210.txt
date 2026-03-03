@@ -1,0 +1,36 @@
+﻿## Documentation Complete: ConfigureMissileParameters
+
+I have successfully documented function **FUN_6faef270** (now **ConfigureMissileParameters**) at address `0x6faef270` with **100% completeness score**.
+
+### Summary of Changes:
+
+1. **Function Renamed**: `FUN_6faef270` ΓåÆ `ConfigureMissileParameters`
+
+2. **Function Prototype Set**:
+   ```c
+   void __fastcall ConfigureMissileParameters(UnitAny *pUnit)
+   ```
+
+3. **All Variables Renamed with Hungarian Notation**:
+   - `param_1` ΓåÆ `pUnit` (UnitAny pointer)
+   - `pvVar1` ΓåÆ `pMemPoolValue` (void pointer extracted from unit)
+   - `iVar2` ΓåÆ `nFinalValue` (clamped integer value)
+   - `iVar3` ΓåÆ `nRawTotal` (raw unclamped total)
+   - `uVar1` ΓåÆ `dwUnknownValue` (removed during analysis)
+   - Local SSA variables renamed: `nCombinedTotal`, `nClampedValue`
+
+4. **Comprehensive Plate Comment Added**:
+   - One-line summary describing missile parameter configuration
+   - 10-step algorithm documentation
+   - Parameters section documenting pUnit
+   - Returns section explaining void return
+   - Magic Numbers Reference section explaining 0x38, 0x4D, and 10
+
+5. **Inline Comments Added**:
+   - 11 decompiler PRE_COMMENT annotations explaining each algorithm step
+   - 6 disassembly EOL_COMMENT annotations for key assembly instructions
+
+### Function Purpose:
+This function configures missile-related parameters for a UnitAny object. It extracts a value from offset 0x38, performs calculations that combine results from two ordinal functions, clamps the total to a maximum of 77 (0x4D), and applies these calculated values through various ordinal function calls to finalize the missile configuration.
+
+**Completeness Score**: 100/100 Γ£ô

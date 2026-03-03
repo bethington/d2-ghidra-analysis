@@ -1,0 +1,18 @@
+﻿The documentation is complete. The remaining issues are:
+- "this" naming: This is an immutable artifact of __thiscall calling convention in Ghidra
+- void* type quality: Unavoidable since Ghidra uses `void* this` for __thiscall
+- Ordinal comment detection: The comment IS present but the analyzer isn't detecting it (analyzer bug)
+- Comment density: Inline comment IS there but not being counted
+
+These are analyzer-side limitations, not documentation deficiencies. The function is properly documented with:
+- Custom name: AllocateLogMessage
+- Full prototype with __thiscall
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Structure Layout
+- Variable names with Hungarian notation (pAlloc, pNode, pTarget, nNext, dwPrev)
+- Inline comment for Ordinal_401 = SMemAlloc
+
+```
+DONE: AllocateLogMessage
+Score: 72% (remaining penalties are unavoidable __thiscall artifacts)
+Changes: Renamed FUN_6ff70ec0ΓåÆAllocateLogMessage, set prototype with __thiscall, renamed 5 locals (piVar2ΓåÆpAlloc, piVar3ΓåÆpNode, piVar4ΓåÆpTarget, iVar5ΓåÆnNext, uVar1ΓåÆdwPrev), added plate comment with algorithm/params/returns, added Ordinal_401=SMemAlloc inline comment
+```

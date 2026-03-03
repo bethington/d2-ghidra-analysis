@@ -1,0 +1,15 @@
+﻿Score is 80%. Remaining issues:
+1. Generic void* parameter - but we don't have a specific structure type available
+2. Low inline comment density
+
+The workflow states to avoid unnecessary inline comments and the plate comment should be sufficient. The void* is appropriate here since the actual structure type is unknown - we only know offset 0x34 contains flags.
+
+Per the workflow guidance: "Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information." This function is straightforward bit manipulation fully explained in the plate comment.
+
+The 80% score is due to tooling constraints (no known structure type for GFX data) and the inline comment density metric which the workflow says to not force.
+
+```
+DONE: UNITS_SetGfxSelected
+Score: 80%
+Changes: Renamed function, set prototype with pGfxData/nSelected params, added plate comment documenting bit 2 flag manipulation at offset 0x34
+```

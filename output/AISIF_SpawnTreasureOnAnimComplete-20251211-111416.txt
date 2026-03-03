@@ -1,0 +1,20 @@
+﻿I can see the function bytes. The function runs from 0x6fc98b00 and ends at around 0x6fc98bbd (C3 = RET instruction followed by 90 90 = NOP padding). Let me try to disassemble this range manually by checking addresses:
+
+Looking at the hex dump:
+- 0x6fc98bbd has C3 (RET) followed by 90 90 (padding)
+- This means the function is about 0xBD bytes long
+
+The documentation is essentially complete given the constraints. The function boundaries are broken in Ghidra's metadata, but I've:
+1. Renamed the function to AISIF_SpawnTreasureOnAnimComplete
+2. Set the prototype with __fastcall and proper parameter
+3. Created a comprehensive plate comment
+
+The score is 84% because:
+- Variables cannot be renamed (function has no registered variables due to boundary issue)
+- Inline comments would require proper instruction addresses
+
+```
+DONE: AISIF_SpawnTreasureOnAnimComplete
+Score: 84%
+Changes: Renamed function, set __fastcall prototype with pAiContext param, added comprehensive plate comment documenting algorithm, parameters, magic numbers (character class codes), unit offsets
+```

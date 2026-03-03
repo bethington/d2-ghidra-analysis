@@ -1,0 +1,29 @@
+﻿## Function Documentation Complete Γ£ô
+
+**Function `SaveExceptionContext` at address `0x6ff2cf3a` has been fully documented with 100% completeness score.**
+
+### Summary of Changes Made:
+
+1. **Structure Creation**: Created `ExceptionContext` structure (16 bytes) with fields:
+   - `dwPadding` (offset 0x0)
+   - `dwEaxRegister` (offset 0x4) 
+   - `dwStackParameter` (offset 0x8)
+   - `dwEbpRegister` (offset 0xc)
+
+2. **Global Data**: Applied structure type and renamed `DAT_6ff36990` to `g_ExceptionContext`
+
+3. **Function Renaming**: Changed from `FUN_6ff2cf3a` to `SaveExceptionContext`
+
+4. **Function Prototype**: Set proper `void` return type with `__stdcall` convention
+
+5. **Variable Management**: 
+   - Set correct `uint` types for `in_EAX` and `unaff_EBP`
+   - Renamed with Hungarian notation: `dwEaxRegister` and `dwFramePointer`
+
+6. **Documentation**: 
+   - Comprehensive plate comment with Algorithm, Parameters, Returns, Structure Layout, and Special Cases sections
+   - 10 inline assembly comments explaining each instruction
+
+7. **Verification**: Achieved 100% completeness score with no remaining issues
+
+The function is now completely documented and ready for analysis. It serves as an exception context saving function that stores register state and stack parameters into a global structure, likely used for exception handling setup.

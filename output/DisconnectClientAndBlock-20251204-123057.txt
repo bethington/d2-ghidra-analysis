@@ -1,0 +1,12 @@
+﻿Back to 65%. The p_Var1 persists - this is a phantom variable that the decompiler keeps recreating. Following the workflow guidance, after 3 failed attempts with different strategies, I'll document blockers and proceed.
+
+**Blockers encountered:**
+1. `p_Var1` - Phantom decompiler variable that keeps regenerating. Cannot be permanently renamed.
+2. `inline_comment_count: 0` - The analysis tool isn't detecting the inline comments that were set via batch_set_comments
+3. `void* pServer` - No server structure type definition exists in the database to replace the generic void*
+
+```
+DONE: DisconnectClientAndBlock
+Score: 65%
+Changes: Renamed function, set prototype with dwClientId/dwReason/dwBlockDuration params, renamed 10+ local variables, added comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers sections
+```

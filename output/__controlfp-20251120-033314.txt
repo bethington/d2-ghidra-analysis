@@ -1,0 +1,30 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function:** `__controlfp` at **0x6fdd7c5b**
+
+**Final Completeness Score: 100/100** ≡ƒÄ»
+
+### Changes Made:
+
+1. **Variable Renaming:** Fixed all undefined and improperly named variables:
+   - `uVar1` ΓåÆ `dwPreviousControlWord` (Hungarian notation: dw prefix for uint type)
+   - `_NewValue` ΓåÆ `dwNewValue` (proper Hungarian notation)
+   - `_Mask` ΓåÆ `dwMask` (proper Hungarian notation)
+
+### Function Summary:
+
+This function is a wrapper around `__control87` that specifically masks out FPU precision control bits. It:
+
+- **Purpose:** Controls the floating-point unit (FPU) control word while preventing precision control modifications
+- **Algorithm:** Applies a precision mask (0xfff7ffff) and delegates to `__control87`
+- **Returns:** Previous FPU control word value
+- **Special Feature:** Blocks precision control modifications by masking bits 19-20
+
+The function is now **completely documented** with:
+- Γ£à Custom name
+- Γ£à Function prototype with calling convention
+- Γ£à Comprehensive plate comment
+- Γ£à Properly typed and named variables using Hungarian notation
+- Γ£à No undefined types or generic variable names
+
+All documentation requirements have been satisfied and the function achieves a perfect completeness score.

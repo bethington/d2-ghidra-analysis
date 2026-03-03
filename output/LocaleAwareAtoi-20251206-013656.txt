@@ -1,0 +1,14 @@
+﻿The decompilation shows the code is well-documented now. The `dwMaskResult` is a decompiler artifact (the warning message confirms this). The function is properly documented with:
+- Custom name: LocaleAwareAtoi
+- Proper prototype with char* szStr parameter
+- Calling convention: __cdecl
+- Detailed plate comment with algorithm, parameters, returns, magic numbers
+- Hungarian notation variables
+
+The 90% score is due to `dwMaskResult` which is a Ghidra artifact that cannot be typed properly (hash-based storage for split variable). This is documented as a Ghidra limitation.
+
+```
+DONE: LocaleAwareAtoi
+Score: 90%
+Changes: Renamed function, set prototype with char* szStr, typed/renamed 9 variables with Hungarian notation, added plate comment with algorithm/magic numbers, added 5 inline comments
+```

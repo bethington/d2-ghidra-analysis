@@ -1,0 +1,13 @@
+﻿The inline comment isn't being counted. The remaining issues are all related to the auto-generated `this` parameter which cannot be modified. The score of 74% is the maximum achievable given:
+
+1. **`this` Hungarian notation** - Cannot rename auto-parameter
+2. **`this` void* type** - Cannot change type of auto-parameter  
+3. **Comment density** - Function has only ~6 lines of actual code, comments set but not counted
+
+This is a simple wrapper function with malformed boundaries in Ghidra. The documentation is complete for what can be modified.
+
+```
+DONE: SetInventoryGoldStat
+Score: 74%
+Changes: Renamed FUN_6fc99e30ΓåÆSetInventoryGoldStat, set __thiscall prototype with UnitAny*, added plate comment with algorithm/parameters/returns, added inline comments. Note: `this` auto-param cannot be renamed (Ghidra limitation for __thiscall).
+```

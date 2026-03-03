@@ -1,0 +1,38 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE - GMT Function
+
+The GMT function at address **0x6ff24bf0** has been successfully documented with a **100% completeness score**, following all requirements of FUNCTION_DOC_WORKFLOW_V2.
+
+### Documentation Summary:
+
+**Γ£à Function Signature:** `int GMT(byte * pThis, int nStringCount)`
+- **Custom name:** GMT (meaningful PascalCase name)
+- **Proper prototype:** With specific typed parameters
+- **Calling convention:** `__stdcall` correctly identified
+
+**Γ£à Variable Documentation:**
+- **8 variables renamed** with Hungarian notation:
+  - `pThis` (byte *) - Structure pointer parameter
+  - `nStringCount` (int) - String count parameter  
+  - `nResult`, `nStringLength`, `nProcessCount`, `nBufferOffset`, `nCurrentIndex` (int) - SSA variables
+  - `pbCurrentPtr` (byte *) - Buffer pointer
+  - `fOverflow` (bool) - Overflow flag
+
+**Γ£à Control Flow Labels:**
+- **11 jump target labels** created for complete flow documentation:
+  - `check_valid_buffer`, `check_count_bounds`, `validate_buffer_size`
+  - `loop_process_strings`, `check_loop_continue`, `validate_buffer_bounds`
+  - `cleanup_loop_vars`, `check_bounds_valid`, `set_fallback_pointer`
+  - `check_null_terminator`, `prepare_final_call`
+
+**Γ£à Comprehensive Comments:**
+- **Plate comment:** Complete with Algorithm (10 steps), Parameters, Returns, Special Cases, and Magic Numbers Reference sections
+- **15 decompiler comments:** Algorithm step references and operational context
+- **20 disassembly comments:** Concise assembly-level explanations
+
+**Γ£à Function Purpose:** 
+The GMT function processes a collection of strings from a BNGateway data structure, iterates through them using string length calculations, validates buffer bounds, and converts the final result to integer format using base 10 conversion.
+
+**Γ£à Structure Analysis:**
+Identified structure access pattern with fields at offsets +0x8 (buffer size), +0x10 (buffer pointer), and +0x14 (buffer bounds), with complete documentation in the plate comment.
+
+The function is now fully documented and ready for continued reverse engineering analysis.

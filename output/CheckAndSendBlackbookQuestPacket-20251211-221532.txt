@@ -1,0 +1,7 @@
+﻿The score stays at 75% due to phantom variables. The extraout_var* variables are decompiler artifacts that cannot be typed or renamed - they exist only because IsNpcTradeFlagSet returns bool (1 byte in AL) but the decompiler sees the full EAX register being tested, creating these CONCAT31 artifacts.
+
+```
+DONE: CheckAndSendBlackbookQuestPacket
+Score: 75% (limited by phantom extraout_var decompiler artifacts)
+Changes: Renamed function, set prototype (GameState*, int*), renamed locals (pMonsterClass, fFlagSet, pdwTradeFlags), added plate comment with algorithm/params/magic numbers, added 16 inline comments
+```

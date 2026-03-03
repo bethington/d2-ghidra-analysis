@@ -1,0 +1,44 @@
+﻿## Γ£à **FUNCTION DOCUMENTATION COMPLETE**
+
+**Function**: `GetAnimDataTable` at address `0x6fdadb40`
+
+### **Final Completeness Score: 100.0/100** ≡ƒÄ»
+
+### **Documentation Summary**
+
+The `GetAnimDataTable` function has been fully documented with:
+
+Γ£à **Custom Name**: `GetAnimDataTable` (descriptive PascalCase)  
+Γ£à **Function Prototype**: `void * __stdcall GetAnimDataTable(void)`  
+Γ£à **Calling Convention**: `__stdcall`  
+Γ£à **Comprehensive Plate Comment**: Includes Algorithm, Parameters, and Returns sections  
+Γ£à **Inline Comments**: Assembly instructions documented  
+Γ£à **No Undefined Variables**: Simple function with no local variables  
+Γ£à **No Type Issues**: Clean implementation  
+
+### **Function Purpose**
+
+This is a simple getter function that provides access to the global animation data table (`pAnimDataTable`) used by the game's animation system. The function:
+
+- Loads a pointer from static memory location `0x6fdf0b4c`
+- Returns the pointer to the animation data table
+- Supports animation lookup, speed calculations, and fallback handling
+- Is called by other animation system functions to access the centralized table
+
+### **Technical Implementation**
+
+**Assembly**: 
+```
+6fdadb40: MOV EAX,[0x6fdf0b4c] ; Load global animation data table pointer
+6fdadb45: RET                   ; Return pAnimDataTable pointer to caller
+```
+
+**C Code**:
+```c
+void * GetAnimDataTable(void)
+{
+  return pAnimDataTable;
+}
+```
+
+The function is now completely documented and ready for use in analysis of the broader animation system.

@@ -1,0 +1,45 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function:** `CalculateFireResistanceValue`  
+**Address:** `0x6fd81d20`  
+**Final Completeness Score:** **100.0/100** Γ£à
+
+### Summary of Changes Made
+
+1. **Γ£à Parameter Hungarian Notation Fixed:**
+   - `itemData` ΓåÆ `pItemData` (pointer prefix)
+   - `applyModifier` ΓåÆ `nApplyModifier` (integer prefix)
+
+2. **Γ£à All Undefined Variables Resolved and Renamed:**
+   - `bVar1` ΓåÆ `fValidationResult` (bool)
+   - `extraout_var` ΓåÆ `byValidationExtension` (byte) 
+   - `pSVar3` ΓåÆ `pStatTemp` (StatDescriptor pointer)
+   - `dVar4` ΓåÆ `dwResistanceTemp` (uint)
+   - `pUVar5` ΓåÆ `pUnitTemp` (UnitAny pointer) 
+   - `uVar6` ΓåÆ `dwStrengthStat` (uint)
+   - `uVar7` ΓåÆ `dwVariableTemp` (uint)
+   - `iVar2` ΓåÆ `nIndexTemp` (int)
+   - `iVar1` ΓåÆ `nIndexTemp` (int)
+   - `uVar5` ΓåÆ `dwVariableTemp` (uint)
+   - `pUVar4` ΓåÆ `pUnitTemp` (UnitAny pointer)
+   - `dVar3` ΓåÆ `dwResistanceTemp` (uint) 
+   - `pSVar2` ΓåÆ `pStatTemp` (StatDescriptor pointer)
+
+3. **Γ£à Variable Type Resolution:**
+   - All undefined3/undefined4 types resolved to proper types (bool, byte, uint, etc.)
+   - Pointer types properly defined
+
+4. **Γ£à Comprehensive Plate Comment Added:**
+   - Complete algorithm documentation with step-by-step flow
+   - Detailed parameter and return value descriptions
+   - Special cases and data structure documentation included
+
+### Function Analysis
+This function calculates fire resistance values for items with complex logic handling:
+- **Normal items (type 0):** Uses unit table with 196-byte stride, validates through `ValidateItemAndGetUnit`
+- **Unique items (type 1):** Uses different unit table with 424-byte stride, applies bitmasks
+- **Damage modifiers:** Optional strength/skill-based calculations when `nApplyModifier` is set
+- **Registry integration:** Accesses global data registry at `0x6fde9e1c` for level thresholds and stat sources
+- **Fire resistance cap:** Hard limit of 75 (0x4b) maximum resistance value
+
+The function is now **fully documented** and ready for production use with all variables properly named using Hungarian notation and all types resolved.

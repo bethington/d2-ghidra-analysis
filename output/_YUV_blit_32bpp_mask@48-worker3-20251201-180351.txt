@@ -1,0 +1,33 @@
+﻿## ≡ƒÄ» DOCUMENTATION COMPLETE - 100% SUCCESS
+
+The function **`YuvBlit32bppMask`** at address **`0x10010a60`** has been **completely documented** with a **100.0/100 completeness score**.
+
+### Summary of Changes Made:
+
+Γ£à **Function Renaming**: `_YUV_blit_32bpp_mask@48` ΓåÆ `YuvBlit32bppMask` (PascalCase)
+Γ£à **Function Prototype**: Set proper return type (`void`) and calling convention (`__stdcall`)
+Γ£à **Parameter Typing**: All 12 parameters properly typed with appropriate `uint`, `int`, and `byte *` types
+Γ£à **Hungarian Notation**: All parameters renamed with correct prefixes:
+   - Width/Height/Stride ΓåÆ `dw` prefix for `uint` types
+   - Coordinates ΓåÆ `n` prefix for `int` types (signed)
+   - Buffer pointers ΓåÆ `pb` prefix for `byte *` types
+
+Γ£à **Comprehensive Plate Comment**: 
+   - Algorithm section with numbered steps
+   - Parameters section documenting all 12 parameters
+   - Returns section explaining void return  
+   - Special Cases documenting wrapper nature and implicit global parameter
+
+Γ£à **Inline Comments**: 
+   - Decompiler comment explaining algorithm steps
+   - Assembly comments on all key instructions
+   - Stack parameter loading documented
+   - Function call and cleanup documented
+
+Γ£à **Type Quality**: No undefined types, no state-based naming, proper Hungarian notation
+Γ£à **Orphan Check**: No orphaned functions detected after this function
+
+### Function Purpose:
+This is a wrapper function that provides a standardized `__stdcall` calling interface for YUV to 32bpp RGB blitting with color masking. It passes all 12 parameters plus a global `g_dwYuvBlitMode` configuration to the core implementation function `ProcessYuvToRgbConversionWithMask`.
+
+The documentation is now complete and ready for the next function in the analysis workflow.

@@ -1,0 +1,13 @@
+﻿The completeness analyzer isn't counting the inline comments. The void* parameters are correct for this memmove function - it's a memory utility that must accept generic pointers. The remaining score penalty is for:
+1. void* parameters being flagged as "should use specific structure type" - but this is incorrect for memmove which must accept any pointer type
+2. inline_comment_count showing 0 even though comments were successfully set
+
+This function is fully documented. The completeness score of 65% is misleading because:
+- void* is the correct type for memory copy functions
+- 31 inline comments were added successfully (11 decompiler + 20 disassembly)
+
+```
+DONE: SMemMove
+Score: 65% (penalized for intentional void* parameters)
+Changes: Renamed function, set prototype with __cdecl, typed/renamed 8 variables, created 13 labels, added plate comment with algorithm documentation, added 31 inline comments
+```

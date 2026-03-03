@@ -1,0 +1,38 @@
+﻿## DOCUMENTATION COMPLETE: UpdatePositionAndValidateRoom
+
+**Γ£à Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made:
+
+1. **Γ£à Fixed Undefined Variable Types:**
+   - `pvVar1` ΓåÆ `pRoom` (typed as `Room *`)
+
+2. **Γ£à Corrected Hungarian Notation Violations:**
+   - `bAllowRetry` ΓåÆ `nAllowRetry` (int type with proper `n` prefix)
+   - `unaff_EDI` ΓåÆ `nTileY` (tile Y coordinate)  
+   - `unaff_ESI` ΓåÆ `pContext` (context pointer)
+   - `unaff_EBX` ΓåÆ `nTileX` (tile X coordinate)
+
+3. **Γ£à Enhanced Plate Comment:**
+   - Expanded to 20+ lines with comprehensive documentation
+   - Added Algorithm section with 5 detailed steps
+   - Added Parameters section with all parameters and implicit register params
+   - Added Returns section explaining void return and in-place modifications
+
+### Function Analysis:
+**UpdatePositionAndValidateRoom** @ `0x6fd5da40`
+
+This function manages coordinate updates and room validation for game objects. It:
+- Validates room existence when flag 0x40000 is set
+- Updates position coordinates in fixed-point 16.16 format  
+- Calculates isometric coordinate transformations
+- Performs optional room validation via `ValidateAndUpdateRoomAtCoordinates`
+
+**Key Callers (8 total):**
+- ProcessUnitCoordinatesAndPath
+- TeleportUnitToCoordinates  
+- CenterViewportAndResetMovement
+- SynchronizeUnitPositionAndRoom
+- UpdateViewportAndStoreCoordinates
+
+The function is now **fully documented** with no remaining undefined types, proper Hungarian notation, and comprehensive plate comment structure following FUNCTION_DOC_WORKFLOW_V2.md standards.

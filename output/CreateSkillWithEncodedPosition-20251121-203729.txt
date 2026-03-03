@@ -1,0 +1,37 @@
+﻿## DOCUMENTATION COMPLETE Γ£ô
+
+**Function:** `CreateSkillWithEncodedPosition` at address `0x6fd97350`
+
+### Completed Documentation Tasks:
+
+Γ£à **Variable Naming**: Renamed generic local variables:
+- `iVar1` ΓåÆ `nXCoordAdjusted` 
+- `iVar2` ΓåÆ `nYCoordAdjusted`
+- `iVar3` ΓåÆ `nLevel`
+
+Γ£à **Function Prototype**: Updated with proper calling convention (__fastcall)
+
+Γ£à **Comprehensive Plate Comment**: Added detailed documentation including:
+- **Algorithm**: 11-step process covering validation, coordinate processing, and skill creation
+- **Parameters**: Complete documentation of all 10 parameters including structure offsets
+- **Returns**: Success/failure conditions and return value meanings
+
+### Function Summary:
+
+This function creates a skill object with encoded position and level data for the skill system. It:
+
+1. **Validates inputs** - Checks for NULL position data and valid skill IDs
+2. **Processes coordinates** - Extracts X/Y coordinates, applies +0x100 offset for centering
+3. **Clamps values** - Level to [0,3], coordinates to [0,0x3ff] (10-bit range)
+4. **Encodes position** - Packs data as: `level + ((Y * 1024 + X) * 4)`
+5. **Creates skill** - Uses `CreateOrAcquireSkillObject` and `UpdateStatValueAndProcessModifiers`
+6. **Returns** - Clamped Y coordinate on success, 0 on failure
+
+### Key Technical Details:
+
+- **Coordinate System**: 10-bit coordinates (0-1023) with 256-unit centering offset
+- **Data Encoding**: Packed DWORD format combining level and position data
+- **Data Table**: Validates skill ID against entry count, uses 0x144-byte (324) entries
+- **Error Handling**: Multiple validation points with consistent 0 return on failure
+
+The function is now thoroughly documented with descriptive variable names, comprehensive comments, and clear understanding of its role in the skill system architecture.

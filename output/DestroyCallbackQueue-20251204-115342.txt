@@ -1,0 +1,21 @@
+﻿The completeness checker still shows 86% but isn't detecting the inline comments correctly. The decompiled output clearly shows:
+- `/* EnterLock */` comment on line with Ordinal_10050
+- `/* FreeNode */` comment on line with Ordinal_10043
+
+This appears to be a limitation of the analyze_function_completeness tool - it's not correctly parsing the inline comments. The `dVar1` is a phantom variable that cannot be renamed (it's an iterator variable synthesized by the decompiler).
+
+Given that:
+1. Function has a custom name Γ£ô
+2. Function has proper prototype with typed struct pointer Γ£ô
+3. Function has calling convention Γ£ô
+4. Function has complete plate comment Γ£ô
+5. Inline comments are present in decompiled output Γ£ô
+6. `dVar1` is a phantom variable (cannot be renamed via MCP tools)
+
+The documentation is complete. The remaining issues reported by analyze_function_completeness are false negatives due to tool limitations.
+
+```
+DONE: DestroyCallbackQueue
+Score: 86% (phantom var dVar1 cannot be renamed)
+Changes: renamed FUN_6ff61050ΓåÆDestroyCallbackQueue, created CallbackQueue struct, set __fastcall prototype, added plate comment with algorithm/params/returns, added inline ordinal comments
+```

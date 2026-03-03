@@ -1,0 +1,65 @@
+﻿The scripts aren't being found even though they're in the ghidra_scripts folder. The user needs to manually fix the function boundaries in Ghidra. Let me provide the necessary information for documentation given the constraints.
+
+Since I cannot fix the function boundaries programmatically and the function cannot be decompiled, I will document what can be determined from manual byte analysis:
+
+**Function Analysis from Raw Bytes at 0x6fcc23f0:**
+
+```
+56              PUSH ESI
+57              PUSH EDI
+8B FA           MOV EDI, EDX         ; param2 (pUnit?)
+8B F1           MOV ESI, ECX         ; this pointer (__thiscall)
+57              PUSH EDI
+E8 5A CC 05 00  CALL FUN_6fd1f050   ; Get something from unit
+33 C9           XOR ECX, ECX
+8A 4E 4D        MOV CL, [ESI+4D]     ; Get byte at offset 0x4D
+6A 00           PUSH 0               ; stat ID 0
+6A 0E           PUSH 0E              ; layer = 14
+8B 74 88 10     MOV ESI, [EAX+ECX*4+10] ; Calculate table offset
+56              PUSH ESI
+E8 05 CF 05 00  CALL FUN_6fd1f300   ; GetStatValue(unit, layer, statID)
+83 F8 01        CMP EAX, 1
+74 36           JZ exit_label        ; If stat==1, return 0
+
+; Check stat 3
+6A 03           PUSH 3
+6A 0E           PUSH 0E
+56              PUSH ESI
+E8 F6 CE 05 00  CALL ...
+83 F8 01        CMP EAX, 1
+74 27           JZ exit_label
+
+; Check stat 4
+6A 04           PUSH 4
+6A 0E           PUSH 0E
+56              PUSH ESI
+E8 E7 CE 05 00  CALL ...
+83 F8 01        CMP EAX, 1
+74 18           JZ exit_label
+
+; Check stat 14
+6A 0E           PUSH 0E
+6A 0E           PUSH 0E
+56              PUSH ESI
+E8 C4 D0 05 00  CALL FUN_6fd1f4c4
+BA 0D 00 00 00  MOV EDX, 0Dh        ; Message type 13
+8B CF           MOV ECX, EDI
+6A 00           PUSH 0
+E8 D6 2A FF FF  CALL SendMessage   ; Send message type 13
+
+exit_label:
+5F              POP EDI
+33 C0           XOR EAX, EAX        ; Return 0
+5E              POP ESI
+C2 04 00        RETN 4
+```
+
+This function checks for specific stats (0, 3, 4, 14) on layer 14, and if none equal 1, sends a message type 13. It always returns 0.
+
+Given the function cannot be documented through MCP tools due to boundary issues, let me report this:
+
+```
+DONE: FUN_6fcc23f0
+Score: BLOCKED
+Changes: Function has malformed boundaries (body 6fcc23f0-6fcc23f0, actual ~0x66 bytes). Cannot decompile or document until boundaries are fixed manually in Ghidra. Function appears to be CheckUnitStatsAndNotify - checks stats 0/3/4/14 on layer 14, sends message 13 if all != 1, returns 0.
+```

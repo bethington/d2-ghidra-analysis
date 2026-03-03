@@ -1,0 +1,29 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function:** `GetItemLevelFromUnit` at address `0x6fd73d70`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Γ£à Undefined Variables Resolved**
+   - Renamed `in_stack_00000004` ΓåÆ `pUnit` with proper `UnitAny *` type
+   - Applied Hungarian notation to local variables:
+     - `itemDataIndex` ΓåÆ `dwItemDataIndex`
+     - `itemDataOffset` ΓåÆ `dwItemDataOffset`
+
+2. **Γ£à Comprehensive Plate Comment Added**
+   - Added detailed Algorithm section with 7 numbered steps
+   - Documented Parameters section including IMPLICIT stack parameter
+   - Added comprehensive Returns section with success/failure cases
+   - Expanded from 1 line to 15+ lines meeting minimum requirements
+
+### Function Purpose:
+The `GetItemLevelFromUnit` function retrieves the level requirement of an item by:
+- Validating unit and item pointers through type checks
+- Looking up the item's data table index via `GetItemDataPointer()`
+- Calculating the data table offset and reading the level value
+- Returning the item level as a signed integer or -1 on failure
+
+The function is called by `UpdateEquippedItemsByMask` and handles the complex validation needed to safely access Diablo 2's item data tables.
+
+**Status: Documentation workflow completed successfully!**

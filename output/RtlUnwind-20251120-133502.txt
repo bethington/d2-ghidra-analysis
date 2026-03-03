@@ -1,0 +1,26 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** RtlUnwind at `0x6fd591fe`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Work Completed:
+
+1. **Γ£à Function Analysis**: Identified that RtlUnwind is an Import Address Table (IAT) stub function
+2. **Γ£à Code Review**: Analyzed the single JMP instruction that redirects through IAT at 0x6fdd9150
+3. **Γ£à Variable Analysis**: Confirmed no undefined variables or type issues (function has proper Windows API prototype)
+4. **Γ£à Comprehensive Documentation**: Created detailed plate comment explaining:
+   - Function purpose as IAT stub for Windows kernel32.dll RtlUnwind
+   - 6-step algorithm showing the exception handling process
+   - Complete parameter documentation with types and purposes
+   - Return behavior explanation (non-local goto semantics)
+   - Special cases noting IAT redirection and SEH context
+
+### Key Insights:
+
+- **Function Type**: IAT stub/thunk for Windows Structured Exception Handling
+- **Implementation**: Single `JMP dword ptr [0x6fdd9150]` instruction
+- **Purpose**: Provides access to Windows kernel32.dll RtlUnwind for exception frame unwinding
+- **Usage**: Called by `__global_unwind2` for C++ exception handling
+- **Critical Role**: Essential for structured exception handling in Windows applications
+
+The function is now fully documented with a comprehensive plate comment that explains both the immediate IAT stub behavior and the underlying Windows SEH functionality it provides access to.

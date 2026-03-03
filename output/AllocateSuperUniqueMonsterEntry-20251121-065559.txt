@@ -1,0 +1,32 @@
+﻿## DOCUMENTATION COMPLETED Γ£à
+
+**Function:** `AllocateSuperUniqueMonsterEntry` at `0x6fda3780`
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made:
+
+1. **Variable Type Resolution:**
+   - Resolved all undefined4* types to proper typed pointers
+   - Set proper basic types (uint, bool, etc.)
+
+2. **Variable Renaming with Hungarian Notation:**
+   - `uVar1` ΓåÆ `dwCountMask` (uint for count masking)
+   - `puVar2` ΓåÆ `pdwEntryPtr` (uint pointer for entry initialization)
+   - `bVar3` ΓåÆ `fIsReallocationNeeded` (bool for reallocation check)
+   - `monsterName` ΓåÆ maintained as `szMonsterName` (char* string)
+
+3. **Comprehensive Plate Comment Added:**
+   - **Algorithm:** 9-step detailed process description
+   - **Parameters:** Clear parameter documentation
+   - **Returns:** Return value explanation
+   - **Implementation Notes:** Technical details and context
+
+### Key Technical Insights Documented:
+
+- **Reallocation Strategy:** Uses bit masking (`count & 0x8000000F`) to check for multiples of 16
+- **Memory Layout:** 44-byte entries (11 DWORDs) for SuperUnique monster data
+- **Efficiency Design:** Allocates in 16-entry blocks to minimize reallocation overhead
+- **Initialization Pattern:** Zero-fills entries using REP STOSD instruction
+- **Purpose:** Manages dynamic array for SuperUnique boss monsters (Diablo, Mephisto, Baal, etc.)
+
+The function is now fully documented with 100% completeness score, proper Hungarian notation, resolved types, and comprehensive documentation explaining its role in the Diablo II monster management system.

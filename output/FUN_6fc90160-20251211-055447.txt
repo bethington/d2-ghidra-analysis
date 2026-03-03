@@ -1,0 +1,9 @@
+﻿The ghidra_scripts directory is not in Ghidra's script path. The function at 0x6fc90160 has a broken body (single instruction). This is a structural issue with the function in Ghidra.
+
+Since this function cannot be decompiled due to structural issues (body is only 1 instruction when it should be ~300 bytes based on the memory content), **this function cannot be documented through MCP tools** until it's properly recreated in Ghidra.
+
+```
+BLOCKED: FUN_6fc90160
+Score: 0%
+Reason: Function body corrupted (1 byte instead of ~300). Requires manual recreation in Ghidra UI - remove function, disassemble bytes at 0x6fc90160, then create function.
+```

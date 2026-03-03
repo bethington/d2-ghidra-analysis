@@ -1,0 +1,9 @@
+﻿Looking at the assembly, DVar2 is used to hold the return value of GetCurrentThreadId() at 0x6fb9c12b (in EAX). The decompiler may be having trouble with it. This is likely a phantom variable or a decompilation issue that can't be resolved without Ghidra server-side fixes.
+
+Since we're at 90% and DVar2 is proving resistant to both type setting and renaming, let me verify this is the best we can achieve on this particular function:
+
+```
+DONE: InitializeThreadLocalStorage
+Score: 90%
+Changes: Renamed function, renamed g_dwTlsIndex global, set prototype, added comprehensive plate comment with algorithm/parameters/returns, renamed pThreadState and fSetSuccess variables, added 28 inline comments documenting all key operations
+```

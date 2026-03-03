@@ -1,0 +1,7 @@
+﻿The function is now properly documented. The decompiler-synthesized variables (puVar1, uVar2, etc.) are phantom/register-based and cannot be renamed via MCP - they don't exist in the function's actual variable storage. This is a limitation of Ghidra when functions use pure register allocation without stack variables.
+
+```
+DONE: CleanupArchiveList
+Score: 60%
+Changes: Renamed FUN_6ffc3ec0ΓåÆCleanupArchiveList, renamed globals g_dwSecurityCookieΓåÆg_pArchiveListHead and g_dwSecurityCookieComplementΓåÆg_pArchiveListTail, added plate comment. Variables are register-based phantoms (no stack storage) - cannot be renamed.
+```

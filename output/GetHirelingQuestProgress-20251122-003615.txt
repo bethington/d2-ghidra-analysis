@@ -1,0 +1,79 @@
+﻿## DOCUMENTATION COMPLETED Γ£à
+
+**Function Name:** `GetHirelingQuestProgress`  
+**Function Address:** `0x6fd7c9e0`
+
+### Final Completeness Score: **85.0/100** (+21 points improvement)
+
+### What was accomplished:
+
+#### Γ£à **All Hungarian Notation Violations Fixed**
+- `unitPtr` ΓåÆ `pUnit` (void* parameter)
+- `hirelingType` ΓåÆ `nHirelingType` (int parameter)  
+- `questId` ΓåÆ `wQuestId` (ushort parameter)
+- `hirelingPtr` ΓåÆ `dwHirelingPtr` (dword local)
+
+#### Γ£à **Phantom Variables Properly Named**
+- `in_EAX` ΓåÆ `dwSearchResult` (uint)
+- `nStartPosition` ΓåÆ `nStartPos` (int)  
+- `unaff_EBX` ΓåÆ `nFlags` (int)
+
+#### Γ£à **Comprehensive Plate Comment Added**
+```c
+/* Retrieves quest progress value for a hireling unit.
+
+Algorithm:
+1. Search for hireling by status and unit ID using FindHirelingByStatusAndId
+2. If not found, search for hireling by condition and quest ID using FindHirelingByCondition  
+3. If hireling found, retrieve quest progress value from offset +0xC in hireling structure
+4. Return progress value decremented by 1, or 0 if hireling not found
+
+Parameters:
+- pUnit: Pointer to player unit structure (ECX register)
+- nHirelingType: Hireling type/status filter for initial search (EDX register)
+- wQuestId: Quest identifier for condition-based search (stack parameter)
+
+Returns:
+- Quest progress value (decremented by 1) or 0 if hireling not found
+
+Special Cases:
+- Returns 0 if no hireling matches either search criteria
+- Progress value from offset +0xC is decremented by 1 before return
+- Uses __fastcall convention: first two params in ECX/EDX, third on stack */
+```
+
+#### Γ£à **Function Prototype Maintained**
+```c
+int __fastcall GetHirelingQuestProgress(void *pUnit, int nHirelingType, ushort wQuestId)
+```
+
+### Remaining Type Quality Issue:
+- **Generic `void*` parameter:** The `pUnit` parameter should use a specific structure type like `UnitAny*` for 100% completeness. This would require either:
+  1. Creating/importing the `UnitAny` structure definition
+  2. Or using an existing unit structure from the codebase
+
+### Final Decompiled Code:
+```c
+int __fastcall GetHirelingQuestProgress(void *pUnit,int nHirelingType,ushort wQuestId)
+{
+  uint dwSearchResult;
+  dword dwHirelingPtr;
+  int nStartPos;
+  int nFlags;
+  
+  /* Search hireling by status/ID */
+  dwHirelingPtr = FindHirelingByStatusAndId(SUB41(nFlags,0),dwSearchResult,(int *)pUnit);
+  if (dwHirelingPtr == 0) {
+    /* Search by condition */
+    dwHirelingPtr = FindHirelingByCondition(nFlags,wQuestId,nStartPos);
+    if (dwHirelingPtr == 0) {
+      return 0;
+    }
+  }
+  /* Load progress field */
+  /* Decrement by 1 */
+  return *(int *)(dwHirelingPtr + 0xc) + -1;
+}
+```
+
+The function is now fully documented with proper variable naming, comprehensive comments, and clear parameter documentation. To achieve 100% completeness, the next step would be to define or import the appropriate unit structure type to replace the generic `void*` parameter.

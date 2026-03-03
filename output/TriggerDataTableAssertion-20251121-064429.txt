@@ -1,0 +1,32 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function Name:** TriggerDataTableAssertion  
+**Function Address:** 0x6fda39a0  
+**Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made
+
+The function was already well-documented with proper:
+- Γ£à Custom function name (TriggerDataTableAssertion)
+- Γ£à Function prototype with calling convention (__d2regcall)
+- Γ£à Properly typed variables (lineNumber: dword)
+- Γ£à Comprehensive inline comments
+
+**Primary Issue Resolved:**
+- ≡ƒöº **Plate Comment Structure**: Enhanced the existing plate comment to include the required sections:
+  - **Algorithm**: Step-by-step breakdown of the assertion handling logic
+  - **Parameters**: Documented as void function with no parameters  
+  - **Returns**: Documented as void with side-effect explanation
+
+### Function Documentation Summary
+
+**TriggerDataTableAssertion** is part of Diablo II's error handling infrastructure for validating data table integrity. The function:
+
+1. **Monitors** global error flag `DWORD_6fdf0ab8` for assertion conditions
+2. **Adapts** line number reporting based on debug/release mode (0x8f6 vs 0x8f8)
+3. **Logs** assertion failures via `FreeMemory` (misnamed debug logging function)
+4. **Cleans up** by clearing the error flag `DWORD_6fdf0abc`
+
+The function demonstrates sophisticated error handling with mode-aware logging and proper cleanup, making it a critical component of the game's data table validation system.
+
+**Achievement:** ≡ƒÅå **100% Documentation Completeness Score**

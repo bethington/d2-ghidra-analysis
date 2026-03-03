@@ -1,0 +1,28 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+I have successfully documented function `SendPacketWithSubcommand` at address `0x6fadd350` with **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Function Analysis**: Analyzed the function to understand it sends 13-byte network packets with subcommand data
+2. **Type Audit**: Resolved all undefined types in both decompiled code and assembly views 
+3. **Function Prototype**: Set proper signature with Hungarian notation parameter names and `__fastcall` convention
+4. **Function Renaming**: Renamed from `FUN_6fadd350` to descriptive `SendPacketWithSubcommand`
+5. **Variable Typing**: Set correct types for all local variables (byte, uint, int)
+6. **Variable Renaming**: Applied Hungarian notation to all variables:
+   - `local_1f4` ΓåÆ `byTopByte` (byte)
+   - `local_1f8` ΓåÆ `dwPackedData3` (uint) 
+   - `local_1fc` ΓåÆ `dwPackedData1` (uint)
+   - `local_200` ΓåÆ `dwPacketBuffer` (uint)
+   - `local_207` ΓåÆ `dwDataBytes` (uint)
+   - `local_20b` ΓåÆ `dwPlayerBytes` (uint)
+   - `iVar1` ΓåÆ `nSendResult` (int)
+   - `uStack_204` ΓåÆ `byHighByte` (byte)
+
+7. **Comprehensive Plate Comment**: Created detailed header with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+8. **Inline Comments**: Added 16 decompiler comments explaining each step of the byte packing and network transmission algorithm
+
+### Function Purpose:
+This function packs 4 parameters (packet ID + 3 dwords) into a 13-byte network packet using CONCAT31 operations for byte-level manipulation, sends it via `Ordinal_10005`, and updates global packet transmission statistics on success. It's used for multiplayer game networking with subcommand data routing.
+
+The function has achieved **100% completeness** and follows all requirements from FUNCTION_DOC_WORKFLOW_V2.

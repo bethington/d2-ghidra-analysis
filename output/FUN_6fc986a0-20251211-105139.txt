@@ -1,0 +1,27 @@
+﻿The function's improper boundaries are preventing decompilation. The function needs to be recreated with proper boundaries. Let me inform the user of what's needed:
+
+**FUNCTION REPAIR REQUIRED**
+
+The function at `0x6fc986a0` has truncated boundaries (body: 6fc986a0 - 6fc986a0, just 1 byte). This prevents decompilation and proper analysis.
+
+**Manual Fix Required in Ghidra:**
+1. Navigate to address `0x6fc986a0`
+2. Press `D` to disassemble through to the next function at `0x6fc987d0`
+3. Remove the existing function: Right-click ΓåÆ Delete Function
+4. Create new function: Right-click ΓåÆ Create Function (or press `F`)
+
+Ghidra should auto-detect the function boundaries up to the next function.
+
+Alternatively, you can run this manually in the Ghidra Script Manager (Window ΓåÆ Script Manager ΓåÆ New Script):
+
+```java
+// Select address 0x6fc986a0 and run
+Address addr = currentAddress;
+FunctionManager fm = currentProgram.getFunctionManager();
+Function existing = fm.getFunctionAt(addr);
+if (existing != null) fm.removeFunction(addr);
+disassemble(addr);
+createFunction(addr, null);
+```
+
+Would you like me to wait while you fix the function boundaries, or should I skip this function and move to another?

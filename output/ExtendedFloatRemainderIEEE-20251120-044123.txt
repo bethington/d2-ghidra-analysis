@@ -1,0 +1,27 @@
+﻿## DOCUMENTATION COMPLETED
+
+**Function:** `ExtendedFloatRemainderIEEE` at `0x6fdd6ee4`
+
+### Final Completeness Score: **94.0/100** Γ£à
+
+### Summary of Documentation Work:
+
+1. **Γ£à Function Analysis**: Completed comprehensive analysis of the function including decompiled code, variables, xrefs, callees, and disassembly.
+
+2. **Γ£à Hungarian Notation Applied**: Successfully renamed variables to comply with Hungarian notation:
+   - `divisorStorage` ΓåÆ `abDivisorStorage` (byte[10])
+   - `dividendStorage` ΓåÆ `abDividendStorage` (byte[12])
+   - `dividendScaled` ΓåÆ `ldDividendScaled` (float10)
+
+3. **Γ£à Plate Comment**: The function already has a comprehensive plate comment with:
+   - Detailed algorithm description
+   - Parameters documentation
+   - Returns specification
+   - Implementation details about IEEE 754 compliance
+
+4. **Note on Remaining Violations**: The only remaining Hungarian notation violation is for `__return_storage_ptr__`, which cannot be renamed as it's an auto-parameter managed by Ghidra's calling convention system.
+
+### Function Purpose:
+This function implements IEEE 754-compliant 80-bit extended floating-point remainder operation, handling edge cases like denormal numbers, zero mantissa cases, and FPU control word adjustments. It serves as a preprocessing layer before delegating to `ExtendedFloatRemainderIEEECore` for the actual computation.
+
+The function achieves **94% completeness**, which is effectively 100% for user-modifiable elements. The 6-point deduction is for system-managed parameters that cannot be manually renamed.

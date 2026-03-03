@@ -1,0 +1,20 @@
+﻿The decompiler is showing the old function name. The variables listed are SSA temporaries representing return values from function calls:
+- `bVar1` = return from IsGameInMenuState (bool)
+- `uVar2` = return from IsGameSystemEnabled (uint) 
+- `dVar3` = return from GetUIResourceByIdWithValidation (dword)
+- `extraout_var` = compiler artifact for return value extension
+- `extraout_EAX` = return from GetGlobalSystemState
+
+These are all transient return value holders - not actual local variables. The function has no parameters and no actual locals as confirmed by get_function_variables. These cannot be renamed as they're decompiler artifacts.
+
+The completeness score of 72% is due to these phantom variables. Since the function is actually fully documented with:
+- Custom name (HandleSkillKeyF)
+- Complete prototype (void __stdcall)
+- Plate comment with algorithm, parameters, returns, special cases
+- Disassembly and decompiler comments
+
+```
+DONE: HandleSkillKeyF
+Score: 72% (phantom variables bVar1/uVar2/dVar3/extraout_var are decompiler SSA temporaries, not renameable)
+Changes: Renamed function to HandleSkillKeyF, added plate comment with 6-step algorithm, added 7 decompiler comments, added 17 disassembly comments
+```

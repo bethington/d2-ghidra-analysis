@@ -1,0 +1,15 @@
+﻿The decompiler view still shows old names. The iVar1 and iVar2 are register-based variables (ECX and EAX from the disassembly) that the decompiler synthesizes. They don't exist as actual stack variables, so they cannot be renamed through the standard variable renaming API.
+
+The function has:
+- Custom name: CountListNodesByType Γ£ô
+- Prototype with typed parameter: int CountListNodesByType(int *pListHead) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment: Γ£ô
+
+The iVar1/iVar2 are phantom register variables that cannot be renamed via MCP tools. The completeness score of 85% reflects this limitation.
+
+```
+DONE: CountListNodesByType
+Score: 85%
+Changes: Renamed function from Ordinal_10905, set prototype with int* pListHead param, added plate comment documenting linked list traversal algorithm
+```

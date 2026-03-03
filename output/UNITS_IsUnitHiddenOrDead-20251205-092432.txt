@@ -1,0 +1,15 @@
+﻿The `iVar1` is a phantom variable (compiler-generated register temporary) that cannot be renamed - it's not in the actual variables list. This is a common pattern in simple functions where the decompiler generates intermediate variables that don't exist in the actual stack frame.
+
+Since:
+1. The function has a proper name (UNITS_IsUnitHiddenOrDead)
+2. The prototype is correct with typed parameter (UnitAny* pUnit)
+3. The plate comment fully documents the algorithm, parameters, return values, and magic numbers
+4. The only "issue" is a phantom variable that cannot be renamed
+
+The 90% score is the maximum achievable for this function. The `iVar1` is documented in the plate comment as "state data pointer from pUnit+0x6c".
+
+```
+DONE: UNITS_IsUnitHiddenOrDead
+Score: 90%
+Changes: Renamed from Ordinal_10543, set prototype with UnitAny* pUnit, added plate comment documenting algorithm/flags
+```

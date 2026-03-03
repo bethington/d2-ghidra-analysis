@@ -1,0 +1,14 @@
+﻿The parameters are properly named now. The only real locals are phantom variables (not in decompiled code). The in_stack_*, in_EAX, fVar*, and iVar1 variables are decompiler artifacts that represent:
+- Register values (in_EAX)  
+- Caller stack frame access (in_stack_*)
+- FPU temporary calculations (fVar*, iVar1)
+
+These cannot be renamed via MCP tools as they're not actual defined variables. This is a limitation of the decompiler's representation of this low-level floating-point code.
+
+The completeness score of 54% is as high as possible for this function given these constraints. Let me document the blockers:
+
+```
+DONE: ComputeExtendedFloatRemainder
+Score: 54%
+Changes: Renamed function, set prototype (uint dwMantissaLo, uint dwMantissaHi, ushort wExponent), renamed globals g_dScaleHalf and g_abExponentValidTable, added plate comment. Remaining undefined variables (in_stack_*, in_EAX, fVar*, iVar*) are decompiler artifacts from caller stack frame access and FPU operations - not actual variables.
+```

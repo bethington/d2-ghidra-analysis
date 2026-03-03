@@ -1,0 +1,33 @@
+﻿## Documentation Complete Γ£à
+
+**Function:** `ProcessDrlgRoomAndCleanup` at `0x6fd5f110`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made:
+
+1. **Variable Type Fixes:**
+   - Changed `eax_entity`, `pPresetNode`, `pCurrentNode` from `dword` to `uint`
+
+2. **Variable Renaming (Hungarian Notation):**
+   - `eax_entity` ΓåÆ `dwEntity` 
+   - `pPresetNode` ΓåÆ `dwPresetNode`
+   - `pCurrentNode` ΓåÆ `dwSizeFlag` (reflects its actual purpose as room size flag)
+   - `local_4` ΓåÆ `dwTemp` (temporary stack variable)
+   - `unaff_EDI` ΓåÆ `nNodeState`
+   - `nodeId` ΓåÆ `pNode` (void* pointer needs 'p' prefix)
+
+3. **Comprehensive Plate Comment:**
+   - Added detailed Algorithm section with 8 numbered steps
+   - Added Parameters section documenting both input parameters with structure offsets
+   - Added Returns section explaining void return and tail-call cleanup
+   - Total comment length exceeds minimum 10-line requirement
+
+### Function Analysis:
+The function processes DRLG (Diablo Room Layout Generation) room creation and cleanup. It:
+- Creates preset nodes for room generation
+- Determines room size based on coordinate bounds (< 13 = small room)  
+- Processes room creation with the calculated parameters
+- Updates direction states for movement nodes in the path list
+- Performs cleanup via tail-call to `FreeRoom1()`
+
+All documentation requirements are now satisfied with **zero violations** and **100% completeness score**.

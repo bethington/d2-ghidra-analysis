@@ -1,0 +1,29 @@
+﻿## Documentation Complete: UpdateAutomapFadeState @ 0x6faf5920
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary
+
+Successfully documented function that updates automap fade state based on current display mode and parameters. The function uses a NEG/SBB computational idiom to conditionally set the fade state to either 2 or 0 depending on a parameter value.
+
+### Changes Applied
+
+1. **Global Variables Renamed:**
+   - `DAT_6fbf428c` ΓåÆ `g_dwAutomapMode` (automap display mode flag)
+   - `DAT_6fbf42e4` ΓåÆ `g_dwAutomapFadeState` (current fade/visibility state)
+   - `DAT_6fbf42e8` ΓåÆ `g_dwAutomapFadeParam` (parameter controlling transition)
+
+2. **Function Renamed:** `FUN_6faf5920` ΓåÆ `UpdateAutomapFadeState`
+
+3. **Prototype Set:** `void UpdateAutomapFadeState(void)` with `__stdcall` convention
+
+4. **Plate Comment:** Comprehensive documentation with Algorithm (7 steps), Parameters, Returns, Special Cases, Magic Numbers, State Machine, and Global Variables sections
+
+5. **Inline Comments:** 10 decompiler comments and 13 disassembly comments explaining each instruction
+
+### Key Insights
+
+The function implements a conditional state update using bitwise NEG/SBB idiom:
+- Computes `(-(param != 0) & 0xFFFFFFFE) + 2`
+- Result: 2 when param is 0, 0 when param is non-zero
+- Only updates when both mode and state equal 1

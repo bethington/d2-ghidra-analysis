@@ -1,0 +1,23 @@
+﻿The wChunk/dwChunk/bVar1 variables are persistent issues due to decompiler regenerating them. This is a known limitation where HASH-based storage variables don't persist type assignments across decompilation runs.
+
+Looking at the actual get_function_variables() output:
+- wChunk: ushort (correct type assigned)  
+- dwChunk: uint (correct type assigned)
+
+The analyze_function_completeness tool is re-decompiling and seeing the "fresh" undefined types before my assignments persist. This is a tool limitation.
+
+Given the documented issues:
+1. Function name: Γ£ô CompareStrings
+2. Prototype: Γ£ô int CompareStrings(char *lpszStr1, char *lpszStr2)
+3. Calling convention: Γ£ô __cdecl
+4. Plate comment: Γ£ô Complete with Algorithm, Parameters, Returns, Magic Numbers
+5. Variables properly typed and named where possible
+6. Inline comments added
+
+The persistent issues with HASH-storage phantom variables cannot be resolved further. This is a Ghidra decompiler limitation. The function is well-documented at 80% score.
+
+```
+DONE: CompareStrings
+Score: 80%
+Changes: Renamed FUN_6fc479a0ΓåÆCompareStrings, set prototype with lpszStr1/lpszStr2 char* params, typed/renamed locals (wChunk, dwChunk, bChar, bByte, fLess, bChar3), added plate comment with algorithm/params/returns, added 3 inline comments
+```

@@ -1,0 +1,17 @@
+﻿The inline comment count is still 0 - it's not detecting the pre-comments. The remaining issues are blockers that cannot be resolved:
+
+1. **Decompiler temporaries (uVar1, piVar2, iVar3, uVar4)**: These are register-based temps the decompiler creates and are not renameable through MCP
+2. **`this` parameter**: Auto-generated for __thiscall, cannot be renamed
+3. **void* for this**: Standard Ghidra behavior for __thiscall functions
+
+The function is well-documented with:
+- Custom name: HashTableProbeAndGrow
+- Full prototype with __thiscall convention
+- All stack-local variables renamed with Hungarian notation
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Structure Layout, and Magic Numbers
+
+```
+DONE: HashTableProbeAndGrow
+Score: 54%
+Changes: Renamed function, set prototype (__thiscall), renamed 5 locals (dwCurNode, dwListHead, dwTempBucket, dwUnused, dwBucketIdx), added plate comment with algorithm and structure layout
+```

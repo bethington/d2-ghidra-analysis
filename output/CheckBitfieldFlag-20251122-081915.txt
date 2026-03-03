@@ -1,0 +1,35 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function Name:** CheckBitfieldFlag  
+**Function Address:** 0x6fd83ab0  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Changes Made
+
+**Γ£à Issue Identified and Fixed:**
+- **Hungarian Notation Violation:** Variable `dwBitfieldArray` (type: `int`) was using incorrect `dw` prefix
+- **Resolution:** Renamed to `nBitfieldArray` to follow proper Hungarian notation (`int` ΓåÆ `n` prefix)
+
+### Function Overview
+
+This function is **completely documented** with:
+
+- **Γ£à Custom Name:** `CheckBitfieldFlag` (descriptive PascalCase name)
+- **Γ£à Function Prototype:** `uint __d2regcall CheckBitfieldFlag(int *pDataType, uint dwBitIndex)`
+- **Γ£à Calling Convention:** `__d2regcall` (custom D2 calling convention)
+- **Γ£à Comprehensive Plate Comment:** Detailed algorithm explanation with parameters and return values
+- **Γ£à Proper Variable Types:** All variables properly typed
+- **Γ£à Hungarian Notation:** All variables now follow correct type-to-prefix mapping
+- **Γ£à Inline Comments:** Detailed step-by-step comments in the decompiled code
+
+### Function Purpose
+
+**CheckBitfieldFlag** tests if a specific bit is set in a bitfield array stored in the global data table registry. It supports two different bitfield arrays based on the `pDataType` parameter and includes proper bounds checking.
+
+**Key Features:**
+- Validates bit index against maximum count
+- Supports primary/alternate bitfield array selection
+- Uses efficient bit manipulation (division by 32 via right shift)
+- Comprehensive error handling for out-of-bounds access
+
+The function is now **100% complete** and follows all documentation standards from FUNCTION_DOC_WORKFLOW_V2.md.

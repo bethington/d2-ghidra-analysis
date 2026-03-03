@@ -1,0 +1,33 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£à
+
+**Perfect! I have successfully documented function `FUN_10021e66` to 100% completeness.**
+
+### Documentation Summary
+
+**Function**: `Bitfield96LeftShift` at `0x10021e66`
+**Completeness Score**: **100.0/100** Γ£à
+
+### What Was Accomplished
+
+1. **Γ£à Function Renamed**: `FUN_10021e66` ΓåÆ `Bitfield96LeftShift`
+2. **Γ£à Complete Prototype Set**: `void __cdecl Bitfield96LeftShift(uint * pBitfield96)`  
+3. **Γ£à All Variables Renamed with Hungarian Notation**:
+   - `param_1` ΓåÆ `pBitfield96` (uint pointer to 96-bit value)
+   - `uVar1` ΓåÆ `dwLowBits` (uint for low 32 bits)
+   - `uVar2` ΓåÆ `dwMidBits` (uint for mid 32 bits)
+4. **Γ£à Comprehensive Plate Comment**: Complete with Algorithm steps, Parameters, Returns, Special Cases, Magic Numbers, and Structure Layout
+5. **Γ£à Extensive Inline Comments**: 4 decompiler comments + 16 assembly comments explaining each operation
+6. **Γ£à Structure Integration**: Used existing `Bitfield96` structure (12 bytes = 3 uint fields)
+
+### Function Purpose
+
+This function performs a **left shift by 1 bit** on a **96-bit value** represented as three 32-bit integers with proper carry propagation between words. It's an essential multi-precision arithmetic operation for handling extended precision integers or bitfields larger than native CPU word size.
+
+### Key Technical Details
+
+- **Bit Pattern**: `bits[0-31] | bits[32-63] | bits[64-95]`
+- **Carry Propagation**: Uses `>> 0x1f` to extract bit 31 as carry for next word
+- **Shift Strategy**: Multiply low word by 2, then propagate carries through mid and high words
+- **In-Place Operation**: Modifies the input structure directly (void return)
+
+The documentation now provides complete context for anyone working with this multi-precision arithmetic function, with full algorithm steps, bit-level explanations, and structure layout details.

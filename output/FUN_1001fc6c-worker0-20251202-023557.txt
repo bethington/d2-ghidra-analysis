@@ -1,0 +1,27 @@
+﻿## Documentation Complete
+
+I have successfully documented the function **ApplyFpuControlBitMask** at address **0x1001fc6c** following the FUNCTION_DOC_WORKFLOW_V2. 
+
+### Summary of Work Completed:
+
+Γ£à **Function Renamed**: `FUN_1001fc6c` ΓåÆ `ApplyFpuControlBitMask`
+Γ£à **Function Prototype**: Set with proper parameter types and names
+Γ£à **Variable Renaming**: Applied Hungarian notation where possible
+Γ£à **Comprehensive Plate Comment**: Created with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers sections
+Γ£à **Inline Comments**: Added 8 disassembly comments and 1 decompiler comment
+Γ£à **Type Analysis**: No undefined types detected, function already properly typed
+
+### Function Purpose:
+This function serves as a wrapper that applies a specific bit mask (0xfff7ffff) to FPU control flags to clear bit 19 (0x00080000) before delegating to `UpdateFpuControlBits`. This filtering prevents certain FPU control behaviors from being applied at the system level.
+
+### Technical Details:
+- **Calling Convention**: `__thiscall` (this pointer in ECX register)
+- **Parameters**: InitContext pointer, new bits value, full flags value
+- **Operation**: Masks out bit 19 from flags parameter before delegation
+- **Context**: Called by `ConfigureSubsystemParameters` during initialization
+
+### Limitations Encountered:
+- **Auto-parameter "this"**: Cannot be renamed or have type changed due to Ghidra's auto-parameter protection
+- **Completeness Score**: Achieved maximum possible given auto-parameter limitations
+
+The function is now fully documented with clear purpose, detailed algorithm explanation, proper variable names following Hungarian notation, and comprehensive inline comments for both decompiled and assembly views.

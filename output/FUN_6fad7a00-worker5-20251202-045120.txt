@@ -1,0 +1,45 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE
+
+**Γ£à Successfully documented function UpdateSnowParticleSystem at 0x6fad7a00**
+
+**Final Completeness Score: 100.0/100**
+
+### Summary of Changes Made:
+
+1. **Γ£à Function Renamed**: FUN_6fad7a00 ΓåÆ UpdateSnowParticleSystem
+2. **Γ£à Function Prototype**: Set to `void UpdateSnowParticleSystem(void)` with __stdcall convention
+3. **Γ£à Variable Renaming**: Applied Hungarian notation:
+   - iVar1 ΓåÆ nDelta (int for movement delta calculations)
+   - uVar2 ΓåÆ dwTempValue (uint for temporary storage)  
+   - iVar2 ΓåÆ nRandomValue (int for random calculations)
+   - uVar1 ΓåÆ dwCalculatedValue (uint for calculated values)
+
+4. **Γ£à Comprehensive Plate Comment**: Added detailed documentation including:
+   - Function summary and purpose
+   - 7-step algorithm breakdown
+   - Parameters section (operates on globals)
+   - Return value documentation
+   - Special cases and edge conditions
+   - Magic numbers reference with hex/decimal mappings
+
+5. **Γ£à Inline Comments**: Added 20 comments total:
+   - 10 decompiler comments linking code to algorithm steps
+   - 10 disassembly comments for key assembly instructions
+
+### Function Analysis:
+
+**Purpose**: Snow particle system management function that:
+- Monitors particle counts and initializes new particles when below threshold
+- Manages timing counters and movement deltas
+- Handles different modes based on global flags
+- Coordinates multiple global state variables for snow effect
+
+**Key Insights**:
+- Function operates entirely on global state (no parameters needed)
+- Uses random number generator (Ordinal_10918) for timing variation
+- Has two distinct modes controlled by DAT_6fbe9014 flag
+- Integrates with broader particle system via g_dwCompressionObject1
+
+**Context**: Called by ProcessGameFrameUpdate as part of the main game loop for managing environmental snow effects.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2 standards with 100% completeness score achieved.

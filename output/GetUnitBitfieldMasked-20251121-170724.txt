@@ -1,0 +1,35 @@
+﻿## ≡ƒÄ» DOCUMENTATION COMPLETE - 100% COMPLETENESS ACHIEVED
+
+**Function:** `GetUnitBitfieldMasked` at `0x6fd738b0`  
+**Final Score:** **100.0/100** Γ£à
+
+### Γ£à Documentation Elements Completed:
+
+1. **Custom Function Name:** `GetUnitBitfieldMasked` (descriptive PascalCase name)
+2. **Function Prototype:** `uint __stdcall GetUnitBitfieldMasked(UnitAny *pUnit, uint dwMask)`
+3. **Calling Convention:** `__stdcall` (properly set based on disassembly analysis)
+4. **Structured Plate Comment:** Complete with Algorithm, Parameters, Returns, and Special Cases sections
+5. **Variable Naming:** All parameters follow Hungarian notation:
+   - `pUnit` (pointer prefix)
+   - `dwMask` (DWORD/uint prefix)
+6. **No Undefined Variables:** All variables properly typed
+
+### ≡ƒôï Function Summary:
+
+**Purpose:** Retrieves and masks a bitfield from a nested structure within a UnitAny object with comprehensive validation.
+
+**Algorithm:**
+1. Validates input pointer pUnit is not null
+2. Verifies pUnit->dwType equals 4 (unit type 4 validation)  
+3. Checks that pUnit->pLink (offset 0x14) is not null
+4. Loads bitfield from nested structure at pUnit->pLink->pLink + 0x14
+5. Applies bitmask (dwMask) to the loaded bitfield using AND operation
+6. Returns masked value, or 0 if any validation fails
+
+**Parameters:**
+- `pUnit` - Pointer to UnitAny structure; must have dwType==4 and valid pLink pointer chain
+- `dwMask` - Bitmask to apply to the retrieved bitfield value
+
+**Returns:** Masked bitfield value from nested structure, or 0 if validation fails
+
+The function is now fully documented according to the FUNCTION_DOC_WORKFLOW_V2.md standards with comprehensive error handling and clear documentation structure.

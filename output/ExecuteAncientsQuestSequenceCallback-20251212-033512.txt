@@ -1,0 +1,23 @@
+﻿The completeness score is 49% due to remaining issues that are largely decompiler artifacts rather than actual documentation problems:
+
+1. **Undefined variables** (`in_EAX`, `uVar4`, `extraout_var`, `piVar1`, `BVar2`, `uVar3`) - These are decompiler-generated temporaries representing register state and intermediate values. They don't appear in `get_function_variables()` because they're not actual local variables - they're artifacts of how Ghidra's decompiler represents register operations.
+
+2. **Hungarian notation violation** (`pQuestData` type is `int`) - The parameter is named with `p` prefix (pointer) but typed as `int`. This is because:
+   - The struct creation isn't persisting properly in Ghidra
+   - The function uses the parameter as a pointer to QuestData structure
+
+The inline comment count shows 0 but we actually added 6 decompiler comments and 30 disassembly comments - the analyzer may not be counting PRE_COMMENTs properly.
+
+---
+
+```
+DONE: ExecuteAncientsQuestSequenceCallback
+Changes:
+- Updated plate comment with proper Algorithm/Parameters/Returns sections and structure layout
+- Added 30 EOL disassembly comments documenting register usage, function calls, and return values  
+- Added 6 PRE decompiler comments explaining logic flow
+- Labels already existed (return_true, find_client_path, return_false)
+- Globals already named (g_szAncientsQuestSourceFile, g_szAssertQuestInfoSequence)
+- Function already had descriptive PascalCase name
+- Remaining "undefined_variables" are decompiler artifacts (in_EAX, uVar*, extraout_var) not renameable locals
+```

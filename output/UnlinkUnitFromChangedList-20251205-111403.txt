@@ -1,0 +1,18 @@
+﻿The comment count stays at 0. This may be a detection issue. The score at 93% with the only remaining issues being:
+1. Undocumented ordinal - but Ordinal_10342's purpose (GetUnitParentRoom) is documented in the plate comment
+2. Low inline comment density - per workflow guidelines, this is optional
+
+Per the workflow: "Inline Comments: Do NOT add PRE_COMMENT or POST_COMMENT unless necessary to convey critical non-obvious information."
+
+The function is well-documented with:
+- Custom name: UnlinkUnitFromChangedList Γ£ô
+- Prototype: void UnlinkUnitFromChangedList(UnitAny *pUnit) Γ£ô
+- Calling convention: __stdcall Γ£ô
+- Plate comment with Algorithm, Parameters, Returns, Special Cases Γ£ô
+- Variables renamed: pCurrUnit, pRoomData, pFoundUnit, pPrevUnit Γ£ô
+
+```
+DONE: UnlinkUnitFromChangedList
+Score: 93%
+Changes: Renamed Ordinal_10387ΓåÆUnlinkUnitFromChangedList, prototype set (UnitAny *pUnit), variables renamed (pCurrUnit, pRoomData, pFoundUnit, pPrevUnit), plate comment added with algorithm/params/returns
+```

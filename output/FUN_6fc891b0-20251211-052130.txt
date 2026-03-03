@@ -1,0 +1,19 @@
+﻿The function cannot be decompiled because its body is 0 bytes. This is a Ghidra analysis issue - the function definition only contains the entry point but no code.
+
+**BLOCKED: FUN_6fc891b0 @ 0x6fc891b0**
+
+This function has a broken definition in Ghidra:
+- Entry point: 0x6fc891b0
+- Body: 0 bytes (only entry point, no code)
+- Decompilation: Fails with 500 error
+- Disassembly: Only shows 1 instruction (SUB ESP,0x20)
+
+The raw bytes at this address show valid x86 code (~0x100+ bytes), but Ghidra's function definition doesn't include them.
+
+**Manual Fix Required:**
+Please run the script `RecreateFunction.java` from Ghidra's Script Manager (Window ΓåÆ Script Manager ΓåÆ search "RecreateFunction" ΓåÆ Run). This will:
+1. Remove the broken function definition
+2. Re-disassemble the bytes
+3. Create a proper function
+
+After running the script, re-run this documentation workflow.

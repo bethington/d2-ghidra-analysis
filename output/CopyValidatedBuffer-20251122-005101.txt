@@ -1,0 +1,37 @@
+﻿## Γ£à DOCUMENTATION COMPLETED SUCCESSFULLY
+
+**Function Name:** `CopyValidatedBuffer`  
+**Function Address:** `0x6fd7cf40`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄë
+
+### Summary of Changes Made:
+
+1. **Fixed Hungarian Notation Violations** Γ£à
+   - `sourceBuffer` ΓåÆ `pSourceBuffer` (dword* requires 'p' prefix)
+   - `destBuffer` ΓåÆ `pDestBuffer` (dword* requires 'p' prefix)  
+   - `bufferSize` ΓåÆ `nBufferSize` (short requires 'n' prefix)
+
+2. **Updated Plate Comment** Γ£à
+   - Refreshed parameter names throughout the comprehensive documentation
+   - Maintained all algorithm details, special cases, and structure layout information
+
+### Final Function State:
+
+**Parameters:**
+- `pSourceBuffer` (dword*): Pointer to source buffer containing 24 DWORDs
+- `pDestBuffer` (dword*): Pointer to destination buffer for 24 DWORDs
+- `nBufferSize` (short): Expected size parameter (must equal 0x60)
+
+**Local Variables:**
+- `errorMessage` (dword): Error message string storage
+- `copyCount` (dword): Loop counter for DWORD copy operation
+- `currentSource` (dword): Current source pointer during copy
+
+### Function Characteristics:
+- **Purpose:** Validates buffer size and performs secure 96-byte DWORD copy
+- **Validation:** Enforces exact 0x60 byte buffer size requirement
+- **Error Handling:** Terminates process with exit code -1 on validation failure
+- **Performance:** Uses high-performance `rep movsd` for bulk copy operation
+- **Security:** Mandatory size validation prevents buffer overflow vulnerabilities
+
+The function is now **100% documented** with proper Hungarian notation, comprehensive plate comment, and all variables appropriately typed and named according to the coding standards.

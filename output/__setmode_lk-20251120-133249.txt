@@ -1,0 +1,33 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE** Γ£à
+
+**Function:** `__setmode_lk` at address `0x6fd59191`  
+**Final Completeness Score:** **100/100** ≡ƒÄ»
+
+### **Summary of Changes Made:**
+
+1. **Γ£à Type Resolution:** 
+   - Converted `undefined * *` ΓåÆ `void **` for file handle table pointer
+   - All variables now have proper types (byte, int *, uint)
+
+2. **Γ£à Variable Renaming with Hungarian Notation:**
+   - `param_1` ΓåÆ `nFileHandle` (file descriptor parameter)
+   - `param_2` ΓåÆ `nMode` (mode flags parameter) 
+   - `ppuVar1` ΓåÆ `ppvFileHandleEntry` (pointer to file handle table entry)
+   - `bVar2` ΓåÆ `bCurrentFlags` (current file mode flags)
+   - `pbVar1` ΓåÆ `pbFlagsPtr` (pointer to flags byte)
+   - `piVar2` ΓåÆ `pnErrno` (pointer to errno)
+   - `iVar3` ΓåÆ `nEntryOffset` (entry offset calculation)
+
+3. **Γ£à Function Prototype:** 
+   - Updated to `int __setmode_lk(int nFileHandle, int nMode)` with proper parameter types
+   - Maintained `__d2regcall` calling convention
+
+4. **Γ£à Comprehensive Plate Comment:**
+   - **Algorithm:** 8-step detailed process for mode flag manipulation
+   - **Parameters:** Clear documentation of both parameters with valid values
+   - **Returns:** Complete return value documentation including error cases
+
+### **Function Purpose:**
+`__setmode_lk` is a C runtime library function that sets file mode flags (text/binary) for a file handle by directly manipulating the global file handle table (`pFileHandleTable`). It supports text mode (0x8000) and binary mode (0x4000), returning the previous mode value or -1 on error.
+
+The function is now fully documented and achieves a perfect 100/100 completeness score with proper Hungarian notation, comprehensive documentation, and resolved undefined types.

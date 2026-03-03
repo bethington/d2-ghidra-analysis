@@ -1,0 +1,15 @@
+﻿The tool is detecting Ordinal_10003 as an "undocumented ordinal call" but this function doesn't CALL Ordinal_10003 - it IS CALLED BY it. This is a false positive in the completeness checker. The function at 93% is essentially complete given:
+
+1. Custom name: NET_QueueShutdownCallback Γ£ô
+2. Prototype with __stdcall calling convention Γ£ô  
+3. Properly typed parameters (byte*, dword) Γ£ô
+4. Comprehensive plate comment with algorithm Γ£ô
+5. Function body has Ghidra limitation (only 1 instruction visible)
+
+The ordinal issue is about the caller (Ordinal_10003), not this function. The plate comment already documents "Called by: Ordinal_10003 via InitializeNetworkContext callback registration".
+
+```
+DONE: NET_QueueShutdownCallback
+Score: 93%
+Changes: Renamed function, set __stdcall prototype with (byte* pbPacketData, dword dwDataSize), added plate comment documenting callback algorithm and manual byte disassembly, added disassembly comment. Note: Function body incomplete in Ghidra (1 instruction visible), full behavior documented in plate comment.
+```

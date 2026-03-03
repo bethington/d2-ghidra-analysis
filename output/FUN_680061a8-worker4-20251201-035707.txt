@@ -1,0 +1,24 @@
+﻿## ≡ƒÄë **FUNCTION DOCUMENTATION COMPLETE!**
+
+**Function: GetUnitDimensions** at address **0x680061a8** has been successfully documented with a **100.0/100 completeness score**.
+
+### Summary of Changes Made:
+
+Γ£à **Type Audit**: Fixed undefined4 return type ΓåÆ bool, normalized all parameter types  
+Γ£à **Function Naming**: Renamed FUN_680061a8 ΓåÆ GetUnitDimensions (PascalCase)  
+Γ£à **Prototype**: Set accurate signature with proper types and __cdecl convention  
+Γ£à **Variable Types**: All variables properly typed (uint *, bool return)  
+Γ£à **Hungarian Notation**: All variables renamed (pdwUnitType, pdwWidth, pdwHeight, dwTypeDataPtr)  
+Γ£à **Labels**: Created descriptive labels for all jump targets (case_small_units, case_large_units, etc.)  
+Γ£à **Plate Comment**: Comprehensive header with Algorithm, Parameters, Returns, Special Cases, Magic Numbers  
+Γ£à **Inline Comments**: Added 7 decompiler comments and 18 assembly comments  
+Γ£à **Verification**: Achieved 100% completeness score
+
+### Function Purpose:
+This function extracts width and height dimensions for game units based on their type. It handles two classes of units:
+- **Small units** (types 0,1,3): Use ushort dimensions at offsets +2, +6  
+- **Large units** (types 2,4,5): Use uint dimensions at offsets +0xc, +0x10
+
+The function demonstrates robust error handling with appropriate sentinel values and clear success/failure return codes.
+
+**Next steps:** The function is now fully documented and ready for use. All documentation standards have been met according to FUNCTION_DOC_WORKFLOW_V2.

@@ -1,0 +1,16 @@
+﻿Confirmed - there are no local variables with storage. The variables (uVar1, uVar2, iVar3, iVar4, iVar5) shown in the decompilation are purely register-based temporaries that Ghidra's decompiler inferred from register usage. These cannot be renamed because they have no storage location.
+
+The function is now documented with:
+- Custom name: GetDistanceBetweenUnits
+- Prototype: int GetDistanceBetweenUnits(UnitAny *pUnit1, UnitAny *pUnit2)
+- Calling convention: __stdcall
+- Plate comment: Complete with Algorithm, Parameters, Returns, Magic Numbers
+- Global renamed: g_adDistanceLUT
+
+The variables flagged are register temporaries without storage - they cannot be renamed. The score of 66% reflects automated detection of decompiler-generated names, but these are not renameable locals.
+
+```
+DONE: GetDistanceBetweenUnits
+Score: 66% (register temporaries not renameable)
+Changes: Renamed function, set prototype (UnitAny* params), added plate comment, renamed global DAT_6fde41d4ΓåÆg_adDistanceLUT
+```

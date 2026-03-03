@@ -1,0 +1,12 @@
+﻿The caller passes `piVar9` which is derived from `int *` calculations and `FindRegionByCoordinates` return value. It's truly a generic pointer (could be Room* or similar structure). The void* is intentional as this function is designed to work with multiple entity types.
+
+The 80% score is acceptable given:
+1. The void* is intentionally generic (documented in plate comment)
+2. The function is simple and well-documented
+3. Inline comments would be redundant given the comprehensive plate comment
+
+```
+DONE: ValidateEntityDrlgSubType
+Score: 80%
+Changes: Renamed from Ordinal_10082, updated prototype with pEntity param, added comprehensive plate comment with Algorithm/Parameters/Returns/Magic Numbers sections
+```

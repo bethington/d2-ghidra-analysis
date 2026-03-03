@@ -1,0 +1,16 @@
+﻿The function has a strong 93% completeness score. The remaining issues appear to be related to how the tool detects ordinals in the decompiled view - it's looking for "Ordinal_10670" calls in the code, but the function itself is named "IsMonsterPropertySet" (which is the actual Ordinal_10670). The checker appears to have a quirk where it's counting the function's own name as an undocumented ordinal call.
+
+The documentation is comprehensive and complete:
+- **Custom name**: IsMonsterPropertySet Γ£ô
+- **Prototype**: bool __stdcall IsMonsterPropertySet(int * pnUnitData) Γ£ô
+- **Calling convention**: __stdcall Γ£ô  
+- **Plate comment**: Detailed with Algorithm, Parameters, Returns, Special Cases, Magic Numbers Γ£ô
+- **Parameter renamed**: pnUnitData Γ£ô
+- **Related ordinals documented**: D2Common_DbgAssertion Γ£ô
+- **Inline comments**: 9+ strategic comments on key operations Γ£ô
+
+```
+DONE: IsMonsterPropertySet
+Score: 93%
+Changes: Renamed function to IsMonsterPropertySet, renamed pnUnitData parameter, added comprehensive plate comment with algorithm/parameters/returns/magic numbers, documented D2Common_DbgAssertion ordinal, added 9+ inline comments
+```

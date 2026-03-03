@@ -1,0 +1,41 @@
+﻿## Documentation Complete: ProcessSkillEvent at 0x6faeef90
+
+**Completeness Score: 100/100** Γ£ô
+
+### Summary
+
+Successfully documented function ProcessSkillEvent with complete accuracy:
+
+**Function Details:**
+- **Name**: ProcessSkillEvent
+- **Address**: 0x6faeef90:6faef02f
+- **Prototype**: `void __fastcall ProcessSkillEvent(UnitAny *pUnit, uint dwSkillId, uint dwParam)`
+- **Purpose**: Processes skill events for game units, validates skill IDs, invokes skill effect callbacks, manages missile targeting, and handles audio context cleanup
+
+**Changes Applied:**
+
+1. **Function Naming**: Renamed from FUN_6faeef90 to ProcessSkillEvent
+2. **Prototype**: Set complete signature with proper calling convention (__fastcall)
+3. **Variable Types Set**:
+   - param_1 ΓåÆ UnitAny * (pUnit)
+   - param_2 ΓåÆ uint (dwSkillId)
+   - param_3 ΓåÆ uint (dwParam)
+   - iVar1 ΓåÆ bool (fValidationResult)
+   - iVar2 ΓåÆ int (nSkillIndex)
+   - pContext ΓåÆ AudioContext * (pAudioContext)
+
+4. **Labels Created**: 4 jump targets documented
+5. **Global Data**: Renamed DAT_6fba6ff4 to g_SkillEventTable
+6. **Documentation**: 
+   - Comprehensive plate comment with 14-step algorithm, parameters, returns, special cases, magic numbers, and skill event table layout
+   - 16 decompiler inline comments mapping to algorithm steps
+   - 53 disassembly comments explaining assembly operations
+
+**Key Findings:**
+
+- Function validates skill IDs in range 0x7E-0x9B (126-155)
+- Accesses skill event table with 20-byte stride entries
+- Each table entry contains missile coordinate at +0x0 and callback function pointer at +0x4
+- Sets flag 0x40 in unit structure after processing
+- Removes audio context after skill execution
+- Triggers assertion and terminates program if skill ID out of range

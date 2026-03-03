@@ -1,0 +1,14 @@
+﻿The remaining issues are:
+1. Ordinal references in plate comment (not actual calls in code)
+2. Generic void* parameter (but we don't have the specific structure type defined)
+3. Low comment density (but this is a 2-instruction function)
+
+The function itself doesn't call any ordinals - the ordinals I mentioned are callers documented in the plate comment. The analyzer is detecting text mentioning "Ordinal_10340" and "Ordinal_10339" in the plate comment and flagging them.
+
+For the void* issue - without knowing the specific graphic data structure, using void* is appropriate. The function is complete for its simple purpose.
+
+```
+DONE: SetGraphicDataFrameRate
+Score: 76%
+Changes: Renamed from FUN_6fdbc8b0, set prototype with __fastcall void* pGfxData/uint dwFrameRate, added plate comment
+```

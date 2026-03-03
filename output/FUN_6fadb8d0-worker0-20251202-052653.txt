@@ -1,0 +1,26 @@
+﻿## FUNCTION DOCUMENTATION COMPLETE Γ£ô
+
+**Function:** UpdateTimeoutDeadline (0x6fadb8d0)  
+**Completeness Score:** 100/100
+
+### Summary of Changes Made:
+
+1. **Type Audit** - No state-based types found Γ£ô
+2. **Function Analysis** - Analyzed decompiled code, disassembly, xrefs, and variables Γ£ô
+3. **Type Resolution** - Fixed undefined types:
+   - `DVar1` (DWORD) ΓåÆ `dwCurrentTicks` (uint)
+   - `param_1` (int) ΓåÆ `dwTimeoutMilliseconds` (uint)
+4. **Structure Identification** - No structures accessed (simple scalar function) Γ£ô
+5. **Function Naming** - `FUN_6fadb8d0` ΓåÆ `UpdateTimeoutDeadline` Γ£ô
+6. **Prototype** - Set complete prototype with proper calling convention (__fastcall) Γ£ô
+7. **Global Renaming** - `DAT_6fbe908c` ΓåÆ `g_dwTimeoutDeadline` Γ£ô
+8. **Variable Renaming** - Applied Hungarian notation:
+   - Parameter: `dwTimeoutMilliseconds` (uint)
+   - Local: `dwCurrentTicks` (uint)
+9. **Documentation** - Added comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases Γ£ô
+10. **Inline Comments** - Added 4 decompiler comments and 8 assembly comments Γ£ô
+
+### Function Purpose:
+Updates a global timeout deadline by extending it with a duration offset. Uses GetTickCount() to get current system time and only updates the global deadline if the calculated new deadline would be later than the current one.
+
+The function is now fully documented according to FUNCTION_DOC_WORKFLOW_V2.md standards.

@@ -1,0 +1,29 @@
+﻿The Ghidra plugin is having issues with this address range. This is a significant problem - the function `PrisonOfIceTimerCallback` at `0x6fcd17c0` has broken boundaries and cannot be properly decompiled.
+
+**Summary of the Issue:**
+
+The function `PrisonOfIceTimerCallback` at `0x6fcd17c0` has a critical boundary problem:
+- The function entry point is defined at `0x6fcd17c0`
+- Only 1 instruction (PUSH EBX) is included in the function body
+- The remaining code from `0x6fcd17c1` to approximately `0x6fcd1920` is undefined/not part of any function
+- The decompiler cannot process the function because its body is incomplete
+- The `disassemble_bytes` MCP tool times out when attempting to fix this
+
+**Manual Fix Required in Ghidra:**
+1. Open Ghidra and navigate to address `0x6fcd17c0`
+2. Clear the existing function definition (right-click ΓåÆ Clear Function)
+3. Select the address range from `0x6fcd17c0` to approximately `0x6fcd1920`
+4. Press 'D' to disassemble the bytes
+5. Press 'F' to create a function at `0x6fcd17c0`
+6. Ghidra should auto-detect the function boundaries
+
+**Based on the hex dump analysis, the function:**
+- Uses __fastcall calling convention (ECX = first param, EDX = second param)
+- Takes a quest pointer in ECX and quest data in EDX
+- Accesses quest state data at offsets like +0x90, +0x8C, +0xFC, +0xF0, +0xF4
+- Has multiple return paths (returns 0/false via XOR AL,AL in some cases)
+- Calls several external functions for quest processing
+
+Would you like me to:
+1. Wait while you fix the function boundaries in Ghidra manually, then re-run the documentation?
+2. Document what I can infer from the hex dump and calling context without the decompiled code?

@@ -1,0 +1,11 @@
+﻿The disassembly comments ARE there:
+- `6fc44391: CALL 0x6fc44932 ; Fog.dll Assert - nMaxLength > 2`
+- `6fc44448: CALL 0x6fc44932 ; Fog.dll Assert - buffer overflow`
+
+The completeness analyzer has a detection issue, but the comments ARE set. The function is documented at 93% completeness, which is acceptable given the analyzer limitation.
+
+```
+DONE: FormatNumberWithSeparators
+Score: 93%
+Changes: Renamed function, set prototype (uint dwValue, Unicode* pwszOutput, int nMaxLength), renamed variables (nDigitCount, dwScanLen, nDigitPos, nOutPos, pwszCurr, nBufLen, pwszNext, szDigit, cDigit, pwszOut), set plate comment, added disassembly comments for Ordinal_10023 calls
+```

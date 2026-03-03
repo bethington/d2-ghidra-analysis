@@ -1,0 +1,27 @@
+﻿## **FUNCTION DOCUMENTATION COMPLETE: 100% COMPLETENESS ACHIEVED**
+
+**Function:** `YuvBlit32bpp` (formerly `_YUV_blit_32bpp@48`)  
+**Address:** `0x1000bea0`  
+**Completeness Score:** **100.0/100**
+
+### **Summary of Changes Made**
+
+Γ£à **Function Renamed**: `_YUV_blit_32bpp@48` ΓåÆ `YuvBlit32bpp` (PascalCase)  
+Γ£à **Prototype Updated**: Added proper parameter names and types using `byte*` for buffers  
+Γ£à **Global Variable Renamed**: `DAT_1002da88` ΓåÆ `g_dwYuvBlitMode` with proper typing  
+Γ£à **Parameters Properly Named**: All 12 parameters renamed with Hungarian notation  
+Γ£à **Comprehensive Plate Comment**: Complete documentation with Algorithm, Parameters, Returns, Special Cases, and Magic Numbers  
+Γ£à **Inline Comments Added**: 19 assembly comments and 1 decompiler comment documenting the calling sequence  
+
+### **Function Analysis Summary**
+
+This function serves as a **stdcall wrapper** around an internal YUV-to-RGB conversion function. It:
+
+- Takes 12 parameters for YUV plane data, target buffer configuration, and format options
+- Adds a global mode flag (`g_dwYuvBlitMode`) as the 13th parameter  
+- Calls the internal converter function `FUN_1000bef0`
+- Handles proper stack cleanup for both the internal call and stdcall return
+
+The function is fully documented according to FUNCTION_DOC_WORKFLOW_V2.md standards with proper Hungarian notation, type normalization, and comprehensive documentation coverage.
+
+**Ready for the next function to be documented.**

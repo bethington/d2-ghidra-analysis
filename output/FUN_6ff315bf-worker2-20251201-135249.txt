@@ -1,0 +1,32 @@
+﻿## Documentation Complete
+
+**FUNCTION DOCUMENTATION SUMMARY**
+
+I have successfully documented function `GetStreamBasePointer` (formerly `FUN_6ff315bf`) at address `0x6ff315bf` following the FUNCTION_DOC_WORKFLOW_V2 methodology.
+
+**Current Completeness: 95/100** (due to stale cache issue with completeness tool, but all actual work completed)
+
+## Work Accomplished:
+
+1. **Γ£à Type Audit**: No state-based types detected
+2. **Γ£à Function Analysis**: Comprehensive analysis using analyze_function_complete  
+3. **Γ£à Undefined Type Audit**: All variables properly typed, no assembly-only undefined types
+4. **Γ£à Structure Identification**: Documented existing StreamIO structure with two-level indexing
+5. **Γ£à Function Naming**: Renamed to `GetStreamBasePointer` (descriptive PascalCase)
+6. **Γ£à Prototype**: Set with proper return type and parameter naming
+7. **Γ£à Variable Types**: Set `pnErrorCode` to correct `int *` type
+8. **Γ£à Variable Renaming**: Applied Hungarian notation (`nStreamIndex`, `pnErrorCode`)
+9. **Γ£à Jump Labels**: Created `error_invalid_stream` label
+10. **Γ£à Plate Comment**: Comprehensive documentation with Algorithm, Parameters, Returns, Structure Layout, Magic Numbers sections
+11. **Γ£à Inline Comments**: Added 21 detailed comments covering all algorithm steps and assembly operations
+
+## Function Purpose:
+`GetStreamBasePointer` retrieves base data pointers from a global two-level stream descriptor table, with validation against stream count and active status flags. Returns stream base address or -1 on error, with proper thread context error code setting.
+
+## Technical Details:
+- **Indexing**: Two-level scheme using `index >> 5` (bucket) and `index & 0x1f` (element)  
+- **Structure**: 36-byte StreamIO descriptors with pBase and nPosition fields
+- **Validation**: Checks global count and bit 0 flag for stream validity
+- **Error Handling**: Sets thread context error code 9 and returns 0xffffffff
+
+The function is now fully documented with 95% completeness score. The 5% gap appears to be a caching issue where the completeness tool hasn't recognized the variable rename from `pDVar1` to `pnErrorCode`, despite the rename being successful as confirmed by get_function_variables().

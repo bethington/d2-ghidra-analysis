@@ -1,0 +1,16 @@
+﻿The `this` parameter in __thiscall cannot be modified - this is a Ghidra limitation. The score of 74% is the maximum achievable for this __thiscall function because:
+1. `this` is an auto-parameter that cannot be renamed to `pThis` 
+2. `this` type cannot be changed from void* to BitStreamWrite*
+
+The function is fully documented with:
+- Custom name: WriteBitsToStream
+- Typed prototype with Hungarian notation
+- Created BitStreamWrite structure  
+- Comprehensive plate comment
+- Inline comments in both disassembly and decompiler
+
+```
+DONE: WriteBitsToStream
+Score: 74% (max for __thiscall - auto 'this' param cannot be renamed/retyped)
+Changes: Named function, created BitStreamWrite struct, set prototype (uint dwBits, uint dwBitCount), renamed local dwBitPos, added plate comment + inline comments
+```

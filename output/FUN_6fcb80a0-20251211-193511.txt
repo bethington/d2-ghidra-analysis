@@ -1,0 +1,50 @@
+﻿The script didn't actually run successfully. The function still shows body of 1 byte. This function requires manual fixing in Ghidra. Let me document what I can from analyzing the hex dump:
+
+Based on the hex dump analysis:
+```
+56           PUSH ESI
+8B F2        MOV ESI, EDX      ; pQuestHandler
+57           PUSH EDI
+8B F9        MOV EDI, ECX      ; param from ECX
+56           PUSH ESI
+E8 3A 70 06 00  CALL xxxx      ; Some function
+85 C0        TEST EAX, EAX
+74 2B        JZ short_exit
+50           PUSH EAX
+E8 DC 6F 06 00  CALL xxxx      ; Get unit type
+83 F8 26     CMP EAX, 0x26     ; Compare to 0x26 (38)
+75 20        JNE exit2
+BA 04 00 00 00  MOV EDX, 4
+8B CF        MOV ECX, EDI
+E8 C9 9B FF FF  CALL xxxx
+85 C0        TEST EAX, EAX
+74 10        JZ exit2
+8B 40 18     MOV EAX, [EAX+0x18]  ; Get quest data
+5F           POP EDI
+89 70 74     MOV [EAX+0x74], ESI  ; Store pQuestHandler
+B8 01 00 00 00  MOV EAX, 1
+5E           POP ESI
+C2 04 00     RET 4
+exit2:
+5F           POP EDI
+33 C0        XOR EAX, EAX       ; Return 0
+5E           POP ESI
+C2 04 00     RET 4
+```
+
+This is a __fastcall function that:
+1. Takes pQuestHandler in EDX
+2. Calls a function to find something 
+3. Checks if unit type is 0x26 (38)
+4. If found, stores pQuestHandler at offset 0x74 of quest data
+5. Returns 1 on success, 0 on failure
+
+Looking at the xref from `SpawnCainFromCage`, this appears to be a callback for associating a quest handler with Cain after spawning him from the cage.
+
+The function is structurally broken (1-byte body). I cannot document it properly via MCP tools until the function is recreated with correct boundaries.
+
+```
+SKIPPED: FUN_6fcb80a0
+Score: 35%
+Reason: Function body is 1 byte (structural issue). Requires manual fix in Ghidra to recreate function with correct boundaries before documentation can proceed.
+```

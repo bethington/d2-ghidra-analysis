@@ -1,0 +1,19 @@
+﻿## Function Documentation Complete
+
+I have successfully documented function `FUN_68009160` (now `DispatchStringTableEntry`) with **100% completeness score**.
+
+### Summary of Changes:
+
+1. **Function Renaming**: `FUN_68009160` ΓåÆ `DispatchStringTableEntry`
+2. **Function Prototype**: Set return type to `void` and parameter to `dwDispatchCode`
+3. **Global Variable**: Renamed `PTR_s_D2CLIENT_DLL_68010d08` to `g_pplpszStringTable` with correct type `LPCSTR *`
+4. **Comprehensive Documentation**: Added plate comment with Algorithm, Parameters, Returns, Magic Numbers, and Error Handling sections
+5. **Inline Comments**: Added decompiler and disassembly comments explaining each step
+
+### Function Purpose:
+The function serves as a dispatcher that:
+- Takes a composite uint value containing a table index (low 8 bits) and secondary parameter (high 24 bits)
+- Uses the index to look up a string pointer from a global table
+- Calls `FUN_68009180` with the string pointer and extracted parameter
+
+The function is used in 2 locations and represents a clean string table dispatch pattern, likely for DLL function loading or similar string-based operations.

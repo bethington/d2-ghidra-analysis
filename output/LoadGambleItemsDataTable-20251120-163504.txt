@@ -1,0 +1,52 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETED
+
+**Function Name:** `LoadGambleItemsDataTable`  
+**Function Address:** `0x6fdc2c50`  
+**Final Completeness Score:** **100.0/100** ≡ƒÄ»
+
+### Summary of Documentation Completed
+
+Γ£à **Function Naming:** Already had custom PascalCase name  
+Γ£à **Function Prototype:** Updated with specific typed parameter `char* szGameDataPath`  
+Γ£à **Calling Convention:** Confirmed `__d2call` calling convention  
+Γ£à **Variable Types:** Resolved all undefined types from `dword`/`undefined4*` to proper `uint`/`uint*`  
+Γ£à **Variable Naming:** Applied Hungarian notation to all variables  
+Γ£à **Plate Comment:** Created comprehensive 23-line documentation with Algorithm, Parameters, and Returns sections  
+
+### Key Improvements Made
+
+1. **Type Resolution:**
+   - `local_28` through `local_4` ΓåÆ `dwStructType`, `dwFieldCount`, etc. (all `uint`)
+   - `pdwItemCode` ΓåÆ typed as `uint *` instead of `undefined4 *`
+
+2. **Variable Renaming (Hungarian Notation):**
+   - `nLineNumber` ΓåÆ `pTableData`
+   - `iVar1` ΓåÆ `nItemIndex` 
+   - `szFormat` ΓåÆ `szErrorMsg`
+   - `puVar2` ΓåÆ `pdwItemCode`
+   - `piVar3` ΓåÆ `pnLevelReq`
+   - `iVar4` ΓåÆ `nLoopIndex`
+   - `local_EDI_134` ΓåÆ `nItemCount`
+
+3. **Function Prototype:**
+   ```c
+   void __d2call LoadGambleItemsDataTable(char* szGameDataPath)
+   ```
+
+4. **Comprehensive Plate Comment:**
+   - 12-step algorithm description
+   - Detailed parameter documentation with IMPLICIT register parameter
+   - Complete return value specification including error conditions
+   - Performance and usage context notes
+
+### Function Purpose
+This function initializes the Diablo II gambling system by:
+- Parsing `gamble.txt` file to load gambling item entries
+- Looking up each item in the skill data table to get level requirements
+- Sorting items by level requirement using `qsort`
+- Building optimized lookup arrays for O(1) vendor queries
+- Creating a 99-entry level-based lookup table for character levels 1-99
+
+The function is critical for gambling NPCs to quickly determine which items are available to players based on their character level.
+
+**≡ƒÄ» ACHIEVEMENT: 100% Documentation Completeness Score Achieved!**

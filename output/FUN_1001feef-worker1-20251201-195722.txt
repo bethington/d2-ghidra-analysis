@@ -1,0 +1,41 @@
+﻿Based on the connection errors and the fact that I can't check for running processes, I need to provide instructions to the user to start Ghidra and the MCP server. Looking at the deployment script, it appears that Ghidra needs to be running with the GhidraMCP plugin enabled.
+
+I cannot proceed with the function documentation without a working connection to Ghidra. Here's what needs to be done to establish the connection:
+
+## Connection Issue: Ghidra MCP Server Not Running
+
+The Ghidra MCP server at `127.0.0.1:8089` is not accessible. To proceed with documenting function `FUN_1001feef` at address `0x1001feef`, you need to:
+
+### Required Steps:
+
+1. **Start Ghidra** with your project loaded (containing the function at `0x1001feef`)
+
+2. **Enable the GhidraMCP plugin** in Ghidra:
+   - Go to `File > Configure...`
+   - Navigate to `Miscellaneous > GhidraMCP`
+   - Check the checkbox to enable the plugin
+   - Click OK and restart Ghidra if needed
+
+3. **Start the MCP Server** in Ghidra:
+   - Go to `Tools > GhidraMCP > Start MCP Server`
+   - This should start the REST API server on port 8089
+
+4. **Navigate to the target function** in Ghidra:
+   - Use `Go To` (G key) and enter address `0x1001feef`
+   - Ensure you're positioned at the function start
+
+### Verification:
+
+Once Ghidra and the MCP server are running, I'll be able to:
+- Connect to the Ghidra REST API
+- Retrieve function information for `FUN_1001feef`
+- Proceed with the complete documentation workflow
+
+### Alternative (if plugin issues):
+
+If you're having trouble with the plugin, you can also try:
+1. Check if the deployment script built the plugin correctly: `.\deploy-to-ghidra.ps1`
+2. Manually copy the built extension from `target\` to your Ghidra Extensions directory
+3. Restart Ghidra and enable the plugin
+
+Please start Ghidra with the MCP server running, and I'll immediately begin the systematic documentation of function `FUN_1001feef` following the complete FUNCTION_DOC_WORKFLOW_V2 methodology.

@@ -1,0 +1,24 @@
+﻿The Ghidra MCP server is not running. Let me check if there's a way to start it or if we need to provide instructions to the user.
+
+The Ghidra MCP server at localhost:8089 is not currently running. To proceed with function documentation, you need to:
+
+1. **Start Ghidra** with a project containing the binary you want to analyze
+2. **Load the GhidraMCP plugin** (should appear in the Plugin Manager under "Model Checking and Proofs")  
+3. **Activate the plugin** by checking the box and clicking "Configure" if needed
+4. **Open the CodeBrowser** with your target binary loaded
+5. **Navigate to function FUN_1001e299 at address 0x1001e299** and position your cursor there
+
+The plugin will start the HTTP server on port 8089 and allow me to proceed with the systematic function documentation workflow.
+
+Once Ghidra is running with the MCP plugin active, I'll be able to:
+
+- Perform comprehensive function analysis using `analyze_function_complete()`
+- Check for undefined types in both decompiled code and disassembly  
+- Identify structure types and create proper data type definitions
+- Set accurate function prototype with calling convention
+- Apply Hungarian notation to all variables with proper type prefixes
+- Create detailed plate comment following the format guide
+- Add inline comments for algorithm steps and assembly details
+- Verify 100% completeness score with `analyze_function_completeness()`
+
+Please start Ghidra with the MCP plugin and let me know when the connection is established so I can begin the documentation process.

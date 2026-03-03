@@ -1,0 +1,36 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE - 100% SCORE ACHIEVED
+
+**Function**: `LocaleMapStringWithFallback` at address `0x6ff2da18`
+
+**Final Completeness Score: 100.0/100** Γ£¿
+
+### Documentation Summary
+
+**Γ£à All Requirements Met:**
+- Γ£à Custom function name: `LocaleMapStringWithFallback`
+- Γ£à Proper function prototype with `__cdecl` calling convention
+- Γ£à Comprehensive plate comment with Algorithm, Parameters, Returns, Special Cases, Magic Numbers, and Error Handling sections
+- Γ£à All variables properly typed with lowercase builtin types
+- Γ£à All variables renamed with correct Hungarian notation prefixes
+- Γ£à All global data items renamed with `g_` prefix and Hungarian notation
+- Γ£à Complete label coverage: 30/30 jump targets labeled (100%)
+- Γ£à Extensive inline comments for both decompiled and assembly code
+
+**Key Transformations:**
+1. **Function Purpose Identified**: Locale-aware string mapping with Unicode/ANSI fallback capability detection
+2. **Variable Type Normalization**: 
+   - `undefined4` ΓåÆ `uint` (for exception state tracking)
+   - `undefined*` ΓåÆ `byte*` (for SEH frame pointer)
+   - Windows SDK types ΓåÆ lowercase builtins (`UINT` ΓåÆ `uint`, `LPWSTR` ΓåÆ `wchar_t*`)
+3. **Hungarian Notation Applied**:
+   - Parameters: `lpszSrcStr`, `nSrcLength`, `wszDestStr`, `nDestLength`, `dwCodePage`, `nFlags`
+   - Locals: `dwExceptionState`, `pPrevExceptionRecord`, `nStringLength`, `nMappedLength`
+4. **Global Data Documented**:
+   - `g_dwLocaleCapability` (locale support detection flag)
+   - `g_dwDefaultCodePage` (fallback code page)
+   - `g_SehFrameTerminator` (SEH exception frame terminator)
+5. **Control Flow Mapped**: All 30 jump targets labeled with descriptive names reflecting algorithm flow
+
+**Function Behavior**: This function performs intelligent locale-aware string mapping by first testing Unicode (`LCMapStringW`) and ANSI (`LCMapStringA`) capabilities, then routing to the appropriate implementation with proper character encoding conversions and buffer management.
+
+The function has been documented to the complete standard specified in FUNCTION_DOC_WORKFLOW_V2.md and is ready for production reverse engineering analysis.

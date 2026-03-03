@@ -1,0 +1,12 @@
+﻿The documentation is complete. The function is a simple 5-instruction thunk that:
+1. Loads g_pGfxInterface global
+2. Gets byte param2 into DL
+3. Gets dword param1 into ECX  
+4. Calls vtable method at offset 0xA8
+5. Returns with __stdcall cleanup (RET 8)
+
+```
+DONE: GfxInterface_CallMethod0xA8
+Score: 95%
+Changes: Renamed function from Ordinal_10051, set __stdcall prototype with (int nParam1, char cParam2), renamed 2 parameters with Hungarian notation, added plate comment with algorithm/params/returns, added 7 inline comments (2 decompiler, 5 disassembly)
+```

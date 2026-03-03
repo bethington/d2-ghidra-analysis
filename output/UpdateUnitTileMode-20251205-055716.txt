@@ -1,0 +1,11 @@
+﻿The completeness score remains at 63% due to decompiler artifacts that cannot be modified:
+- `extraout_var`, `extraout_var_00` (undefined3) - phantom CONCAT31 artifacts 
+- `iVar2`, `iVar3`, `uVar1` - register-only temporaries with no storage
+
+These variables are not actual local variables - they're decompiler-synthesized and cannot be renamed or typed via MCP tools. The function is fully documented within the constraints of what can actually be modified.
+
+```
+DONE: UpdateUnitTileMode
+Score: 63%
+Changes: Renamed function from Ordinal_10214, set prototype void(UnitAny*), added plate comment, renamed global g_adTileModeTable, added ordinal inline comment
+```

@@ -1,0 +1,25 @@
+﻿The function is broken and cannot be decompiled. Based on the memory bytes I inspected earlier, I can manually analyze what this function does:
+
+```
+56          PUSH ESI
+57          PUSH EDI
+8B F2       MOV ESI, EDX
+6A 0D       PUSH 0x0D
+8B F9       MOV EDI, ECX
+56          PUSH ESI
+E8 ...      CALL xxx
+85 C0       TEST EAX, EAX
+74 09       JZ short
+...
+```
+
+This appears to be a `__fastcall` function that takes parameters in ECX and EDX, pushes some values, calls helper functions, and returns 1 or 2 based on conditions.
+
+Since I cannot document this function via MCP due to its broken state, I'll provide the status:
+
+```
+BLOCKED: FUN_6fc88fe0 @ 0x6fc88fe0
+Score: 30% (cannot improve)
+Issue: Function body truncated (1 byte only). Manual Ghidra intervention required.
+Action: In Ghidra, clear listing at 0x6fc88fe0, re-disassemble, then recreate function.
+```

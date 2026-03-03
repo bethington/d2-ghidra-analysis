@@ -1,0 +1,12 @@
+﻿This function is problematic - it's truncated to a single instruction and the decompiler fails with a 500 error. This is a structural issue in Ghidra that needs manual intervention to fix. The function body only shows as `6fc851c0 - 6fc851c0` (single byte range) when it should extend to around `6fc853bf`.
+
+Given the complexity of this issue, I cannot document this function through the MCP interface. The function needs to be manually recreated in Ghidra by:
+1. Deleting the truncated function at 0x6fc851c0
+2. Disassembling the bytes from 0x6fc851c0 to approximately 0x6fc853bf
+3. Creating a new function at 0x6fc851c0
+
+```
+DONE: FUN_6fc851c0 - CANNOT DOCUMENT
+Score: 0%
+Issue: Function truncated to 1 instruction (SUB ESP,0x68). Decompiler returns 500 error. Requires manual Ghidra intervention to recreate function body from 0x6fc851c0-0x6fc853bf.
+```

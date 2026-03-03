@@ -1,0 +1,12 @@
+﻿The score is 90%. The `uStack00000004` is a phantom variable that cannot be typed - it's the return address storage for non-returning calls (synthesized by the decompiler). Since:
+1. It doesn't appear in get_function_variables() 
+2. It stores literal return addresses (0x6ff6b1b2, 0x6ff6b1dc)
+3. The code paths are marked "does not return"
+
+This is a Ghidra decompiler artifact representing dead code (what would happen if the non-returning calls returned). It cannot be fixed.
+
+```
+DONE: GetAsyncIoResult
+Score: 90%
+Changes: Renamed Ordinal_10095ΓåÆGetAsyncIoResult, created AsyncData struct, set typed prototype with __fastcall, added plate comment with Algorithm/Parameters/Returns/Magic Numbers sections
+```

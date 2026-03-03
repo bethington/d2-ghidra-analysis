@@ -1,0 +1,11 @@
+﻿The issue is that the function uses a generic void* and we don't know the specific structure type. Since this is a simple accessor function and the specific structure type cannot be determined without more context, the 80% score is appropriate. The function is well-documented with:
+- Custom name: GetStructFieldAt0x10
+- Proper prototype with typed parameter
+- Plate comment with Algorithm, Parameters, Returns
+- Inline comments
+
+```
+DONE: GetStructFieldAt0x10
+Score: 80%
+Changes: Renamed FUN_6fb79710 to GetStructFieldAt0x10, typed param_1 as void*, added plate comment and inline comments
+```

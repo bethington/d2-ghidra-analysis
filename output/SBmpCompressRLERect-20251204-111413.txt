@@ -1,0 +1,11 @@
+﻿80% score. The remaining issues are:
+1. `void* pSrcBmp` flagged as generic - but for raw bitmap pixel data, `void*` is the correct type (it's not a struct, it's raw pixel bytes)
+2. Comment density - the function is only ~10 lines of actual logic, plate comment covers it well
+
+The `void*` for bitmap data is intentional and correct - bitmap pixel buffers are raw byte arrays that could be 8-bit, 16-bit, 24-bit, or 32-bit depending on bit depth. Using `void*` is the appropriate abstraction.
+
+```
+DONE: SBmpCompressRLERect
+Score: 80%
+Changes: Renamed function, set prototype with typed params, renamed locals (dwLeft/dwTop/dwWidth/dwHeight), added plate comment
+```

@@ -1,0 +1,11 @@
+﻿The remaining issues are:
+1. `this` parameter - This is Ghidra's implicit __thiscall parameter and cannot be renamed. It's a standard convention.
+2. `void*` type quality - No structure type defined for this hash table container class.
+
+Both are limitations beyond what can be fixed without creating a full struct definition for the container class. The 74% score reflects practical completion.
+
+```
+DONE: CleanupRegionListEntries
+Score: 74%
+Changes: renamed function, set prototype with nDestroyMode param, renamed 6 vars (dwRegionIdx, nRegionSize, dwLinkOffset, pPrevNode, nArrayOffset, pNode), added plate comment with algorithm/params/returns/magic numbers
+```

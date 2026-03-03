@@ -1,0 +1,32 @@
+﻿## DOCUMENTATION COMPLETE Γ£à
+
+**Function:** CleanupSuperUniqueMonsters  
+**Address:** 0x6fda34b0  
+**Final Completeness Score:** **100.0/100**
+
+### Summary of Documentation Work:
+
+The function was already well-documented, but needed the plate comment to be properly formatted according to the workflow standards. I've now completed the documentation with:
+
+Γ£à **Custom Function Name:** CleanupSuperUniqueMonsters  
+Γ£à **Function Prototype:** `void __d2regcall CleanupSuperUniqueMonsters(void)`  
+Γ£à **Calling Convention:** `__d2regcall`  
+Γ£à **Proper Variable Names:** 
+- `monsterIndex` (dword) - Loop counter for iterating through monsters
+- `tableOffset` (dword) - Byte offset for accessing monster structure entries
+
+Γ£à **Comprehensive Plate Comment:** Now includes all required sections:
+- **Algorithm:** 8-step detailed process description
+- **Parameters:** Documents that function takes no parameters
+- **Returns:** Explains void return with cleanup validation
+- **Structure Details:** Documents 44-byte entry size and critical field info
+
+### Key Technical Details Documented:
+
+- **Purpose:** Cleanup SuperUnique monster table at game shutdown (boss monsters like Diablo, Mephisto, Baal)
+- **Structure Size:** 0x2C (44 bytes) per monster entry
+- **Critical Field:** Offset +0x28 must be zero during cleanup (likely reference count/active flag)
+- **Assertions:** MonsterTbls.cpp:1603 and 1607 provide validation checkpoints
+- **Memory Safety:** Prevents dangling pointers by clearing table reference and count
+
+The function is now **100% documented** according to the FUNCTION_DOC_WORKFLOW_V2.md standards.

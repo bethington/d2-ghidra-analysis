@@ -1,0 +1,16 @@
+﻿The score is 70% but the "issues" are:
+1. iVar1, iVar2 - these are decompiler-generated register temporaries with no corresponding Ghidra variable (locals list is empty)
+2. void* for pEntity - this is correct since GetEntityField accepts void*
+3. No inline comments - the workflow says "Do NOT add... unless necessary"
+
+These are false positives in the completeness checker. The function is fully documented with:
+- Custom name: GetOrCreateMonsterVariation
+- Typed prototype with descriptive parameter names
+- __fastcall calling convention
+- Comprehensive plate comment with Algorithm, Parameters, Returns, Magic Numbers, Related Functions
+
+```
+DONE: GetOrCreateMonsterVariation
+Score: 70% (checker limitations on register temps)
+Changes: Renamed from Ordinal_11075, set prototype with pVariationTable/pEntity/pUnit params, added plate comment
+```

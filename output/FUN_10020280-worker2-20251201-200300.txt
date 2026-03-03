@@ -1,0 +1,41 @@
+﻿The connection is still not working. This is because:
+
+1. Ghidra has started but needs to load a project 
+2. The user needs to manually enable and start the MCP plugin within Ghidra
+3. The MCP server needs to be started from within Ghidra's Tools menu
+
+**To document function FUN_10020280 at address 0x10020280, you need to:**
+
+1. **Open Ghidra** (should already be running now)
+
+2. **Load your binary/project** in Ghidra that contains the function at 0x10020280
+
+3. **Enable the GhidraMCP plugin:**
+   - Go to **File > Configure...**
+   - Navigate to **Miscellaneous > GhidraMCP**
+   - Check the checkbox to enable it
+   - Click **OK** and restart Ghidra if prompted
+
+4. **Start the MCP server:**
+   - In Ghidra, go to **Tools > GhidraMCP > Start MCP Server**
+   - This will start the HTTP server on port 8089
+
+5. **Navigate to function 0x10020280** in Ghidra (use Go To: address 0x10020280)
+
+Once you've completed these steps, I can proceed with the comprehensive function documentation workflow using the FUNCTION_DOC_WORKFLOW_V2 process.
+
+The workflow I have prepared will:
+- Γ£à Build and deploy the plugin (completed)
+- Run mandatory type audit
+- Gather complete function analysis  
+- Perform undefined type audit
+- Identify and create structure types
+- Rename function with descriptive name
+- Set accurate function prototype
+- Set correct data types for variables
+- Rename all variables with Hungarian notation
+- Create comprehensive plate comment
+- Add inline comments
+- Verify 100% completeness score
+
+Please complete the Ghidra setup steps above, then let me know when the MCP server is running and you're positioned at function 0x10020280. I'll then continue with the systematic documentation process.

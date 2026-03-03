@@ -1,0 +1,34 @@
+﻿Perfect! The variables are properly renamed:
+- nHitClass (int)
+- nTempFlags (undefined4)
+- flDelay (float)
+- flSoundIdAsFloat (undefined4)
+- nFlags (undefined4)
+- flParam (float)
+
+## Documentation Complete
+
+**Function: PlayStateSoundEffect at 0x6faf4650**
+
+**Completeness Score: 100.0/100**
+
+### Summary of Changes:
+
+1. **Function Renamed**: FUN_6faf4650 ΓåÆ PlayStateSoundEffect
+2. **Structure Created**: StateDescriptor (8 bytes) with fields dwState and dwStateValue
+3. **Prototype Set**: `int __fastcall PlayStateSoundEffect(StateDescriptor * pStateDesc)`
+4. **Variables Renamed** (with Hungarian notation):
+   - param_1 ΓåÆ pStateDesc (StateDescriptor *)
+   - iVar1 ΓåÆ nHitClass (int)
+   - fVar2 ΓåÆ flDelay (float)
+   - fVar3 ΓåÆ flParam (float)
+   - iVar4 ΓåÆ nFlags (int)
+   - fVar1 ΓåÆ flSoundIdAsFloat (float)
+   - iVar2 ΓåÆ nTempFlags (int)
+   - iVar3 ΓåÆ nFlags (int)
+
+5. **Plate Comment**: Complete documentation with Algorithm (6 steps), Parameters, Returns, Special Cases, Magic Numbers Reference, and Structure Layout table
+6. **Inline Comments**: 12 decompiler comments and 19 disassembly comments added
+
+### Function Purpose:
+This function plays sound effects based on state transitions. It checks the state field (0 for initialization, 1 for active) and triggers different sound effects with specific sound IDs (0x4, 0x6, or 0x300) based on the state and state value thresholds (0xd3 or 0x1ac). The function always returns 1 (success).

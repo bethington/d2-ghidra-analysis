@@ -1,0 +1,32 @@
+﻿Perfect! I have successfully completed the documentation of the **ValidateSlotOrExit** function and achieved **100% completeness score**.
+
+## Documentation Summary
+
+**Function:** ValidateSlotOrExit  
+**Address:** 0x6fd8c520  
+**Final Score:** 100.0/100 Γ£à
+
+### Improvements Made:
+
+1. **Fixed Hungarian Notation Violations:**
+   - `slotDataPtr` ΓåÆ `pSlotData` 
+   - `playerDataPtr` ΓåÆ `pPlayerData`
+
+2. **Enhanced Function Prototype:**
+   - Changed from generic `void*` parameters to specific structure types
+   - `void ValidateSlotOrExit(SlotValidationContext* pSlotData, PlayerData* pPlayerData)`
+   - Maintained `__d2regcall` calling convention
+
+3. **Created Comprehensive Plate Comment:**
+   - **Algorithm section:** 6-step detailed process flow
+   - **Parameters section:** Complete documentation of both parameters with types and purposes
+   - **Returns section:** Explains the non-normal return behavior and exit conditions
+   - Total: 18 lines of comprehensive documentation
+
+### Key Function Details:
+- **Purpose:** Validates slot and player data with error handling and delegation
+- **Error Codes:** 0x3dd (NULL slot), 0x3df (NULL field), 0x3de (invalid state)
+- **Behavior:** Either exits with error status -1 or delegates to ValidateSlotRequirements
+- **Structure Access:** Uses field offsets +0x50 (slot) and +0x10 (player data)
+
+The function is now fully documented according to the FUNCTION_DOC_WORKFLOW_V2.md standards with no remaining issues or violations.

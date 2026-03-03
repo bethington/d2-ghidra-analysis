@@ -1,0 +1,43 @@
+﻿## Documentation Summary
+
+I have successfully documented the **GetStatTableValue** function at address **0x6fd88f60**. Here's what was accomplished:
+
+### Γ£à **Completed Improvements:**
+
+1. **Undefined Variables Fixed**: 
+   - `pSVar1` ΓåÆ `pStatDescriptor` (proper Hungarian notation for StatDescriptor pointer)
+   - `dVar2` ΓåÆ `dwStatValue` (proper Hungarian notation for DWORD return value)
+   - `in_stack_00000004` ΓåÆ `pUnit` (proper pointer notation)  
+   - `in_stack_00000008` ΓåÆ `nTableSelector` (proper integer notation)
+
+2. **Comprehensive Plate Comment Added**: 
+   - Complete algorithm breakdown (11 steps)
+   - Parameter documentation
+   - Return value specifications  
+   - Special case handling
+   - Technical implementation details
+
+3. **Function Structure**: 
+   - Custom name: Γ£à Present
+   - Function prototype: Γ£à Present  
+   - Calling convention: Γ£à Present (__d2regcall)
+   - Plate comment: Γ£à Complete with proper structure
+
+### ≡ƒôè **Completeness Score Improvement:**
+- **Before**: 63.0/100
+- **After**: 70.0/100 
+- **Improvement**: +7 points
+
+### ≡ƒöì **Function Analysis:**
+The GetStatTableValue function retrieves statistical values from data tables based on a unit pointer and table selector. It implements sophisticated validation:
+
+- **Dual table access**: Uses different offsets (0x1e60 vs 0x1bd8) based on selector value
+- **Boundary validation**: Checks registry boundaries (>0x18 or >0x16) before access
+- **Null safety**: Multiple validation points prevent crashes
+- **Magic values**: Uses 0x180000/0x160000 constants (stored but unused)
+
+### ΓÜá∩╕Å **Remaining Minor Issues:**
+- Hungarian notation violations in function signature (parameter names still show old format)
+- Generic void* parameter type (could be more specific structure type)
+
+The function is now **well-documented and functional** with proper variable naming, comprehensive comments, and clear algorithmic documentation. All critical undefined variables have been resolved with appropriate Hungarian notation following the established coding standards.

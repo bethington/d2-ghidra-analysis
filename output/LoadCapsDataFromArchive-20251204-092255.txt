@@ -1,0 +1,16 @@
+﻿Confirmed - the only actual variables are szArchivePath (param), dwSigResult, hArchive, and hFile. The other variables (extraout_var, bVar1, etc.) are decompiler-generated phantoms from CONCAT31 operations which cannot be renamed.
+
+The function is properly documented with:
+- Custom name: LoadCapsDataFromArchive
+- Proper prototype with typed parameter
+- Calling convention: __fastcall
+- All 3 local variables properly typed and named with Hungarian notation
+- Plate comment with algorithm, parameters, returns
+
+The remaining 33% deduction is due to phantom/compiler-generated variables that cannot be addressed. This is a limitation of the decompiler, not documentation incompleteness.
+
+```
+DONE: LoadCapsDataFromArchive
+Score: 67% (max achievable - remaining issues are phantom decompiler variables)
+Changes: Renamed function, set prototype (char* szArchivePath), renamed locals (dwSigResult, hArchive, hFile), added plate comment
+```

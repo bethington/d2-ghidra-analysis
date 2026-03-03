@@ -1,0 +1,34 @@
+﻿## DOCUMENTATION COMPLETED! ≡ƒÄë
+
+**Function: CenterPositionInTileAndUpdate**
+**Address: 0x6fd5db40**
+**Final Completeness Score: 100.0/100**
+
+### Summary of Completion:
+
+Γ£à **Custom Name**: CenterPositionInTileAndUpdate  
+Γ£à **Function Prototype**: `void __stdcall CenterPositionInTileAndUpdate(uint * pCoordinates)`  
+Γ£à **Calling Convention**: `__stdcall`  
+Γ£à **Plate Comment**: Complete with Algorithm, Parameters, and Returns sections  
+Γ£à **Variable Types**: All properly typed (no undefined variables)  
+Γ£à **Hungarian Notation**: Compliant  
+
+### Key Function Details:
+
+**Purpose**: Centers fixed-point 16.16 coordinates within their respective tiles and updates the room validation.
+
+**Algorithm**:
+1. Loads X and Y coordinates from the input structure
+2. Masks coordinates to extract tile position (clears lower 16 bits) 
+3. Centers position within tile by adding 0x8000 (half tile offset)
+4. Calls UpdatePositionAndValidateRoom with centered coordinates
+
+**Parameters**: 
+- `pCoordinates` (uint*): Pointer to coordinate structure with X at offset +0x0 and Y at offset +0x4
+
+**Technical Notes**: 
+- Uses Diablo II's fixed-point 16.16 coordinate system
+- Upper 16 bits = tile coordinate, lower 16 bits = sub-tile position
+- 0x8000 represents the center of a tile (50% offset)
+
+The function is now completely documented with 100% completeness score achieved!

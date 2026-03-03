@@ -1,0 +1,13 @@
+﻿The signature shows `void * this` even though we set `TSExplicitList * this`. This is Ghidra's __thiscall behavior - the `this` parameter is always displayed as `void *` but the return type shows the correct structure. This is a Ghidra limitation, not a documentation issue.
+
+The function is now documented with:
+- Custom name: TSExplicitList_ScalarDeletingDestructor
+- Prototype with typed return and correct parameter
+- Plate comment with algorithm, parameters, returns
+- Variables renamed with Hungarian notation (pnHeadLink, dwOffset, nHeadValue, pnNode, pnTarget)
+
+```
+DONE: TSExplicitList_ScalarDeletingDestructor
+Score: 74%
+Changes: Renamed function, set prototype with TSExplicitList* return type, renamed 5 local variables with Hungarian notation, added plate comment with algorithm/params/returns
+```

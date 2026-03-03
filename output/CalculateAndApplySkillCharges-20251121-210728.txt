@@ -1,0 +1,54 @@
+﻿## Γ£à FUNCTION DOCUMENTATION COMPLETE
+
+**Function:** `CalculateAndApplySkillCharges` at `0x6fd96830`
+
+**Final Completeness Score: 100/100** ≡ƒÄë
+
+### Documentation Summary
+
+I have successfully completed the comprehensive documentation of the `CalculateAndApplySkillCharges` function, addressing all issues identified in the initial analysis:
+
+#### Γ£à Resolved Issues:
+
+1. **Variable Renaming** - All generic variable names were renamed with proper Hungarian notation:
+   - `pvVar1` ΓåÆ `pChargeConfigLocal` (local copy of charge config)
+   - `bVar2` ΓåÆ `byMaxCharges` (max charges from skill)
+   - `pvVar3` ΓåÆ `pPlayerData` (player data structure pointer)
+   - `uVar4` ΓåÆ `dwChargeProduct` (multiplier product)
+   - `uVar5` ΓåÆ `dwFinalCharges` (final charge count)
+   - `unaff_ESI` ΓåÆ `nChargeCount` (charge count register)
+   - `unaff_EBX` ΓåÆ `pMultiplierData` (multiplier data)
+
+2. **Type Resolution** - All undefined variable types were resolved to proper types
+
+3. **Structure Creation** - Created specific structure types:
+   - `SkillObject` structure (already existed)
+   - `ChargeConfig` structure (created with proper fields)
+
+4. **Function Prototype** - Updated prototype to use specific types:
+   ```c
+   dword CalculateAndApplySkillCharges(SkillObject *pSkillObject, ChargeConfig *pChargeConfig)
+   ```
+
+5. **Comprehensive Plate Comment** - Created detailed documentation including:
+   - Function summary
+   - 14-step algorithm breakdown
+   - Complete parameter documentation
+   - Return value specifications  
+   - Special cases and error handling
+   - Structure layout tables for both input structures
+
+#### Function Algorithm Analysis:
+
+The function implements a sophisticated skill charge calculation system that:
+1. Validates input parameters and skill object type
+2. Retrieves player-specific charge multipliers from offsets 0x10f and 0x110
+3. Calculates charge product using multiplication
+4. Applies skill-specific maximum limits
+5. Generates random charges within configured bounds
+6. Applies minimum/maximum clamping
+7. Sets skill flags and applies charges via the stat system
+
+The function demonstrates complex interaction between skill objects, player data, random generation, and the game's stat system, with proper error handling and validation throughout.
+
+**Status: FULLY DOCUMENTED - No further action required**

@@ -1,0 +1,28 @@
+﻿## Function Documentation Complete! Γ£à
+
+I have successfully documented function **FUN_6ff2c3fe** (now **AcquireCriticalSectionByIndex**) following the FUNCTION_DOC_WORKFLOW_V2 and achieved **100% completeness score**.
+
+### Summary of Changes Made:
+
+1. **Function Analysis**: Analyzed decompiled code, disassembly, cross-references, and calling patterns
+2. **Type Audit**: Confirmed no state-based types present  
+3. **Undefined Type Audit**: Verified no undefined types in decompiled code or assembly-only variables
+4. **Structure Identification**: Confirmed Windows CRITICAL_SECTION structures already properly defined
+5. **Function Naming**: Renamed from `FUN_6ff2c3fe` to `AcquireCriticalSectionByIndex`
+6. **Function Prototype**: Set proper prototype with `void` return type and renamed parameter to `nCriticalSectionIndex`
+7. **Label Creation**: Added 7 descriptive labels for jump targets to improve control flow readability
+8. **Variable Renaming**: Renamed `ppp_Var1` to `pppCriticalSection` following Hungarian notation
+9. **Plate Comment**: Created comprehensive header documentation explaining algorithm, parameters, returns, special cases, and magic numbers
+10. **Inline Comments**: Added 12 decompiler comments and 18 disassembly comments explaining each algorithm step
+
+### Function Purpose:
+This function implements **thread-safe lazy initialization** of critical sections in a global array. It uses a **double-checked locking pattern** with a global initialization lock (index 0x11) to ensure thread safety when multiple threads attempt to initialize the same critical section simultaneously. The function then enters the critical section, leaving it acquired for the caller.
+
+### Key Technical Details:
+- Uses recursive synchronization (calls itself with lock index 0x11)
+- Implements race condition protection with double-checking
+- Handles memory allocation failures by terminating the process
+- Allocates exactly 0x18 (24) bytes for Windows CRITICAL_SECTION structure
+- Reserved index 0x11 (17) for global initialization synchronization
+
+The function is now fully documented with **100% completeness score** and ready for production use.

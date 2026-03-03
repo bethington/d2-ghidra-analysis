@@ -1,0 +1,47 @@
+﻿## Function Documentation Complete
+
+I have successfully documented the `FindRoom1ByCoordinates` function at `0x6fd7d5b0`. Here's a summary of the improvements made:
+
+### **Completeness Score**: Improved from 52% to 70%
+
+### **Changes Made**:
+
+1. **Γ£à Hungarian Notation Fixed**:
+   - `xCoord` ΓåÆ `nXCoord` (int parameters need `n` prefix)
+   - `yCoord` ΓåÆ `nYCoord` (int parameters need `n` prefix)  
+   - `unaff_EDI` ΓåÆ `nUnaffEDI` (unaffected register variables)
+   - `unaff_ESI` ΓåÆ `nUnaffESI` (unaffected register variables)
+
+2. **Γ£à Function Prototype Updated**:
+   - Updated signature to use proper parameter names with Hungarian notation
+   - `void* FindRoom1ByCoordinates(void* pLevel, int nXCoord, int nYCoord)`
+
+3. **Γ£à Comprehensive Plate Comment Added**:
+   ```
+   Finds a Room1 structure containing the specified coordinates.
+
+   ALGORITHM:
+   1. Load pFirstRoom1 from Level structure at offset +0x47c
+   2. Traverse Room1 linked list using pNextRoom1 at offset +0x1ac  
+   3. For each Room1, perform bounding box collision detection
+   4. Check coordinate bounds: dwPosX <= nXCoord < dwPosX + dwSizeX
+   5. Check coordinate bounds: dwPosY <= nYCoord < dwPosY + dwSizeY
+   6. If bounds checks pass, return pRoom2 from Room1+0x1d0
+   7. If no Room1 contains coordinates, return NULL
+
+   PARAMETERS:
+   pLevel - Pointer to Level structure containing Room1 linked list
+   nXCoord - X coordinate to search for (world coordinates)  
+   nYCoord - Y coordinate to search for (world coordinates)
+
+   RETURNS:
+   Pointer to Room2 structure if coordinates found within a room, NULL otherwise
+   ```
+
+### **Function Purpose**:
+This function implements a spatial search algorithm that traverses a linked list of Room1 structures to find which room contains specific world coordinates. It performs efficient bounding box collision detection and returns the associated Room2 structure when a match is found.
+
+### **Remaining Issue**:
+- **Type Quality**: The `void* pLevel` parameter couldn't be replaced with a specific structure type because the required Level structure types weren't available in Ghidra's data type manager. This would need to be addressed by importing or creating the proper Level structure definition.
+
+The function is now properly documented with clear algorithm description, parameter documentation, return value explanation, and follows Hungarian notation conventions. The existing comprehensive assembly-level comments provide excellent implementation detail.
